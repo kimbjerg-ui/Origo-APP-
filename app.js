@@ -372,6 +372,9 @@ function home() {
   const weak = Object.entries(S.stats).filter(([id, s]) => CARD[id] && s.w > 0).sort((a, b) => (b[1].w - b[1].r) - (a[1].w - a[1].r)).slice(0, 3);
   const h = new Date().getHours(), tid = h < 10 ? 'morgen' : h < 17 ? 'dag' : 'aften';
   const started = Object.keys(S.done).length > 0;
+  const idag = dayStr(), ugedag = (new Date(idag + 'T12:00:00').getDay() + 6) % 7, mandag = addDays(idag, -ugedag), strk = streak();
+  const uge = ['Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn'].map((t, i) => { const d = addDays(mandag, i); return `<div${d === idag ? ' class="nu"' : ''}><span>${t}</span><i${S.days.includes(d) ? ' class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : '>'}</i></div>`; }).join('');
+  const igen = 6 - ugedag;
   app.innerHTML = `
   <div class="hero">
     <div><div class="kick">For sundhedsfaglige</div><h1>Hvad vil du lære i <i style="font-weight:500">${tid}</i>?</h1></div>
@@ -380,6 +383,8 @@ function home() {
       <div class="stat"><b class="acc">${known}</b><span>af ${CARDS.length} kort sidder</span></div>
     </div>
   </div>
+  <div class="dstats"><div class="dst"><span>Dage i træk</span><b>${strk}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg></b></div><div class="dst"><span>Point</span><b>${S.xp}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></b></div></div>
+  <div class="wk"><div class="wkh"><b>Din uge</b><span>${igen === 0 ? 'Sidste dag' : igen + (igen === 1 ? ' dag tilbage' : ' dage tilbage')}</span></div><div class="wkd">${uge}</div></div>
   <div id="exBox" hidden class="card" style="margin:-10px 0 24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   <div class="duo">
     ${TOM ? `<a class="cont" href="#noter"><span class="eyebrow">Kom i gang</span><span class="t">Læg dit eget stof ind</span><p>Upload dine noter, slides og PDF'er under Mit stof, og få kort og spørgsmål ud fra dem.</p><span style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;position:relative"><span class="btn acc">Åbn Mit stof</span></span></a>` : `<a class="cont" href="#${last}">
@@ -1148,6 +1153,7 @@ function route() {
   else home();
   window.scrollTo(0, 0);
 }
+if (REN) $('nav.main a[data-r=eksamen]')?.remove();
 addEventListener('hashchange', route);
 $('#chips').addEventListener('click', e => { if (e.target.closest('.fbk')) feedback(); });
 $('#sogBtn').onclick = () => sog();
