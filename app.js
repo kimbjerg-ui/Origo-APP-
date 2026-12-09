@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=62';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=62';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=63';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=63';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=62';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=62';
-import { synopsis } from './synopsis.js?v=62';
-import { tutor } from './tutor.js?v=62';
+import { grupper, gruppeSync } from './grupper.js?v=63';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=63';
+import { synopsis } from './synopsis.js?v=63';
+import { tutor } from './tutor.js?v=63';
 startSprog();
 {
 const OB = window.OB;
@@ -127,19 +127,20 @@ function setCloud(st) { CLOUD.state = st; chips(); }
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=62');
-    CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } });
-    const { data } = await CLOUD.sb.auth.getSession();
-    if (data.session) { CLOUD.user = data.session.user; await pull(); } else setCloud('ude');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=63');
+    CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
     CLOUD.sb.auth.onAuthStateChange((ev, ses) => {
+      if (ev === 'PASSWORD_RECOVERY') { CLOUD.recovery = true; setTimeout(() => konto('ny'), 0); }
       if (ev === 'SIGNED_IN' && ses && (!CLOUD.user || CLOUD.user.id !== ses.user.id)) { CLOUD.user = ses.user; pull(); }
       if (ev === 'SIGNED_OUT') { CLOUD.user = null; filSky(null); setCloud('ude'); }
     });
+    const { data } = await CLOUD.sb.auth.getSession();
+    if (data.session) { CLOUD.user = data.session.user; await pull(); } else setCloud('ude');
   } catch (e) { setCloud('fejl'); }
 })();
 
 // ---------- login (valgfrit) ----------
-const ERR = m => /invalid login/i.test(m) ? 'Forkert e-mail eller adgangskode.' : /already registered|already exists/i.test(m) ? 'Der findes allerede en profil med den e-mail. Log ind i stedet.' : /password/i.test(m) && /6|short|least/i.test(m) ? 'Adgangskoden skal være på mindst 6 tegn.' : /email.*(invalid|valid)/i.test(m) ? 'E-mailen ser ikke rigtig ud.' : /rate|too many/i.test(m) ? 'For mange forsøg. Vent et par minutter, og prøv igen.' : /not confirmed/i.test(m) ? 'Bekræft din e-mail først. Tjek din indbakke.' : 'Noget gik galt: ' + m;
+const ERR = m => /invalid login/i.test(m) ? 'Forkert e-mail eller adgangskode.' : /already registered|already exists/i.test(m) ? 'Der findes allerede en profil med den e-mail. Log ind i stedet.' : /password/i.test(m) && /6|short|least/i.test(m) ? 'Adgangskoden skal være på mindst 6 tegn.' : /email.*(invalid|valid)/i.test(m) ? 'E-mailen ser ikke rigtig ud.' : /rate|too many/i.test(m) ? 'For mange forsøg. Vent et par minutter, og prøv igen.' : /not confirmed/i.test(m) ? 'Bekræft din e-mail først. Tjek din indbakke.' : /different from the old|same as the old/i.test(m) ? 'Vælg en adgangskode, du ikke har brugt før.' : /expired|invalid.*(link|token)|session/i.test(m) ? 'Linket er udløbet. Bed om et nyt under «Glemt adgangskode?».' : 'Noget gik galt: ' + m;
 function konto(mode) {
   const old = $('#acc'); if (old) old.remove();
   const d = document.createElement('div'); d.id = 'acc'; d.className = 'accw'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
@@ -147,6 +148,19 @@ function konto(mode) {
   const k = e => { if (e.key === 'Escape') close(); };
   if (!CLOUD.sb) {
     d.innerHTML = `<div class="accb"><h2>Profiler er ikke slået til endnu</h2><p class="mut">Din fremgang gemmes i denne browser, så du kan bruge alt uden profil.</p><div class="accr"><button class="btn" data-x>Luk</button></div></div>`;
+  } else if (mode === 'ny' && CLOUD.recovery) {
+    d.innerHTML = `<form class="accb"><div class="eyebrow">Ny adgangskode</div><h2>Vælg en ny adgangskode</h2>
+      <p class="mut">Skriv den adgangskode, du vil bruge fra nu af.</p>
+      <label>Ny adgangskode<input type="password" name="p" autocomplete="new-password" minlength="6" required><small class="mut">Mindst 6 tegn.</small></label>
+      <div class="accr"><button class="btn acc" type="submit">Gem adgangskode</button></div>
+      <p class="accm" role="status"></p></form>`;
+  } else if (mode === 'glemt' && !CLOUD.user) {
+    d.innerHTML = `<form class="accb"><div class="eyebrow">Glemt adgangskode</div><h2>Få et link til en ny adgangskode</h2>
+      <p class="mut">Skriv den e-mail, du har din profil med. Så sender vi et link, hvor du kan vælge en ny adgangskode.</p>
+      <label>E-mail<input type="email" name="e" autocomplete="email" required></label>
+      <div class="accr"><button class="btn acc" type="submit">Send link</button><button class="btn" type="button" data-x>Annullér</button></div>
+      <p class="accm" role="status"></p>
+      <p class="acct"><a href="#" data-sw="ind">Tilbage til log ind</a></p></form>`;
   } else if (CLOUD.user) {
     d.innerHTML = `<div class="accb"><div class="eyebrow">Din profil</div><h2>${esc(CLOUD.user.email)}</h2>
       <p class="mut">${{ ok: 'Din fremgang er gemt på profilen og følger dig på alle enheder.', henter: 'Henter din fremgang …', fejl: 'Kunne ikke gemme på profilen lige nu. Fremgangen er gemt i browseren og sendes, når forbindelsen er tilbage.' }[CLOUD.state] || ''}</p>
@@ -163,7 +177,7 @@ function konto(mode) {
       ${up ? '<label class="chk"><input type="checkbox" name="v" required> Jeg er fyldt 18 år og accepterer <a href="#vilkaar" data-x>vilkårene</a>.</label>' : ''}
       <div class="accr"><button class="btn acc" type="submit">${up ? 'Opret profil' : 'Log ind'}</button><button class="btn" type="button" data-x>Annullér</button></div>
       <p class="accm" role="status"></p>
-      <p class="acct">${up ? 'Har du allerede en profil? <a href="#" data-sw="ind">Log ind</a>' : 'Ny her? <a href="#" data-sw="op">Opret en profil</a>'}</p></form>`;
+      <p class="acct">${up ? 'Har du allerede en profil? <a href="#" data-sw="ind">Log ind</a>' : 'Ny her? <a href="#" data-sw="op">Opret en profil</a> · <a href="#" data-sw="glemt">Glemt adgangskode?</a>'}</p></form>`;
   }
   document.body.appendChild(d); document.addEventListener('keydown', k);
   d.addEventListener('click', async e => {
@@ -178,7 +192,25 @@ function konto(mode) {
     }
   });
   const f = $('form', d);
-  if (f) {
+  if (f && mode === 'ny') {
+    f.p.focus();
+    f.onsubmit = async e => {
+      e.preventDefault(); const m = $('.accm', f), btn = $('[type=submit]', f); btn.disabled = true; m.textContent = 'Gemmer …';
+      const { error } = await CLOUD.sb.auth.updateUser({ password: f.p.value });
+      btn.disabled = false;
+      if (error) { m.textContent = ERR(error.message); return; }
+      CLOUD.recovery = false; f.innerHTML = '<div class="eyebrow">Færdig</div><h2>Din nye adgangskode er gemt</h2><p class="mut">Du er nu logget ind.</p><div class="accr"><button class="btn acc" type="button" data-x>Fortsæt</button></div>';
+    };
+  } else if (f && mode === 'glemt') {
+    f.e.focus();
+    f.onsubmit = async e => {
+      e.preventDefault(); const m = $('.accm', f), btn = $('[type=submit]', f); btn.disabled = true; m.textContent = 'Sender …';
+      const { error } = await CLOUD.sb.auth.resetPasswordForEmail(f.e.value.trim(), { redirectTo: location.origin + location.pathname });
+      btn.disabled = false;
+      if (error) { m.textContent = ERR(error.message); return; }
+      m.textContent = 'Hvis e-mailen har en profil, er der sendt et link. Tjek også spam. Linket virker i en time.';
+    };
+  } else if (f) {
     f.e.focus();
     f.onsubmit = async e => {
       e.preventDefault(); const m = $('.accm', f), btn = $('[type=submit]', f); btn.disabled = true; m.textContent = mode === 'op' ? 'Opretter …' : 'Logger ind …';
