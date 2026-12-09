@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=65';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=65';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=66';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=66';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=65';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=65';
-import { synopsis } from './synopsis.js?v=65';
-import { tutor } from './tutor.js?v=65';
+import { grupper, gruppeSync } from './grupper.js?v=66';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=66';
+import { synopsis } from './synopsis.js?v=66';
+import { tutor } from './tutor.js?v=66';
 startSprog();
 {
 const OB = window.OB;
@@ -26,7 +26,7 @@ if (LANG === 'en') {
   for (const [id, ls] of Object.entries(OB.LEKTIONER_EN || {})) { const b = OB.LEKTIONER[id]; if (b) ls.forEach((o, i) => b[i] && Object.assign(b[i], o)); }
   for (const [id, o] of Object.entries(OB.KAPITLER_EN || {})) { const k = OB.KAPITLER.find(x => x.id === id); if (k) Object.assign(k, o); }
 }
-const KAPS = OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && !k.skjult);
+const KAPS = OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && (!k.skjult || k.kun3d)); // kun3d: skjult kapitel, men 3D og anatomi-quiz må bruge dets strukturer (rene varianten)
 const KAP = Object.fromEntries(KAPS.map(k => [k.id, k]));
 const LES = id => OB.LEKTIONER[id];
 // Semestre: hvilke semestre hvert kapitel hører til. Man kan slå semestre til og fra (S.sem; ingen værdi = alle er slået til).
@@ -39,6 +39,7 @@ const FORDYB = new Set(['skulder', 'albue', 'hofte', 'fod', 'ryg']);
 const fordybSkjult = () => (S.udd === 'syg' || S.udd === 'andre') && !S.alle;
 const semOn = n => ikkeFys() || !Array.isArray(S.sem) || S.sem.includes(n);
 const kapSyn = k => !!k && !k.skjult && !(FORDYB.has(k.id) && fordybSkjult()) && (!SEM[k.id] || SEM[k.id].some(semOn));
+const kapSyn3 = k => kapSyn(k) || (!!k && !!k.kun3d && kapSyn({ ...k, skjult: false }));
 const FORST = ['fysiologi', 'kredslob', 'patologi', 'farmakologi', 'fordoejelse'];
 // Andre uddannelser end fysioterapi får fysiologi, kredsløb, patologi og fordøjelse først.
 const kapListe = () => { const l = OB.KAPITLER.filter(kapSyn); return ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
@@ -129,7 +130,7 @@ const FRA_RESET = (() => { let flag = 0; try { flag = +localStorage.getItem('ori
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=65');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=66');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
     CLOUD.sb.auth.onAuthStateChange((ev, ses) => {
       if (ev === 'PASSWORD_RECOVERY' || (ev === 'SIGNED_IN' && FRA_RESET && ses)) { CLOUD.recovery = true; try { localStorage.removeItem('origo-reset'); } catch (e) {} CLOUD.user = ses && ses.user; setTimeout(() => konto('ny'), 0); return; }
@@ -390,7 +391,7 @@ const kapCard = k => {
   const n = lessonDone(k.id), L = LES(k.id);
   return `<a class="kap on" href="#${k.id}"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:${Math.round(n / L.length * 100)}%"></i></span><small>${n} af ${L.length} lektioner</small></a>`;
 };
-function parseLesson(h) { const m = /^([a-z]+)-(\d+)$/.exec(h || ''); return m && KAP[m[1]] && LES(m[1])[+m[2] - 1] ? [m[1], +m[2] - 1] : null; }
+function parseLesson(h) { const m = /^([a-z]+)-(\d+)$/.exec(h || ''); return m && kapSyn(KAP[m[1]]) && LES(m[1])[+m[2] - 1] ? [m[1], +m[2] - 1] : null; }
 
 // ---------- studiegrupper ----------
 const GCTX = () => ({ app, S, save, route, toast, dialog, newId, nId, OB, KAPS, KAP, kapSyn, streak, touch, filMeta, filTekst, filTilfoej, sb: () => CLOUD.sb, user: () => CLOUD.user, login: () => konto('ind') });
@@ -426,13 +427,13 @@ function overblik() {
 }
 
 function home() {
-  const TOM = !KAPS.length;
+  const TOM = !KAPS.some(kapSyn);
   let [kap, li] = TOM ? ['', 0] : parseLesson(S.sidst) || [KAPS[0].id, 0];
   if (!TOM && !kapSyn(KAP[kap])) [kap, li] = [(KAPS.find(kapSyn) || KAPS[0]).id, 0];
   const L = TOM ? [] : LES(kap), les = L[li], last = `${kap}-${li + 1}`, n = TOM ? 0 : lessonDone(kap), pct = TOM ? 0 : Math.round(n / L.length * 100);
   const due = dueList('alt').length;
   const days = S.eksamen ? Math.ceil((new Date(S.eksamen + 'T12:00:00') - new Date(dayStr() + 'T12:00:00')) / 864e5) : null;
-  const known = CARDS.filter(c => S.cards[c.id] && S.cards[c.id].box >= 3).length;
+  const SYNC = CARDS.filter(c => inScope(c, 'alt')), known = SYNC.filter(c => S.cards[c.id] && S.cards[c.id].box >= 3).length;
   const weak = Object.entries(S.stats).filter(([id, s]) => CARD[id] && s.w > 0).sort((a, b) => (b[1].w - b[1].r) - (a[1].w - a[1].r)).slice(0, 3);
   const h = new Date().getHours(), tid = h < 10 ? 'morgen' : h < 17 ? 'dag' : 'aften';
   const started = Object.keys(S.done).length > 0;
@@ -444,7 +445,7 @@ function home() {
     <div><div class="kick">For sundhedsfaglige</div><h1>Hvad vil du lære i <i style="font-weight:500">${tid}</i>?</h1></div>
     <div class="stats">
       <div class="stat">${days !== null && days >= 0 ? `<b>${days}</b><span>dage til eksamen · <button id="setEx">ændr</button></span>` : `<b>–</b><span><button id="setEx">Sæt eksamensdato</button></span>`}</div>
-      <div class="stat"><b class="acc">${known}</b><span>af ${CARDS.length} kort sidder</span></div>
+      <div class="stat"><b class="acc">${known}</b><span>af ${SYNC.length} kort sidder</span></div>
     </div>
   </div>
   <div class="dstats"><div class="dst"><span>Dage i træk</span><b>${strk}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg></b></div><div class="dst"><span>Point</span><b>${S.xp}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></b></div></div>
@@ -720,7 +721,7 @@ function quiz(kap, i) {
 // ---------- øv ----------
 let pmode = 'kort';
 function practice() {
-  const scopes = pmode === 'kort' ? [['alt', 'Alle kapitler'], ...(S.mine.length ? [['egne', 'Egne kort']] : []), ...KAPS.filter(kapSyn).map(k => [k.id, k.titel])] : pmode === '3d' || pmode === 'anat' ? [...(pmode === 'anat' ? [['alle', 'Alle kapitler']] : []), ...KAPS.filter(k => k.r3d && kapSyn(k)).map(k => [k.id, k.titel])] : [];
+  const scopes = pmode === 'kort' ? [['alt', 'Alle kapitler'], ...(S.mine.length ? [['egne', 'Egne kort']] : []), ...KAPS.filter(kapSyn).map(k => [k.id, k.titel])] : pmode === '3d' || pmode === 'anat' ? [...(pmode === 'anat' ? [['alle', 'Alle kapitler']] : []), ...KAPS.filter(k => k.r3d && kapSyn3(k)).map(k => [k.id, k.titel])] : [];
   if ((pmode === '3d' || pmode === 'anat') && scopes.length && !scopes.some(([id]) => id === S.scope3d)) S.scope3d = scopes[0][0];
   const cur = pmode === 'kort' ? S.scope : S.scope3d;
   app.innerHTML = `<div class="prac"><div class="kick">Øvelser</div><h1>Øv dig</h1>
@@ -888,7 +889,7 @@ function navnOk(svar, k) {
 const nerveOf = k => k.startsWith('n:') ? Object.entries(OB.NERVER).find(([, n]) => normNavn(n.n) === normNavn(nameOf(k))) : null;
 const isNerve = k => k.startsWith('n:'), isKar = k => /^[av]:/.test(k);
 async function anatQuiz(kap) {
-  const body = $('#pBody'), ks = kap === 'alle' ? KAPS.filter(k => k.r3d && kapSyn(k)) : [KAP[kap]];
+  const body = $('#pBody'), ks = kap === 'alle' ? KAPS.filter(k => k.r3d && kapSyn3(k)) : [KAP[kap]];
   body.innerHTML = `<div class="lvls" role="group" aria-label="Niveau">${LVL.map(([n, t]) => `<button class="pill" data-l="${n}" aria-pressed="${n === alvl}">${t}</button>`).join('')}</div>
     <div class="fig"><div class="v3" id="fv"></div><div class="v3bar"><button class="pill" data-v="front">Forfra</button><button class="pill" data-v="back">Bagfra</button><button class="pill" data-v="right">Fra siden</button></div></div>
     <div class="card quiz" id="fq" style="margin-top:16px"><span class="mut">Henter modellen …</span></div>`;
@@ -1199,7 +1200,7 @@ const eksLoad = () => REN || OB.EKS ? Promise.resolve() : (eksLoad.p ||= new Pro
 function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
-  const les = parseLesson(h), kap = KAP[h];
+  const les = parseLesson(h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
   const sec = les || kap ? 'laer' : h.startsWith('eks') || h === 'synopsis' ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('tutor') ? 'oev' : h.startsWith('grupper') ? 'hjem' : h === 'overblik' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) lesson(les[0], les[1]);
