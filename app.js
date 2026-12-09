@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=63';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=63';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=64';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=64';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=63';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=63';
-import { synopsis } from './synopsis.js?v=63';
-import { tutor } from './tutor.js?v=63';
+import { grupper, gruppeSync } from './grupper.js?v=64';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=64';
+import { synopsis } from './synopsis.js?v=64';
+import { tutor } from './tutor.js?v=64';
 startSprog();
 {
 const OB = window.OB;
@@ -124,13 +124,15 @@ async function pull() {
   } catch (e) { setCloud('fejl'); }
 }
 function setCloud(st) { CLOUD.state = st; chips(); }
+// Kom brugeren fra linket i en nulstil-mail? (huskes lokalt, fordi login-biblioteket ikke altid melder det som «nulstil»)
+const FRA_RESET = (() => { let flag = 0; try { flag = +localStorage.getItem('origo-reset') || 0; } catch (e) {} return Date.now() - flag < 2 * 3600e3 && (/[?&]code=/.test(location.search) || /type=recovery/.test(location.hash)); })();
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=63');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=64');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
     CLOUD.sb.auth.onAuthStateChange((ev, ses) => {
-      if (ev === 'PASSWORD_RECOVERY') { CLOUD.recovery = true; setTimeout(() => konto('ny'), 0); }
+      if (ev === 'PASSWORD_RECOVERY' || (ev === 'SIGNED_IN' && FRA_RESET && ses)) { CLOUD.recovery = true; try { localStorage.removeItem('origo-reset'); } catch (e) {} CLOUD.user = ses && ses.user; setTimeout(() => konto('ny'), 0); return; }
       if (ev === 'SIGNED_IN' && ses && (!CLOUD.user || CLOUD.user.id !== ses.user.id)) { CLOUD.user = ses.user; pull(); }
       if (ev === 'SIGNED_OUT') { CLOUD.user = null; filSky(null); setCloud('ude'); }
     });
@@ -208,6 +210,7 @@ function konto(mode) {
       const { error } = await CLOUD.sb.auth.resetPasswordForEmail(f.e.value.trim(), { redirectTo: location.origin + location.pathname });
       btn.disabled = false;
       if (error) { m.textContent = ERR(error.message); return; }
+      try { localStorage.setItem('origo-reset', Date.now()); } catch (x) {}
       m.textContent = 'Hvis e-mailen har en profil, er der sendt et link. Tjek også spam. Linket virker i en time.';
     };
   } else if (f) {
