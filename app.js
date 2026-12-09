@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=64';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=64';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=65';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=65';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=64';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=64';
-import { synopsis } from './synopsis.js?v=64';
-import { tutor } from './tutor.js?v=64';
+import { grupper, gruppeSync } from './grupper.js?v=65';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=65';
+import { synopsis } from './synopsis.js?v=65';
+import { tutor } from './tutor.js?v=65';
 startSprog();
 {
 const OB = window.OB;
@@ -129,7 +129,7 @@ const FRA_RESET = (() => { let flag = 0; try { flag = +localStorage.getItem('ori
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=64');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=65');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
     CLOUD.sb.auth.onAuthStateChange((ev, ses) => {
       if (ev === 'PASSWORD_RECOVERY' || (ev === 'SIGNED_IN' && FRA_RESET && ses)) { CLOUD.recovery = true; try { localStorage.removeItem('origo-reset'); } catch (e) {} CLOUD.user = ses && ses.user; setTimeout(() => konto('ny'), 0); return; }
@@ -150,7 +150,7 @@ function konto(mode) {
   const k = e => { if (e.key === 'Escape') close(); };
   if (!CLOUD.sb) {
     d.innerHTML = `<div class="accb"><h2>Profiler er ikke slået til endnu</h2><p class="mut">Din fremgang gemmes i denne browser, så du kan bruge alt uden profil.</p><div class="accr"><button class="btn" data-x>Luk</button></div></div>`;
-  } else if (mode === 'ny' && CLOUD.recovery) {
+  } else if (mode === 'ny' && (CLOUD.recovery || CLOUD.user)) {
     d.innerHTML = `<form class="accb"><div class="eyebrow">Ny adgangskode</div><h2>Vælg en ny adgangskode</h2>
       <p class="mut">Skriv den adgangskode, du vil bruge fra nu af.</p>
       <label>Ny adgangskode<input type="password" name="p" autocomplete="new-password" minlength="6" required><small class="mut">Mindst 6 tegn.</small></label>
@@ -166,7 +166,7 @@ function konto(mode) {
   } else if (CLOUD.user) {
     d.innerHTML = `<div class="accb"><div class="eyebrow">Din profil</div><h2>${esc(CLOUD.user.email)}</h2>
       <p class="mut">${{ ok: 'Din fremgang er gemt på profilen og følger dig på alle enheder.', henter: 'Henter din fremgang …', fejl: 'Kunne ikke gemme på profilen lige nu. Fremgangen er gemt i browseren og sendes, når forbindelsen er tilbage.' }[CLOUD.state] || ''}</p>
-      <div class="accr"><button class="btn acc" data-out>Log ud</button><a class="btn" href="#privatliv" data-x>Privatliv</a><a class="btn" href="#vilkaar" data-x>Vilkår</a><button class="btn" data-x>Luk</button></div>
+      <div class="accr"><button class="btn acc" data-out>Log ud</button><button class="btn" data-sw="ny">Skift adgangskode</button><a class="btn" href="#privatliv" data-x>Privatliv</a><a class="btn" href="#vilkaar" data-x>Vilkår</a><button class="btn" data-x>Luk</button></div>
       <details class="accdel"><summary>Slet min profil</summary><p class="mut">Profilen og al gemt fremgang slettes for altid. Det kan ikke fortrydes.</p><button class="btn warn" data-del>Slet profil og fremgang</button></details>
       <p class="accm" role="status"></p></div>`;
   } else {
