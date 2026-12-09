@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=68';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=68';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=69';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=69';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=68';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=68';
-import { synopsis } from './synopsis.js?v=68';
-import { tutor } from './tutor.js?v=68';
+import { grupper, gruppeSync } from './grupper.js?v=69';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=69';
+import { synopsis } from './synopsis.js?v=69';
+import { tutor } from './tutor.js?v=69';
 startSprog();
 {
 const OB = window.OB;
@@ -18,7 +18,7 @@ const dayStr = (d = new Date()) => d.toISOString().slice(0, 10);
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return dayStr(d); };
 const app = $('#app');
 const src = id => OB.PLANCHER[id]?.src || `img/${id}.webp`;
-const kilde = id => OB.PLANCHER[id]?.os ? 'Figur: OpenStax, Anatomy and Physiology 2e, CC BY 4.0.' : OB.PLANCHER[id]?.src ? 'Diagram: Origo.' : `Gray's Anatomy, fig. ${id.slice(1).replace(/[a-z]+$/, '')}.`;
+const kilde = id => OB.PLANCHER[id]?.sv ? 'Illustration: Servier Medical Art, CC BY 4.0.' : OB.PLANCHER[id]?.os ? 'Figur: OpenStax, Anatomy and Physiology 2e, CC BY 4.0.' : OB.PLANCHER[id]?.src ? 'Diagram: Origo.' : `Gray's Anatomy, fig. ${id.slice(1).replace(/[a-z]+$/, '')}.`;
 
 // ---------- kapitler ----------
 // Engelsk indhold: oversættelser (OB.LEKTIONER_EN) lægges oven på de danske lektioner, når sproget er engelsk.
@@ -130,7 +130,7 @@ const FRA_RESET = (() => { let flag = 0; try { flag = +localStorage.getItem('ori
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=68');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=69');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
     CLOUD.sb.auth.onAuthStateChange((ev, ses) => {
       if (ev === 'PASSWORD_RECOVERY' || (ev === 'SIGNED_IN' && FRA_RESET && ses)) { CLOUD.recovery = true; try { localStorage.removeItem('origo-reset'); } catch (e) {} CLOUD.user = ses && ses.user; setTimeout(() => konto('ny'), 0); return; }
@@ -331,7 +331,7 @@ const has3d = k => KAPS.some(K => K.r3d && K.r3d.includes(k));
 const planteFor = k => Object.entries(OB.PL_M || {}).find(([id, ms]) => ms.includes(k) && OB.PLANCHER[id])?.[0];
 async function vis3d(el, k) {
   const K = KAP[kapsOf(k).filter(c => KAP[c].r3d && KAP[c].r3d.includes(k)).at(-1)] || KAPS.find(K => K.r3d && K.r3d.includes(k)); if (!K) return;
-  const v = await mount(el, { both: K.both, vis: K.r3d, fokus: [k], view: (K.front || []).includes(k) ? 'front' : 'back', name: k => N(nameOf(k)) });
+  const v = await mount(el, { rotate: true, both: K.both, vis: K.r3d, fokus: [k], view: (K.front || []).includes(k) ? 'front' : 'back', name: k => N(nameOf(k)) });
   v?.select(k, true);
 }
 const kortBil = c => c.pl && OB.PLANCHER[c.pl] ? `<button class="kortbil" type="button" data-pl="${c.pl}" aria-label="Vis planchen i fuld størrelse"><img src="${src(c.pl)}" alt="${esc(OB.PLANCHER[c.pl].t)}" loading="lazy"><span>${esc(OB.PLANCHER[c.pl].t)}</span></button>` : '';
@@ -368,7 +368,7 @@ function openPlate(id, list) {
 function showPlate() {
   const id = LB.list[LB.i], p = OB.PLANCHER[id], n = LB.list.length;
   $('#lbT').textContent = p.t; $('#lbC').textContent = p.d + ' ' + kilde(id);
-  $('#lbI').src = src(id); $('#lbI').alt = p.t; lb.classList.remove('z'); $('#lbS').scrollTo(0, 0);
+  $('#lbI').src = src(id); $('#lbI').alt = p.t; $('#lbI').classList.toggle('sv', !!p.sv); lb.classList.remove('z'); $('#lbS').scrollTo(0, 0);
   $('#lbN').textContent = n > 1 ? `${LB.i + 1} af ${n}` : '';
   $('#lbP').hidden = $('#lbF').hidden = n < 2; $('#lbP').disabled = LB.i === 0; $('#lbF').disabled = LB.i === n - 1;
 }
@@ -459,6 +459,7 @@ function home() {
   <div class="dstats"><div class="dst"><span>Dage i træk</span><b>${strk}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg></b></div><div class="dst"><span>Point</span><b>${S.xp}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></b></div></div>
   <div class="wk"><div class="wkh"><b>Din uge</b><span>${igen === 0 ? 'Sidste dag' : igen + (igen === 1 ? ' dag tilbage' : ' dage tilbage')}</span></div><div class="wkd">${uge}</div></div>
   <div class="sembar" role="group" aria-label="Anatomiske navne"><span class="mut">Anatomiske navne</span>${VALG.map(([k, t]) => `<button type="button" class="chip semc${NAVNSPROG === k ? ' on' : ''}" data-nv="${k}" aria-pressed="${NAVNSPROG === k}">${t}</button>`).join('')}</div>
+  ${(() => { const v = Object.keys(OB.PLANCHER).filter(i => OB.PLANCHER[i].sv); return v.length ? `<a class="bilstrip" href="#opslag"><div class="bsh"><span class="eyebrow">Anatomiske billeder</span><span class="t">${v.length} illustrationer til skelet, hjerte, nerver og organer</span></div><div class="bsg">${['sv-skelet', 'sv-hjerte-snit', 'sv-hjerne', 'sv-lunger'].filter(i => OB.PLANCHER[i]).map(i => `<img src="${src(i)}" alt="" loading="lazy">`).join('')}</div></a>` : ''; })()}
   ${profilKort()}
   <div id="exBox" hidden class="card" style="margin:-10px 0 24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   <div class="duo">
@@ -619,7 +620,7 @@ function lesson(kap, i) {
   function plates() {
     const pid = l.plancher[fig.p], p = OB.PLANCHER[pid]; if (!p) { body.innerHTML = '<p class="mut">Der er ingen figurer til denne lektion endnu.</p>'; return; }
     body.innerHTML = `<div class="plate"><button class="pimg" id="pBig" aria-label="Åbn ${esc(p.t)} i fuld størrelse"><img src="${src(pid)}" alt="${esc(p.t)}"></button>
-      <div class="pcap"><b>${p.os ? 'OpenStax' : p.src ? 'Diagram' : 'Fig. ' + esc(pid.slice(1).replace(/[a-z]+$/, ''))}</b> · ${esc(p.t)}. ${esc(p.d)}${p.os ? ' <span class="mut">CC BY 4.0</span>' : ''}</div>
+      <div class="pcap"><b>${p.sv ? 'Illustration' : p.os ? 'OpenStax' : p.src ? 'Diagram' : 'Fig. ' + esc(pid.slice(1).replace(/[a-z]+$/, ''))}</b> · ${esc(p.t)}. ${esc(p.d)}${p.os || p.sv ? ' <span class="mut">CC BY 4.0</span>' : ''}</div>
       <div class="thumbs">${l.plancher.map((x, j) => `<button aria-pressed="${j === fig.p}" data-p="${j}" aria-label="${esc(OB.PLANCHER[x].t)}"><img src="${src(x)}" alt=""></button>`).join('')}</div></div>`;
     $('#pBig').onclick = () => openPlate(pid, l.plancher);
     if (l.plancher.length > 1) { $('#pBig').insertAdjacentHTML('afterend', `<button class="pnav pv" aria-label="Forrige planche"${fig.p ? '' : ' disabled'}>‹</button><button class="pnav nx" aria-label="Næste planche"${fig.p < l.plancher.length - 1 ? '' : ' disabled'}>›</button>`); body.querySelector('.pv').onclick = () => step(-1); body.querySelector('.nx').onclick = () => step(1); swipe($('#pBig'), step); }
@@ -1000,12 +1001,13 @@ function lookup() {
     const hit = items.filter(x => !f || x.s.toLowerCase().includes(f));
     $('#lres').innerHTML = hit.length ? ['Muskler', 'Nerver', 'Knogler', 'Plancher'].map(g => { const h = hit.filter(x => x.g === g); return h.length ? `<div class="grp">${g}</div>` + h.map(x => `<button data-k="${x.k}" aria-pressed="${x.k === lsel}">${esc(x.t)}</button>`).join('') : ''; }).join('') : '<p class="mut" style="padding:14px;margin:0">Ingen træf.</p>';
   }
-  const gal = ids => `<div class="gal">${ids.map(id => `<button data-pl="${id}"><img src="${src(id)}" alt=""><span>${esc(OB.PLANCHER[id].t)}</span></button>`).join('')}</div>`;
+  const gal = ids => `<div class="gal">${ids.map(id => `<button data-pl="${id}"${OB.PLANCHER[id].sv ? ' class="sv"' : ''}><img src="${src(id)}" alt="" loading="lazy"><span>${esc(OB.PLANCHER[id].t)}</span></button>`).join('')}</div>`;
+  const galG = () => { const ids = Object.keys(OB.PLANCHER), gr = [...new Set(ids.map(i => OB.PLANCHER[i].sv ? OB.PLANCHER[i].g : 'Plancher'))]; return gr.map(g => { const l = ids.filter(i => (OB.PLANCHER[i].sv ? OB.PLANCHER[i].g : 'Plancher') === g); return `<h3 class="galh">${esc(g === 'Plancher' ? 'Plancher' : g === 'Anatomi' ? 'Anatomiske illustrationer' : 'Fysiologi')} <span class="mut">${l.length}</span></h3>${gal(l)}`; }).join(''); };
   async function det(k) {
     lsel = k; list($('#lq').value); const d = $('#ldet');
     if (!k || k === 'plancher') {
-      d.innerHTML = `<h2>Plancher fra Gray's Anatomy</h2><p class="mut" style="margin:0">${Object.keys(OB.PLANCHER).length} plancher. Tryk på en for at se den i fuld størrelse.</p>${gal(Object.keys(OB.PLANCHER))}`;
-      d.querySelector('.gal').onclick = e => { const b = e.target.closest('[data-pl]'); if (b) openPlate(b.dataset.pl); };
+      d.innerHTML = `<h2>Plancher og illustrationer</h2><p class="mut" style="margin:0">${Object.keys(OB.PLANCHER).length} billeder. Tryk på et billede for at se det i fuld størrelse.</p>${galG()}`;
+      d.onclick = e => { const b = e.target.closest('[data-pl]'); if (b) openPlate(b.dataset.pl); };
       return;
     }
     if (k.startsWith('n:')) { d.innerHTML = ncard(k.slice(2)); return; }
@@ -1015,7 +1017,7 @@ function lookup() {
     d.querySelector('.gal')?.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (b) openPlate(b.dataset.pl); });
     const K = KAP[kapsOf(k).filter(c => KAP[c].r3d && KAP[c].r3d.includes(k)).at(-1)];
     if (!K) { $('#lv')?.closest('.fig')?.remove(); return; }
-    const v = await mount($('#lv'), { both: K.both, vis: K.r3d, fokus: [k], view: (K.front || []).includes(k) ? 'front' : 'back', name: k => N(nameOf(k)) });
+    const v = await mount($('#lv'), { rotate: true, both: K.both, vis: K.r3d, fokus: [k], view: (K.front || []).includes(k) ? 'front' : 'back', name: k => N(nameOf(k)) });
     if (v && lsel === k) v.select(k, true);
   }
   list(); $('#lq').oninput = e => list(e.target.value);
@@ -1118,7 +1120,7 @@ function fastIdx() {
   for (const [k, n] of Object.entries(OB.NERVER)) a.push({ g: 'Nerver', t: n.n, sub: n.rod, b: `${n.fra}. Forsyner ${n.til}. ${n.note || ''}`, look: 'n:' + k });
   for (const [k, b] of Object.entries(OB.KNOGLER)) a.push({ g: 'Knogler', t: b.n, sub: b.da, b: b.punkter.join(', '), look: k });
   const synlig = new Set(KAPS.filter(kapSyn).flatMap(k => LES(k.id).flatMap(l => l.plancher || []))), skjult = new Set(KAPS.filter(k => !kapSyn(k)).flatMap(k => LES(k.id).flatMap(l => l.plancher || [])));
-  for (const [id, p] of Object.entries(OB.PLANCHER)) if (synlig.has(id) || !skjult.has(id)) a.push({ g: 'Figurer', t: p.t, sub: p.os ? 'OpenStax' : p.src ? 'Diagram' : "Gray's Anatomy", b: p.d || '', plate: id });
+  for (const [id, p] of Object.entries(OB.PLANCHER)) if (synlig.has(id) || !skjult.has(id)) a.push({ g: 'Figurer', t: p.t, sub: p.sv ? 'Servier Medical Art' : p.os ? 'OpenStax' : p.src ? 'Diagram' : "Gray's Anatomy", b: p.d || '', plate: id });
   return SIDX = a;
 }
 let EIDX = null;

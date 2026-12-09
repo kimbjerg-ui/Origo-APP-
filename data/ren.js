@@ -17,6 +17,7 @@ OB.REN = {
   C.kpMateriale = false;
   for (const k of OB.KAPITLER) if (R.kapitler[k.id] !== true) { k.skjult = true; if (R.d3 && k.r3d) k.kun3d = true; }
   for (const [id, p] of Object.entries(OB.PLANCHER)) {
+    if (p.sv) continue;
     if (p.os ? !R.openstax : (!p.src && !R.gray)) delete OB.PLANCHER[id];
   }
   const skjulNav = () => document.querySelectorAll('a[href="#eksamen"]').forEach(a => a.remove());
