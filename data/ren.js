@@ -7,6 +7,7 @@ OB.REN = {
     // bevaegelser: false, knogler: false, skulder: false, albue: false, hofte: false, fod: false, ryg: false,
     // kredslob: false, fysiologi: false, patologi: false, fordoejelse: false
   },
+  d3: true,        // true: 3D-modeller og anatomi-quiz virker, selv om kapitlerne er skjult (bruger kun deres strukturlister, ingen kapiteltekst)
   gray: false,     // Gray's Anatomy-plancher: true, når oprindelsen af filerne er tjekket
   openstax: false  // OpenStax-figurer: true, når de er tjekket mod bogens kreditliste
 };
@@ -14,7 +15,7 @@ OB.REN = {
   const C = window.OVB_CONFIG || (window.OVB_CONFIG = {}), R = OB.REN;
   if (C.variant !== 'ren') return;
   C.kpMateriale = false;
-  for (const k of OB.KAPITLER) if (R.kapitler[k.id] !== true) k.skjult = true;
+  for (const k of OB.KAPITLER) if (R.kapitler[k.id] !== true) { k.skjult = true; if (R.d3 && k.r3d) k.kun3d = true; }
   for (const [id, p] of Object.entries(OB.PLANCHER)) {
     if (p.os ? !R.openstax : (!p.src && !R.gray)) delete OB.PLANCHER[id];
   }
