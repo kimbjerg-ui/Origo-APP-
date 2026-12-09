@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Origo · pensum du kan huske</title>
-<meta name="description" content="Origo er et øvebord for sundhedsstuderende: lektioner med Gray's-plancher, 3D-modeller, repetition der finder dine huller, og eksamenstræning. Gratis i beta.">
+<title>Origo – Studieapp til sundhedsuddannelserne</title>
+<meta name="description" content="Origo er en studieapp til sundhedsuddannelserne: lektioner og 3D-modeller, repetition der finder dine huller, eksamenstræning og dine egne slides og noter samlet ét sted. Gratis i beta.">
 <link rel="alternate" hreflang="da" href="https://kimbjerg-ui.github.io/Origo/">
 <link rel="alternate" hreflang="en" href="https://kimbjerg-ui.github.io/Origo/en/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,7 @@
   // Gamle links til appen (fx …/Origo/#laer) sendes videre til app.html.
   (function () { var h = location.hash.slice(1); if (h && !/^(saadan|installer|beta|top)$/.test(h)) location.replace('app.html' + location.hash); })();
 </script>
-<link rel="stylesheet" href="vendor/fonts/fonts.css?v=58">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=60">
 <style>
 /* Samme stemme som appen: et anatomisk atlas på et mørkt skrivebord om aftenen. Varm sort, papirhvid, limegrøn til handling. */
 :root{color-scheme:dark;--bg:#13110E;--s1:#1C1915;--s2:#252019;--line:#2F2A23;--ink:#F2ECE1;--ink2:#D6CEC1;--mut:#A89E90;
@@ -135,7 +135,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
   <p class="sub">Alt det, du ellers skal lede efter i bogen, i dine slides og i dine noter, samlet ét sted og bygget til at blive husket.</p>
   <div class="feat">
     <figure class="fcard"><img src="img/skaerm/lektion.webp" alt="Lektion om rotatorcuffen med en planche fra Gray's Anatomy" width="480" height="886" loading="lazy">
-      <figcaption><h3>Korte lektioner med plancher</h3><p>Ni kapitler fra bevægelser og planer til kredsløb under arbejde. Swipe gennem plancherne, læs klinikken, og tag testen til sidst.</p></figcaption></figure>
+      <figcaption><h3>Korte lektioner med plancher</h3><p>11 kapitler fra bevægelser og planer til kredsløb, fysiologi og sygdomslære. Swipe gennem plancherne, læs klinikken, og tag testen til sidst.</p></figcaption></figure>
     <figure class="fcard"><img src="img/skaerm/3d.webp" alt="3D-model af skulderen, hvor en muskel er markeret" width="480" height="886" loading="lazy">
       <figcaption><h3>3D, du kan skrælle</h3><p>Drej skulder, arm, ben og ryg. Tryk på en muskel for at se navnet, og skræl de yderste lag af for at komme ind til de dybe.</p></figcaption></figure>
     <figure class="fcard"><img src="img/skaerm/filer.webp" alt="En underviser-PowerPoint åbnet i Origo med punkter og underviserens noter" width="480" height="886" loading="lazy">
@@ -164,20 +164,23 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
 
 <section><div class="wrap">
   <h2>Hvad du får nu, og hvad der kommer</h2>
-  <p class="sub">Origo startede som et øvebord til anatomieksamen på fysioterapeutuddannelsen. Nu bygger vi det ud til alle sundhedsuddannelserne, og betatesterne er med til at bestemme rækkefølgen.</p>
+  <p class="sub">Appen startede som et øvebord til anatomieksamen på fysioterapeutuddannelsen. Nu bygges den ud til alle sundhedsuddannelserne, og brugerne er med til at bestemme rækkefølgen.</p>
   <div class="two">
-    <div class="card now"><h3>I betaen nu</h3><ul>
-      <li>Ni kapitler fra bevægelser og planer over skulder, hofte og fod til kredsløb og fysiologi under arbejde</li>
-      <li>Plancher og 3D-modeller af arm, ben, ryg og skelet, med lag du kan skrælle af</li>
-      <li>Læg dine egne PowerPoints og PDF'er ind, og lav kort ud fra dem</li>
+    <div class="card now"><h3>Det kan appen nu</h3><ul>
+      <li>Korte lektioner med test i 11 kapitler, fra bevægelser og planer over skulder, hofte og fod til kredsløb, fysiologi, sygdomslære og fordøjelse</li>
+      <li>3D-modeller af arm, ben, ryg og skelet, med lag du kan skrælle af</li>
+      <li>Læg dine egne PowerPoints og PDF'er ind, og få lavet flashcards og spørgsmål ud fra dem</li>
       <li>Noter til hver lektion, egne lektioner og søgning i det hele</li>
       <li>Repetition, tests og eksamenstræning</li>
+      <li>Studiegrupper, hvor du selv vælger, hvad der deles</li>
+      <li>Dansk og engelsk</li>
       <li>Valgfri profil, så fremgang, noter og slides følger med på alle dine enheder</li>
     </ul></div>
-    <div class="card"><h3>På vej</h3><ul>
-      <li>Origo laver selv flashcards og eksamensspørgsmål ud fra dit materiale</li>
-      <li>Flere fag: fysiologi, sygdomslære, farmakologi og kliniske cases</li>
+    <div class="card"><h3>På sigt</h3><ul>
+      <li>Faglig gennemgang af alt indhold, før det åbnes for alle</li>
+      <li>Flere fag: farmakologi og kliniske cases</li>
       <li>Flere uddannelser: sygeplejerske, ergoterapeut, radiograf og flere</li>
+      <li>Flere sprog, så appen kan bruges af studerende i andre lande</li>
       <li>Baner, boss-kampe og holddyst</li>
     </ul></div>
   </div>

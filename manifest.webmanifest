@@ -1,7 +1,7 @@
 {
   "name": "Origo",
   "short_name": "Origo",
-  "description": "Anatomi og fysiologi for sundhedsstuderende: lektioner, 3D-modeller, repetition og eksamenstræning.",
+  "description": "Studieapp til sundhedsuddannelserne: lektioner, 3D-modeller, repetition og eksamenstræning.",
   "lang": "da",
   "id": "./app.html",
   "start_url": "./app.html#hjem",
