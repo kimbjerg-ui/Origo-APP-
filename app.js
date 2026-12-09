@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=57';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=57';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=58';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=58';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=57';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=57';
-import { synopsis } from './synopsis.js?v=57';
-import { tutor } from './tutor.js?v=57';
+import { grupper, gruppeSync } from './grupper.js?v=58';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=58';
+import { synopsis } from './synopsis.js?v=58';
+import { tutor } from './tutor.js?v=58';
 startSprog();
 {
 const OB = window.OB;
@@ -127,7 +127,7 @@ function setCloud(st) { CLOUD.state = st; chips(); }
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=57');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=58');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } });
     const { data } = await CLOUD.sb.auth.getSession();
     if (data.session) { CLOUD.user = data.session.user; await pull(); } else setCloud('ude');
@@ -228,6 +228,7 @@ function vilkaar() {
   <h2>Anmeldelse og fjernelse</h2><p>Mener du, at materiale i Origo krænker dine rettigheder, så gør sådan: 1) Skriv til os ${CFG.kontaktMail ? `på ${esc(CFG.kontaktMail)} ` : 'via feedback-siden '}med emnet «Fjern materiale». 2) Skriv, hvad materialet er, hvor du har set det, og hvorfor du har rettighederne. 3) Vi skjuler materialet hurtigst muligt og sletter det, hvis anmeldelsen holder. 4) Vi giver brugeren besked og mulighed for at svare. Er anmeldelsen ikke berettiget, kan materialet blive lagt tilbage.</p>
   <h2>Gentagne overtrædelser</h2><p>Lægger en bruger gentagne gange materiale ind eller deler det uden ret, sker der dette: første gang fjernes materialet, og brugeren får en advarsel. Anden gang kan brugerens ret til at dele i grupper fjernes. Tredje gang kan profilen lukkes og slettes.</p>
   <h2>Automatisk sletning</h2><p>Teksten fra filer på din profil, som du ikke har ændret i 12 måneder, slettes automatisk fra din profil. Filen på din egen enhed påvirkes ikke, og du kan lægge den ind igen. Filer, du har delt i en gruppe, slettes, når gruppen eller din profil slettes. Sletter du en fil selv, forsvinder den med det samme.</p>
+  <h2>Undervisningsmateriale, ikke klinisk grundlag</h2><p>Origos indhold er undervisningsmateriale til studerende. Det er ikke rådgivning om behandling af rigtige patienter, og appen må ikke bruges som selvstændigt grundlag for kliniske beslutninger.</p><ul><li>Origo erstatter ikke din pensumlitteratur eller din undervisning.</li><li>Du skal selv kontrollere faglige oplysninger mod pensum, retningslinjer og dine undervisere, især om sygdomme, behandling og medicin.</li><li>Materiale lavet med AI kan indeholde fejl, mangler eller forældede oplysninger.</li><li>Vi arbejder på, at indholdet er korrekt, men kan ikke garantere, at det er fejlfrit.</li></ul><p>Intet i disse vilkår begrænser rettigheder, du har efter loven, for eksempel forbrugerrettigheder, eller vores ansvar for grov uagtsomhed og forsæt.</p>
   <h2>AI-kort kan tage fejl</h2><p>Kort, quizzer og forslag, der laves med AI, kan indeholde fejl, mangler eller forældede oplysninger. Tjek dem mod din pensumbog og dine undervisere, før du stoler på dem eller bruger dem til eksamen. Origo er et øvebord, ikke en erstatning for din undervisning, og indholdet er ikke rådgivning om behandling af rigtige patienter.</p>
   <p>Når du laver AI-kort, sendes teksten fra den valgte fil til Claude fra Anthropic. Billederne sendes ikke. Teksten bruges ikke til at træne modeller. Der er en grænse for, hvor mange AI-kort du kan lave om måneden.</p>
   <h2>Hvis noget skal fjernes</h2><p>Mener du, at noget i Origo eller i en brugers fil krænker dine rettigheder, så skriv til os ${CFG.kontaktMail ? `på <a href="mailto:${esc(CFG.kontaktMail)}">${esc(CFG.kontaktMail)}</a>` : 'via <a href="feedback.html">feedback-siden</a>'} og skriv «Fjern materiale» sammen med, hvad det drejer sig om og hvor du har set det. Vi fjerner materialet hurtigst muligt og vurderer sagen bagefter. Vi kan lukke en profil, der gentagne gange lægger materiale ind uden ret.</p>
