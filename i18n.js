@@ -2,6 +2,10 @@
 // hver tekst på siden slås op i sprogets ordbog (lang/<sprog>.js), og det, der ikke står i ordbogen, forbliver dansk.
 // Lektionerne, muskelbeskrivelserne og eksamensstoffet er endnu kun på dansk (trin 2).
 import * as EN from './lang/en.js';
+import { N, NAVNSPROG } from './navne.js?v=47';
+const NAVNEAKTIV = NAVNSPROG !== 'la';
+import { PLANCHER as PL_EN } from './lang/plancher-en.js?v=47';
+Object.assign(EN.EXACT, PL_EN);
 const ORDBOG = { en: EN };
 export const SPROG = [['da', 'Dansk'], ['en', 'English']];
 const NOEGLE = 'origo-sprog';
@@ -44,25 +48,26 @@ export function T(s) {
 const ATTR = ['placeholder', 'aria-label', 'title', 'alt', 'label'];
 const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE']);
 function node(n) {
-  if (n.nodeType === 3) { const p = n.parentNode; if (p && !SKIP.has(p.nodeName) && !p.closest?.('[data-no-t]')) { const t = T(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; } return; }
+  if (n.nodeType === 3) { const p = n.parentNode; if (p && !SKIP.has(p.nodeName) && !p.closest?.('[data-no-t]') && n.__nv !== n.nodeValue) { const t = N(T(n.nodeValue)); if (t !== n.nodeValue) n.nodeValue = t; n.__nv = n.nodeValue; } return; }
   if (n.nodeType !== 1 || n.nodeName === 'SCRIPT' || n.nodeName === 'STYLE' || n.hasAttribute('data-no-t')) return;
-  for (const a of ATTR) if (n.hasAttribute(a)) { const v = n.getAttribute(a), t = T(v); if (t !== v) n.setAttribute(a, t); }
+  const av = n.__av || (n.__av = {});
+  for (const a of ATTR) if (n.hasAttribute(a)) { const v = n.getAttribute(a); if (av[a] === v) continue; const t = N(T(v)); if (t !== v) n.setAttribute(a, t); av[a] = t; }
   if (SKIP.has(n.nodeName)) return; // tekstfelter: kun pladsholderen oversættes, aldrig det, brugeren har skrevet
-  if (n.nodeName === 'INPUT' && (n.type === 'button' || n.type === 'submit')) { const t = T(n.value); if (t !== n.value) n.value = t; }
+  if (n.nodeName === 'INPUT' && (n.type === 'button' || n.type === 'submit')) { const t = N(T(n.value)); if (t !== n.value) n.value = t; }
   for (const c of n.childNodes) node(c);
 }
 
 // Start: oversæt det, der allerede er der, og alt, der kommer til senere. Dialoger (alert, confirm, prompt) går også gennem ordbogen.
 export function startSprog() {
   document.documentElement.lang = LANG;
-  if (!D) return;
-  document.title = T(document.title);
+  if (!D && !NAVNEAKTIV) return;
+  document.title = N(T(document.title));
   node(document.body);
   new MutationObserver(ms => {
     for (const m of ms) {
       if (m.type === 'childList') m.addedNodes.forEach(node);
       else if (m.type === 'characterData') node(m.target);
-      else if (m.type === 'attributes') { const v = m.target.getAttribute(m.attributeName), t = v && T(v); if (t && t !== v) m.target.setAttribute(m.attributeName, t); }
+      else if (m.type === 'attributes') { const av = m.target.__av || (m.target.__av = {}), v = m.target.getAttribute(m.attributeName); if (av[m.attributeName] === v) continue; const t = v && N(T(v)); if (t && t !== v) m.target.setAttribute(m.attributeName, t); av[m.attributeName] = t || v; }
     }
   }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
   const a = window.alert.bind(window), c = window.confirm.bind(window), p = window.prompt.bind(window);

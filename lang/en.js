@@ -3,6 +3,8 @@
 // stay in Danish for now (step 2 of going international).
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
+  'Ikke fagligt tjekket endnu': 'Not yet reviewed by a professional',
+  'Anatomiske navne': 'Anatomical names',
   // menu, header, footer
   'Hjem': 'Home', 'Lær': 'Learn', 'Øv': 'Practise', 'Øvelser': 'Exercises', 'Opslag': 'Look up', 'Eksamen': 'Exam', 'Mit stof': 'Library',
   'Søg': 'Search', 'Søg (tast /)': 'Search (press /)', 'Hovedmenu': 'Main menu', 'Beta': 'Beta', 'Giv feedback': 'Feedback',
