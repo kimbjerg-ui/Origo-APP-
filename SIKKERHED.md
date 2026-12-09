@@ -12,7 +12,7 @@ Status ved gennemgang af koden den 9. december 2026.
 - RLS er slået til på alle 13 tabeller, og reglerne følger `auth.uid()` eller gruppemedlemskab. Alt brugerdata slettes ved `slet_mig` (CASCADE). Region: EU (Irland). Storage bruges ikke.
 - RETTET: loggede brugere kunne kalde `ai_tilbage()` og nulstille deres AI-grænse (10 pr. måned). Nu kun serveren (`ai_tael_for`/`ai_tilbage_for`), og `Lav-Kort` er opdateret (v5). Se `supabase/sikkerhedsrettelser-2026-12-09.sql`.
 - RETTET: trigger-funktionerne `begrens`, `filer_kvote`, `origo_ping_trigger` kunne kaldes uden login.
-- ÅBENT (lav risiko): gruppekoden er 6 tegn uden grænse for forkerte gæt. Beta-formularerne kan spammes uden længdegrænser. "Leaked password protection" er slået fra (dashboard, kræver evt. Pro-plan).
+- Tjekket: beta-tabellerne har allerede længdegrænser på alle felter. Gruppekoden (6 tegn, ca. 1 mia. kombinationer) kan i teorien gættes uden grænse, men en grænse kræver ændret fejlhåndtering i appen. Risikoen er lav og lad ligge indtil videre. "Leaked password protection" er slået fra (dashboard, kræver evt. Pro-plan).
 - Bemærk: de gamle Supabase-nøgler (anon/service_role) udløber ved udgangen af 2026. `Lav-Kort` har reserve til de nye nøgler. Appens `config.js` skal have den nye publishable key, når den gamle lukkes.
 
 ## Ikke gennemgået endnu
