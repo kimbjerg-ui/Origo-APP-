@@ -1,0 +1,122 @@
+// English overlay for chapter XI (Fordøjelse og ernæring). Merged by app.js when LANG === 'en'.
+OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
+OB.KAPITLER_EN = OB.KAPITLER_EN || {};
+OB.LEKTIONER_EN.fordoejelse = [
+  {
+    titel: `The digestive tract`,
+    intro: `Food is a long tube through the body. Along the way it is broken down so the body can use it.`,
+    afsnit: [
+      { h: `A tube with stations`, p: `<p>The digestive tract runs from the mouth to the rectum. Each station has its job: the <b>mouth</b> chews and mixes with saliva, the <b>oesophagus</b> transports, the <b>stomach</b> mixes and starts protein digestion, the <b>small intestine</b> digests and absorbs most of it, and the <b>large intestine</b> absorbs water and salts and forms the stool.</p>` },
+      { h: `Peristalsis`, p: `<p>The smooth muscle of the tract contracts in waves, so the food is pushed forward. This is called <b>peristalsis</b>. You do not have to think about it, because it is controlled by the autonomic nervous system and by the tract's own nerves.</p>` },
+      { h: `The stomach`, p: `<p>In the stomach the food is mixed with gastric juice, which contains <b>hydrochloric acid</b> and the enzyme <b>pepsin</b>. The acid kills many bacteria and helps get protein breakdown started. The result is a thick paste, <b>chyme</b>, which is released into the small intestine in small portions.</p>` },
+      { h: `The small intestine and its helpers`, p: `<p>The small intestine has a large surface area because the wall is folded and covered with tiny projections (<b>villi</b>), so many nutrients can be absorbed. Here the food meets <b>bile</b> from the liver (stored in the gallbladder) and enzymes and bicarbonate from the <b>pancreas</b>. The bicarbonate neutralises the stomach acid.</p>` },
+      { h: `The large intestine`, p: `<p>Here water and salts are absorbed. The gut bacteria ferment fibre and produce, among other things, short-chain fatty acids, which the gut cells can use. What is left becomes stool and is stored in the rectum until it is emptied.</p>` }
+    ],
+    klinik: `<p>You will meet many patients with gastrointestinal problems, and digestion is affected by stress, medication and low activity. Abdominal pain, persistent diarrhoea, blood in the stool or unexplained weight loss must be assessed by a doctor. It is not something you should treat yourself.</p>`,
+    quiz: [
+      { q: `What are the wave-like contractions that push the food forward called?`, a: [`Peristalsis`, `Phagocytosis`, `Diffusion`, `Emulsification`], r: 0, x: `Peristalsis is waves of smooth muscle through the tract.` },
+      { q: `What is the thick paste that leaves the stomach called?`, a: [`Bile`, `Chyme`, `Lymph`, `Saliva`], r: 1, x: `Food mixed with gastric juice is called chyme.` },
+      { q: `Which organ produces bile?`, a: [`The gallbladder`, `The pancreas`, `The liver`, `The spleen`], r: 2, x: `The liver produces bile. The gallbladder stores and concentrates it.` },
+      { q: `What is the main purpose of the villi of the small intestine?`, a: [`To produce stomach acid`, `To increase the surface for absorption`, `To store fat`, `To ferment fibre`], r: 1, x: `The villi make the surface large, so more nutrients can be absorbed.` },
+      { q: `What mainly happens in the large intestine?`, a: [`Proteins are broken down into amino acids`, `Water and salts are absorbed, and the stool is formed`, `Bile is produced`, `Starch is broken down by saliva`], r: 1, x: `The large intestine absorbs water and salts and forms the stool.` }
+    ]
+  },
+  {
+    titel: `From food to nutrient`,
+    intro: `Starch, protein and fat are too large to get into the blood. They must first be cut into small pieces.`,
+    afsnit: [
+      { h: `Three substances, three routes`, p: `<table class="rom"><thead><tr><th>Substance</th><th>Broken down by</th><th>Ends up as</th></tr></thead><tbody><tr><td>Carbohydrate</td><td>Amylase and enzymes in the wall of the small intestine</td><td>Glucose, fructose, galactose</td></tr><tr><td>Protein</td><td>Pepsin, then enzymes from the pancreas and gut</td><td>Amino acids and small peptides</td></tr><tr><td>Fat</td><td>Bile and lipase</td><td>Fatty acids and monoglycerides</td></tr></tbody></table>` },
+      { h: `Bile is soap, not an enzyme`, p: `<p>Fat clumps together in watery surroundings. <b>Bile</b> breaks it up into small droplets (<b>emulsification</b>), so <b>lipase</b> from the pancreas can reach the fat. Bile therefore contains no digestive enzymes, but makes the enzymes effective.</p>` },
+      { h: `Absorption`, p: `<p>Glucose and amino acids go from the gut cells to the blood and are carried by the <b>portal vein</b> to the <b>liver</b>. Here they are sorted, stored and converted. Fatty acids and monoglycerides are reassembled in the gut cells and sent via the <b>lymph</b> to the blood. That is why fat does not go directly to the liver.</p>` },
+      { h: `Vitamins and fibre`, p: `<p>The <b>fat-soluble vitamins</b> (A, D, E and K) are absorbed together with the fat. <b>Dietary fibre</b> cannot be broken down by human enzymes. It adds bulk to the stool, and gut bacteria ferment part of it.</p>` }
+    ],
+    klinik: `<p>In <b>lactose intolerance</b> the enzyme lactase is missing, so milk sugar is not broken down and causes gas and loose stools. In <b>coeliac disease</b> the immune system reacts to gluten and damages the villi of the small intestine, so absorption is reduced. Both need to be clarified by a doctor.</p>`,
+    quiz: [
+      { q: `What does bile do to fat?`, a: [`Breaks it down to glucose`, `Splits it into small droplets (emulsifies)`, `Neutralises it`, `Absorbs it into the blood`], r: 1, x: `Bile emulsifies fat, so lipase can break it down.` },
+      { q: `Which enzyme breaks down starch in the mouth?`, a: [`Pepsin`, `Lipase`, `Amylase`, `Lactase`], r: 2, x: `Saliva contains amylase, which starts the breakdown of starch.` },
+      { q: `What are the end products of protein digestion?`, a: [`Fatty acids`, `Amino acids and small peptides`, `Glucose`, `Cholesterol`], r: 1, x: `Proteins are broken down into amino acids and small peptides.` },
+      { q: `Which route does glucose take from the gut?`, a: [`Via the lymph directly to the heart`, `Via the portal vein to the liver`, `Directly to the muscles`, `Via the bile duct`], r: 1, x: `Glucose is absorbed into the blood and goes with the portal vein to the liver.` },
+      { q: `Which vitamins are absorbed together with fat?`, a: [`B and C`, `A, D, E and K`, `Only C`, `Only B12`], r: 1, x: `A, D, E and K are fat-soluble.` },
+      { q: `Case: A patient gets gas and loose stools from milk. Which enzyme may be missing?`, a: [`Amylase`, `Pepsin`, `Lactase`, `Lipase`], r: 2, x: `Lactase breaks down milk sugar (lactose).` }
+    ]
+  },
+  {
+    titel: `Energy and energy needs`,
+    intro: `Food is fuel. How much you need to eat depends on how much you use.`,
+    afsnit: [
+      { h: `Energy in food`, p: `<p>Energy is measured in <b>kilojoules (kJ)</b> or <b>kilocalories (kcal)</b>. 1 kcal is about 4.2 kJ. Per gram, fat gives almost twice as much energy as carbohydrate and protein.</p><ul><li>Fat: about 37 kJ (9 kcal)</li><li>Alcohol: about 29 kJ (7 kcal)</li><li>Carbohydrate: about 17 kJ (4 kcal)</li><li>Protein: about 17 kJ (4 kcal)</li></ul>` },
+      { h: `Energy expenditure`, p: `<p>The body's energy expenditure consists of the <b>resting metabolic rate</b> (what the body uses to keep going), <b>physical activity</b> and the <b>thermic effect of food</b> (energy to digest and absorb the food, about 10 %). The resting metabolic rate is the largest part for most people.</p>` },
+      { h: `Energy balance`, p: `<p>If you eat as much energy as you use, your weight is stable. If you eat more, the surplus is stored, especially as fat. If you eat less, the body draws on its stores. To estimate the need, the resting metabolic rate is multiplied by a <b>physical activity level (PAL)</b>.</p>` },
+      { h: `Muscle and metabolism`, p: `<p>Muscle tissue uses more energy at rest than fat tissue. More muscle mass therefore raises the resting metabolic rate slightly. The effect is smaller than many people think.</p>` }
+    ],
+    klinik: `<p>Many patients ask you about weight and diet. You can explain energy balance, but detailed diet and nutrition plans belong to a clinical dietitian. Be particularly alert to signs that a patient is eating too little, for example rapid weight loss, fatigue and frequent injuries, and talk to them about it.</p>`,
+    quiz: [
+      { q: `Which nutrient gives the most energy per gram?`, a: [`Carbohydrate`, `Protein`, `Fat`, `Vitamin`], r: 2, x: `Fat gives about 37 kJ per gram, almost twice as much as carbohydrate and protein.` },
+      { q: `Approximately how many kJ is 1 kcal?`, a: [`1`, `2`, `4.2`, `10`], r: 2, x: `1 kcal is about 4.2 kJ.` },
+      { q: `What normally makes up the largest part of energy expenditure?`, a: [`Physical activity`, `The resting metabolic rate`, `Digestion`, `Shivering`], r: 1, x: `The resting metabolic rate is the largest part for most people.` },
+      { q: `What does it mean that the energy balance is positive?`, a: [`You use more than you eat`, `You eat more than you use`, `You have no stores`, `You only eat fat`], r: 1, x: `A positive energy balance means intake is greater than expenditure.` },
+      { q: `What is the energy used to digest and absorb food called?`, a: [`Resting metabolic rate`, `Activity factor`, `The thermic effect of food`, `Calorie count`], r: 2, x: `Digestion costs about 10 % of the energy the food provides.` }
+    ]
+  },
+  {
+    titel: `Dietary advice and nutrients`,
+    intro: `There is no single right way to eat. There are, however, some frameworks that most people can stay within.`,
+    afsnit: [
+      { h: `Macro and micro`, p: `<p><b>Macronutrients</b> are carbohydrate, fat and protein. They provide energy and building blocks. <b>Micronutrients</b> are vitamins and minerals. They do not provide energy, but are necessary for the body's functions. Water and dietary fibre are also part of a healthy diet.</p>` },
+      { h: `Nordic recommendations`, p: `<p>The recommendations are given as a share of energy intake, <b>E%</b>: carbohydrate 45–60 E%, fat 25–40 E% and protein 10–20 E%. Saturated fat should be at most 10 E%, and preferably a large part of the fat should be unsaturated. Added sugar should be kept low. Older people often need more protein (15–20 E%).</p>` },
+      { h: `The official dietary guidelines`, p: `<p>The Danish Veterinary and Food Administration's dietary guidelines concern the whole meal and not single substances. In general: eat plant-rich and varied, and do not eat too much. Vegetables, fruit, wholegrain and fish take up more of the plate, and red meat, processed meat, sugar and salt take up less.</p>` },
+      { h: `Protein`, p: `<p>Protein is used to build and maintain tissue, enzymes and much more. The body cannot store protein the way it stores fat and carbohydrate. The <b>essential amino acids</b> must come from the diet, because the body cannot make them itself.</p>` },
+      { h: `Water`, p: `<p>Water makes up most of the body's weight and is lost through urine, sweat, exhaled air and stool. Thirst and the colour of the urine are a good guide for most people.</p>` }
+    ],
+    klinik: `<p>Dietary advice is for healthy adults. In illness, pregnancy, allergy, eating disorders or other special conditions the needs may be different. Here you should refer to a doctor or a clinical dietitian. Suspicion of an eating disorder must always be taken seriously and passed on.</p>`,
+    quiz: [
+      { q: `What does E% stand for?`, a: [`Electrolyte percent`, `Percentage of energy intake`, `Essential percent`, `Energy per hour`], r: 1, x: `E% is the share of total energy intake.` },
+      { q: `Which interval is recommended for carbohydrate in adults?`, a: [`10–20 E%`, `25–40 E%`, `45–60 E%`, `70–80 E%`], r: 2, x: `Carbohydrate is recommended at 45–60 E%.` },
+      { q: `How much saturated fat is recommended at most?`, a: [`10 E%`, `30 E%`, `40 E%`, `0 E%`], r: 0, x: `Saturated fat should make up at most 10 E%.` },
+      { q: `What are essential amino acids?`, a: [`Amino acids the body can make itself`, `Amino acids that must come from the diet`, `Amino acids in fat`, `Amino acids that are not used`], r: 1, x: `The body cannot make the essential amino acids itself.` },
+      { q: `What are micronutrients?`, a: [`Carbohydrate and fat`, `Vitamins and minerals`, `Protein and water`, `Fibre`], r: 1, x: `Micronutrients are vitamins and minerals.` },
+      { q: `Case: A 78-year-old patient has lost weight and eats little. What is reasonable to do?`, a: [`Praise the weight loss`, `Take it seriously and talk to a doctor or dietitian`, `Recommend fasting`, `Ignore it`], r: 1, x: `Unintended weight loss in older people can have many causes and must be followed up.` }
+    ]
+  },
+  {
+    titel: `Food and exercise`,
+    intro: `What you eat around training affects both performance and recovery.`,
+    afsnit: [
+      { h: `Carbohydrate is quick fuel`, p: `<p>The muscles and the liver store carbohydrate as <b>glycogen</b>. The stores are limited and are used especially in longer and harder work. If they are empty, performance falls. That is why many people eat carbohydrate before and after longer training.</p>` },
+      { h: `Protein for building`, p: `<p>Protein supplies the building blocks for muscle and other tissue. Active people often need more than sedentary people. It is an advantage to spread the protein over the day's meals and to have some after training.</p>` },
+      { h: `Fluid`, p: `<p>Sweat causes fluid loss. Even a small loss can be felt as poorer performance and headache. Drink regularly, and let thirst and the colour of the urine be your guide. In long or hot training you may also need salt.</p>` },
+      { h: `Too little energy`, p: `<p>If you eat too little compared with what you use, it can cause fatigue, poor recovery, more frequent injuries and, in some people, disturbances in the hormone balance. It can affect both recreational exercisers and elite athletes.</p>` }
+    ],
+    klinik: `<p>When you advise on training, you can briefly mention the importance of diet. You can explain basic principles, but individual plans and supplements belong to the dietitian. Be critical of supplements and written dietary advice on the internet.</p>`,
+    quiz: [
+      { q: `What is the body's store of carbohydrate called?`, a: [`Glycogen`, `Cholesterol`, `Pepsin`, `Fibrin`], r: 0, x: `Glycogen is stored in muscles and liver.` },
+      { q: `Why is protein after training an advantage?`, a: [`It provides building blocks for repair and growth`, `It fills the glycogen stores`, `It replaces water`, `It lowers the heart rate`], r: 0, x: `Protein supplies amino acids for building and repairing tissue.` },
+      { q: `What is a simple guide for fluid balance?`, a: [`Heart rate`, `The colour of the urine`, `Body temperature`, `Weight in the morning`], r: 1, x: `Dark urine suggests too little fluid.` },
+      { q: `What can eating too little compared with expenditure cause over time?`, a: [`Better recovery`, `Fatigue and poorer recovery`, `Bigger muscles`, `No difference`], r: 1, x: `Low energy availability causes, among other things, fatigue and poorer recovery.` },
+      { q: `Case: A patient wants a supplement recommended. What is reasonable?`, a: [`Recommend any product`, `Briefly mention basic principles and refer to a dietitian for individual advice`, `Refuse to talk about diet`, `Make a diet plan`], r: 1, x: `You can give basic principles, but individual advice belongs to the dietitian.` }
+    ]
+  },
+  {
+    titel: `Blood sugar and insulin`,
+    intro: `The brain and the muscles constantly need sugar (glucose). The body keeps blood sugar within a narrow range with the help of two hormones that work against each other.`,
+    afsnit: [
+      { h: `Normal blood sugar`, p: `<p>Fasting, blood sugar (plasma glucose) is normally about <b>4 to 6 mmol/l</b>. After a meal it rises temporarily and then falls again. The brain depends heavily on glucose, so too low a blood sugar quickly causes symptoms.</p>` },
+      { h: `Insulin lowers blood sugar`, p: `<p>The pancreas has small islands (the islets of Langerhans). Here the <b>beta cells</b> make the hormone <b>insulin</b> when blood sugar rises. Insulin:</p><ul><li>makes muscle and fat cells take up glucose (via the glucose transporter GLUT4),</li><li>makes the liver and muscles store glucose as <b>glycogen</b>,</li><li>promotes fat storage and inhibits the liver from making new glucose.</li></ul>` },
+      { h: `Glucagon raises blood sugar`, p: `<p>If blood sugar falls, for example during fasting, the <b>alpha cells</b> release the hormone <b>glucagon</b>. It makes the liver break down glycogen into glucose (<b>glycogenolysis</b>) and make new glucose from amino acids and other substances (<b>gluconeogenesis</b>). Adrenaline, cortisol and growth hormone work in the same direction.</p>` },
+      { h: `Blood sugar and exercise`, p: `<p>During exercise insulin falls, while glucagon and adrenaline rise. The muscle can also take up glucose <b>without insulin</b>, because the contraction itself brings the glucose transporters to the cell membrane. That is why exercise lowers blood sugar. After exercise the cells are more sensitive to insulin for a period.</p>` },
+      { h: `Diabetes`, p: `<p>In <b>type 1 diabetes</b> the immune system destroys the beta cells, so insulin is lacking. The treatment is insulin. In <b>type 2 diabetes</b> insulin works less well (insulin resistance), often together with overweight and a sedentary life, and over time the pancreas may produce too little. The diagnosis is made, among other things, by a fasting plasma glucose of at least 7.0 mmol/l or an HbA1c of at least 48 mmol/mol. Check the limits against your own teaching.</p><p>High blood sugar over a long time damages small vessels and nerves, for example in the eyes, kidneys and feet.</p>` },
+      { h: `Too low blood sugar`, p: `<p>Hypoglycaemia causes shaking, sweating, palpitations, hunger and difficulty concentrating, and can end in confusion and loss of consciousness. It can occur with insulin treatment if you exercise without eating. First aid is fast carbohydrates, for example glucose tablets or squash.</p>` }
+    ],
+    klinik: `<p>For patients with diabetes, exercise is beneficial, but plan it. In type 1, exercise can cause hypoglycaemia during and for several hours after, so blood sugar is measured before, during and after, and fast carbohydrates must be at hand. In type 2, regular exercise improves insulin sensitivity and lowers HbA1c.</p>`,
+    quiz: [
+      { q: `Which cells make insulin?`, a: [`Alpha cells`, `Beta cells in the islets of Langerhans`, `Liver cells`, `Muscle cells`], r: 1, x: `The beta cells make insulin, the alpha cells glucagon.` },
+      { q: `What does glucagon do?`, a: [`Lowers blood sugar`, `Makes the liver release glucose and raises blood sugar`, `Stores glucose in fat`, `Breaks down protein in the gut`], r: 1, x: `Glucagon increases glycogenolysis and gluconeogenesis in the liver.` },
+      { q: `Why does exercise lower blood sugar?`, a: [`The muscles can take up glucose without insulin during contraction`, `Insulin rises sharply`, `The liver makes more glucose`, `Fat tissue takes up sugar`], r: 0, x: `The contraction brings the glucose transporters to the cell membrane.` },
+      { q: `What is the underlying cause of type 1 diabetes?`, a: [`Insulin resistance`, `The immune system destroys the beta cells, so insulin is lacking`, `Too little glucagon`, `Too much food`], r: 1, x: `It is an autoimmune disease.` }
+    ]
+  }
+];
+OB.KAPITLER_EN.fordoejelse = {
+  titel: `Digestion and nutrition`,
+  intro: `How does food become energy and building blocks, and how are diet and exercise connected? For you in your 2nd semester.`
+};
