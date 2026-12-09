@@ -2,7 +2,7 @@
 // Filerne læses i browseren og gemmes kun på denne enhed (IndexedDB). Intet sendes til en server.
 // PowerPoint (.pptx): tekst, billeder og underviserens noter pr. slide. PDF: hver side som billede plus teksten.
 const PDFJS = new URL('vendor/pdfjs/', document.baseURI).href; // pdf.js 6.5.438 (Apache 2.0), hostet her
-const JSZIP = 'vendor/jszip.min.js?v=53'; // JSZip 3.10.2 (MIT), samme fil som fra npm, nu hostet her
+const JSZIP = 'vendor/jszip.min.js?v=54'; // JSZip 3.10.2 (MIT), samme fil som fra npm, nu hostet her
 const TV = new URL('vendor/tesseract/', document.baseURI).href; // tesseract.js 5.1.1 og sprogdata (Apache 2.0), hostet her
 const TESS = TV + 'tesseract.min.js';
 const MAX_MB = 150, MAX_SIDER = 400, MAX_BILLEDER = 40;
@@ -304,7 +304,7 @@ async function liste() {
   <label class="drop" id="drop"><input type="file" id="fIn" accept=".pptx,.docx,.pdf,.png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation" multiple>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
     <b>Vælg PowerPoint, Word, PDF eller billeder</b><span class="mut">eller træk filerne herind · .pptx, .docx, .pdf og fotos (teksten i billeder læses automatisk)</span></label>
-  <p class="mut small" style="margin:-10px 0 14px">Du bekræfter, at du har ret til at bruge det materiale, du lægger ind. <a href="#vilkaar">Vilkår</a></p>
+  <label class="chk" style="margin:-10px 0 14px"><input type="checkbox" id="fRet"> <span>Jeg har ret til at bruge og behandle det materiale, jeg lægger ind (det er mit eget, jeg har fået lov, eller det er til personlig brug på min uddannelse). Jeg deler ikke andres beskyttede materiale uden tilladelse. <a href="#vilkaar">Vilkår</a></span></label>
   <p class="fstat" id="fSt" role="status"></p>
   ${META.length ? `<div class="mhead" style="margin-top:26px"><h2>Dine filer <span class="mut">${META.length}</span></h2></div>
   <div class="fgrid">${META.map(f => `<a class="etile efile" href="#filer/${f.id}"><span class="ftyp">${f.bil ? 'Billeder' : f.typ === 'pdf' ? 'PDF' : f.typ === 'docx' ? 'Word' : 'PowerPoint'}</span><span class="et">${esc(f.navn)}</span><span class="es">${f.antal} ${f.typ === 'pdf' ? 'sider' : f.typ === 'docx' ? 'afsnit' : 'slides'} · lagt ind ${naar(f.u)}</span><span class="fsted">${f.fra ? 'Fra studiegruppen · kun tekst' : f.kunTekst ? 'Fra din profil · kun tekst' : f.sky ? 'På denne enhed og din profil' : 'Kun på denne enhed'}</span><span class="em">${esc(f.fil)}</span></a>`).join('')}</div>`
@@ -331,10 +331,12 @@ async function liste() {
     else if (svar === 'fejl') X.toast('Filen er gemt på enheden. Den kommer med på profilen næste gang, du har forbindelse.');
     if (n === 1) location.hash = '#filer/' + sidst.id; else X.route();
   }
+  const ret = () => { if ($('#fRet').checked) return true; st.innerHTML = '<b>Sæt kryds ved, at du har ret til materialet,</b> før du lægger det ind.'; st.classList.add('fejl'); return false; };
+  inp.onclick = e => { if (!ret()) e.preventDefault(); };
   inp.onchange = () => inp.files.length && tag([...inp.files]);
   drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
   drop.ondragleave = () => drop.classList.remove('over');
-  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files.length) tag([...e.dataTransfer.files]); };
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files.length && ret()) tag([...e.dataTransfer.files]); };
 }
 
 async function viser(id, nr) {
