@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=58';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=58';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=59';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=59';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=58';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=58';
-import { synopsis } from './synopsis.js?v=58';
-import { tutor } from './tutor.js?v=58';
+import { grupper, gruppeSync } from './grupper.js?v=59';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=59';
+import { synopsis } from './synopsis.js?v=59';
+import { tutor } from './tutor.js?v=59';
 startSprog();
 {
 const OB = window.OB;
@@ -127,7 +127,7 @@ function setCloud(st) { CLOUD.state = st; chips(); }
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=58');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=59');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } });
     const { data } = await CLOUD.sb.auth.getSession();
     if (data.session) { CLOUD.user = data.session.user; await pull(); } else setCloud('ude');
@@ -151,6 +151,7 @@ function konto(mode) {
     d.innerHTML = `<div class="accb"><div class="eyebrow">Din profil</div><h2>${esc(CLOUD.user.email)}</h2>
       <p class="mut">${{ ok: 'Din fremgang er gemt på profilen og følger dig på alle enheder.', henter: 'Henter din fremgang …', fejl: 'Kunne ikke gemme på profilen lige nu. Fremgangen er gemt i browseren og sendes, når forbindelsen er tilbage.' }[CLOUD.state] || ''}</p>
       <div class="accr"><button class="btn acc" data-out>Log ud</button><a class="btn" href="#privatliv" data-x>Privatliv</a><a class="btn" href="#vilkaar" data-x>Vilkår</a><button class="btn" data-x>Luk</button></div>
+      <details class="accdel"><summary>Hent mine data</summary><p class="mut">Du får en fil med din fremgang, dine kort og noter og teksten fra dine filer, i et almindeligt format (JSON), så du kan tage dem med.</p><button class="btn" data-eksp>Hent mine data</button></details>
       <details class="accdel"><summary>Slet min profil</summary><p class="mut">Profilen og al gemt fremgang slettes for altid. Det kan ikke fortrydes.</p><button class="btn warn" data-del>Slet profil og fremgang</button></details>
       <p class="accm" role="status"></p></div>`;
   } else {
@@ -170,6 +171,19 @@ function konto(mode) {
     if (e.target === d || e.target.closest('[data-x]')) return close();
     const sw = e.target.closest('[data-sw]'); if (sw) { e.preventDefault(); return konto(sw.dataset.sw); }
     if (e.target.closest('[data-out]')) { await CLOUD.sb.auth.signOut(); await filLogUd(); try { localStorage.removeItem(KEY); } catch (x) {} location.hash = '#hjem'; location.reload(); }
+    if (e.target.closest('[data-eksp]')) {
+      const m = $('.accm', d); m.textContent = 'Samler dine data …';
+      try {
+        const ud = { eksporteret: new Date().toISOString(), email: CLOUD.user.email, fremgang_og_indstillinger: JSON.parse(localStorage.getItem(KEY) || '{}') };
+        const { data: fil, error: ef } = await CLOUD.sb.from('filer').select('navn,typ,antal,data,updated_at'); if (!ef) ud.filer = fil;
+        const { data: med } = await CLOUD.sb.from('gruppe_medlemmer').select('gruppe_id,kaldenavn,tilsluttet'); if (med) ud.grupper = med;
+        const { data: fr } = await CLOUD.sb.from('gruppe_fremgang').select('*').eq('user_id', CLOUD.user.id); if (fr) ud.gruppe_fremgang = fr;
+        const u = URL.createObjectURL(new Blob([JSON.stringify(ud, null, 2)], { type: 'application/json' })), a = document.createElement('a');
+        a.href = u; a.download = 'origo-mine-data.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+        m.textContent = 'Filen er hentet.';
+      } catch (x) { m.textContent = 'Kunne ikke samle dine data. Prøv igen, eller skriv til os.'; }
+      return;
+    }
     if (e.target.closest('[data-del]')) {
       const m = $('.accm', d); m.textContent = 'Sletter …';
       const { error } = await CLOUD.sb.rpc('slet_mig');
