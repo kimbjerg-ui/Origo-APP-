@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=49';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=49';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=50';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=50';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=49';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=49';
-import { synopsis } from './synopsis.js?v=49';
-import { tutor } from './tutor.js?v=49';
+import { grupper, gruppeSync } from './grupper.js?v=50';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=50';
+import { synopsis } from './synopsis.js?v=50';
+import { tutor } from './tutor.js?v=50';
 startSprog();
 {
 const OB = window.OB;
@@ -127,7 +127,7 @@ function setCloud(st) { CLOUD.state = st; chips(); }
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=49');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=50');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } });
     const { data } = await CLOUD.sb.auth.getSession();
     if (data.session) { CLOUD.user = data.session.user; await pull(); } else setCloud('ude');
