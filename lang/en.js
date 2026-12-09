@@ -8,7 +8,7 @@ export const EXACT = {
   // menu, header, footer
   'Hjem': 'Home', 'Lær': 'Learn', 'Øv': 'Practise', 'Øvelser': 'Exercises', 'Opslag': 'Look up', 'Eksamen': 'Exam', 'Mit stof': 'Library',
   'Søg': 'Search', 'Søg (tast /)': 'Search (press /)', 'Hovedmenu': 'Main menu', 'Beta': 'Beta', 'Giv feedback': 'Feedback',
-  'Origo er i beta. Tak fordi du tester!': 'Origo is in beta. Thanks for testing!', 'Origo · for sundhedsfaglige': 'Origo · for health students',
+  'Origo er i beta. Tak fordi du tester!': 'Origo is in beta. Thanks for testing!', 'Origo – Studieapp til sundhedsuddannelserne': 'Origo – Study app for health programmes',
   'Planche i fuld størrelse': 'Plate in full size', 'Luk': 'Close', 'Forrige': 'Previous', 'Næste': 'Next',
   'Plancher: Henry Gray,': 'Plates: Henry Gray,', '(1918), offentligt domæne. Figurer:': '(1918), public domain. Figures:',
   '(Betts m.fl., Rice University),': '(Betts et al., Rice University),', '; adgang gratis på openstax.org. 3D-modeller:': '; free access at openstax.org. 3D models:',
