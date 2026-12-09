@@ -1,10 +1,11 @@
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=41';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=42';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=42';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=41';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=41';
-import { synopsis } from './synopsis.js?v=41';
-import { tutor } from './tutor.js?v=41';
+import { grupper, gruppeSync } from './grupper.js?v=42';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=42';
+import { synopsis } from './synopsis.js?v=42';
+import { tutor } from './tutor.js?v=42';
 startSprog();
 {
 const OB = window.OB;
@@ -118,7 +119,7 @@ function setCloud(st) { CLOUD.state = st; chips(); }
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=41');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=42');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } });
     const { data } = await CLOUD.sb.auth.getSession();
     if (data.session) { CLOUD.user = data.session.user; await pull(); } else setCloud('ude');
@@ -258,7 +259,7 @@ const has3d = k => KAPS.some(K => K.r3d && K.r3d.includes(k));
 const planteFor = k => Object.entries(OB.PL_M || {}).find(([id, ms]) => ms.includes(k) && OB.PLANCHER[id])?.[0];
 async function vis3d(el, k) {
   const K = KAP[kapsOf(k).filter(c => KAP[c].r3d && KAP[c].r3d.includes(k)).at(-1)] || KAPS.find(K => K.r3d && K.r3d.includes(k)); if (!K) return;
-  const v = await mount(el, { both: K.both, vis: K.r3d, fokus: [k], view: (K.front || []).includes(k) ? 'front' : 'back', name: nameOf });
+  const v = await mount(el, { both: K.both, vis: K.r3d, fokus: [k], view: (K.front || []).includes(k) ? 'front' : 'back', name: k => N(nameOf(k)) });
   v?.select(k, true);
 }
 const kortBil = c => c.pl && OB.PLANCHER[c.pl] ? `<button class="kortbil" type="button" data-pl="${c.pl}" aria-label="Vis planchen i fuld størrelse"><img src="${src(c.pl)}" alt="${esc(OB.PLANCHER[c.pl].t)}" loading="lazy"><span>${esc(OB.PLANCHER[c.pl].t)}</span></button>` : '';
@@ -385,6 +386,7 @@ function home() {
   </div>
   <div class="dstats"><div class="dst"><span>Dage i træk</span><b>${strk}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg></b></div><div class="dst"><span>Point</span><b>${S.xp}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></b></div></div>
   <div class="wk"><div class="wkh"><b>Din uge</b><span>${igen === 0 ? 'Sidste dag' : igen + (igen === 1 ? ' dag tilbage' : ' dage tilbage')}</span></div><div class="wkd">${uge}</div></div>
+  <div class="sembar" role="group" aria-label="Anatomiske navne"><span class="mut">Anatomiske navne</span>${VALG.map(([k, t]) => `<button type="button" class="chip semc${NAVNSPROG === k ? ' on' : ''}" data-nv="${k}" aria-pressed="${NAVNSPROG === k}">${t}</button>`).join('')}</div>
   <div id="exBox" hidden class="card" style="margin:-10px 0 24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   <div class="duo">
     ${TOM ? `<a class="cont" href="#noter"><span class="eyebrow">Kom i gang</span><span class="t">Læg dit eget stof ind</span><p>Upload dine noter, slides og PDF'er under Mit stof, og få kort og spørgsmål ud fra dem.</p><span style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;position:relative"><span class="btn acc">Åbn Mit stof</span></span></a>` : `<a class="cont" href="#${last}">
@@ -412,6 +414,7 @@ function home() {
     ? `<ul class="plain weak">${weak.map(([id, s]) => `<li><span>${CARD[id].q}</span><span>${s.w} forkert, ${s.r} rigtigt</span></li>`).join('')}</ul>`
     : `<p class="mut" style="margin:0">Her samler Origo det, du svarer forkert på, så du ved, hvad du skal øve. Tag en lektion eller en repetitionsrunde for at komme i gang.</p>`}</section>`;
   semWire(); profilWire();
+  $$('[data-nv]').forEach(b => b.onclick = () => saetNavne(b.dataset.nv));
   $('#setEx').onclick = () => { const b = $('#exBox'); b.hidden = !b.hidden; if (!b.hidden) $('#exD').focus(); };
   $('#exOk').onclick = () => { S.eksamen = $('#exD').value; save(); home(); };
   $('#goRep').onclick = () => { S.scope = 'alt'; pmode = 'kort'; save(); };
@@ -562,7 +565,7 @@ function lesson(kap, i) {
       <button class="pill" id="vOnly" aria-pressed="false">Kun valgt + knogler</button><button class="pill" id="vReset">Nulstil</button></div>
       <div class="v3sel" id="v3sel"><span class="mut">Træk for at dreje. Tryk på en muskel for at se, hvad den hedder. Lysegrøn = valgt, rød = lektionens fokus.</span></div>`;
     $('#fHint').textContent = K.side || 'Højre side';
-    fig.v = await mount($('#v3'), { both: t3.both || K.both, vis: t3.vis, fokus: t3.fokus, skjul: t3.skjul, frameKeys: t3.frame, view: t3.view, name: nameOf, onPick: k => pickInfo(k) });
+    fig.v = await mount($('#v3'), { both: t3.both || K.both, vis: t3.vis, fokus: t3.fokus, skjul: t3.skjul, frameKeys: t3.frame, view: t3.view, name: k => N(nameOf(k)), onPick: k => pickInfo(k) });
     if (!fig.v) return;
     const LG = { n: 'Nerver', kar: 'Kar', led: 'Ledbånd og kapsler' }, ly = fig.v.layers();
     if (ly.length) body.querySelector('#vReset').insertAdjacentHTML('beforebegin', ly.map(l => `<button class="pill lag" data-l="${l}" aria-pressed="false"><i class="dot ${l}"></i>${LG[l]}</button>`).join(''));
@@ -774,7 +777,7 @@ async function find3d(kap) {
   body.innerHTML = `<div class="fig"><div class="v3" id="fv"></div><div class="v3bar"><button class="pill" data-v="front">Forfra</button><button class="pill" data-v="back">Bagfra</button><button class="pill" data-v="right">Fra siden</button><button class="pill" id="sup" aria-pressed="false">Skjul de overfladiske muskler</button><button class="pill skr" id="fPeel">Skræl et lag</button><button class="pill" id="fBack" disabled>Læg lag tilbage</button></div><div class="v3sel" id="fSt" hidden></div></div><div class="card quiz" id="fq" style="margin-top:16px"><span class="mut">Henter modellen …</span></div>`;
   const pool = K.r3d.filter(k => OB.MUSKLER[k] && k !== 'subcl');
   const st = { t: null, type: 'name', done: false, ok: 0, all: 0, opts: [] };
-  const v = await mount($('#fv'), { both: K.both, vis: K.r3d, fokus: [], frameKeys: K.f3d, view: K.view3d || 'front', name: nameOf, onPick: k => { if (st.type === 'find' && !st.done && k) answer(k === st.t, k); } });
+  const v = await mount($('#fv'), { both: K.both, vis: K.r3d, fokus: [], frameKeys: K.f3d, view: K.view3d || 'front', name: k => N(nameOf(k)), onPick: k => { if (st.type === 'find' && !st.done && k) answer(k === st.t, k); } });
   if (!v) { $('#fq').innerHTML = '<span class="mut">3D-modellen kunne ikke hentes.</span>'; return; }
   v.quiz = true;
   body.querySelector('.v3bar').onclick = e => {
@@ -813,7 +816,7 @@ let alvl = 1;
 const LVL = [[1, '1 · Vælg navnet'], [2, '2 · Skriv navnet'], [3, '3 · Beskriv']];
 const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
 const anatNavn = k => OB.MUSKLER[k]?.n || OB.KNOGLER[k]?.n || nameOf(k);
-const anatNavne = k => k.includes(':') ? [nameOf(k)] : [OB.MUSKLER[k]?.n, OB.KNOGLER[k]?.n, OB.KNOGLER[k]?.da, ...(window.BONE_NAMES?.[k] || [])].filter(Boolean);
+const anatNavne = k => { const b = k.includes(':') ? [nameOf(k)] : [OB.MUSKLER[k]?.n, OB.KNOGLER[k]?.n, OB.KNOGLER[k]?.da, ...(window.BONE_NAMES?.[k] || [])].filter(Boolean); return [...new Set(b.flatMap(x => [x, ...alleNavne(x)]))]; };
 function navnOk(svar, k) {
   const t = normNavn(svar); if (t.length < 3) return false;
   return anatNavne(k).map(normNavn).filter(Boolean).some(n => lev(t, n) <= (n.length >= 12 ? 2 : n.length >= 6 ? 1 : 0));
@@ -832,7 +835,7 @@ async function anatQuiz(kap) {
   async function load(Kn) {
     if (K === Kn) return true;
     v?.dispose?.(); v = null; K = Kn;
-    v = await mount($('#fv'), { both: K.both, vis: K.r3d, fokus: [], frameKeys: K.f3d, view: K.view3d || 'front', name: nameOf });
+    v = await mount($('#fv'), { both: K.both, vis: K.r3d, fokus: [], frameKeys: K.f3d, view: K.view3d || 'front', name: k => N(nameOf(k)) });
     if (!v) return false;
     v.quiz = true;
     const baser = K.r3d.filter(k => k !== 'subcl' && (OB.MUSKLER[k] || OB.KNOGLER[k] || window.BONE_NAMES?.[k]));
@@ -939,7 +942,7 @@ function lookup() {
     d.querySelector('.gal')?.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (b) openPlate(b.dataset.pl); });
     const K = KAP[kapsOf(k).filter(c => KAP[c].r3d && KAP[c].r3d.includes(k)).at(-1)];
     if (!K) { $('#lv')?.closest('.fig')?.remove(); return; }
-    const v = await mount($('#lv'), { both: K.both, vis: K.r3d, fokus: [k], view: (K.front || []).includes(k) ? 'front' : 'back', name: nameOf });
+    const v = await mount($('#lv'), { both: K.both, vis: K.r3d, fokus: [k], view: (K.front || []).includes(k) ? 'front' : 'back', name: k => N(nameOf(k)) });
     if (v && lsel === k) v.select(k, true);
   }
   list(); $('#lq').oninput = e => list(e.target.value);
