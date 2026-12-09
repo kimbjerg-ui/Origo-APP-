@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=53';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=53';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=54';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=54';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=53';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=53';
-import { synopsis } from './synopsis.js?v=53';
-import { tutor } from './tutor.js?v=53';
+import { grupper, gruppeSync } from './grupper.js?v=54';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=54';
+import { synopsis } from './synopsis.js?v=54';
+import { tutor } from './tutor.js?v=54';
 startSprog();
 {
 const OB = window.OB;
@@ -127,7 +127,7 @@ function setCloud(st) { CLOUD.state = st; chips(); }
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=53');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=54');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } });
     const { data } = await CLOUD.sb.auth.getSession();
     if (data.session) { CLOUD.user = data.session.user; await pull(); } else setCloud('ude');
@@ -209,6 +209,10 @@ function vilkaar() {
   <h2>Hvem kan bruge Origo</h2><p>Du skal være fyldt 18 år for at oprette en profil. Du kan bruge appen uden profil, men Origo er skrevet til studerende på de sundhedsfaglige uddannelser.</p>
   <h2>Dine egne filer og dit ansvar</h2><p>Du kan lægge dine egne slides, noter, Word-filer, PDF'er og billeder ind. Når du gør det, bekræfter du, at du har ret til at bruge materialet på den måde: det er dit eget, du har fået lov, eller det er til personlig brug på din uddannelse. Du er selv ansvarlig for, hvad du lægger ind. Læg ikke andres materiale ind, hvis du ikke har ret til det, og læg aldrig oplysninger om andre personer ind, for eksempel patienter.</p>
   <p>Filerne bruges kun til dig. De deles ikke med andre, medmindre du selv deler dem i en studiegruppe. Deler du en fil i en gruppe, deler du kun teksten, og du bekræfter, at du må dele den.</p>
+  <h2>Ophavsret og deling</h2><p>Beskyttet materiale, som underviserens slides, lærebøger og andres noter, må kun ligge i din egen del af Origo til personlig brug, hvis du har ret til det. Du må ikke dele det med andre, i en studiegruppe eller på anden måde, uden at have tilladelse fra den, der har rettighederne. Når du lægger en fil ind, og når du deler den i en gruppe, skal du sætte kryds ved, at du har ret til det.</p>
+  <h2>Anmeldelse og fjernelse</h2><p>Mener du, at materiale i Origo krænker dine rettigheder, så gør sådan: 1) Skriv til os ${CFG.kontaktMail ? `på ${esc(CFG.kontaktMail)} ` : 'via feedback-siden '}med emnet «Fjern materiale». 2) Skriv, hvad materialet er, hvor du har set det, og hvorfor du har rettighederne. 3) Vi skjuler materialet hurtigst muligt og sletter det, hvis anmeldelsen holder. 4) Vi giver brugeren besked og mulighed for at svare. Er anmeldelsen ikke berettiget, kan materialet blive lagt tilbage.</p>
+  <h2>Gentagne overtrædelser</h2><p>Lægger en bruger gentagne gange materiale ind eller deler det uden ret, sker der dette: første gang fjernes materialet, og brugeren får en advarsel. Anden gang kan brugerens ret til at dele i grupper fjernes. Tredje gang kan profilen lukkes og slettes.</p>
+  <h2>Automatisk sletning</h2><p>Teksten fra filer på din profil, som du ikke har ændret i 12 måneder, slettes automatisk fra din profil. Filen på din egen enhed påvirkes ikke, og du kan lægge den ind igen. Filer, du har delt i en gruppe, slettes, når gruppen eller din profil slettes. Sletter du en fil selv, forsvinder den med det samme.</p>
   <h2>AI-kort kan tage fejl</h2><p>Kort, quizzer og forslag, der laves med AI, kan indeholde fejl, mangler eller forældede oplysninger. Tjek dem mod din pensumbog og dine undervisere, før du stoler på dem eller bruger dem til eksamen. Origo er et øvebord, ikke en erstatning for din undervisning, og indholdet er ikke rådgivning om behandling af rigtige patienter.</p>
   <p>Når du laver AI-kort, sendes teksten fra den valgte fil til Claude fra Anthropic. Billederne sendes ikke. Teksten bruges ikke til at træne modeller. Der er en grænse for, hvor mange AI-kort du kan lave om måneden.</p>
   <h2>Hvis noget skal fjernes</h2><p>Mener du, at noget i Origo eller i en brugers fil krænker dine rettigheder, så skriv til os ${CFG.kontaktMail ? `på <a href="mailto:${esc(CFG.kontaktMail)}">${esc(CFG.kontaktMail)}</a>` : 'via <a href="feedback.html">feedback-siden</a>'} og skriv «Fjern materiale» sammen med, hvad det drejer sig om og hvor du har set det. Vi fjerner materialet hurtigst muligt og vurderer sagen bagefter. Vi kan lukke en profil, der gentagne gange lægger materiale ind uden ret.</p>

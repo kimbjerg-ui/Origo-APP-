@@ -208,7 +208,7 @@ async function filer({ G, M, ejer, me, id, sb, body }) {
       const data = { typ: f.typ, slides: f.slides.map(s => ({ nr: s.nr, t: s.t, l: s.l, n: s.n })) };
       if (JSON.stringify(data).length > 2.5e6) throw egen('Filen er for stor til at dele som tekst.');
       const { error: e } = await sb.from('gruppe_filer').insert({ gruppe_id: id, navn: f.navn, fil: f.fil, antal: data.slides.length, data }); if (e) throw e; X.route();
-    }, `<label>Fil<select name="fil">${mine.map(f => `<option value="${esc(f.id)}">${esc(f.navn)}</option>`).join('')}</select></label><label class="chk"><input type="checkbox" name="ok" value="1"> <span>Jeg må dele denne fil med gruppen, og jeg ved, at kun teksten deles.</span></label>`);
+    }, `<label>Fil<select name="fil">${mine.map(f => `<option value="${esc(f.id)}">${esc(f.navn)}</option>`).join('')}</select></label><label class="chk"><input type="checkbox" name="ok" value="1"> <span>Jeg har ret til at dele denne fil med gruppen (det er mit eget materiale, eller jeg har tilladelse). Jeg ved, at kun teksten deles, og at andres beskyttede materiale ikke må deles uden tilladelse.</span></label>`);
   };
   body.querySelectorAll('[data-se]').forEach(b => b.onclick = async () => {
     try { const r = await hentF(b.dataset.se), sl = r.data.slides || [];
