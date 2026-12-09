@@ -3,6 +3,9 @@
 // stay in Danish for now (step 2 of going international).
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
+  'Plancher og illustrationer': 'Plates and illustrations', 'Anatomiske illustrationer': 'Anatomical illustrations', 'Anatomiske billeder': 'Anatomical images',
+  '{#} billeder. Tryk på et billede for at se det i fuld størrelse.': '{#} images. Tap an image to see it full size.',
+  '{#} illustrationer til skelet, hjerte, nerver og organer': '{#} illustrations of the skeleton, heart, nerves and organs',
   'Billedkreditering og licenser': 'Image credits and licences',
   'Billedkreditering': 'Image credits',
   'Her står, hvor billeder og modeller i Origo kommer fra, og under hvilken licens de må bruges. Ændrede modeller og billeder er markeret.': 'This page lists where the images and models in Origo come from and under which licence they may be used. Modified models and images are marked.',

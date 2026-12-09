@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Origo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="vendor/fonts/fonts.css?v=68">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=69">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <style>
 /* VOICE: en rolig, lidt højtidelig studiekammerat. Klinisk præcis, aldrig barnlig.
@@ -173,6 +173,13 @@ dl.facts dt{color:var(--mut)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .gal button{all:unset;cursor:zoom-in;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--s1)}
 .gal button img{height:170px;width:100%;object-fit:cover;object-position:center 25%;background:var(--paper)}
+.gal button.sv img{object-fit:contain;object-position:center;background:#fff;padding:10px;box-sizing:border-box}
+.bilstrip{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--s1);border-radius:16px;padding:16px;margin:0 0 20px}
+.bilstrip .t{display:block;font-family:Fraunces,serif;font-size:19px;margin-top:4px}
+.bsg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.bsg img{width:100%;height:92px;object-fit:contain;background:#fff;border-radius:10px;padding:6px;box-sizing:border-box}
+.galh{margin:26px 0 10px;font-family:Fraunces,serif;font-weight:500;font-size:20px}
+#lb img.sv{width:100%;height:100%}
 .gal button span{padding:8px 10px;font-size:13px}
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px}
@@ -577,30 +584,31 @@ main.wrap{padding-bottom:120px}footer{padding-bottom:110px}
   <div class="lbs" id="lbS"><img id="lbI" alt=""></div>
   <div class="lbc" id="lbC"></div>
 </div>
-<script src="data/skulder.js?v=68"></script>
-<script src="data/albue.js?v=68"></script>
-<script src="data/hofte.js?v=68"></script>
-<script src="data/fod.js?v=68"></script>
-<script src="data/ryg.js?v=68"></script>
-<script src="data/kredslob.js?v=68"></script>
-<script src="data/fysiologi.js?v=68"></script>
-<script src="data/fysiologi-en.js?v=68"></script>
-<script src="data/patologi.js?v=68"></script>
-<script src="data/patologi-en.js?v=68"></script>
-<script src="data/farmakologi.js?v=68"></script>
-<script src="data/fordoejelse.js?v=68"></script>
-<script src="data/fordoejelse-en.js?v=68"></script>
-<script src="data/grundlag.js?v=68"></script>
-<script src="data/grundlag-en.js?v=68"></script>
-<script src="data/ben-ryg-en.js?v=68"></script>
-<script src="data/arm-en.js?v=68"></script>
-<script src="data/kredslob-en.js?v=68"></script>
-<script src="data/openstax.js?v=68"></script>
-<script src="data/tjek.js?v=68"></script>
-<script src="config.js?v=68"></script>
-<script src="data/credits.js?v=68"></script>
-<script src="data/ren.js?v=68"></script>
-<script type="module" src="app.js?v=68"></script>
+<script src="data/skulder.js?v=69"></script>
+<script src="data/albue.js?v=69"></script>
+<script src="data/hofte.js?v=69"></script>
+<script src="data/fod.js?v=69"></script>
+<script src="data/ryg.js?v=69"></script>
+<script src="data/kredslob.js?v=69"></script>
+<script src="data/fysiologi.js?v=69"></script>
+<script src="data/fysiologi-en.js?v=69"></script>
+<script src="data/patologi.js?v=69"></script>
+<script src="data/patologi-en.js?v=69"></script>
+<script src="data/farmakologi.js?v=69"></script>
+<script src="data/fordoejelse.js?v=69"></script>
+<script src="data/fordoejelse-en.js?v=69"></script>
+<script src="data/grundlag.js?v=69"></script>
+<script src="data/grundlag-en.js?v=69"></script>
+<script src="data/ben-ryg-en.js?v=69"></script>
+<script src="data/arm-en.js?v=69"></script>
+<script src="data/kredslob-en.js?v=69"></script>
+<script src="data/openstax.js?v=69"></script>
+<script src="data/tjek.js?v=69"></script>
+<script src="config.js?v=69"></script>
+<script src="data/servier.js?v=69"></script>
+<script src="data/credits.js?v=69"></script>
+<script src="data/ren.js?v=69"></script>
+<script type="module" src="app.js?v=69"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

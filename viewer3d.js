@@ -1,15 +1,15 @@
 // Origo · 3D-visning af en kropsregion. Open3DModel (AnatomyTOOL, CC BY-SA 4.0). Ryggens model har desuden sternocleidomastoideus, longus colli/capitis
 // og de suboccipitale muskler fra Z-Anatomy (CC BY-SA 4.0, bygget på BodyParts3D, nu CC BY 4.0). Open3DModel er selv bygget på BodyParts3D og Z-Anatomy..
 // Bygget videre på 3D-motoren fra det første Origo. Viser kun højre side.
-let T, OC, GL, MO, loading = null, PARTS = null;
+let T, OC, GL, MO, RE, loading = null, PARTS = null;
 const CACHE = {};
 const BONES = {"b_vertebraethoracicae":["Vertebrae thoracicae","Brysthvirvler"],"b_vertebraecervicales":["Vertebrae cervicales","Halshvirvler"],"b_vertebraelumbales":["Vertebrae lumbales","Lændehvirvler"],"b_clavicula":["Clavicula","Kraveben"],"b_scapula":["Scapula","Skulderblad"],"b_ossacrum":["Os sacrum","Korsben"],"b_oscoxae":["Os coxae","Hofteben"],"b_phalangesfod":["Phalanges (fod)","Tåknogler"],"b_humerus":["Humerus","Overarmsknogle"],"b_radius":["Radius","Spoleben"],"b_ulna":["Ulna","Albueben"],"b_ossacarpi":["Ossa carpi","Håndrodsknogler"],"b_phalangeshnd":["Phalanges (hånd)","Fingerknogler"],"b_ossametacarpi":["Ossa metacarpi","Mellemhåndsknogler"],"b_femur":["Femur","Lårben"],"b_tibia":["Tibia","Skinneben"],"b_fibula":["Fibula","Lægben"],"b_talus":["Talus","Springben"],"b_patella":["Patella","Knæskal"],"b_calcaneus":["Calcaneus","Hælben"],"b_ossametatarsi":["Ossa metatarsi","Mellemfodsknogler"],"b_ossatarsi":["Ossa tarsi","Fodrodsknogler"],"b_cranium":["Cranium","Kraniet"],"b_oshyoideum":["Os hyoideum","Tungeben"],"b_sternum":["Sternum","Brystben"],"b_costae":["Costae","Ribben"],"b_cartilagocostalis":["Cartilago costalis","Ribbensbrusk"]};
 window.BONE_NAMES = BONES;
 
 async function lib() {
   if (T) return;
-  const [three, oc, gl, mo] = await Promise.all([import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js')]);
-  T = three; OC = oc.OrbitControls; GL = gl.GLTFLoader; MO = mo.MeshoptDecoder;
+  const [three, oc, gl, mo, re] = await Promise.all([import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js'), import('three/addons/environments/RoomEnvironment.js').catch(() => null)]);
+  T = three; OC = oc.OrbitControls; GL = gl.GLTFLoader; MO = mo.MeshoptDecoder; RE = re && re.RoomEnvironment;
 }
 // Ny model: Open3DModel (AnatomyTOOL, CC BY-SA 4.0), bygget om til Origo.
 function ensureNew(name) {
@@ -74,9 +74,17 @@ export async function mount(el, opts) {
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 0.01, 20);
   const controls = new OC(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 0.08; controls.maxDistance = 3;
-  scene.add(new T.HemisphereLight(0xfff6e8, 0x3a3128, 1.6));
-  const k1 = new T.DirectionalLight(0xffffff, 1.6); k1.position.set(-2, 3, 4); scene.add(k1);
-  const k2 = new T.DirectionalLight(0xffe2c4, 0.7); k2.position.set(3, 1, -4); scene.add(k2);
+  // lys: et blødt studiemiljø giver glans og dybde; de tre lys holder retning og form
+  renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.05;
+  let pm = null;
+  if (RE) { try { pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RE(), 0.04).texture; scene.environmentIntensity = 0.5; } catch (e) { scene.environment = null; } }
+  scene.add(new T.HemisphereLight(0xfff6e8, 0x3a3128, scene.environment ? 0.9 : 1.6));
+  const k1 = new T.DirectionalLight(0xffffff, scene.environment ? 1.3 : 1.6); k1.position.set(-2, 3, 4); scene.add(k1);
+  const k2 = new T.DirectionalLight(0xffe2c4, 0.9); k2.position.set(3, 1, -4); scene.add(k2);
+  const k3 = new T.DirectionalLight(0xcfe0ff, 0.35); k3.position.set(0, -2, 3); scene.add(k3);
+  // rolig drejning, til brugeren rører modellen (kun hvor visningen beder om det)
+  if (opts.rotate) { controls.autoRotate = true; controls.autoRotateSpeed = 1.1; }
+  let tw = null;
 
   const st = { fokus: new Set(opts.fokus || []), skjul: new Set(opts.skjul || []), sel: null, hov: null, wrong: null, only: false, lag: new Set(), skraellet: [] };
   const vis = new Set(opts.vis), meshes = [], byKey = {};
@@ -131,7 +139,15 @@ export async function mount(el, opts) {
     const h = Math.max(s.y, s.x / camera.aspect, s.z / camera.aspect, 0.12);
     const dist = h / 2 / Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * 1.35;
     const d = dir ? new T.Vector3(...VIEWS[dir]).normalize() : camera.position.clone().sub(controls.target).normalize();
-    camera.position.copy(c).addScaledVector(d, dist); controls.target.copy(c); controls.update();
+    const np = c.clone().addScaledVector(d, dist);
+    if (!st.klar) { camera.position.copy(np); controls.target.copy(c); controls.update(); st.klar = true; return; }
+    tw = { p0: camera.position.clone(), t0: controls.target.clone(), p1: np, t1: c, s: performance.now(), dur: 480 };
+  }
+  function tween(now) {
+    if (!tw) return;
+    const x = Math.min(1, (now - tw.s) / tw.dur), e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    camera.position.lerpVectors(tw.p0, tw.p1, e); controls.target.lerpVectors(tw.t0, tw.t1, e);
+    if (x >= 1) tw = null;
   }
   function resize() {
     const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
@@ -147,7 +163,7 @@ export async function mount(el, opts) {
     return hit ? hit.object.userData.key : null;
   }
   let down = null;
-  canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; controls.autoRotate = false; tw = null; });
   canvas.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || e.buttons) return;
     const k = pick(e); if (k !== st.hov) { st.hov = k; paint(); }
@@ -215,8 +231,8 @@ export async function mount(el, opts) {
     layer(name, on) { on ? st.lag.add(name) : st.lag.delete(name); paint(); return on; },
     layers() { return [...new Set(meshes.map(m => m.userData.layer).filter(Boolean))]; },
     model,
-    dispose() { alive = false; ro.disconnect(); renderer.dispose(); }
+    dispose() { alive = false; ro.disconnect(); pm && pm.dispose(); renderer.dispose(); }
   };
-  (function loop() { if (!alive) return; requestAnimationFrame(loop); if (!el.isConnected) { api.dispose(); return; } if (!el.offsetParent) return; controls.update(); renderer.render(scene, camera); })();
+  (function loop() { if (!alive) return; requestAnimationFrame(loop); if (!el.isConnected) { api.dispose(); return; } if (!el.offsetParent) return; tween(performance.now()); controls.update(); renderer.render(scene, camera); })();
   return api;
 }
