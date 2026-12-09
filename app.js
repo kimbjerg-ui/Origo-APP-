@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=66';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=66';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=67';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=67';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=66';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=66';
-import { synopsis } from './synopsis.js?v=66';
-import { tutor } from './tutor.js?v=66';
+import { grupper, gruppeSync } from './grupper.js?v=67';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=67';
+import { synopsis } from './synopsis.js?v=67';
+import { tutor } from './tutor.js?v=67';
 startSprog();
 {
 const OB = window.OB;
@@ -130,7 +130,7 @@ const FRA_RESET = (() => { let flag = 0; try { flag = +localStorage.getItem('ori
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=66');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=67');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
     CLOUD.sb.auth.onAuthStateChange((ev, ses) => {
       if (ev === 'PASSWORD_RECOVERY' || (ev === 'SIGNED_IN' && FRA_RESET && ses)) { CLOUD.recovery = true; try { localStorage.removeItem('origo-reset'); } catch (e) {} CLOUD.user = ses && ses.user; setTimeout(() => konto('ny'), 0); return; }
