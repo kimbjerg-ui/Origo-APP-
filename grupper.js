@@ -11,17 +11,20 @@ let X, tab = 'oversigt', navne = {};
 const FANER = [['oversigt', 'Oversigt'], ['kort', 'Kort og noter'], ['udf', 'Udfordringer'], ['filer', 'Filer']];
 
 // Mine tal: kun disse deles med gruppen
-function mitTal() {
+const VALG = [['streak', 'Dage i træk'], ['xp', 'Point'], ['lektioner', 'Antal gennemførte lektioner'], ['kort', 'Antal kort, der sidder'], ['kapitler', 'Lektioner pr. kapitel']];
+const valgFor = id => (X.S.gruppeValg || {})[id] || null;
+function mitTal(v) {
+  v = v || {};
   const S = X.S, kap = {};
   X.KAPS.forEach(k => { const n = (X.OB.LEKTIONER[k.id] || []).filter((_, i) => S.done[`${k.id}-${i + 1}`]).length; if (n) kap[k.id] = n; });
-  return { streak: X.streak(), xp: S.xp | 0, lektioner: Object.values(S.done || {}).filter(Boolean).length, kort_sat: Object.values(S.cards || {}).filter(c => c.box >= 3).length, kapitler: kap };
+  return { streak: v.streak ? X.streak() : -1, xp: v.xp ? S.xp | 0 : -1, lektioner: v.lektioner ? Object.values(S.done || {}).filter(Boolean).length : -1, kort_sat: v.kort ? Object.values(S.cards || {}).filter(c => c.box >= 3).length : -1, kapitler: v.kapitler ? kap : {} };
 }
 let sidstSync = 0;
 export async function gruppeSync(ctx, tvang) {
   X = ctx; const sb = X.sb(), u = X.user(), ids = X.S.grupper;
   if (!sb || !u || !Array.isArray(ids) || !ids.length || (!tvang && Date.now() - sidstSync < 3 * 60e3)) return;
   sidstSync = Date.now();
-  try { const t = mitTal(); for (const id of ids) await sb.from('gruppe_fremgang').upsert({ gruppe_id: id, user_id: u.id, ...t, opdateret: new Date().toISOString() }); } catch (e) { }
+  try { for (const id of ids) await sb.from('gruppe_fremgang').upsert({ gruppe_id: id, user_id: u.id, ...mitTal(valgFor(id)), opdateret: new Date().toISOString() }); } catch (e) { }
 }
 
 export async function grupper(ctx, path) {
@@ -36,7 +39,8 @@ export async function grupper(ctx, path) {
   return id ? gruppe(id) : liste();
 }
 
-const nytNavn = () => X.S.kaldenavn || (X.user().email || '').split('@')[0].slice(0, 20);
+const nytNavn = () => X.S.kaldenavn && !X.S.kaldenavn.includes('@') ? X.S.kaldenavn : '';
+const kaldOk = k => { k = (k || '').trim(); if (k.length < 2) throw egen('Vælg et kaldenavn på mindst to tegn.'); if (/@/.test(k)) throw egen('Brug ikke en e-mailadresse som kaldenavn. Vælg et navn, du er tryg ved, at gruppen ser.'); return k; };
 
 async function liste() {
   X.app.innerHTML = '<div class="grp"><span class="eyebrow">Henter dine grupper …</span></div>';
@@ -50,12 +54,12 @@ async function liste() {
     <p class="lead">Lav en gruppe og del koden med dem, du læser med. I kan lave fælles kort og noter, dele filer som tekst, se hinandens fremgang og udfordre hinanden i quiz.</p>
     <div class="grow"><button class="btn acc" id="gNy">Opret gruppe</button><button class="btn" id="gJoin">Deltag med kode</button></div>
     ${mine.length ? `<div class="ggrid">${mine.map(r => `<a class="card gtile" href="#grupper/${r.gruppe_id}"><b>${esc(r.grupper?.navn || 'Gruppe')}</b><span class="mut">${antal[r.gruppe_id]} ${antal[r.gruppe_id] === 1 ? 'medlem' : 'medlemmer'} · du hedder ${esc(r.kaldenavn || '')}</span></a>`).join('')}</div>` : '<p class="mut" style="margin-top:22px">Du er ikke med i nogen gruppe endnu.</p>'}
-    <p class="mut small" style="margin-top:22px">Gruppen ser dit kaldenavn, din streak, dine point og hvor mange lektioner og kort du har klaret. Den ser aldrig dine fejl, svar eller noter, med mindre du selv deler dem. Du kan forlade en gruppe når som helst, så fjernes din fremgang fra den.</p></div>`;
-  X.app.querySelector('#gNy').onclick = () => form('Opret gruppe', [['navn', 'Gruppens navn', 'Fx Hold 2 anatomi', 60], ['kald', 'Dit kaldenavn i gruppen', '', 30]], 'Opret', async v => {
-    const { data: g, error: e } = await sb.rpc('opret_gruppe', { p_navn: v.navn, p_kaldenavn: v.kald }); if (e) throw e; X.S.kaldenavn = v.kald; X.save(); location.hash = '#grupper/' + g;
+    <p class="mut small" style="margin-top:22px">Gruppen ser dit kaldenavn og kun de tal, du selv vælger at dele (dage i træk, point, lektioner, kort). Du vælger det inde i gruppen, og til at begynde med deler du ingenting. Den ser aldrig din e-mail, dine fejl, svar eller noter, med mindre du selv deler dem. Du kan forlade en gruppe når som helst, så fjernes din fremgang fra den.</p></div>`;
+  X.app.querySelector('#gNy').onclick = () => form('Opret gruppe', [['navn', 'Gruppens navn', 'Fx Hold 2 anatomi', 60], ['kald', 'Dit kaldenavn i gruppen (ikke din e-mail)', 'Fx Anatomi-Ida', 30]], 'Opret', async v => {
+    const { data: g, error: e } = await sb.rpc('opret_gruppe', { p_navn: v.navn, p_kaldenavn: kaldOk(v.kald) }); if (e) throw e; X.S.kaldenavn = v.kald.trim(); X.save(); location.hash = '#grupper/' + g;
   });
-  X.app.querySelector('#gJoin').onclick = () => form('Deltag med kode', [['kode', 'Gruppens kode (6 tegn)', 'Fx K7P3XQ', 6], ['kald', 'Dit kaldenavn i gruppen', '', 30]], 'Deltag', async v => {
-    const { data: g, error: e } = await sb.rpc('join_gruppe', { p_kode: v.kode, p_kaldenavn: v.kald }); if (e) throw e; X.S.kaldenavn = v.kald; X.save(); location.hash = '#grupper/' + g;
+  X.app.querySelector('#gJoin').onclick = () => form('Deltag med kode', [['kode', 'Gruppens kode (6 tegn)', 'Fx K7P3XQ', 6], ['kald', 'Dit kaldenavn i gruppen (ikke din e-mail)', 'Fx Anatomi-Ida', 30]], 'Deltag', async v => {
+    const { data: g, error: e } = await sb.rpc('join_gruppe', { p_kode: v.kode, p_kaldenavn: kaldOk(v.kald) }); if (e) throw e; X.S.kaldenavn = v.kald.trim(); X.save(); location.hash = '#grupper/' + g;
   });
 }
 
@@ -96,16 +100,24 @@ async function oversigt({ G, M, ejer, me, id, sb, body }) {
   const { data } = await sb.from('gruppe_fremgang').select('*').eq('gruppe_id', id);
   const F = Object.fromEntries((data || []).map(x => [x.user_id, x]));
   const alle = X.KAPS.reduce((s, k) => s + (X.OB.LEKTIONER[k.id] || []).length, 0) || 1;
-  const rows = M.map(x => ({ x, f: F[x.user_id] || { streak: 0, xp: 0, lektioner: 0, kort_sat: 0, kapitler: {} } })).sort((a, b) => b.f.xp - a.f.xp);
-  const sum = rows.reduce((s, r) => ({ l: s.l + r.f.lektioner, xp: s.xp + r.f.xp, k: s.k + r.f.kort_sat }), { l: 0, xp: 0, k: 0 });
-  body.innerHTML = `<div class="ovtal"><div class="stat"><b>${sum.l}</b><span>lektioner i alt</span></div><div class="stat"><b>${sum.k}</b><span>kort, der sidder</span></div><div class="stat"><b>${sum.xp}</b><span>point i alt</span></div></div>
-    <h2>Medlemmer</h2><div class="gmed">${rows.map(({ x, f }) => `<div class="card gm"><div class="gmh"><b>${esc(x.kaldenavn)}${x.user_id === me ? ' <span class="mut">(dig)</span>' : ''}</b><span class="mut small">${f.streak} ${f.streak === 1 ? 'dag' : 'dage'} i træk · ${f.xp} point</span></div>
-      <span class="ebar"><i style="width:${Math.min(100, Math.round(f.lektioner / alle * 100))}%"></i></span>
-      <span class="mut small">${f.lektioner} af ${alle} lektioner · ${f.kort_sat} kort sidder${Object.keys(f.kapitler || {}).length ? ' · ' + Object.entries(f.kapitler).map(([k, n]) => `${esc(X.KAP[k]?.titel || k)} ${n}`).join(', ') : ''}</span>
+  const rows = M.map(x => ({ x, f: F[x.user_id] || { streak: -1, xp: -1, lektioner: -1, kort_sat: -1, kapitler: {} } })).sort((a, b) => b.f.xp - a.f.xp);
+  const pos = n => Math.max(0, n | 0), skj = n => n < 0;
+  const sum = rows.reduce((s, r) => ({ l: s.l + pos(r.f.lektioner), xp: s.xp + pos(r.f.xp), k: s.k + pos(r.f.kort_sat) }), { l: 0, xp: 0, k: 0 });
+  const V = valgFor(id), vk = `<div class="card" style="margin-bottom:18px"><b>Det her kan gruppen se om dig</b>
+    <p class="mut small" style="margin:6px 0 10px">${V ? 'Gruppen ser dit kaldenavn og kun det, du har sat kryds ved nedenfor.' : '<b>Du deler endnu ingen fremgang.</b> Gruppen ser kun dit kaldenavn. Sæt kryds ved det, de må se.'} De ser aldrig din e-mail, dine fejl, svar eller noter.</p>
+    ${VALG.map(([k, l]) => `<label class="chk"><input type="checkbox" data-v="${k}"${V && V[k] ? ' checked' : ''}> <span>${l}</span></label>`).join('')}
+    <div class="grow" style="margin-top:10px"><button class="pill" id="gSkjul">Skjul al min fremgang</button></div></div>`;
+  body.innerHTML = vk + `<div class="ovtal"><div class="stat"><b>${sum.l}</b><span>lektioner i alt</span></div><div class="stat"><b>${sum.k}</b><span>kort, der sidder</span></div><div class="stat"><b>${sum.xp}</b><span>point i alt</span></div></div>
+    <h2>Medlemmer</h2><div class="gmed">${rows.map(({ x, f }) => `<div class="card gm"><div class="gmh"><b>${esc(x.kaldenavn)}${x.user_id === me ? ' <span class="mut">(dig)</span>' : ''}</b><span class="mut small">${skj(f.streak) ? 'Dage i træk skjult' : `${f.streak} ${f.streak === 1 ? 'dag' : 'dage'} i træk`} · ${skj(f.xp) ? 'point skjult' : `${f.xp} point`}</span></div>
+      <span class="ebar"><i style="width:${Math.min(100, Math.round(pos(f.lektioner) / alle * 100))}%"></i></span>
+      <span class="mut small">${skj(f.lektioner) ? 'Lektioner skjult' : `${f.lektioner} af ${alle} lektioner`} · ${skj(f.kort_sat) ? 'kort skjult' : `${f.kort_sat} kort sidder`}${Object.keys(f.kapitler || {}).length ? ' · ' + Object.entries(f.kapitler).map(([k, n]) => `${esc(X.KAP[k]?.titel || k)} ${n}`).join(', ') : ''}</span>
       ${ejer && x.user_id !== me ? `<button class="pill" data-fjern="${x.user_id}">Fjern fra gruppen</button>` : ''}</div>`).join('')}</div>
     <div class="grow" style="margin-top:18px"><button class="pill" id="gNavn">Skift mit kaldenavn</button><button class="pill" id="gForlad">Forlad gruppen</button></div>
-    <p class="mut small">Gruppen ser kun kaldenavn, streak, point, antal lektioner og kort. Ikke dine fejl, svar eller noter.</p>`;
-  body.querySelector('#gNavn').onclick = () => form('Dit kaldenavn', [['kald', 'Kaldenavn', '', 30]], 'Gem', async v => { const { error } = await sb.from('gruppe_medlemmer').update({ kaldenavn: v.kald }).eq('gruppe_id', id).eq('user_id', me); if (error) throw error; X.S.kaldenavn = v.kald; X.save(); X.route(); });
+    <p class="mut small">Gruppen ser dit kaldenavn og kun det, du har sat kryds ved. Aldrig din e-mail, dine fejl, svar eller noter.</p>`;
+  const gem = async nyt => { X.S.gruppeValg = { ...(X.S.gruppeValg || {}), [id]: nyt }; X.save(); await gruppeSync(X, true); X.route(); };
+  body.querySelectorAll('[data-v]').forEach(c => c.onchange = () => gem(Object.fromEntries(VALG.map(([k]) => [k, !!body.querySelector(`[data-v="${k}"]`).checked]))));
+  body.querySelector('#gSkjul').onclick = () => gem(Object.fromEntries(VALG.map(([k]) => [k, false])));
+  body.querySelector('#gNavn').onclick = () => form('Dit kaldenavn', [['kald', 'Kaldenavn (ikke din e-mail)', 'Fx Anatomi-Ida', 30]], 'Gem', async v => { const { error } = await sb.from('gruppe_medlemmer').update({ kaldenavn: kaldOk(v.kald) }).eq('gruppe_id', id).eq('user_id', me); if (error) throw error; X.S.kaldenavn = v.kald.trim(); X.save(); X.route(); });
   body.querySelector('#gForlad').onclick = async () => { if (!confirm('Din fremgang og dine udfordringssvar fjernes fra gruppen. Kort, noter og filer, du har delt, bliver. Forlad gruppen?')) return; const { error } = await sb.rpc('forlad_gruppe', { p_gruppe: id }); if (error) { X.toast(fejl(error)); return; } X.S.grupper = (X.S.grupper || []).filter(x => x !== id); X.save(); location.hash = '#grupper'; };
   body.querySelectorAll('[data-fjern]').forEach(b => b.onclick = async () => { if (!confirm('Fjern medlemmet fra gruppen?')) return; const { error } = await sb.from('gruppe_medlemmer').delete().eq('gruppe_id', id).eq('user_id', b.dataset.fjern); if (error) X.toast(fejl(error)); else X.route(); });
 }
