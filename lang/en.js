@@ -4,6 +4,7 @@
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
   'Ikke fagligt tjekket endnu': 'Not yet reviewed by a professional',
+  'Undervisningsmateriale. Ikke rådgivning om behandling af patienter og ikke grundlag for kliniske beslutninger. Tjek faglige oplysninger mod pensum og dine undervisere.': 'Teaching material. Not advice on treating patients and not a basis for clinical decisions. Check professional information against your curriculum and your teachers.',
   'Min profil': 'My profile', 'Fysioterapi': 'Physiotherapy', 'Sygepleje': 'Nursing', 'Ergoterapi': 'Occupational therapy', 'Medicin': 'Medicine', 'Andre sundhedsfag': 'Other health programmes',
   'Uddannelse': 'Programme', 'Din uddannelse': 'Your programme', 'Hvilken uddannelse? Fx radiografi, jordemoder, bioanalytiker': 'Which programme? E.g. radiography, midwifery, biomedical laboratory science',
   'Anatomiske navne': 'Anatomical names',

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Origo – Studieapp til sundhedsuddannelserne</title>
+<meta name="description" content="Find musklerne i 3D, træn til de sidder, og læg dit eget stof ind. Origo er en studieapp til sundhedsstuderende.">
+<meta name="theme-color" content="#13110E">
+<link rel="icon" href="ikoner/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=62">
+<style>
+/* Samme stemme som appen: et anatomisk atlas på et mørkt skrivebord om aftenen. Varm sort, papirhvid, limegrøn til handling. */
+:root{color-scheme:dark;--bg:#13110E;--s1:#1C1915;--s2:#252019;--line:#2F2A23;--ink:#F2ECE1;--ink2:#D6CEC1;--mut:#A89E90;
+  --acc:#C6F432;--on-acc:#13110E;--warn:#F08A5D;--serif:Fraunces,Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.06;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.mut{color:var(--mut)}
+.la{font-family:var(--serif);font-style:italic}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.tnav{display:flex;gap:22px;margin-left:auto}.tnav a{color:var(--ink2);text-decoration:none;font-size:15px}.tnav a:hover{color:var(--ink)}
+@media (max-width:760px){.tnav{display:none}}
+.logo{font:600 24px var(--serif);color:var(--ink);text-decoration:none}.logo b{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:500 16px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--mut)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}
+.btn.acc:hover{filter:brightness(1.06)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:15px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:64px}
+.kick{font:500 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 18px}
+.hero h1{font-size:clamp(44px,7vw,80px);letter-spacing:-.02em}
+.hero h1 em{font-weight:400;color:var(--ink2)}
+.lead{font-size:20px;color:var(--ink2);max-width:34em;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.plate{position:relative;background:#F4EFE6;border-radius:6px;padding:18px 18px 12px;transform:rotate(1.2deg);box-shadow:0 30px 60px -30px #000}
+.plate img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.plate figcaption{font:italic 14px var(--serif);color:#5C554C;margin-top:8px}
+.tag{position:absolute;left:-14px;top:-14px;background:var(--acc);color:var(--on-acc);font:600 13px var(--sans);padding:6px 12px;border-radius:999px;transform:rotate(-3deg)}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:12px}
+.sub{color:var(--ink2);max-width:38em;margin:0 0 36px}
+.vid{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:360px;margin:0 auto;box-shadow:0 30px 60px -30px #000}
+.vid video{display:block;width:100%;height:auto}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fc{background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.fc video,.fc img{display:block;width:100%;height:auto;background:#0c0b09;border-bottom:1px solid var(--line)}.fc video,.fc img{aspect-ratio:4/3}.fc video{object-fit:cover}.fc img{object-fit:cover}
+.fc div{padding:18px 20px 22px}.fc h3{font-size:22px;margin-bottom:8px}.fc p{margin:0;color:var(--ink2);font-size:16px}
+.cred{font-size:13px;color:var(--mut);margin-top:8px}
+.for{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.for div{border-left:2px solid var(--acc);padding:6px 0 6px 16px}.for b{display:block;font:600 19px var(--serif);margin-bottom:4px}.for span{color:var(--ink2);font-size:15.5px}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';font:400 26px var(--sans);color:var(--acc)}.faq details[open] summary::after{content:'\2212'}
+.faq p{margin:0 0 20px;color:var(--ink2)}
+.final{text-align:center}.final h2{margin-bottom:22px}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color:var(--mut)}footer a{color:var(--mut)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px}.three{grid-template-columns:1fr}.for{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.for{grid-template-columns:1fr}.top .btn{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap top">
+  <a class="logo" href="#top">Origo<b>.</b></a>
+  <nav class="tnav"><a href="#kan">Det kan Origo</a><a href="#faq">Spørgsmål</a><a href="en/start.html" lang="en">English</a></nav>
+  <a class="btn acc sm" href="app.html#hjem">Prøv Origo</a>
+</div></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="kick">Studieapp · sundhedsuddannelser</p>
+    <h1>Pensum, du <em class="la">kan</em> huske.</h1>
+    <p class="lead">Find musklerne i 3D, test dig selv, til det sidder, og læg dit eget stof ind. Origo er bygget af en studerende til sundhedsstuderende.</p>
+    <div class="cta"><a class="btn acc" href="app.html#hjem">Prøv Origo</a><a class="btn" href="#kan">Se hvordan det virker</a></div>
+  </div>
+  <div class="vid"><video src="img/salg/spot-da.mp4" poster="img/salg/3d.webp" controls playsinline preload="metadata"></video></div>
+</div>
+<section id="kan"><div class="wrap">
+  <h2>Det kan Origo</h2><p class="sub">Tre ting, der gør det lettere at lære kroppen at kende.</p>
+  <div class="three">
+<article class="fc"><video src="img/salg/3d.mp4" poster="img/salg/3d.webp" autoplay muted loop playsinline preload="metadata" aria-label="Find musklerne i 3D"></video><div><h3>Find musklerne i 3D</h3><p>En muskel lyser op på modellen. Du gætter navnet, og Origo husker, hvad du er usikker på.</p><p class="cred">3D-modeller: Open3DModel, CC BY-SA 4.0 (ændret)</p></div></article>
+<article class="fc"><img src="img/salg/quiz_da.webp" alt="Træn, til det sidder" loading="lazy"><div><h3>Træn, til det sidder</h3><p>Korte quizzer og repetition, der kommer igen, lige før du glemmer.</p></div></article>
+<article class="fc"><img src="img/salg/da_card.webp" alt="Læg dit eget stof ind" loading="lazy"><div><h3>Læg dit eget stof ind</h3><p>Dine egne noter og slides samlet ét sted, så alt, du skal læse til, er i samme app.</p></div></article>
+  </div>
+</div></section>
+<section><div class="wrap"><h2>Til hvem</h2><div class="for" style="margin-top:28px"><div><b>Fysioterapi</b><span>Anatomi og bevægelse.</span></div><div><b>Sygepleje</b><span>Krop, fysiologi og sygdomslære.</span></div><div><b>Ergoterapi</b><span>Funktion og krop.</span></div><div><b>Medicin og andre fag</b><span>Alt, hvor kroppen skal læres.</span></div></div></div></section>
+<section id="faq"><div class="wrap"><h2>Spørgsmål og svar</h2><div class="faq" style="margin-top:28px"><details><summary>Hvem står bag Origo?</summary><p>Origo er lavet af Kim, som selv læser en sundhedsuddannelse. Appen blev til, fordi det var svært at holde styr på anatomien.</p></details><details><summary>Hvad sker der med mit eget materiale?</summary><p>Dit materiale ligger på din egen enhed. Hvis du opretter en profil, gemmes teksten fra det på din profil i EU, så det følger dig. Det deles ikke med andre.</p></details><details><summary>Skal jeg oprette en profil?</summary><p>Nej, den er valgfri. Med en profil følger dine noter og din fremgang med på alle dine enheder.</p></details><details><summary>Virker det på telefon?</summary><p>Ja. Origo kan installeres som app fra browseren på telefon, tablet og computer.</p></details><details><summary>Hvad kommer det til at koste?</summary><p>Det oplyser vi her, når prisen er endelig. Du kan prøve appen først.</p></details></div></div></section>
+<section class="final"><div class="wrap"><h2>Klar til at prøve?</h2><a class="btn acc" href="app.html#hjem">Prøv Origo</a></div></section>
+</main>
+<footer><div class="wrap">Origo. 3D-modeller: Open3DModel, CC BY-SA 4.0 (ændret). Origo er undervisningsmateriale og ikke rådgivning om behandling af patienter.<br><a href="app.html#privatliv">Privatliv</a> · <a href="app.html#vilkaar">Vilkår</a> · <a href="feedback.html">Giv feedback</a></div></footer>
+</body>
+</html>
