@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=55';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=55';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=56';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=56';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=55';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=55';
-import { synopsis } from './synopsis.js?v=55';
-import { tutor } from './tutor.js?v=55';
+import { grupper, gruppeSync } from './grupper.js?v=56';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=56';
+import { synopsis } from './synopsis.js?v=56';
+import { tutor } from './tutor.js?v=56';
 startSprog();
 {
 const OB = window.OB;
@@ -127,7 +127,7 @@ function setCloud(st) { CLOUD.state = st; chips(); }
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=55');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=56');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } });
     const { data } = await CLOUD.sb.auth.getSession();
     if (data.session) { CLOUD.user = data.session.user; await pull(); } else setCloud('ude');
@@ -199,6 +199,7 @@ function privatliv() {
   <h2>Uden profil</h2><p>Din fremgang (færdige lektioner, quizsvar, repetitionskort, dine egne kort, XP, eksamensdato${CFG.kpMateriale === false ? '' : ' og en evt. holdkode'}) gemmes kun i din egen browser. Intet sendes til os.</p>
   <h2>Med profil</h2><p>Vi gemmer din e-mail, en krypteret version af din adgangskode og din fremgang. Data ligger hos Supabase på servere i EU. Vi bruger dem kun til at vise dig din egen fremgang: de sælges ikke, deles ikke og bruges ikke til reklame. Andre brugere kan ikke se dine data, bortset fra det, du selv deler i en studiegruppe (se nedenfor).</p>
   <h2>Dine egne filer</h2><p>PowerPoints, Word-filer, PDF'er og billeder, du lægger ind under Mit stof, læses i din browser og gemmes på den enhed, du bruger. Er du logget ind, gemmes teksten fra filerne (ikke billederne) også på din profil hos Supabase i EU, så du har den på alle dine enheder. Kun du kan se dine filer. De deles ikke med andre, medmindre du selv deler en fil i en studiegruppe, og du kan slette dem når som helst. Bruger du «Lav kort med AI», sendes teksten fra den valgte fil (aldrig billederne) til Claude fra Anthropic, som laver kortforslagene. Teksten bruges kun til det. Læg kun materiale ind, du selv har adgang til gennem din uddannelse, og del det ikke videre.</p><h2>Studiegrupper</h2><p>Opretter eller deltager du i en studiegruppe, kan de andre i gruppen se dit kaldenavn, som du selv vælger. Brug ikke din e-mail eller dit fulde navn, hvis du ikke vil have, at de ser det. Derudover kan de se de tal, du selv sætter kryds ved i gruppen: dage i træk, point, antal gennemførte lektioner, antal kort der sidder og lektioner pr. kapitel. Til at begynde med deler du ingen tal. Du kan til enhver tid ændre valget eller skjule al fremgang, og du kan forlade gruppen. De ser aldrig din e-mailadresse, dine fejl, svar eller noter. Ejeren af gruppen kan se medlemmernes kaldenavne, ligesom alle andre i gruppen. Det, du selv vælger at dele, ligger i gruppen og kan ses af alle medlemmer: kort, noter, filer (kun tekst, aldrig billeder) og dine point i en quiz-udfordring. Del kun materiale, du har lov til at dele. Underviserens slides og bøger er ofte beskyttet af ophavsret. Ingen uden for gruppen kan se noget af det. Man kommer kun med i en gruppe med dens kode, og ejeren kan fjerne medlemmer og lave en ny kode.</p><p>Forlader du en gruppe, fjernes din fremgang og dine udfordringssvar fra den. Kort, noter og filer, du har delt, bliver i gruppen, og kopier, andre har taget, bliver hos dem, men du kan bede ejeren om at slette det delte. Sletter du din profil, slettes alt, du har delt, også. Er du ejer, bør du forlade gruppen først, så ejerskabet går videre til et andet medlem. Ellers slettes hele gruppen sammen med din profil.</p><h2>Cookies og sporing</h2><p>Origo bruger ingen reklame- eller statistikcookies. Når du er logget ind, gemmer browseren en login-nøgle, så du ikke skal logge ind hver gang.</p>
+  <h2>Lagring i din browser (ingen cookies, ingen sporing)</h2><p>Origo bruger ingen cookies, ingen reklame og ingen analyse- eller sporingsværktøjer. Appen gemmer kun det, der skal til for at levere det, du selv har bedt om, og intet af det bruges til andet. Det drejer sig om:</p><ul><li><b>Din fremgang og dine indstillinger</b> (færdige lektioner, quizsvar, repetitionskort, dine egne kort, point, eksamensdato, valg af uddannelse og kaldenavn, og hvad du deler i grupper). Gemmes i browserens lokale lager på din enhed.</li><li><b>Dit valg af sprog</b> og om du har set velkomsten. Gemmes i browserens lokale lager.</li><li><b>Dine egne filer</b>, hvis du lægger dem ind. Gemmes i browserens database (IndexedDB) på din enhed.</li><li><b>Din login-session</b>, hvis du har en profil. Supabase, der leverer login, gemmer et adgangsbevis i browserens lokale lager, så du forbliver logget ind. Det slettes, når du logger ud.</li><li><b>Appens egne filer</b> (kode, billeder og tekster), så Origo kan åbne hurtigt og virke uden net. Gemmes i browserens cache.</li></ul><p>Alt dette ligger på din egen enhed og kan slettes, når du vil, ved at rydde webstedets data i din browser. Gør du det, mister du fremgangen på den enhed, hvis du ikke har en profil. Skrifttyper og tekstlæsning af billeder ligger på Origos egen side, så din browser henter ikke noget fra Google eller andre tredjeparter, når du bruger appen.</p>
   <h2>Dine rettigheder</h2><p>Du kan til enhver tid slette din profil og al gemt fremgang: tryk på profilknappen øverst og vælg «Slet min profil». Er du ejer af en studiegruppe, går ejerskabet videre til det ældste medlem; er du alene i gruppen, slettes den. Det, du selv har delt i en gruppe (kort, filer og udfordringer), fjernes sammen med din profil. Spørgsmål kan sendes til Kim Bjerg, der står bag Origo.</p>
   <p class="mut">Plancher og 3D-modeller er under åbne licenser, se bunden af siden.${CFG.kpMateriale === false ? '' : ' Forelæsningsmateriale fra holdet er låst med en holdkode og kan kun åbnes af holdet.'}</p></article>`;
 }
