@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=43';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=43';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=44';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=44';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=43';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=43';
-import { synopsis } from './synopsis.js?v=43';
-import { tutor } from './tutor.js?v=43';
+import { grupper, gruppeSync } from './grupper.js?v=44';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=44';
+import { synopsis } from './synopsis.js?v=44';
+import { tutor } from './tutor.js?v=44';
 startSprog();
 {
 const OB = window.OB;
@@ -21,6 +21,11 @@ const src = id => OB.PLANCHER[id]?.src || `img/${id}.webp`;
 const kilde = id => OB.PLANCHER[id]?.os ? 'Figur: OpenStax, Anatomy and Physiology 2e, CC BY 4.0.' : OB.PLANCHER[id]?.src ? 'Diagram: Origo.' : `Gray's Anatomy, fig. ${id.slice(1).replace(/[a-z]+$/, '')}.`;
 
 // ---------- kapitler ----------
+// Engelsk indhold: oversættelser (OB.LEKTIONER_EN) lægges oven på de danske lektioner, når sproget er engelsk.
+if (LANG === 'en') {
+  for (const [id, ls] of Object.entries(OB.LEKTIONER_EN || {})) { const b = OB.LEKTIONER[id]; if (b) ls.forEach((o, i) => b[i] && Object.assign(b[i], o)); }
+  for (const [id, o] of Object.entries(OB.KAPITLER_EN || {})) { const k = OB.KAPITLER.find(x => x.id === id); if (k) Object.assign(k, o); }
+}
 const KAPS = OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && !k.skjult);
 const KAP = Object.fromEntries(KAPS.map(k => [k.id, k]));
 const LES = id => OB.LEKTIONER[id];
@@ -34,7 +39,7 @@ const FORDYB = new Set(['skulder', 'albue', 'hofte', 'fod', 'ryg']);
 const fordybSkjult = () => (S.udd === 'syg' || S.udd === 'andre') && !S.alle;
 const semOn = n => ikkeFys() || !Array.isArray(S.sem) || S.sem.includes(n);
 const kapSyn = k => !!k && !k.skjult && !(FORDYB.has(k.id) && fordybSkjult()) && (!SEM[k.id] || SEM[k.id].some(semOn));
-const FORST = ['fysiologi', 'kredslob', 'patologi', 'fordoejelse'];
+const FORST = ['fysiologi', 'kredslob', 'patologi', 'farmakologi', 'fordoejelse'];
 // Andre uddannelser end fysioterapi får fysiologi, kredsløb, patologi og fordøjelse først.
 const kapListe = () => { const l = OB.KAPITLER.filter(kapSyn); return ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
 const alleBar = () => (S.udd === 'syg' || S.udd === 'andre') ? `<div class="sembar" role="group" aria-label="Fordybelse"><span class="mut">Led og regioner (skulder, albue, hofte, fod, ryg)</span><button type="button" class="chip semc${S.alle ? ' on' : ''}" data-alle aria-pressed="${!!S.alle}">${S.alle ? 'Vises' : 'Skjult som fordybelse'}</button></div>` : '';
@@ -122,7 +127,7 @@ function setCloud(st) { CLOUD.state = st; chips(); }
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=43');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=44');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } });
     const { data } = await CLOUD.sb.auth.getSession();
     if (data.session) { CLOUD.user = data.session.user; await pull(); } else setCloud('ude');
