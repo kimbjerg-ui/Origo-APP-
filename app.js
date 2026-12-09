@@ -365,10 +365,25 @@ function openPlate(id, list) {
   list = list.filter(x => OB.PLANCHER[x]); if (!list.includes(id)) list = [id];
   LB.list = list; LB.i = list.indexOf(id); const was = lb.hidden; showPlate(); lb.hidden = false; if (was) $('#lbX').focus();
 }
+// Mærkede illustrationer: prikker med navne oven på billedet. 'Skjul navne' = test dig selv (tryk på en prik for at se svaret).
+let lbHide = false;
+function lbPins(p) {
+  const s = $('#lbS'); s.querySelectorAll('.pins').forEach(e => e.remove());
+  const bar = $('#lbL'); bar.hidden = !p.lab; if (!p.lab) return;
+  bar.textContent = lbHide ? 'Vis navne' : 'Skjul navne';
+  const img = $('#lbI'), ov = document.createElement('div'); ov.className = 'pins'; if (lbHide) ov.classList.add('hide');
+  ov.innerHTML = p.lab.map((l, i) => `<button type="button" class="pin${l[0] > 55 ? ' fl' : ''}" data-i="${i}" style="left:${l[0]}%;top:${l[1]}%" aria-label="${esc(l[2])}"><b>${i + 1}</b><span>${esc(l[2])}<em>${esc(l[3])}</em></span></button>`).join('');
+  ov.onclick = e => { const b = e.target.closest('.pin'); if (b) b.classList.toggle('open'); };
+  s.appendChild(ov);
+  $('#lbC').insertAdjacentHTML('beforeend', lbHide ? `<div class="lbleg">Tryk på en prik for at se navnet. Tryk på Vis navne for at få dem alle frem igen.</div>` : `<ol class="lbleg">${p.lab.map(l => `<li>${esc(l[2])} <em>${esc(l[3])}</em></li>`).join('')}</ol>`);
+  const fit = () => { const r = img.getBoundingClientRect(), q = s.getBoundingClientRect(), nw = img.naturalWidth || 1, nh = img.naturalHeight || 1, k = Math.min(r.width / nw, r.height / nh), w = nw * k, h = nh * k; ov.style.cssText = `left:${r.left - q.left + s.scrollLeft + (r.width - w) / 2}px;top:${r.top - q.top + s.scrollTop + (r.height - h) / 2}px;width:${w}px;height:${h}px`; };
+  if (img.complete) fit(); img.addEventListener('load', fit, { once: true }); addEventListener('resize', fit, { once: true }); requestAnimationFrame(fit);
+}
 function showPlate() {
   const id = LB.list[LB.i], p = OB.PLANCHER[id], n = LB.list.length;
   $('#lbT').textContent = p.t; $('#lbC').textContent = p.d + ' ' + kilde(id);
   $('#lbI').src = src(id); $('#lbI').alt = p.t; $('#lbI').classList.toggle('sv', !!p.sv); lb.classList.remove('z'); $('#lbS').scrollTo(0, 0);
+  lbPins(p);
   $('#lbN').textContent = n > 1 ? `${LB.i + 1} af ${n}` : '';
   $('#lbP').hidden = $('#lbF').hidden = n < 2; $('#lbP').disabled = LB.i === 0; $('#lbF').disabled = LB.i === n - 1;
 }
@@ -385,6 +400,7 @@ function swipe(el, fn) {
 }
 swipe($('#lbS'), d => { if (!lb.classList.contains('z')) bladr(d); });
 $('#lbX').onclick = () => { lb.hidden = true; };
+$('#lbL').onclick = () => { lbHide = !lbHide; showPlate(); };
 $('#lbI').onclick = () => lb.classList.toggle('z');
 lb.addEventListener('click', e => { if (e.target === lb) lb.hidden = true; });
 document.addEventListener('keydown', e => {
@@ -434,6 +450,18 @@ function overblik() {
     <h2>Kapitler</h2><div class="ovtab">${rows.map(x => `<a class="ovrow card" href="#${x.k.id}"><b>${esc(x.k.titel)}</b>${bar(x.n / x.L.length)}<span class="mut small">${x.n} af ${x.L.length} lektioner · ${x.sat} af ${x.tot} kort sidder${x.due ? ` · ${x.due} til repetition` : ''}${x.rigtig !== null ? ` · ${Math.round(x.rigtig * 100)} % rigtige` : ''}</span></a>`).join('')}</div></div>`;
 }
 
+// Rundtur ved første besøg: tre korte trin.
+function tur(i = 0) {
+  const T = [
+    ['Velkommen til Origo', 'Lær anatomi og fysiologi med korte lektioner, huskekort og quizzer. Appen husker, hvad du kan, og minder dig om det, du er ved at glemme.'],
+    ['Se kroppen', 'Tryk på et af ikonerne på forsiden, fx hjertet. Tryk så på de grønne prikker for at se, hvad delene hedder. Med Skjul navne kan du teste dig selv.'],
+    ['Slå op og se i 3D', 'Under Opslag finder du muskler, nerver og knogler. Mange kan drejes og zoomes i 3D, og alle billeder har kreditering.']
+  ];
+  const [t, d] = T[i], sidste = i === T.length - 1;
+  dialog(`<h2>${t}</h2><p>${d}</p><p class="mut">${i + 1} af ${T.length}</p><div class="row"><button class="btn" data-x id="turX">${sidste ? 'Luk' : 'Spring over'}</button>${sidste ? '' : '<button class="btn acc" id="turN">Næste</button>'}</div>`);
+  S.tur = 1; save();
+  const n = $('#turN'); if (n) n.onclick = () => tur(i + 1);
+}
 function home() {
   const TOM = !KAPS.some(kapSyn);
   let [kap, li] = TOM ? ['', 0] : parseLesson(S.sidst) || [KAPS[0].id, 0];
@@ -459,6 +487,7 @@ function home() {
   <div class="dstats"><div class="dst"><span>Dage i træk</span><b>${strk}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg></b></div><div class="dst"><span>Point</span><b>${S.xp}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></b></div></div>
   <div class="wk"><div class="wkh"><b>Din uge</b><span>${igen === 0 ? 'Sidste dag' : igen + (igen === 1 ? ' dag tilbage' : ' dage tilbage')}</span></div><div class="wkd">${uge}</div></div>
   <div class="sembar" role="group" aria-label="Anatomiske navne"><span class="mut">Anatomiske navne</span>${VALG.map(([k, t]) => `<button type="button" class="chip semc${NAVNSPROG === k ? ' on' : ''}" data-nv="${k}" aria-pressed="${NAVNSPROG === k}">${t}</button>`).join('')}</div>
+  ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><span>Tag en rundtur på 30 sekunder</span></button>'}
   ${(() => { const S8 = [['skeleton', 'Skelet', 'sv-skelet'], ['heart-organ', 'Hjerte', 'sv-hjerte-snit'], ['lungs', 'Lunger', 'sv-lunger'], ['neurology', 'Hjerne', 'sv-hjerne'], ['nerve', 'Nerver', 'sv-nerve'], ['stomach', 'Fordøjelse', 'sv-fordojelse'], ['kidneys', 'Nyrer', 'sv-nyre'], ['ear', 'Øre', 'sv-oere']].filter(x => OB.PLANCHER[x[2]]); return S8.length ? `<div class="osys" role="group" aria-label="Organsystemer">${S8.map(x => `<button type="button" class="os" data-pl="${x[2]}"><i style="--ic:url(ikoner/hi/${x[0]}.svg)"></i><span>${x[1]}</span></button>`).join('')}</div>` : ''; })()}
   ${(() => { const v = Object.keys(OB.PLANCHER).filter(i => OB.PLANCHER[i].sv); return v.length ? `<a class="bilstrip" href="#opslag"><div class="bsh"><span class="eyebrow">Anatomiske billeder</span><span class="t">${v.length} illustrationer til skelet, hjerte, nerver og organer</span></div><div class="bsg">${['sv-skelet', 'sv-hjerte-snit', 'sv-hjerne', 'sv-lunger'].filter(i => OB.PLANCHER[i]).map(i => `<img src="${src(i)}" alt="" loading="lazy">`).join('')}</div></a>` : ''; })()}
   ${profilKort()}
@@ -491,6 +520,7 @@ function home() {
   semWire(); profilWire();
   $$('[data-nv]').forEach(b => b.onclick = () => saetNavne(b.dataset.nv));
   $('#setEx').onclick = () => { const b = $('#exBox'); b.hidden = !b.hidden; if (!b.hidden) $('#exD').focus(); };
+  $('#turStart') && ($('#turStart').onclick = () => tur(0));
   app.querySelectorAll('.osys .os').forEach(b => b.onclick = () => openPlate(b.dataset.pl, [b.dataset.pl]));
   $('#exOk').onclick = () => { S.eksamen = $('#exD').value; save(); home(); };
   $('#goRep').onclick = () => { S.scope = 'alt'; pmode = 'kort'; save(); };
