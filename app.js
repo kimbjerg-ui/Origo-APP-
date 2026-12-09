@@ -1,11 +1,11 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=67';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=67';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=68';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=68';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=67';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=67';
-import { synopsis } from './synopsis.js?v=67';
-import { tutor } from './tutor.js?v=67';
+import { grupper, gruppeSync } from './grupper.js?v=68';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=68';
+import { synopsis } from './synopsis.js?v=68';
+import { tutor } from './tutor.js?v=68';
 startSprog();
 {
 const OB = window.OB;
@@ -130,7 +130,7 @@ const FRA_RESET = (() => { let flag = 0; try { flag = +localStorage.getItem('ori
 (async () => {
   if (!CFG.supabaseUrl || !CFG.supabaseKey) return;
   try {
-    const { createClient } = await import('./vendor/supabase/supabase.js?v=67');
+    const { createClient } = await import('./vendor/supabase/supabase.js?v=68');
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
     CLOUD.sb.auth.onAuthStateChange((ev, ses) => {
       if (ev === 'PASSWORD_RECOVERY' || (ev === 'SIGNED_IN' && FRA_RESET && ses)) { CLOUD.recovery = true; try { localStorage.removeItem('origo-reset'); } catch (e) {} CLOUD.user = ses && ses.user; setTimeout(() => konto('ny'), 0); return; }
@@ -229,6 +229,14 @@ function konto(mode) {
 }
 $('#chips').addEventListener('click', e => { if (e.target.closest('.cloud')) konto('op'); });
 
+function kreditering() {
+  const L = OB.CREDITS.filter(c => c.brugt), kat = [...new Set(L.map(c => c.kat))];
+  const lnk = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+  app.innerHTML = `<article class="doc"><a href="#" class="back">‹ Tilbage</a><h1>Billedkreditering og licenser</h1>
+  <p class="mut">Her står, hvor billeder og modeller i Origo kommer fra, og under hvilken licens de må bruges. Ændrede modeller og billeder er markeret.</p>
+  ${kat.map(k => `<h2>${esc(k)}</h2><ul>${L.filter(c => c.kat === k).map(c => `<li><b>${lnk(c.url, c.kilde)}</b>, ${esc(c.ophav.replace(/\.$/, ""))}. ${lnk(c.licensUrl, c.licens)}.${c.bearbejdet ? ' Bearbejdet af Origo.' : ''}${c.delSamme ? ' Ændringer deles under samme licens.' : ''}${c.tekst ? ' ' + esc(c.tekst) : ''}${c.note ? ' ' + esc(c.note) : ''}</li>`).join('')}</ul>`).join('')}
+  <p class="mut">Licensen for et billede dækker ikke nødvendigvis logoer, tekster eller design fra den side, billedet kommer fra.</p></article>`;
+}
 function privatliv() {
   app.innerHTML = `<article class="prose priv"><div class="kick">Privatliv</div><h1>Sådan behandler Origo dine data</h1>
   <p class="lead">Kort sagt: du kan bruge alt uden profil. Opretter du en profil, gemmer vi kun det, der skal til for at din fremgang følger dig.</p>
@@ -1212,6 +1220,7 @@ function route() {
   else if (h === 'noter') notes();
   else if (h === 'filer' || h.startsWith('filer/')) { flushNote = null; filer({ app, S, save, route, dialog, noteBox, noteWire, swipe, touch, newId, toast, tabs: stofTabs, findBegreb, has3d, planteFor, src, sky: () => CLOUD.user ? CLOUD.sb : null, login: () => konto('ind') }, h.slice(6)); }
   else if (h === 'privatliv') privatliv();
+  else if (h === 'kreditering') kreditering();
   else if (h === 'vilkaar') vilkaar();
   else if (h === 'synopsis') synopsis({ app, S, save, toast });
   else if (h === 'overblik') overblik();

@@ -3,6 +3,11 @@
 // stay in Danish for now (step 2 of going international).
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
+  'Billedkreditering og licenser': 'Image credits and licences',
+  'Billedkreditering': 'Image credits',
+  'Her står, hvor billeder og modeller i Origo kommer fra, og under hvilken licens de må bruges. Ændrede modeller og billeder er markeret.': 'This page lists where the images and models in Origo come from and under which licence they may be used. Modified models and images are marked.',
+  'Licensen for et billede dækker ikke nødvendigvis logoer, tekster eller design fra den side, billedet kommer fra.': "An image's licence does not necessarily cover logos, text or design from the site the image comes from.",
+  '3D-modeller': '3D models', 'Illustrationer': 'Illustrations',
   'Ikke fagligt tjekket endnu': 'Not yet reviewed by a professional',
   'Undervisningsmateriale. Ikke rådgivning om behandling af patienter og ikke grundlag for kliniske beslutninger. Tjek faglige oplysninger mod pensum og dine undervisere.': 'Teaching material. Not advice on treating patients and not a basis for clinical decisions. Check professional information against your curriculum and your teachers.',
   'Min profil': 'My profile', 'Fysioterapi': 'Physiotherapy', 'Sygepleje': 'Nursing', 'Ergoterapi': 'Occupational therapy', 'Medicin': 'Medicine', 'Andre sundhedsfag': 'Other health programmes',
