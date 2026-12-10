@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Lungevolumener (spirogram)</text>
+<g stroke="#DDD3C4"><line x1="90" y1="80" x2="90" y2="480"/><line x1="90" y1="480" x2="740" y2="480"/></g>
+<g stroke="#EFE7D9"><line x1="90" y1="120" x2="740" y2="120"/><line x1="90" y1="200" x2="740" y2="200"/><line x1="90" y1="280" x2="740" y2="280"/><line x1="90" y1="360" x2="740" y2="360"/><line x1="90" y1="440" x2="740" y2="440"/></g>
+<text x="30" y="285" transform="rotate(-90 30 285)" text-anchor="middle" font-size="15" fill="#6E675B">Luftvolumen i lungerne</text>
+<text x="415" y="515" text-anchor="middle" font-size="15" fill="#6E675B">Tid</text>
+<path d="M90 300 C120 300 130 330 160 330 S200 300 230 300 S270 330 300 330 S340 300 370 300 C410 300 400 120 450 120 C490 120 470 440 520 440 C560 440 540 330 580 330 S620 300 650 300 S700 330 730 330" fill="none" stroke="#3E5A9E" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#8A8479" stroke-dasharray="5 5"><line x1="90" y1="120" x2="740" y2="120"/><line x1="90" y1="440" x2="740" y2="440"/></g>
+<g font-size="16" font-weight="bold"><text x="500" y="110" fill="#2F7D74">Maksimal indånding</text><text x="560" y="462" fill="#B5432A">Maksimal udånding</text></g>
+<g stroke="#1C1A17" stroke-width="2" fill="none"><path d="M770 120 V440 M762 120 h8 M762 440 h8"/><path d="M60 300 V330"/></g>
+<text x="772" y="285" font-size="16" font-weight="bold" transform="rotate(90 772 285)" text-anchor="middle">Vitalkapacitet (VC)</text>
+<text x="58" y="318" font-size="14" text-anchor="end">Hvilepust (TV)</text>
+<text x="415" y="545" text-anchor="middle" font-size="13" fill="#6E675B">Forenklet tegning: Origo. Resten af luften i lungerne efter maksimal udånding (residualvolumen) måles ikke med simpel spirometri.</text>
+</svg>
