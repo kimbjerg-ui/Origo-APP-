@@ -159,7 +159,7 @@ export async function mount(el, opts) {
   function pick(e) {
     const r = canvas.getBoundingClientRect(), rc = new T.Raycaster();
     rc.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
-    const hit = rc.intersectObjects(meshes.filter(m => m.visible && m.material.opacity === 1), false)[0];
+    const hit = rc.intersectObjects(meshes.filter(m => m.visible && (st.fjern ? m.material.opacity > 0.2 : m.material.opacity === 1)), false)[0];
     return hit ? hit.object.userData.key : null;
   }
   let down = null;
@@ -217,6 +217,7 @@ export async function mount(el, opts) {
     // skjul den valgte struktur (muskel, knogle eller lag); returnerer antal skjulte
     skjulValgt() { if (st.sel) { st.egne.add(st.sel); st.sel = null; paint(); } return st.egne.size; },
     skjul(k) { if (k) { st.egne.add(k); if (st.sel === k) st.sel = null; paint(); } return st.egne.size; },
+    fjernModus(on) { st.fjern = !!on; },
     visSkjulte() { st.egne.clear(); paint(); return 0; },
     only(v) { st.only = v; paint(); },
     view(v) { frame(st.sel ? [st.sel] : (opts.frameKeys || opts.fokus), v); },
