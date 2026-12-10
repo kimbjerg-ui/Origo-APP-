@@ -363,7 +363,7 @@ function openPlate(id, list) {
   if (!OB.PLANCHER[id]) return;
   if (!list) list = [...new Set($$('[data-pl]').map(b => b.dataset.pl))];
   list = list.filter(x => OB.PLANCHER[x]); if (!list.includes(id)) list = [id];
-  LB.list = list; LB.i = list.indexOf(id); const was = lb.hidden; showPlate(); lb.hidden = false; if (was) $('#lbX').focus();
+  LB.list = list; LB.i = list.indexOf(id); const was = lb.hidden; showPlate(); lb.hidden = false; zFit(); if (was) $('#lbX').focus();
 }
 // Mærkede illustrationer: prikker med navne oven på billedet. 'Skjul navne' = test dig selv (tryk på en prik for at se svaret).
 let lbHide = false;
@@ -371,19 +371,38 @@ function lbPins(p) {
   const s = $('#lbS'); s.querySelectorAll('.pins').forEach(e => e.remove());
   const bar = $('#lbL'); bar.hidden = !p.lab; if (!p.lab) return;
   bar.textContent = lbHide ? 'Vis navne' : 'Skjul navne';
-  const img = $('#lbI'), ov = document.createElement('div'); ov.className = 'pins'; if (lbHide) ov.classList.add('hide');
+  const ov = document.createElement('div'); ov.className = 'pins'; if (lbHide) ov.classList.add('hide');
   ov.innerHTML = p.lab.map((l, i) => `<button type="button" class="pin${l[0] > 55 ? ' fl' : ''}" data-i="${i}" style="left:${l[0]}%;top:${l[1]}%" aria-label="${esc(l[2])}"><b>${i + 1}</b><span>${esc(l[2])}<em>${esc(l[3])}</em></span></button>`).join('');
   ov.onclick = e => { const b = e.target.closest('.pin'); if (b) b.classList.toggle('open'); };
-  s.appendChild(ov);
+  $('#lbZ').appendChild(ov);
   $('#lbC').insertAdjacentHTML('beforeend', lbHide ? `<div class="lbleg">Tryk på en prik for at se navnet. Tryk på Vis navne for at få dem alle frem igen.</div>` : `<ol class="lbleg">${p.lab.map(l => `<li>${esc(l[2])} <em>${esc(l[3])}</em></li>`).join('')}</ol>`);
-  const fit = () => { const r = img.getBoundingClientRect(), q = s.getBoundingClientRect(), nw = img.naturalWidth || 1, nh = img.naturalHeight || 1, k = Math.min(r.width / nw, r.height / nh), w = nw * k, h = nh * k; ov.style.cssText = `left:${r.left - q.left + s.scrollLeft + (r.width - w) / 2}px;top:${r.top - q.top + s.scrollTop + (r.height - h) / 2}px;width:${w}px;height:${h}px`; };
-  if (img.complete) fit(); img.addEventListener('load', fit, { once: true }); addEventListener('resize', fit, { once: true }); requestAnimationFrame(fit);
 }
+// Zoom: starter med hele billedet. Knib, hjul, dobbelttryk eller +/− zoomer; træk flytter.
+const Z = { k: 1, x: 0, y: 0, w: 0, h: 0 }, ZMAX = 6;
+function zApply() {
+  const s = $('#lbS'), sw = s.clientWidth, sh = s.clientHeight, W = Z.w * Z.k, H = Z.h * Z.k;
+  Z.x = W <= sw ? (sw - W) / 2 : Math.min(0, Math.max(sw - W, Z.x));
+  Z.y = H <= sh ? (sh - H) / 2 : Math.min(0, Math.max(sh - H, Z.y));
+  const z = $('#lbZ'); z.style.transform = `translate(${Z.x}px,${Z.y}px) scale(${Z.k})`; z.style.setProperty('--k', Z.k);
+  lb.classList.toggle('z', Z.k > 1.02);
+}
+function zFit() {
+  const s = $('#lbS'), img = $('#lbI'), sw = s.clientWidth, sh = s.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
+  if (!sw || !sh || !nw) return;
+  const f = Math.min(sw / nw, sh / nh); Z.w = nw * f; Z.h = nh * f; Z.k = 1;
+  const z = $('#lbZ'); z.style.width = Z.w + 'px'; z.style.height = Z.h + 'px'; zApply();
+}
+function zAt(k2, cx, cy) {
+  k2 = Math.min(ZMAX, Math.max(1, k2)); const r = k2 / Z.k;
+  Z.x = cx - (cx - Z.x) * r; Z.y = cy - (cy - Z.y) * r; Z.k = k2; zApply();
+}
+const zMid = () => { const s = $('#lbS'); return [s.clientWidth / 2, s.clientHeight / 2]; };
 function showPlate() {
   const id = LB.list[LB.i], p = OB.PLANCHER[id], n = LB.list.length;
   $('#lbT').textContent = p.t; $('#lbC').textContent = p.d + ' ' + kilde(id);
-  $('#lbI').src = src(id); $('#lbI').alt = p.t; $('#lbI').classList.toggle('sv', !!p.sv); lb.classList.remove('z'); $('#lbS').scrollTo(0, 0);
+  $('#lbI').src = src(id); $('#lbI').alt = p.t; $('#lbI').classList.toggle('sv', !!p.sv); lb.classList.remove('z'); $('#lbH').hidden = false; Z.w = 0;
   lbPins(p);
+  { const im = $('#lbI'); if (im.complete && im.naturalWidth) zFit(); else im.onload = zFit; }
   $('#lbN').textContent = n > 1 ? `${LB.i + 1} af ${n}` : '';
   $('#lbP').hidden = $('#lbF').hidden = n < 2; $('#lbP').disabled = LB.i === 0; $('#lbF').disabled = LB.i === n - 1;
 }
@@ -401,11 +420,38 @@ function swipe(el, fn) {
 swipe($('#lbS'), d => { if (!lb.classList.contains('z')) bladr(d); });
 $('#lbX').onclick = () => { lb.hidden = true; };
 $('#lbL').onclick = () => { lbHide = !lbHide; showPlate(); };
-$('#lbI').onclick = () => lb.classList.toggle('z');
+{
+  const s = $('#lbS'), pt = new Map(); let d0 = 0, k0 = 1, last = 0, moved = false;
+  const rel = e => { const r = s.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  s.addEventListener('pointerdown', e => {
+    if (e.target.closest('.pin,.lbzm')) return;
+    s.setPointerCapture(e.pointerId); pt.set(e.pointerId, rel(e)); moved = false;
+    if (pt.size === 2) { const [a, b] = [...pt.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); k0 = Z.k; }
+  });
+  s.addEventListener('pointermove', e => {
+    if (!pt.has(e.pointerId)) return; const p0 = pt.get(e.pointerId), p1 = rel(e); pt.set(e.pointerId, p1);
+    if (pt.size === 2) {
+      const [a, b] = [...pt.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d0) zAt(k0 * d / d0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); moved = true;
+    } else if (Z.k > 1.02) { Z.x += p1[0] - p0[0]; Z.y += p1[1] - p0[1]; moved = true; zApply(); }
+  });
+  const up = e => {
+    if (!pt.has(e.pointerId)) return; const p = pt.get(e.pointerId), was = pt.size; pt.delete(e.pointerId);
+    if (was === 1 && !moved) { const n = Date.now(); if (n - last < 320) { Z.k > 1.02 ? zFit() : zAt(2.5, p[0], p[1]); last = 0; } else last = n; }
+  };
+  s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up);
+  s.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = rel(e); zAt(Z.k * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0025)), x, y); }, { passive: false });
+  $('#lbZp').onclick = () => { const [x, y] = zMid(); zAt(Z.k * 1.6, x, y); };
+  $('#lbZm').onclick = () => { const [x, y] = zMid(); zAt(Z.k / 1.6, x, y); };
+  $('#lbZ0').onclick = zFit;
+  addEventListener('resize', () => { if (!lb.hidden) zFit(); });
+}
 lb.addEventListener('click', e => { if (e.target === lb) lb.hidden = true; });
 document.addEventListener('keydown', e => {
   if (lb.hidden) return;
   if (e.key === 'Escape') lb.hidden = true;
+  if (e.key === '+' || e.key === '=') $('#lbZp').click();
+  if (e.key === '-') $('#lbZm').click();
+  if (e.key === '0') zFit();
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); bladr(e.key === 'ArrowLeft' ? -1 : 1); }
 });
 
