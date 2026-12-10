@@ -77,7 +77,7 @@ export const EXACT = {
   '✓ gennemført': '✓ completed', 'Plancher': 'Plates', 'Tryk på planchen for at zoome': 'Tap the plate to zoom', 'I klinikken': 'In the clinic',
   'Animation': 'Animation', '3D-model': '3D model', 'Musklerne': 'The muscles', 'Nerverne': 'The nerves', 'Diagram': 'Diagram', 'Fig.': 'Fig.',
   'Forrige planche': 'Previous plate', 'Næste planche': 'Next plate', 'Forfra': 'Front', 'Bagfra': 'Back', 'Fra siden': 'Side', 'Oppefra': 'Top',
-  'Skræl et lag': 'Peel a layer', 'Læg lag tilbage': 'Put a layer back', 'Kun valgt + knogler': 'Selected + bones only', 'Nulstil': 'Reset',
+  'Skræl et lag': 'Peel a layer', 'Skjul valgt': 'Hide selected', 'Fjern muskler enkeltvis': 'Remove muscles one by one', 'Tryk på en muskel for at fjerne den': 'Tap a muscle to remove it', 'Vis fjernede': 'Show removed', 'Vis skjulte': 'Show hidden', 'Læg lag tilbage': 'Put a layer back', 'Kun valgt + knogler': 'Selected + bones only', 'Nulstil': 'Reset',
   'Træk for at dreje. Tryk på en muskel for at se, hvad den hedder. Lysegrøn = valgt, rød = lektionens fokus.': "Drag to rotate. Tap a muscle to see its name. Light green = selected, red = the lesson's focus.",
   'Højre side': 'Right side', 'Nerver': 'Nerves', 'Kar': 'Vessels', 'Ledbånd og kapsler': 'Ligaments and capsules',
   'Intet valgt. Tryk på en struktur i modellen.': 'Nothing selected. Tap a structure in the model.', 'Træk i grafen for at spole': 'Drag the graph to scrub',

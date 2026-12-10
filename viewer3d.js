@@ -86,7 +86,7 @@ export async function mount(el, opts) {
   if (opts.rotate) { controls.autoRotate = true; controls.autoRotateSpeed = 1.1; }
   let tw = null;
 
-  const st = { fokus: new Set(opts.fokus || []), skjul: new Set(opts.skjul || []), sel: null, hov: null, wrong: null, only: false, lag: new Set(), skraellet: [] };
+  const st = { fokus: new Set(opts.fokus || []), skjul: new Set(opts.skjul || []), sel: null, hov: null, wrong: null, only: false, lag: new Set(), skraellet: [], egne: new Set() };
   const vis = new Set(opts.vis), meshes = [], byKey = {};
   const anyMus = [...vis].some(k => !k.startsWith('b_')), anyBone = [...vis].some(k => k.startsWith('b_'));
   for (const p of PARTS) {
@@ -118,7 +118,7 @@ export async function mount(el, opts) {
       const { key: k, kind, layer, tendon } = m.userData, bone = isBone(k);
       const sel = k === st.sel, wrong = k === st.wrong, fok = st.fokus.has(k);
       const lagOn = !layer || st.lag.has(layer);
-      m.visible = lagOn && !st.skjul.has(k) && !m.userData.skraellet && (!st.only || bone || sel || wrong || (layer && st.lag.has(layer)));
+      m.visible = lagOn && !st.skjul.has(k) && !st.egne.has(k) && !m.userData.skraellet && (!st.only || bone || sel || wrong || (layer && st.lag.has(layer)));
       let base = layer ? COL[kind] : kind === 'c' ? COL.c : bone ? COL.bone : tendon ? COL.tendon : COL.mus;
       let c = sel ? COL.sel : wrong ? COL.wrong : fok && !bone && !layer ? (tendon ? 0xf0d2c4 : COL.fokus) : base;
       if (bone && st.fokus.has(k) && !st.sel) c = 0xf6ecd2;
@@ -214,9 +214,13 @@ export async function mount(el, opts) {
     wrong(k) { st.wrong = k; paint(); },
     setFokus(keys) { st.fokus = new Set(keys); paint(); },
     toggleHidden(k) { st.skjul.has(k) ? st.skjul.delete(k) : st.skjul.add(k); paint(); return !st.skjul.has(k); },
+    // skjul den valgte struktur (muskel, knogle eller lag); returnerer antal skjulte
+    skjulValgt() { if (st.sel) { st.egne.add(st.sel); st.sel = null; paint(); } return st.egne.size; },
+    skjul(k) { if (k) { st.egne.add(k); if (st.sel === k) st.sel = null; paint(); } return st.egne.size; },
+    visSkjulte() { st.egne.clear(); paint(); return 0; },
     only(v) { st.only = v; paint(); },
     view(v) { frame(st.sel ? [st.sel] : (opts.frameKeys || opts.fokus), v); },
-    reset() { st.sel = null; st.wrong = null; st.skraellet.flat().forEach(m => m.userData.skraellet = false); st.skraellet = []; paint(); frame(opts.frameKeys || opts.fokus, opts.view || 'front'); },
+    reset() { st.egne.clear(); st.sel = null; st.wrong = null; st.skraellet.flat().forEach(m => m.userData.skraellet = false); st.skraellet = []; paint(); frame(opts.frameKeys || opts.fokus, opts.view || 'front'); },
     // returnerer navnene på de muskler, der blev fjernet (tom liste: intet mere at skrælle fra denne vinkel)
     skrael() {
       const lag = synlige(); if (!lag.length) return [];
