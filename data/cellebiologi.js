@@ -42,7 +42,7 @@
         { q: t('Hvad er osmose?', 'What is osmosis?'), a: [t('Diffusion af vand gennem en membran', 'Diffusion of water across a membrane'), t('Aktiv transport af natrium', 'Active transport of sodium'), t('Optagelse af store partikler', 'Uptake of large particles'), t('Dannelse af ATP', 'Making ATP')], r: 0, x: t('Vand bevæger sig mod den side, hvor der er flest opløste partikler.', 'Water moves toward the side with the most dissolved particles.') }
       ] },
 
-    { nr: 'III', min: 8, plancher: [],
+    { nr: 'III', min: 8, plancher: ['d-celle'],
       titel: t('Celledeling og DNA', 'Cell division and DNA'),
       intro: t('Fra DNA til protein, og hvordan cellen deler sig.', 'From DNA to protein, and how the cell divides.'),
       afsnit: [
