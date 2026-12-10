@@ -1,4 +1,4 @@
-import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=69';
+import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
 import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=69';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';

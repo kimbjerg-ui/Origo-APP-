@@ -2,122 +2,122 @@
 // Format: latin | dansk (tomt = latin bruges også på dansk) | engelsk (efter Terminologia Anatomica / gængs engelsk brug).
 // Valget (latin, dansk, engelsk) gælder alle steder: tekster, kort, quiz, søgning og 3D-etiketter.
 const RAEKKER = `
-M. supraspinatus||Supraspinatus muscle
-M. infraspinatus||Infraspinatus muscle
-M. teres minor||Teres minor muscle
-M. subscapularis||Subscapularis muscle
-M. deltoideus|Deltamusklen|Deltoid muscle
-M. pectoralis major|Store brystmuskel|Pectoralis major muscle
-M. latissimus dorsi|Brede rygmuskel|Latissimus dorsi muscle
-M. teres major||Teres major muscle
-M. coracobrachialis||Coracobrachialis muscle
-M. trapezius|Kappemusklen|Trapezius muscle
-M. levator scapulae||Levator scapulae muscle
-Mm. rhomboidei||Rhomboid muscles
-M. serratus anterior||Serratus anterior muscle
-M. pectoralis minor|Lille brystmuskel|Pectoralis minor muscle
-M. subclavius||Subclavius muscle
-M. biceps brachii|Overarmens tohovedede muskel|Biceps brachii muscle
-M. triceps brachii|Overarmens trehovedede muskel|Triceps brachii muscle
-M. brachialis||Brachialis muscle
-M. brachioradialis||Brachioradialis muscle
-M. anconeus||Anconeus muscle
-M. supinator||Supinator muscle
-M. pronator teres||Pronator teres muscle
-M. pronator quadratus||Pronator quadratus muscle
-M. flexor carpi radialis||Flexor carpi radialis muscle
-M. palmaris longus||Palmaris longus muscle
-M. flexor carpi ulnaris||Flexor carpi ulnaris muscle
-M. flexor digitorum superficialis||Flexor digitorum superficialis muscle
-M. flexor digitorum profundus||Flexor digitorum profundus muscle
-M. flexor pollicis longus||Flexor pollicis longus muscle
-M. extensor carpi radialis longus||Extensor carpi radialis longus muscle
-M. extensor carpi radialis brevis||Extensor carpi radialis brevis muscle
-M. extensor digitorum||Extensor digitorum muscle
-M. extensor carpi ulnaris||Extensor carpi ulnaris muscle
-M. abductor pollicis longus||Abductor pollicis longus muscle
-M. extensor pollicis brevis||Extensor pollicis brevis muscle
-M. extensor pollicis longus||Extensor pollicis longus muscle
+M. supraspinatus|Overrygradsmusklen|Supraspinatus
+M. infraspinatus|Underrygradsmusklen|Infraspinatus
+M. teres minor|Lille rundmuskel|Teres minor
+M. subscapularis|Underskulderbladsmusklen|Subscapularis
+M. deltoideus|Deltamusklen|Deltoid
+M. pectoralis major|Store brystmuskel|Pectoralis major
+M. latissimus dorsi|Brede rygmuskel|Latissimus dorsi
+M. teres major|Store rundmuskel|Teres major
+M. coracobrachialis|Ravnenæbs-overarmsmusklen|Coracobrachialis
+M. trapezius|Kappemusklen|Trapezius
+M. levator scapulae|Skulderbladsløfteren|Levator scapulae
+Mm. rhomboidei|Rombemusklerne|Rhomboids
+M. serratus anterior|Forreste savtakkede muskel|Serratus anterior
+M. pectoralis minor|Lille brystmuskel|Pectoralis minor
+M. subclavius|Underkravebensmusklen|Subclavius
+M. biceps brachii|Overarmens tohovedede muskel|Biceps brachii
+M. triceps brachii|Overarmens trehovedede muskel|Triceps brachii
+M. brachialis|Overarmsmusklen|Brachialis
+M. brachioradialis|Overarms-spolebensmusklen|Brachioradialis
+M. anconeus|Albuemusklen|Anconeus
+M. supinator|Supinatoren (udadvenderen)|Supinator
+M. pronator teres|Runde indadvender|Pronator teres
+M. pronator quadratus|Firkantede indadvender|Pronator quadratus
+M. flexor carpi radialis|Radiale håndledsbøjer|Flexor carpi radialis
+M. palmaris longus||Palmaris longus
+M. flexor carpi ulnaris|Ulnare håndledsbøjer|Flexor carpi ulnaris
+M. flexor digitorum superficialis|Overfladiske fingerbøjer|Flexor digitorum superficialis
+M. flexor digitorum profundus|Dybe fingerbøjer|Flexor digitorum profundus
+M. flexor pollicis longus|Lange tommelfingerbøjer|Flexor pollicis longus
+M. extensor carpi radialis longus|Lange radiale håndledsstrækker|Extensor carpi radialis longus
+M. extensor carpi radialis brevis|Korte radiale håndledsstrækker|Extensor carpi radialis brevis
+M. extensor digitorum|Fællesstrækkeren til fingrene|Extensor digitorum
+M. extensor carpi ulnaris|Ulnare håndledsstrækker|Extensor carpi ulnaris
+M. abductor pollicis longus|Lange tommelfingerafspreder|Abductor pollicis longus
+M. extensor pollicis brevis|Korte tommelfingerstrækker|Extensor pollicis brevis
+M. extensor pollicis longus|Lange tommelfingerstrækker|Extensor pollicis longus
 Thenarmusklerne||Thenar muscles
 Hypothenarmusklerne||Hypothenar muscles
-M. adductor pollicis||Adductor pollicis muscle
-Mm. lumbricales||Lumbrical muscles
-Mm. interossei||Interosseous muscles
-M. iliopsoas||Iliopsoas muscle
-M. gluteus maximus|Store sædemuskel|Gluteus maximus muscle
-M. gluteus medius|Mellemste sædemuskel|Gluteus medius muscle
-M. gluteus minimus|Lille sædemuskel|Gluteus minimus muscle
-M. tensor fasciae latae||Tensor fasciae latae muscle
-M. piriformis||Piriformis muscle
-Mm. gemelli||Gemellus muscles
-M. obturatorius internus||Obturator internus muscle
-M. obturatorius externus||Obturator externus muscle
-M. quadratus femoris||Quadratus femoris muscle
-M. pectineus||Pectineus muscle
-M. adductor longus||Adductor longus muscle
-M. adductor brevis||Adductor brevis muscle
-M. adductor magnus||Adductor magnus muscle
-M. gracilis||Gracilis muscle
-M. sartorius|Skræddermusklen|Sartorius muscle
-M. rectus femoris||Rectus femoris muscle
-Mm. vasti||Vastus muscles
-M. biceps femoris||Biceps femoris muscle
-M. semitendinosus||Semitendinosus muscle
-M. semimembranosus||Semimembranosus muscle
-M. popliteus||Popliteus muscle
-M. gastrocnemius|Lægmusklen|Gastrocnemius muscle
-M. soleus||Soleus muscle
-M. tibialis anterior||Tibialis anterior muscle
-M. extensor digitorum longus||Extensor digitorum longus muscle
-M. extensor hallucis longus||Extensor hallucis longus muscle
-M. peroneus longus||Fibularis longus muscle
-M. peroneus brevis||Fibularis brevis muscle
-M. tibialis posterior||Tibialis posterior muscle
-M. flexor digitorum longus||Flexor digitorum longus muscle
-M. flexor hallucis longus||Flexor hallucis longus muscle
-M. flexor digitorum brevis||Flexor digitorum brevis muscle
-M. abductor hallucis||Abductor hallucis muscle
-M. abductor digiti minimi||Abductor digiti minimi muscle
-Mm. interossei pedis||Interosseous muscles of the foot
-Mm. lumbricales pedis||Lumbrical muscles of the foot
-M. erector spinae|Rygstrækkeren|Erector spinae muscle
-Mm. multifidi||Multifidus muscles
-Mm. rotatores||Rotator muscles
-M. quadratus lumborum||Quadratus lumborum muscle
-M. splenius capitis et cervicis||Splenius capitis and cervicis muscles
-Mm. suboccipitales||Suboccipital muscles
-M. rectus abdominis|Rette mavemuskel|Rectus abdominis muscle
-M. obliquus externus abdominis||External oblique muscle
-M. obliquus internus abdominis||Internal oblique muscle
-M. transversus abdominis||Transversus abdominis muscle
-M. sternocleidomastoideus||Sternocleidomastoid muscle
-Mm. scaleni||Scalene muscles
-M. longus colli et capitis||Longus colli and longus capitis muscles
-N. suprascapularis||Suprascapular nerve
+M. adductor pollicis|Tommelfingertrækkeren|Adductor pollicis
+Mm. lumbricales|Ormemusklerne|Lumbricals
+Mm. interossei|Mellemknoglemusklerne|nterossei
+M. iliopsoas|Hoftebøjeren (iliopsoas)|Iliopsoas
+M. gluteus maximus|Store sædemuskel|Gluteus maximus
+M. gluteus medius|Mellemste sædemuskel|Gluteus medius
+M. gluteus minimus|Lille sædemuskel|Gluteus minimus
+M. tensor fasciae latae|Lårfascie-spænderen|Tensor fasciae latae
+M. piriformis|Pæremusklen|Piriformis
+Mm. gemelli|Tvillingemusklerne|emelli
+M. obturatorius internus||Obturator internus
+M. obturatorius externus||Obturator externus
+M. quadratus femoris|Firkantede lårmuskel|uadratus femoris
+M. pectineus|Kammusklen|Pectineus
+M. adductor longus|Lange lårtrækker|Adductor longus
+M. adductor brevis|Korte lårtrækker|Adductor brevis
+M. adductor magnus|Store lårtrækker|Adductor magnus
+M. gracilis|Slanke lårmuskel|Gracilis
+M. sartorius|Skræddermusklen|Sartorius
+M. rectus femoris|Lige lårmuskel|Rectus femoris
+Mm. vasti||Vasti
+M. biceps femoris|Lårets tohovedede muskel|Biceps femoris
+M. semitendinosus|Halvsenemusklen|Semitendinosus
+M. semimembranosus|Halvhindemusklen|Semimembranosus
+M. popliteus|Knæhasemusklen|Popliteus
+M. gastrocnemius|Lægmusklen|Gastrocnemius
+M. soleus|Flyndemusklen|Soleus
+M. tibialis anterior|Forreste skinnebensmuskel|Tibialis anterior
+M. extensor digitorum longus|Lange tåstrækker|Extensor digitorum longus
+M. extensor hallucis longus|Lange storetåsstrækker|Extensor hallucis longus
+M. peroneus longus|Lange lægbensmuskel|Fibularis longus
+M. peroneus brevis|Korte lægbensmuskel|Fibularis brevis
+M. tibialis posterior|Bageste skinnebensmuskel|Tibialis posterior
+M. flexor digitorum longus|Lange tåbøjer|Flexor digitorum longus
+M. flexor hallucis longus|Lange storetåsbøjer|Flexor hallucis longus
+M. flexor digitorum brevis|Korte tåbøjer|Flexor digitorum brevis
+M. abductor hallucis|Storetåsafspreder|Abductor hallucis
+M. abductor digiti minimi|Lilletåsafspreder|Abductor digiti minimi
+Mm. interossei pedis|Mellemknoglemusklerne i foden|nterossei of the foot
+Mm. lumbricales pedis|Ormemusklerne i foden|umbricals of the foot
+M. erector spinae|Rygstrækkeren|Erector spinae
+Mm. multifidi|Multifidus-musklerne|Multifidi
+Mm. rotatores||Rotatores
+M. quadratus lumborum|Firkantede lændemuskel|Quadratus lumborum
+M. splenius capitis et cervicis|Remmemusklerne|plenius capitis and cervicis
+Mm. suboccipitales||Suboccipitals
+M. rectus abdominis|Rette mavemuskel|Rectus abdominis
+M. obliquus externus abdominis|Ydre skrå bugmuskel|External oblique
+M. obliquus internus abdominis|Indre skrå bugmuskel|Internal oblique
+M. transversus abdominis|Tværgående bugmuskel|Transversus abdominis
+M. sternocleidomastoideus|Kopnikkeren|Sternocleidomastoid
+Mm. scaleni|Trappemusklerne|Scalenes
+M. longus colli et capitis||Longus colli and longus capitis
+N. suprascapularis|Overskulderbladsnerven|Suprascapular nerve
 N. axillaris||Axillary nerve
-N. thoracicus longus||Long thoracic nerve
+N. thoracicus longus|Lange brystnerve|Long thoracic nerve
 N. dorsalis scapulae||Dorsal scapular nerve
 N. thoracodorsalis||Thoracodorsal nerve
 Nn. subscapulares||Subscapular nerves
 Nn. pectorales||Pectoral nerves
 N. musculocutaneus||Musculocutaneous nerve
-N. radialis||Radial nerve
+N. radialis|Spolenerven|Radial nerve
 N. accessorius (CN XI)||Accessory nerve (CN XI)
-N. medianus||Median nerve
-N. ulnaris||Ulnar nerve
-N. femoralis||Femoral nerve
+N. medianus|Midternerven|edian nerve
+N. ulnaris|Albuenerven|Ulnar nerve
+N. femoralis|Lårnerven|Femoral nerve
 N. obturatorius||Obturator nerve
 N. cutaneus femoris lateralis||Lateral femoral cutaneous nerve
 N. gluteus superior||Superior gluteal nerve
 N. gluteus inferior||Inferior gluteal nerve
 N. ischiadicus|Iskiasnerven|Sciatic nerve
-N. tibialis||Tibial nerve
-N. peroneus communis||Common fibular nerve
-N. peroneus profundus||Deep fibular nerve
-N. peroneus superficialis||Superficial fibular nerve
-N. phrenicus||Phrenic nerve
+N. tibialis|Skinnebensnerven|Tibial nerve
+N. peroneus communis|Fælles lægbensnerve|Common fibular nerve
+N. peroneus profundus|Dybe lægbensnerve|Deep fibular nerve
+N. peroneus superficialis|Overfladiske lægbensnerve|Superficial fibular nerve
+N. phrenicus|Mellemgulvsnerven|Phrenic nerve
 Rami dorsales||Dorsal rami
-Nn. intercostales||Intercostal nerves
+Nn. intercostales|Mellemribbensnerverne|Intercostal nerves
 Scapula|Skulderblad|Scapula (shoulder blade)
 Clavicula|Kraveben|Clavicle (collarbone)
 Humerus|Overarmsknogle|Humerus
