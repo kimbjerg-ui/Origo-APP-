@@ -9,7 +9,7 @@ OB.CREDITS = [
   { kat: '3D-modeller', kilde: 'BodyParts3D', ophav: 'The Database Center for Life Science', licens: 'CC BY 4.0', licensUrl: 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html', url: 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html', bearbejdet: true, delSamme: false, brugt: true },
   // Servier er godkendt til brug (CC BY 4.0, også kommercielt). Sæt brugt:true, når første billede er lagt ind, og skriv antal/ids.
   { kat: 'Ikoner', kilde: 'Health Icons', ophav: 'Resolve to Save Lives', licens: 'CC0 1.0', licensUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', url: 'https://healthicons.org', bearbejdet: false, delSamme: false, brugt: true, note: '8 organikoner på forsiden. Kreditering ikke påkrævet.', tekst: '' },
-  { kat: 'Illustrationer', kilde: 'Servier Medical Art', ophav: 'Les Laboratoires Servier', licens: 'CC BY 4.0', licensUrl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://smart.servier.com', bearbejdet: true, delSamme: false, brugt: true, note: '25 illustrationer, gengivet fra Servier-vektorkits, beskåret og gemt som webp af Origo.',
+  { kat: 'Illustrationer', kilde: 'Servier Medical Art', ophav: 'Les Laboratoires Servier', licens: 'CC BY 4.0', licensUrl: 'https://creativecommons.org/licenses/by/4.0/', url: 'https://smart.servier.com', bearbejdet: true, delSamme: false, brugt: true, note: '107 illustrationer, gengivet fra Servier-vektorkits, beskåret og gemt som webp af Origo.',
     tekst: 'Image(s) provided by Servier Medical Art (https://smart.servier.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).' }
 ];
 // Billeder fra Wikimedia Commons og CDC PHIL skal ind her fil for fil (kilde, ophav, licens pr. fil), før de bruges.

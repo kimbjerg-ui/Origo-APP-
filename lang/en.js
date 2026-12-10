@@ -3,7 +3,7 @@
 // stay in Danish for now (step 2 of going international).
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
-  'Skelet': 'Skeleton', 'Hjerte': 'Heart', 'Lunger': 'Lungs', 'Hjerne': 'Brain', 'Fordøjelse': 'Digestion', 'Nyrer': 'Kidneys', 'Øre': 'Ear', 'Organsystemer': 'Organ systems', 'Plancher og illustrationer': 'Plates and illustrations', 'Anatomiske illustrationer': 'Anatomical illustrations', 'Anatomiske billeder': 'Anatomical images',
+  'Skelet': 'Skeleton', 'Hjerte': 'Heart', 'Lunger': 'Lungs', 'Hjerne': 'Brain', 'Fordøjelse': 'Digestion', 'Nyrer': 'Kidneys', 'Øre': 'Ear', 'Organsystemer': 'Organ systems', 'Plancher og illustrationer': 'Plates and illustrations', 'Sygdomme (patologi)': 'Diseases (pathology)', 'Anatomiske illustrationer': 'Anatomical illustrations', 'Anatomiske billeder': 'Anatomical images',
   '{#} billeder. Tryk på et billede for at se det i fuld størrelse.': '{#} images. Tap an image to see it full size.',
   '{#} illustrationer til skelet, hjerte, nerver og organer': '{#} illustrations of the skeleton, heart, nerves and organs',
   'Billedkreditering og licenser': 'Image credits and licences',
