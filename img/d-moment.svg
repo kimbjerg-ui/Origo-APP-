@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<defs>
+<marker id="ar" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B5432A"/></marker>
+<marker id="ab" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3E5A9E"/></marker>
+</defs>
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Moment: kraft gange arm</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Forenklet eksempel: albuen bøjet 90 grader, 5 kg i hånden</text>
+<!-- overarm -->
+<rect x="102" y="96" width="26" height="150" rx="12" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<!-- underarm -->
+<rect x="110" y="236" width="500" height="34" rx="16" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<!-- albueled -->
+<circle cx="115" cy="253" r="14" fill="#FBF8F2" stroke="#1C1A17" stroke-width="3"/>
+<circle cx="115" cy="253" r="3" fill="#1C1A17"/>
+<text x="115" y="296" text-anchor="middle" font-size="15" font-weight="bold">Albueleddet</text>
+<text x="115" y="314" text-anchor="middle" font-size="13" fill="#6E675B">drejningspunkt</text>
+<!-- muskelkraft op -->
+<line x1="165" y1="236" x2="165" y2="150" stroke="#B5432A" stroke-width="5" marker-end="url(#ar)"/>
+<text x="195" y="165" font-size="16" font-weight="bold" fill="#B5432A">Muskelkraft</text>
+<text x="195" y="185" font-size="16" fill="#B5432A">cirka 343 N</text>
+<!-- last ned -->
+<line x1="565" y1="270" x2="565" y2="365" stroke="#3E5A9E" stroke-width="5" marker-end="url(#ab)"/>
+<circle cx="565" cy="388" r="22" fill="#3E5A9E"/>
+<text x="565" y="394" text-anchor="middle" font-size="16" font-weight="bold" fill="#FBF8F2">5 kg</text>
+<text x="600" y="330" font-size="16" font-weight="bold" fill="#3E5A9E">Last: 49 N</text>
+<!-- afstande -->
+<g stroke="#1C1A17" stroke-width="2" fill="none">
+<line x1="115" y1="440" x2="165" y2="440"/><line x1="115" y1="432" x2="115" y2="448"/><line x1="165" y1="432" x2="165" y2="448"/>
+<line x1="115" y1="480" x2="565" y2="480"/><line x1="115" y1="472" x2="115" y2="488"/><line x1="565" y1="472" x2="565" y2="488"/>
+</g>
+<text x="140" y="466" text-anchor="middle" font-size="15" font-weight="bold">0,05 m</text>
+<text x="340" y="506" text-anchor="middle" font-size="15" font-weight="bold">0,35 m</text>
+<g stroke="#8A8479" stroke-dasharray="4 4"><line x1="115" y1="270" x2="115" y2="432"/><line x1="165" y1="270" x2="165" y2="432"/><line x1="565" y1="410" x2="565" y2="472"/></g>
+<rect x="430" y="100" width="340" height="120" rx="10" fill="#FFFFFF" stroke="#DDD3C4"/>
+<text x="446" y="128" font-size="15" font-weight="bold">Momentet fra lasten</text>
+<text x="446" y="150" font-size="15">49 N × 0,35 m = cirka 17 Nm</text>
+<text x="446" y="178" font-size="15" font-weight="bold">Musklen skal holde igen</text>
+<text x="446" y="200" font-size="15">17 Nm ÷ 0,05 m = cirka 343 N</text>
+<text x="400" y="538" text-anchor="middle" font-size="13" fill="#6E675B">Underarmens egen vægt er ikke regnet med. Tallene er afrundede og kun et regneeksempel.</text>
+</svg>

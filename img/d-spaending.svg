@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Væv under belastning</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Forenklet kurve for belastning og forlængelse</text>
+<g stroke="#DDD3C4"><line x1="100" y1="90" x2="100" y2="470"/><line x1="100" y1="470" x2="740" y2="470"/></g>
+<rect x="100" y="90" width="200" height="380" fill="#2F7D74" opacity="0.08"/>
+<rect x="300" y="90" width="320" height="380" fill="#B5432A" opacity="0.08"/>
+<text x="40" y="285" transform="rotate(-90 40 285)" text-anchor="middle" font-size="15" fill="#6E675B">Belastning pr. tværsnit</text>
+<text x="420" y="510" text-anchor="middle" font-size="15" fill="#6E675B">Forlængelse (tøjning)</text>
+<path d="M100 470 L300 240 C340 195 390 170 440 160 S560 150 620 185" fill="none" stroke="#3E5A9E" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#8A8479" stroke-dasharray="5 5"><line x1="300" y1="240" x2="300" y2="470"/><line x1="620" y1="185" x2="620" y2="470"/></g>
+<circle cx="300" cy="240" r="9" fill="#C58A1E"/>
+<path d="M610 175 L630 195 M630 175 L610 195" stroke="#B5432A" stroke-width="5" stroke-linecap="round"/>
+<text x="200" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#2F7D74">Elastisk område</text>
+<text x="200" y="140" text-anchor="middle" font-size="13" fill="#6E675B">vævet vender tilbage</text>
+<text x="460" y="120" text-anchor="middle" font-size="16" font-weight="bold" fill="#B5432A">Plastisk område</text>
+<text x="460" y="140" text-anchor="middle" font-size="13" fill="#6E675B">varig skade i vævet</text>
+<text x="310" y="300" font-size="15" font-weight="bold" fill="#C58A1E">Flydepunkt</text>
+<text x="310" y="318" font-size="13" fill="#6E675B">grænsen for det elastiske</text>
+<text x="640" y="205" font-size="15" font-weight="bold" fill="#B5432A">Brud</text>
+</svg>

@@ -6,6 +6,7 @@ OB.REN = {
   kapitler: {
     cellebiologi: true, // egne tekster og tegninger, ingen eksterne kilder
     klinfys: true, // egne tekster og tegning
+    biomekanik: true, // egne tekster og tre egne tegninger, ingen eksterne kilder
     // bevaegelser: false, knogler: false, skulder: false, albue: false, hofte: false, fod: false, ryg: false,
     // kredslob: false, fysiologi: false, patologi: false, fordoejelse: false
   },

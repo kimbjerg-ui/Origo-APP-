@@ -20,7 +20,7 @@ Hvad der vises styres af `data/ren.js` (kapitler, 3D, Gray, OpenStax) og `config
 | Health Icons | CC0 | 8 ikoner på forsiden | Vises. Kreditering ikke påkrævet, nævnt alligevel |
 | Gray's Anatomy (1918) | Offentligt domæne | 131 plancher i brug (140 filer i `img/`) | Vises fra 10. dec. 2026 (`gray: true`). Se tjek nedenfor |
 | BodyParts3D | CC BY 4.0 | Grundlag for 3D-modeller | Vises. Krediteret |
-| Egne tekster, quizzer og SVG-diagrammer | Origo | Alle kapitler | Vises |
+| Egne tekster, quizzer og SVG-diagrammer | Origo | Alle kapitler, også XV Biomekanik (10. dec. 2026) | Vises |
 
 ### Tjek af Gray-plancherne (10. dec. 2026)
 
