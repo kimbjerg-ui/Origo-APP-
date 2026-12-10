@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#8A8479"/></marker></defs>
+<rect width="800" height="460" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Dead bug</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Arbejder: dybe og lige mavemuskler</text>
+<line x1="30" y1="390" x2="770" y2="390" stroke="#8A8479" stroke-width="3"/>
+<line x1="228.5" y1="390.0" x2="228.5" y2="320.0" stroke="#B7AFA0" stroke-width="8" stroke-linecap="round"/>
+<line x1="228.5" y1="320.0" x2="293.5" y2="320.0" stroke="#B7AFA0" stroke-width="8" stroke-linecap="round"/>
+<line x1="293.5" y1="320.0" x2="321.5" y2="320.0" stroke="#B7AFA0" stroke-width="6" stroke-linecap="round"/>
+<line x1="128.5" y1="390.0" x2="128.5" y2="335.0" stroke="#B7AFA0" stroke-width="7" stroke-linecap="round"/>
+<line x1="128.5" y1="335.0" x2="128.5" y2="285.0" stroke="#B7AFA0" stroke-width="7" stroke-linecap="round"/>
+<line x1="228.5" y1="390.0" x2="128.5" y2="390.0" stroke="#B5432A" stroke-width="24" stroke-linecap="round" opacity="0.32"/>
+<line x1="228.5" y1="390.0" x2="128.5" y2="390.0" stroke="#1C1A17" stroke-width="10" stroke-linecap="round"/>
+<line x1="228.5" y1="390.0" x2="228.5" y2="320.0" stroke="#1C1A17" stroke-width="9" stroke-linecap="round"/>
+<line x1="228.5" y1="320.0" x2="293.5" y2="320.0" stroke="#1C1A17" stroke-width="8" stroke-linecap="round"/>
+<line x1="293.5" y1="320.0" x2="321.5" y2="320.0" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<line x1="128.5" y1="390.0" x2="128.5" y2="335.0" stroke="#1C1A17" stroke-width="7" stroke-linecap="round"/>
+<line x1="128.5" y1="335.0" x2="128.5" y2="285.0" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<circle cx="98.5" cy="390.0" r="15" fill="#FBF8F2" stroke="#1C1A17" stroke-width="5"/>
+<text x="210" y="425" text-anchor="middle" font-size="16" font-weight="bold">Start</text>
+<line x1="611.0" y1="390.0" x2="611.0" y2="320.0" stroke="#B7AFA0" stroke-width="8" stroke-linecap="round"/>
+<line x1="611.0" y1="320.0" x2="676.0" y2="320.0" stroke="#B7AFA0" stroke-width="8" stroke-linecap="round"/>
+<line x1="676.0" y1="320.0" x2="704.0" y2="320.0" stroke="#B7AFA0" stroke-width="6" stroke-linecap="round"/>
+<line x1="511.0" y1="390.0" x2="511.0" y2="335.0" stroke="#B7AFA0" stroke-width="7" stroke-linecap="round"/>
+<line x1="511.0" y1="335.0" x2="511.0" y2="285.0" stroke="#B7AFA0" stroke-width="7" stroke-linecap="round"/>
+<line x1="611.0" y1="390.0" x2="511.0" y2="390.0" stroke="#B5432A" stroke-width="24" stroke-linecap="round" opacity="0.32"/>
+<line x1="611.0" y1="390.0" x2="511.0" y2="390.0" stroke="#1C1A17" stroke-width="10" stroke-linecap="round"/>
+<line x1="611.0" y1="390.0" x2="681.0" y2="390.0" stroke="#1C1A17" stroke-width="9" stroke-linecap="round"/>
+<line x1="681.0" y1="390.0" x2="746.0" y2="390.0" stroke="#1C1A17" stroke-width="8" stroke-linecap="round"/>
+<line x1="746.0" y1="390.0" x2="774.0" y2="390.0" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<line x1="511.0" y1="390.0" x2="456.0" y2="390.0" stroke="#1C1A17" stroke-width="7" stroke-linecap="round"/>
+<line x1="456.0" y1="390.0" x2="406.0" y2="390.0" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<circle cx="481.0" cy="390.0" r="15" fill="#FBF8F2" stroke="#1C1A17" stroke-width="5"/>
+<text x="590" y="425" text-anchor="middle" font-size="16" font-weight="bold">Modsat arm og ben</text>
+<path d="M385 230 L415 230" stroke="#8A8479" stroke-width="4" marker-end="url(#a)"/>
+<text x="400" y="450" text-anchor="middle" font-size="12" fill="#6E675B">Forenklet streg-tegning</text>
+</svg>

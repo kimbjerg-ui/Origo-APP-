@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#8A8479"/></marker></defs>
+<rect width="800" height="460" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Stå på ét ben</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Arbejder: ydre hoftemuskel, anklens og fodens muskler</text>
+<line x1="30" y1="390" x2="770" y2="390" stroke="#8A8479" stroke-width="3"/>
+<circle cx="169.2" cy="268.7" r="19" fill="#B5432A" opacity="0.32"/>
+<line x1="169.2" y1="331.6" x2="169.2" y2="390.0" stroke="#B5432A" stroke-width="24" stroke-linecap="round" opacity="0.32"/>
+<line x1="169.2" y1="268.7" x2="169.2" y2="178.9" stroke="#1C1A17" stroke-width="10" stroke-linecap="round"/>
+<line x1="169.2" y1="268.7" x2="169.2" y2="331.6" stroke="#1C1A17" stroke-width="9" stroke-linecap="round"/>
+<line x1="169.2" y1="331.6" x2="169.2" y2="390.0" stroke="#1C1A17" stroke-width="8" stroke-linecap="round"/>
+<line x1="169.2" y1="390.0" x2="194.3" y2="390.0" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<line x1="169.2" y1="178.9" x2="211.9" y2="203.6" stroke="#1C1A17" stroke-width="7" stroke-linecap="round"/>
+<line x1="211.9" y1="203.6" x2="250.8" y2="226.1" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<circle cx="169.2" cy="151.9" r="15" fill="#FBF8F2" stroke="#1C1A17" stroke-width="5"/>
+<text x="210" y="425" text-anchor="middle" font-size="16" font-weight="bold">Start</text>
+<line x1="546.5" y1="268.7" x2="608.4" y2="279.6" stroke="#B7AFA0" stroke-width="8" stroke-linecap="round"/>
+<line x1="608.4" y1="279.6" x2="608.4" y2="338.0" stroke="#B7AFA0" stroke-width="8" stroke-linecap="round"/>
+<line x1="608.4" y1="338.0" x2="633.5" y2="338.0" stroke="#B7AFA0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="546.5" cy="268.7" r="19" fill="#B5432A" opacity="0.32"/>
+<line x1="546.5" y1="331.6" x2="546.5" y2="390.0" stroke="#B5432A" stroke-width="24" stroke-linecap="round" opacity="0.32"/>
+<line x1="546.5" y1="268.7" x2="546.5" y2="178.9" stroke="#1C1A17" stroke-width="10" stroke-linecap="round"/>
+<line x1="546.5" y1="268.7" x2="546.5" y2="331.6" stroke="#1C1A17" stroke-width="9" stroke-linecap="round"/>
+<line x1="546.5" y1="331.6" x2="546.5" y2="390.0" stroke="#1C1A17" stroke-width="8" stroke-linecap="round"/>
+<line x1="546.5" y1="390.0" x2="571.6" y2="390.0" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<line x1="546.5" y1="178.9" x2="589.2" y2="203.6" stroke="#1C1A17" stroke-width="7" stroke-linecap="round"/>
+<line x1="589.2" y1="203.6" x2="628.1" y2="226.1" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<circle cx="546.5" cy="151.9" r="15" fill="#FBF8F2" stroke="#1C1A17" stroke-width="5"/>
+<text x="590" y="425" text-anchor="middle" font-size="16" font-weight="bold">Ét ben</text>
+<path d="M385 230 L415 230" stroke="#8A8479" stroke-width="4" marker-end="url(#a)"/>
+<text x="400" y="450" text-anchor="middle" font-size="12" fill="#6E675B">Forenklet streg-tegning</text>
+</svg>
