@@ -1,0 +1,87 @@
+# Rettigheder og kilder i Origo (ren udgave)
+
+Sidst gennemgået: 10. december 2026. Dette er et arbejdsdokument, ikke juridisk rådgivning. Alt indhold i den rene variant skal kunne bruges kommercielt, fordi appen på sigt skal tage betaling.
+
+Hvad der vises styres af `data/ren.js` (kapitler, 3D, Gray, OpenStax) og `config.js` (`variant: 'ren'`, `kpMateriale: false`). Hvad der krediteres står i `data/credits.js` (kreditsiden `#kreditering`) og i fodnoten i `app.html`. De tre steder skal altid sige det samme.
+
+## Regler
+
+- Nye tekster skrives selv på dansk. Bøger bruges kun som faglig reference.
+- Billeder kommer kun fra grønne kilder eller tegnes selv.
+- Et billede flyttes først ind, når kilde, ophav og licens er skrevet i `data/credits.js` fil for fil.
+- CC BY-NC og CC BY-NC-SA er røde. CC BY-SA er gul: brugbar, men kopierede dele skal deles på samme vilkår.
+- Skolens materiale (`data/privat.bin`) bruges ikke i den rene variant.
+
+## Grønne kilder (vises i appen)
+
+| Kilde | Licens | Bruges til | Status i appen |
+|---|---|---|---|
+| Servier Medical Art | CC BY 4.0 | 107 illustrationer, markører på 16 | Vises. Kreditering på kreditsiden og i fodnoten |
+| Health Icons | CC0 | 8 ikoner på forsiden | Vises. Kreditering ikke påkrævet, nævnt alligevel |
+| Gray's Anatomy (1918) | Offentligt domæne | 131 plancher i brug (140 filer i `img/`) | Vises fra 10. dec. 2026 (`gray: true`). Se tjek nedenfor |
+| BodyParts3D | CC BY 4.0 | Grundlag for 3D-modeller | Vises. Krediteret |
+| Egne tekster, quizzer og SVG-diagrammer | Origo | Alle kapitler | Vises |
+
+### Tjek af Gray-plancherne (10. dec. 2026)
+
+Alle 140 filer `img/g*.webp` (131 af dem er i brug) er gennemset som kontaktark. Alle ligner tegninger fra Gray, Anatomy of the Human Body, 20. udgave (1918), med og uden farvelægning. Stikprøve: `g235.webp` stemmer med Fig. 235, Right hip bone, external surface. Henry Gray døde i 1861, og bogen udkom i 1918, så den er også udløbet uden for USA. Commons og Picryl markerer filerne som offentligt domæne.
+
+Det der ikke er gjort: hver fil er ikke sammenlignet pixel for pixel med Commons-originalen, og filnavnet er nummeret på figuren, ikke en kildeangivelse. Skal det dokumenteres fuldt ud, kan Commons-filnavnet (Gray235.png osv.) skrives ind i `data/credits.js` pr. planche.
+
+## Gule kilder (vises ikke uden videre)
+
+| Kilde | Licens | Bruges til | Status |
+|---|---|---|---|
+| Open3DModel (AnatomyTOOL) | CC BY-SA 4.0 | 3D-modeller | Vises. De ændrede modeller deles under CC BY-SA, se `3d/LICENSE.md` |
+| Z-Anatomy | CC BY-SA 4.0 | Tre muskelgrupper i `ryg.glb` | Vises. Samme vilkår som ovenfor |
+| Human Physiology (LibreTexts) | Modstridende oplysninger | Ikke brugt | Venter. Tjek bogens "Detailed Licensing" side |
+| Guelph og Ottawa lab-manual | Pr. billede | Ikke brugt | Hvert billede skal tjekkes for sig |
+| Oregon State, Anatomy & Physiology 2e | CC BY-SA, afledt af OpenStax | Ikke brugt | Venter på jurist |
+
+## Røde og afviste kilder (vises ikke)
+
+| Kilde | Licens eller grund |
+|---|---|
+| OpenStax Anatomy & Physiology 2e | CC BY-NC-SA 4.0 på OpenStax' egen forside (tjekket 10. dec. 2026). Forsiden angiver også, at kommercielle aktører skal kontakte OpenStax, og at bogen ikke må bruges i generative AI-tjenester uden skriftlig tilladelse. `openstax: false` i `data/ren.js` |
+| OpenStax Concepts of Biology | CC BY-NC-SA 4.0 (tjekket 10. dec. 2026) |
+| OpenStax Introduction to Behavioral Neuroscience | CC BY-NC-SA 4.0 |
+| UW Physiology | Ikke fundet, eller "All Rights Reserved" |
+| Skolens materiale (`privat.bin`) | Ikke ryddet. `kpMateriale: false` |
+| Fundamentals of Biochemistry (Jakubowski/Flatt) | CC BY-NC-SA 4.0 (LibreTexts, tjekket 10. dec. 2026) |
+| Cell Biology, Genetics and Biochemistry for Pre-Clinical Students | CC BY-NC-SA 4.0 |
+| Human Biology (Wakim & Grewal) | LibreTexts: "Applicable Restrictions: Noncommercial" |
+| Digital Histology (VCU) | CC BY-NC-SA 4.0 |
+| Histology Atlas for Anatomy and Physiology (Bich) | CC BY-NC-ND 4.0 |
+| Foundations of Neuroscience (Henley, MSU), Open Neuroscience Initiative | CC BY-NC-SA og CC BY-NC |
+| Anatomical Illustrations, Biology 351 (Iowa State) | CC BY-NC-SA 3.0 |
+| Anatomy Quizbook | CC BY-NC-ND |
+
+## Kandidater til næste kapitler (kun reference, intet kopieret)
+
+| Kapitel | Kandidat | Licens | Forbehold |
+|---|---|---|---|
+| Neurovidenskab | Neuroscience: Canadian Open Textbook (Ju) | CC BY 4.0 | "Except where otherwise noted". Figurerne har ingen enkeltlicens angivet, så tjek hver figur |
+| Biomekanik | Biomechanics of Human Movement (Hamm, Douglas College) | CC BY 4.0 | Afledt af OpenStax College Physics (2016). Ingen samlet billedliste |
+| Anatomi (billeder) | Visible Human Project (NLM) | Offentligt domæne | Skive- og scanningsbilleder, ikke tegninger |
+| Biokemi | Ingen ren kilde fundet | | "Human Biochemistry" (LibreTexts) som CC BY er kun set i en vejledning, ikke på bogen selv. Elsevier-bogen af samme navn er kommerciel |
+| Histologi | Ingen ren kilde fundet | | Open Histology (Galway) er CC BY, men afledt af OpenStax 2013 |
+| Anatomy Illustrations (cirka 300 tegninger) | Kataloger skriver CC BY | | Selve kilden og forfatteren er ikke fundet. Bruges ikke endnu |
+
+## Åbne punkter
+
+1. Privatlivssiden (`app.js`, `privatliv()`) nævner GitHub Pages som leverandør af appen, men den live app ligger på Cloudflare (`origo-app.kimbjerg.workers.dev`). Teksten og tabellen "Levering af appen" skal rettes, før der tages betaling. Cloudflare skal med som modtager.
+2. OpenStax: afgør, om figurerne skal bruges. Se vejen i samtalen. Indtil da er de slået fra.
+3. Tilladelse fra skolen til materialet i `privat.bin` (kun betaen).
+4. Kilde til muskeldata.
+5. Jurist (en time): OpenStax' ældre CC BY-udgaver og afledte værker, CC BY-SA på 3D-modellerne, Oregon State.
+6. A-kasse, CVR, moms, Stripe og varemærkesøgning på "Origo".
+7. Ikke testet: en rigtig telefon, Lighthouse, lektionsvisningen med de nye knapper og lektion III i Klinisk fysiologi.
+
+## Kilder til dette dokument (tjekket 10. dec. 2026)
+
+- OpenStax: https://openstax.org/books/anatomy-and-physiology-2e/pages/preface og https://openstax.org/books/concepts-biology/pages/preface
+- Gray 1918 på Commons: https://commons.wikimedia.org/wiki/Gray%27s_Anatomy
+- LibreTexts, Fundamentals of Biochemistry: https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_%28Jakubowski_and_Flatt%29
+- Neuroscience (Ju): https://ecampusontario.pressbooks.pub/neuroscience/
+- Biomechanics of Human Movement: https://pressbooks.bccampus.ca/humanbiomechanics
+- Digital Histology: https://scholarscompass.vcu.edu/oacc/9

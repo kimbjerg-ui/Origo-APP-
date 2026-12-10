@@ -10,7 +10,7 @@ OB.REN = {
     // kredslob: false, fysiologi: false, patologi: false, fordoejelse: false
   },
   d3: true,        // true: 3D-modeller og anatomi-quiz virker, selv om kapitlerne er skjult (bruger kun deres strukturlister, ingen kapiteltekst)
-  gray: false,     // Gray's Anatomy-plancher: true, når oprindelsen af filerne er tjekket
+  gray: true,      // Gray's Anatomy (1918), offentligt domæne. Tjekket 10. dec. 2026: alle plancher gennemset, stikprøve mod Gray fig. 235. Se RETTIGHEDER.md.
   openstax: false  // OpenStax-figurer: true, når de er tjekket mod bogens kreditliste
 };
 (function () {
@@ -22,6 +22,11 @@ OB.REN = {
     if (p.sv) continue;
     if (p.os ? !R.openstax : (!p.src && !R.gray)) delete OB.PLANCHER[id];
   }
-  const skjulNav = () => document.querySelectorAll('a[href="#eksamen"]').forEach(a => a.remove());
+  // Fodnoten må kun nævne kilder, der faktisk vises i den rene variant.
+  const skjulNav = () => {
+    document.querySelectorAll('a[href="#eksamen"]').forEach(a => a.remove());
+    if (!R.openstax) document.querySelectorAll('.kr-os').forEach(e => e.remove());
+    if (!R.gray) document.querySelectorAll('.kr-gray').forEach(e => e.remove());
+  };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', skjulNav) : skjulNav();
 })();
