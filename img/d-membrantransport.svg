@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Transport over cellemembranen</text>
+<text x="20" y="80" font-size="15" fill="#6E675B">Udenfor cellen</text><text x="20" y="470" font-size="15" fill="#6E675B">Inde i cellen</text>
+<g id="mem"><rect x="20" y="236" width="760" height="104" fill="#F7E6C8" opacity=".55"/>
+<g fill="#E1A93C" stroke="#8A5F0A" stroke-width="1.5"><g id="r1"></g></g>
+</g>
+<!-- lipidhoveder øverst og nederst -->
+<g fill="#E1A93C" stroke="#8A5F0A" stroke-width="1.5">
+<circle cx="40" cy="240" r="9"/><circle cx="62" cy="240" r="9"/><circle cx="84" cy="240" r="9"/><circle cx="106" cy="240" r="9"/><circle cx="128" cy="240" r="9"/>
+<circle cx="260" cy="240" r="9"/><circle cx="282" cy="240" r="9"/><circle cx="304" cy="240" r="9"/>
+<circle cx="440" cy="240" r="9"/><circle cx="462" cy="240" r="9"/><circle cx="484" cy="240" r="9"/>
+<circle cx="640" cy="240" r="9"/><circle cx="662" cy="240" r="9"/><circle cx="684" cy="240" r="9"/><circle cx="706" cy="240" r="9"/><circle cx="728" cy="240" r="9"/><circle cx="750" cy="240" r="9"/>
+<circle cx="40" cy="336" r="9"/><circle cx="62" cy="336" r="9"/><circle cx="84" cy="336" r="9"/><circle cx="106" cy="336" r="9"/><circle cx="128" cy="336" r="9"/>
+<circle cx="260" cy="336" r="9"/><circle cx="282" cy="336" r="9"/><circle cx="304" cy="336" r="9"/>
+<circle cx="440" cy="336" r="9"/><circle cx="462" cy="336" r="9"/><circle cx="484" cy="336" r="9"/>
+<circle cx="640" cy="336" r="9"/><circle cx="662" cy="336" r="9"/><circle cx="684" cy="336" r="9"/><circle cx="706" cy="336" r="9"/><circle cx="728" cy="336" r="9"/><circle cx="750" cy="336" r="9"/>
+</g>
+<!-- 1 simpel diffusion -->
+<g><rect x="150" y="226" width="86" height="124" fill="#FBF8F2" opacity="0"/><path d="M193 130 L193 440" stroke="#2F7D74" stroke-width="5" marker-end="url(#a)"/><circle cx="193" cy="125" r="11" fill="#2F7D74"/></g>
+<!-- 2 kanal -->
+<g><rect x="326" y="222" width="78" height="132" rx="14" fill="#C9D7F2" stroke="#3E5A9E" stroke-width="3"/><path d="M365 130 L365 440" stroke="#3E5A9E" stroke-width="5" marker-end="url(#a)"/><circle cx="365" cy="125" r="11" fill="#3E5A9E"/></g>
+<!-- 3 baerer -->
+<g><path d="M510 224 h86 v26 q-43 22 -86 0z" fill="#E3C9EE" stroke="#7A3E9E" stroke-width="3"/><path d="M510 352 h86 v-26 q-43 -22 -86 0z" fill="#E3C9EE" stroke="#7A3E9E" stroke-width="3"/><path d="M553 130 L553 440" stroke="#7A3E9E" stroke-width="5" marker-end="url(#a)"/><circle cx="553" cy="125" r="11" fill="#7A3E9E"/></g>
+<!-- 4 pumpe -->
+<g><rect x="700" y="222" width="70" height="132" rx="14" fill="#F2B8A4" stroke="#B5432A" stroke-width="3"/><path d="M735 440 L735 130" stroke="#B5432A" stroke-width="5" marker-end="url(#a)"/><circle cx="735" cy="445" r="11" fill="#B5432A"/><text x="735" y="296" text-anchor="middle" font-size="16" font-weight="bold" fill="#B5432A">ATP</text></g>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1C1A17"/></marker></defs>
+<g font-size="16" font-weight="bold" text-anchor="middle"><text x="193" y="500">Simpel diffusion</text><text x="365" y="500">Kanal</text><text x="553" y="500">Bærer</text><text x="735" y="500">Pumpe</text></g>
+<g font-size="13" text-anchor="middle" fill="#6E675B"><text x="193" y="518">fx ilt, kuldioxid</text><text x="365" y="518">fx ioner (faciliteret)</text><text x="553" y="518">fx glukose (faciliteret)</text><text x="735" y="518">Na⁺/K⁺-pumpen (aktiv)</text></g>
+<text x="400" y="548" text-anchor="middle" font-size="13" fill="#6E675B">De tre første går fra høj til lav koncentration uden energi. Pumpen går mod gradienten og bruger ATP.</text>
+</svg>
