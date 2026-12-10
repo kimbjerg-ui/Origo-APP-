@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Cellens dele</text>
+<ellipse cx="400" cy="300" rx="260" ry="215" fill="#F3E3D3" stroke="#8A5A3B" stroke-width="6"/>
+<ellipse cx="400" cy="300" rx="260" ry="215" fill="none" stroke="#E9C9AE" stroke-width="2" transform="scale(.985) translate(6 4.5)"/>
+<!-- kerne -->
+<circle cx="360" cy="285" r="78" fill="#D9D2EE" stroke="#5B4B9A" stroke-width="4"/>
+<circle cx="345" cy="275" r="24" fill="#8E7CC3"/>
+<path d="M300 275 q18 -14 36 0 M310 300 q22 14 44 0 M375 255 q16 12 30 0" stroke="#5B4B9A" stroke-width="2.5" fill="none"/>
+<!-- ru ER -->
+<g fill="none" stroke="#2F7D74" stroke-width="7" stroke-linecap="round"><path d="M450 245 q40 -14 72 4 q-30 14 -72 18 q40 12 74 28 q-34 6 -70 22"/></g>
+<g fill="#1C1A17"><circle cx="470" cy="238" r="3"/><circle cx="500" cy="236" r="3"/><circle cx="515" cy="250" r="3"/><circle cx="480" cy="262" r="3"/><circle cx="505" cy="268" r="3"/><circle cx="498" cy="291" r="3"/><circle cx="470" cy="298" r="3"/></g>
+<!-- Golgi -->
+<g fill="none" stroke="#C77A1E" stroke-width="8" stroke-linecap="round"><path d="M540 360 q40 -10 80 0"/><path d="M535 378 q45 -12 90 0"/><path d="M540 396 q40 -10 80 0"/></g>
+<!-- mitokondrier -->
+<g><ellipse cx="270" cy="420" rx="52" ry="26" fill="#F2B8A4" stroke="#B5432A" stroke-width="3.5" transform="rotate(-18 270 420)"/><path d="M236 421 q10 -14 18 0 q10 14 18 0 q10 -14 18 0 q10 14 18 0" stroke="#B5432A" stroke-width="2.5" fill="none" transform="rotate(-18 270 420)"/></g>
+<g><ellipse cx="480" cy="440" rx="52" ry="26" fill="#F2B8A4" stroke="#B5432A" stroke-width="3.5" transform="rotate(12 480 440)"/><path d="M446 441 q10 -14 18 0 q10 14 18 0 q10 -14 18 0 q10 14 18 0" stroke="#B5432A" stroke-width="2.5" fill="none" transform="rotate(12 480 440)"/></g>
+<!-- lysosom, ribosomer -->
+<circle cx="260" cy="205" r="22" fill="#B7D79B" stroke="#4F7F2E" stroke-width="3.5"/>
+<g fill="#1C1A17"><circle cx="560" cy="200" r="4"/><circle cx="590" cy="215" r="4"/><circle cx="545" cy="228" r="4"/><circle cx="330" cy="185" r="4"/><circle cx="415" cy="170" r="4"/><circle cx="210" cy="310" r="4"/><circle cx="650" cy="300" r="4"/></g>
+<!-- mikrotubuli -->
+<g stroke="#8A8479" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" fill="none"><path d="M230 350 q60 -40 120 -10"/><path d="M600 440 q-40 20 -80 0"/></g>
+<!-- etiketter -->
+<g font-size="17" font-weight="bold" stroke="#1C1A17" stroke-width="1.5" fill="none">
+<path d="M120 110 L215 160"/><path d="M335 94 L350 250"/><path d="M690 120 L560 232"/><path d="M700 330 L508 262"/><path d="M700 430 L625 392"/><path d="M110 480 L240 428"/><path d="M110 230 L240 205"/><path d="M180 345 L233 345"/></g>
+<g font-size="17" font-weight="bold">
+<text x="20" y="108">Cellemembran</text><text x="260" y="84">Kerne</text><text x="580" y="110">Frie ribosomer</text><text x="605" y="330" >Ru ER</text><text x="640" y="462">Golgi-apparat</text><text x="20" y="500">Mitokondrie</text><text x="20" y="226">Lysosom</text><text x="10" y="362" font-weight="normal" font-size="15">Cytoskelet</text></g>
+<text x="400" y="545" text-anchor="middle" font-size="14" fill="#6E675B">Forenklet tegning: Origo. Størrelser og former er ikke i skala.</text>
+</svg>
