@@ -17,7 +17,7 @@ FAGAF = {}
 for f, ids in {
  'anat': 'bevaegelser knogler skulder albue hofte fod ryg snitanatomi', 'fys': 'fysiologi kredslob fordoejelse nervesystem nyrehormon klinfys cellebiologi',
  'syg': 'patologi farmakologi mikrobiologi genetik akut', 'kem': 'kemi biokemi', 'blod': 'blodimmun haemostase labteknik',
- 'straal': 'straaling billeddiag nuklear', 'klin': 'vitale hygiejne forflytning biomekanik ernaering', 'samf': 'psykologi etikjura evidens folkesundhed'}.items():
+ 'straal': 'straaling billeddiag nuklear', 'klin': 'vitale hygiejne forflytning biomekanik oevelser ernaering', 'samf': 'psykologi etikjura evidens folkesundhed'}.items():
     for i in ids.split(): FAGAF[i] = f
 
 def pol(cx, cy, r, deg): a = math.radians(deg); return cx + r * math.cos(a), cy + r * math.sin(a)
@@ -128,6 +128,8 @@ def _(bg, S, L):
 
 @icon('klinfys')
 def _(bg, S, L): return f'<path d="M96 108 A64 64 0 1 1 224 108" fill="{S}" stroke="{L}"/><path d="M160 108 L196 70" stroke="{A}" stroke-width="4"/><circle cx="160" cy="108" r="7" fill="{A}" stroke="none"/><path d="M100 126 H136 L144 112 L154 140 L164 120 L170 126 H220" stroke="{L}" stroke-width="3"/><path d="M110 92 l-6 -4 M122 68 l-4 -6 M160 56 v-8 M198 68 l4 -6" stroke="{L}" stroke-width="2.5"/>'
+@icon('oevelser')
+def _(bg, S, L): return f'<path d="M96 80 H224" stroke="{L}" stroke-width="5"/><rect x="104" y="52" width="14" height="56" rx="5" fill="{S}" stroke="{L}"/><rect x="122" y="62" width="10" height="36" rx="4" fill="{S}" stroke="{L}"/><rect x="202" y="52" width="14" height="56" rx="5" fill="{S}" stroke="{L}"/><rect x="188" y="62" width="10" height="36" rx="4" fill="{S}" stroke="{L}"/><path d="M146 80 H174" stroke="{A}" stroke-width="5"/><path d="M160 40 V28 M150 34 L160 26 L170 34" stroke="{A}" stroke-width="2.5"/>'
 
 ids = sorted(ICON)
 for i in ids:

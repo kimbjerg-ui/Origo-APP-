@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#8A8479"/></marker></defs>
+<rect width="800" height="460" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Hoftebro</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Arbejder: sædemuskler og baglår</text>
+<line x1="30" y1="390" x2="770" y2="390" stroke="#8A8479" stroke-width="3"/>
+<line x1="213.3" y1="385.2" x2="266.9" y2="340.2" stroke="#B5432A" stroke-width="24" stroke-linecap="round" opacity="0.32"/>
+<circle cx="213.3" cy="385.2" r="19" fill="#B5432A" opacity="0.32"/>
+<line x1="213.3" y1="385.2" x2="113.3" y2="385.2" stroke="#1C1A17" stroke-width="10" stroke-linecap="round"/>
+<line x1="213.3" y1="385.2" x2="266.9" y2="340.2" stroke="#1C1A17" stroke-width="9" stroke-linecap="round"/>
+<line x1="266.9" y1="340.2" x2="308.7" y2="390.0" stroke="#1C1A17" stroke-width="8" stroke-linecap="round"/>
+<line x1="308.7" y1="390.0" x2="336.7" y2="390.0" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<line x1="113.3" y1="385.2" x2="168.3" y2="385.2" stroke="#1C1A17" stroke-width="7" stroke-linecap="round"/>
+<line x1="168.3" y1="385.2" x2="218.3" y2="385.2" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<circle cx="83.3" cy="385.2" r="15" fill="#FBF8F2" stroke="#1C1A17" stroke-width="5"/>
+<text x="210" y="425" text-anchor="middle" font-size="16" font-weight="bold">Start</text>
+<line x1="590.2" y1="355.8" x2="656.0" y2="331.9" stroke="#B5432A" stroke-width="24" stroke-linecap="round" opacity="0.32"/>
+<circle cx="590.2" cy="355.8" r="19" fill="#B5432A" opacity="0.32"/>
+<line x1="590.2" y1="355.8" x2="496.2" y2="390.0" stroke="#1C1A17" stroke-width="10" stroke-linecap="round"/>
+<line x1="590.2" y1="355.8" x2="656.0" y2="331.9" stroke="#1C1A17" stroke-width="9" stroke-linecap="round"/>
+<line x1="656.0" y1="331.9" x2="685.5" y2="389.8" stroke="#1C1A17" stroke-width="8" stroke-linecap="round"/>
+<line x1="685.5" y1="389.8" x2="713.5" y2="389.8" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<line x1="496.2" y1="390.0" x2="551.2" y2="390.0" stroke="#1C1A17" stroke-width="7" stroke-linecap="round"/>
+<line x1="551.2" y1="390.0" x2="601.2" y2="390.0" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<circle cx="466.5" cy="394.2" r="15" fill="#FBF8F2" stroke="#1C1A17" stroke-width="5"/>
+<text x="590" y="425" text-anchor="middle" font-size="16" font-weight="bold">Top</text>
+<path d="M385 230 L415 230" stroke="#8A8479" stroke-width="4" marker-end="url(#a)"/>
+<text x="400" y="450" text-anchor="middle" font-size="12" fill="#6E675B">Forenklet streg-tegning</text>
+</svg>

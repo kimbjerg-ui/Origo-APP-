@@ -7,6 +7,7 @@ OB.REN = {
     cellebiologi: true, // egne tekster og tegninger, ingen eksterne kilder
     klinfys: true, // egne tekster og tegning
     biomekanik: true, // egne tekster og tre egne tegninger, ingen eksterne kilder
+    oevelser: true, // egne tekster og tolv egne streg-tegninger, ingen eksterne kilder
     biokemi: true, // egne tekster og tre egne tegninger, ingen eksterne kilder
     hygiejne: true, // egne tekster og tre egne tegninger, faglig reference (WHO, SSI), intet kopieret
     forflytning: true, // egne tekster og tre egne tegninger, faglig reference (Arbejdstilsynet), intet kopieret

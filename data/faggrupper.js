@@ -32,7 +32,7 @@ OB.FAGOMR = [
   { id: 'kem', navn: 'Kemi og biokemi', kaps: ['kemi', 'biokemi'] },
   { id: 'blod', navn: 'Blod og laboratorie', kaps: ['blodimmun', 'haemostase', 'labteknik'] },
   { id: 'straal', navn: 'Stråling og billeder', kaps: ['straaling', 'billeddiag', 'nuklear'] },
-  { id: 'klin', navn: 'Klinisk praksis', kaps: ['vitale', 'hygiejne', 'forflytning', 'biomekanik', 'ernaering'] },
+  { id: 'klin', navn: 'Klinisk praksis', kaps: ['vitale', 'hygiejne', 'forflytning', 'biomekanik', 'oevelser', 'ernaering'] },
   { id: 'samf', navn: 'Fag og samfund', kaps: ['psykologi', 'etikjura', 'evidens', 'folkesundhed'] }
 ];
 OB.LAG = {
