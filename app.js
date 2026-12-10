@@ -674,6 +674,7 @@ function lesson(kap, i) {
     $('#fHint').textContent = K.side || 'Højre side';
     fig.v = await mount($('#v3'), { both: t3.both || K.both, vis: t3.vis, fokus: t3.fokus, skjul: t3.skjul, frameKeys: t3.frame, view: t3.view, name: k => N(nameOf(k)), onPick: k => pickInfo(k) });
     if (!fig.v) return;
+    fig.v.fjernModus(true);
     const LG = { n: 'Nerver', kar: 'Kar', led: 'Ledbånd og kapsler' }, ly = fig.v.layers();
     if (ly.length) body.querySelector('#vReset').insertAdjacentHTML('beforebegin', ly.map(l => `<button class="pill lag" data-l="${l}" aria-pressed="false"><i class="dot ${l}"></i>${LG[l]}</button>`).join(''));
     body.querySelector('.v3bar').onclick = e => {
@@ -893,7 +894,7 @@ async function find3d(kap) {
   body.querySelector('.v3bar').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.v) v.view(b.dataset.v);
-    if (b.id === 'fRem') { rem = !rem; b.setAttribute('aria-pressed', rem); b.textContent = rem ? 'Tryk på en muskel for at fjerne den' : 'Fjern muskler enkeltvis'; }
+    if (b.id === 'fRem') { rem = !rem; v.fjernModus(rem); b.setAttribute('aria-pressed', rem); b.textContent = rem ? 'Tryk på en muskel for at fjerne den' : 'Fjern muskler enkeltvis'; }
     if (b.id === 'fShow') { v.visSkjulte(); b.disabled = true; }
     if (b.id === 'sup') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); (OVER[kap] || []).forEach(k => v.toggleHidden(k)); }
     if (b.id === 'fPeel' || b.id === 'fBack') { $('#fSt').hidden = false; skraelInfo(v, b.id === 'fPeel', $('#fSt'), $('#fBack'), true); }
@@ -1055,8 +1056,18 @@ function lookup() {
     d.querySelector('.gal')?.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (b) openPlate(b.dataset.pl); });
     const K = KAP[kapsOf(k).filter(c => KAP[c].r3d && KAP[c].r3d.includes(k)).at(-1)];
     if (!K) { $('#lv')?.closest('.fig')?.remove(); return; }
-    const v = await mount($('#lv'), { rotate: true, both: K.both, vis: K.r3d, fokus: [k], view: (K.front || []).includes(k) ? 'front' : 'back', name: k => N(nameOf(k)) });
+    let rem = false;
+    const v = await mount($('#lv'), { rotate: true, both: K.both, vis: K.r3d, fokus: [k], view: (K.front || []).includes(k) ? 'front' : 'back', name: k => N(nameOf(k)), onPick: x => { if (rem && x) $('#lShow').disabled = !v.skjul(x); } });
     if (v && lsel === k) v.select(k, true);
+    if (v) {
+      $('#lv').closest('.fig').insertAdjacentHTML('beforeend', '<div class="v3bar"><button class="pill skr" id="lPeel">Skræl et lag</button><button class="pill" id="lBack" disabled>Læg lag tilbage</button><button class="pill" id="lRem" aria-pressed="false">Fjern muskler enkeltvis</button><button class="pill" id="lShow" disabled>Vis fjernede</button></div><div class="v3sel" id="lSt" hidden></div>');
+      $('#lv').closest('.fig').querySelector('.v3bar').onclick = e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.id === 'lPeel' || b.id === 'lBack') { $('#lSt').hidden = false; skraelInfo(v, b.id === 'lPeel', $('#lSt'), $('#lBack'), true); }
+        if (b.id === 'lRem') { rem = !rem; v.fjernModus(rem); b.setAttribute('aria-pressed', rem); b.textContent = rem ? 'Tryk på en muskel for at fjerne den' : 'Fjern muskler enkeltvis'; }
+        if (b.id === 'lShow') { v.visSkjulte(); b.disabled = true; }
+      };
+    }
   }
   list(); $('#lq').oninput = e => list(e.target.value);
   $('#lres').onclick = e => { const b = e.target.closest('[data-k]'); if (b) det(b.dataset.k); };
