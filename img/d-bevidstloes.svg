@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Bevidstløs eller blødning?</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">To hyppige situationer og hvad du gør først.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="115" width="350" height="50" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="145.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">Bevidstløs</text>
+<rect x="410" y="115" width="350" height="50" rx="10" fill="#B5432A" stroke="#B5432A" stroke-width="2"/>
+<text x="585.0" y="145.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">Kraftig blødning</text>
+<rect x="40" y="175" width="350" height="100" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="212.9" text-anchor="middle" font-size="14" fill="#1C1A17">Trækker personen vejret normalt?</text>
+<text x="215.0" y="229.9" text-anchor="middle" font-size="14" fill="#1C1A17">Ja: stabilt sideleje, ring 112,</text>
+<text x="215.0" y="246.9" text-anchor="middle" font-size="14" fill="#1C1A17">kontrollér vejrtrækning jævnligt.</text>
+<rect x="40" y="285" width="350" height="90" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="215.0" y="326.4" text-anchor="middle" font-size="14" fill="#1C1A17">Nej: start HLR og ring 112</text>
+<text x="215.0" y="343.4" text-anchor="middle" font-size="14" fill="#1C1A17">(se plancen om hjertestop).</text>
+<rect x="410" y="175" width="350" height="100" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="585.0" y="212.9" text-anchor="middle" font-size="14" fill="#1C1A17">Tryk direkte på såret med et rent klæde.</text>
+<text x="585.0" y="229.9" text-anchor="middle" font-size="14" fill="#1C1A17">Hold trykket. Tag ikke klædet af,</text>
+<text x="585.0" y="246.9" text-anchor="middle" font-size="14" fill="#1C1A17">læg mere ovenpå.</text>
+<rect x="410" y="285" width="350" height="90" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="585.0" y="326.4" text-anchor="middle" font-size="14" fill="#1C1A17">Løft armen eller benet, læg trykforbinding.</text>
+<text x="585.0" y="343.4" text-anchor="middle" font-size="14" fill="#1C1A17">Ring 112 ved stor blødning.</text>
+<rect x="40" y="410" width="720" height="80" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="446.4" text-anchor="middle" font-size="14" fill="#1C1A17">Er personen bleg, kold og svedig, kan der være shock:</text>
+<text x="400.0" y="463.4" text-anchor="middle" font-size="14" fill="#1C1A17">læg personen ned, hold varmen og ring 112. Giv ikke noget at spise eller drikke.</text>
+</svg>

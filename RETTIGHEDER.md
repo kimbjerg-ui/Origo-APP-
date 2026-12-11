@@ -187,3 +187,11 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Grundbegreber faktatjekket mod NHGRI (genome.gov) og CDC (46 kromosomer i 23 par, to alleler pr. gen, dominant arv 50 %, recessiv arv 25 % når begge forældre er bærere). Intet er kopieret, og intet er hentet fra OpenStax (CC BY-NC-SA). Kapitlet giver ingen genetisk rådgivning og henviser til læge og klinisk genetik.
 
 Ikke gjort: faglig gennemgang før betalt brug.
+
+## Akut og førstehjælp (XXIX), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-foerstehjaelp`, `d-hlr`, `d-bevidstloes` og `d-genkend` (`.svg`) er tegnet med kode.
+
+Faktatjekket mod Dansk Råd for Genoplivning / ERC Guidelines 2025 (ring 112 ved bevidstløshed, 30:2, 100-120 tryk i minuttet, 5-6 cm), Dansk Cardiologisk Selskabs NBV, sundhed.dk (stabilt sideleje, blødning) og Falcks førstehjælpsprincipper (tre hovedpunkter). Intet er kopieret. Kapitlet står kun for de bærende hovedlinjer og henviser til kursus og genoplivning.dk, fordi retningslinjerne opdateres cirka hvert femte år.
+
+Ikke gjort: gennemgang af en førstehjælpsinstruktør eller læge før betalt brug. Det er særligt vigtigt her, fordi fejl kan koste liv. Kapitlet er mærket "erstatter ikke et kursus".

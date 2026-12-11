@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Førstehjælpens tre hovedpunkter</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Rækkefølgen holder dig rolig og dig selv sikker.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="115" width="230" height="110" rx="10" fill="#B5432A" stroke="#B5432A" stroke-width="2"/>
+<text x="155.0" y="176.3" text-anchor="middle" font-size="18" fill="#fff" font-weight="bold">1 Skab sikkerhed</text>
+<rect x="280" y="115" width="480" height="110" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="520.0" y="166.25" text-anchor="middle" font-size="15" fill="#1C1A17">Sig stop for fare: trafik, strøm,</text>
+<text x="520.0" y="184.25" text-anchor="middle" font-size="15" fill="#1C1A17">ild, vand. Beskyt dig selv først.</text>
+<rect x="40" y="250" width="230" height="110" rx="10" fill="#2F7D74" stroke="#2F7D74" stroke-width="2"/>
+<text x="155.0" y="311.3" text-anchor="middle" font-size="18" fill="#fff" font-weight="bold">2 Giv førstehjælp</text>
+<rect x="280" y="250" width="480" height="110" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="520.0" y="292.25" text-anchor="middle" font-size="15" fill="#1C1A17">Gå først til dem, der er stille.</text>
+<text x="520.0" y="310.25" text-anchor="middle" font-size="15" fill="#1C1A17">Frie luftveje, vejrtrækning,</text>
+<text x="520.0" y="328.25" text-anchor="middle" font-size="15" fill="#1C1A17">stop blødning, lejring.</text>
+<rect x="40" y="385" width="230" height="110" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="155.0" y="446.3" text-anchor="middle" font-size="18" fill="#fff" font-weight="bold">3 Tilkald hjælp</text>
+<rect x="280" y="385" width="480" height="110" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="520.0" y="436.25" text-anchor="middle" font-size="15" fill="#1C1A17">Ring 112 og følg vejledningen.</text>
+<text x="520.0" y="454.25" text-anchor="middle" font-size="15" fill="#1C1A17">Bliv hos personen, til hjælpen kommer.</text>
+<text x="400" y="535" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Ved tvivl om alvor: ring 112. Hellere en gang for meget end en gang for lidt.</text>
+</svg>

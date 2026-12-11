@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Genkend en akut sygdom</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Du behøver ikke stille diagnosen. Ring 112, når du ser tegnene.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="120" width="350" height="130" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="215.0" y="173.55" text-anchor="middle" font-size="13" fill="#1C1A17">Mulig blodprop i hjernen</text>
+<text x="215.0" y="189.55" text-anchor="middle" font-size="13" fill="#1C1A17">Ansigt hænger, arm er svag,</text>
+<text x="215.0" y="205.55" text-anchor="middle" font-size="13" fill="#1C1A17">tale er udtværet. Tid er afgørende.</text>
+<rect x="410" y="120" width="350" height="130" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="585.0" y="173.55" text-anchor="middle" font-size="13" fill="#1C1A17">Mulig blodprop i hjertet</text>
+<text x="585.0" y="189.55" text-anchor="middle" font-size="13" fill="#1C1A17">Tryk eller smerte i brystet, evt. mod arm, hals,</text>
+<text x="585.0" y="205.55" text-anchor="middle" font-size="13" fill="#1C1A17">kæbe, åndenød, kold sved.</text>
+<rect x="40" y="280" width="350" height="130" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="333.55" text-anchor="middle" font-size="13" fill="#1C1A17">Svær allergisk reaktion</text>
+<text x="215.0" y="349.55" text-anchor="middle" font-size="13" fill="#1C1A17">Hævelse i ansigt eller hals, åndenød,</text>
+<text x="215.0" y="365.55" text-anchor="middle" font-size="13" fill="#1C1A17">udslæt, svimmelhed. Ring 112.</text>
+<rect x="410" y="280" width="350" height="130" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="333.55" text-anchor="middle" font-size="13" fill="#1C1A17">Lavt blodsukker (diabetes)</text>
+<text x="585.0" y="349.55" text-anchor="middle" font-size="13" fill="#1C1A17">Svedig, rystende, forvirret.</text>
+<text x="585.0" y="365.55" text-anchor="middle" font-size="13" fill="#1C1A17">Er personen vågen, kan sukker hjælpe.</text>
+<text x="400" y="470" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Ring 112, følg vejledningen og bliv hos personen.</text>
+<text x="400" y="500" text-anchor="middle" font-size="12" fill="#6E675B">Giv ikke medicin, du ikke kender, og ingen mad eller drikke til en, der er ved at miste bevidstheden.</text>
+</svg>
