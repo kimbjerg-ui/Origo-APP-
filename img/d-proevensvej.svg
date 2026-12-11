@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Prøvens vej gennem laboratoriet</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Tre faser. De fleste fejl opstår før analysen.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="220" height="56" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="150.0" y="123.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Præanalytisk</text>
+<rect x="40" y="160" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="150.0" y="184.9" text-anchor="middle" font-size="14" fill="#1C1A17">Rekvirering</text>
+<rect x="40" y="208" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="150.0" y="232.9" text-anchor="middle" font-size="14" fill="#1C1A17">Patientforberedelse</text>
+<rect x="40" y="256" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="150.0" y="280.9" text-anchor="middle" font-size="14" fill="#1C1A17">Prøvetagning</text>
+<rect x="40" y="304" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="150.0" y="328.9" text-anchor="middle" font-size="14" fill="#1C1A17">Mærkning og transport</text>
+<rect x="40" y="352" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="150.0" y="376.9" text-anchor="middle" font-size="14" fill="#1C1A17">Centrifugering</text>
+<rect x="290" y="90" width="220" height="56" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="123.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Analytisk</text>
+<rect x="290" y="160" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="184.9" text-anchor="middle" font-size="14" fill="#1C1A17">Prøven analyseres</text>
+<rect x="290" y="208" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="232.9" text-anchor="middle" font-size="14" fill="#1C1A17">Kalibrering</text>
+<rect x="290" y="256" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="280.9" text-anchor="middle" font-size="14" fill="#1C1A17">Kontrolprøver</text>
+<rect x="290" y="304" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="328.9" text-anchor="middle" font-size="14" fill="#1C1A17">Måleresultat</text>
+<rect x="540" y="90" width="220" height="56" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="650.0" y="123.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Postanalytisk</text>
+<rect x="540" y="160" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="650.0" y="184.9" text-anchor="middle" font-size="14" fill="#1C1A17">Validering</text>
+<rect x="540" y="208" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="650.0" y="232.9" text-anchor="middle" font-size="14" fill="#1C1A17">Svar til rekvirent</text>
+<rect x="540" y="256" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="650.0" y="280.9" text-anchor="middle" font-size="14" fill="#1C1A17">Fortolkning</text>
+<rect x="540" y="304" width="220" height="40" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="650.0" y="328.9" text-anchor="middle" font-size="14" fill="#1C1A17">Handling</text>
+<line x1="262" y1="118" x2="288" y2="118" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="512" y1="118" x2="538" y2="118" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="40" y="430" width="720" height="190" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="487.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Typiske præanalytiske fejl</text>
+<text x="400.0" y="504.4" text-anchor="middle" font-size="14" fill="#1C1A17">Forkert patient eller mærkning · forkert prøveglas eller rækkefølge</text>
+<text x="400.0" y="521.4" text-anchor="middle" font-size="14" fill="#1C1A17">Glas ikke vendt (EDTA koagulerer) · for kraftig rystning (hæmolyse)</text>
+<text x="400.0" y="538.4" text-anchor="middle" font-size="14" fill="#1C1A17">Prøve taget i arm med drop (fortyndet) · lang stase · muskelarbejde (kalium kan stige)</text>
+<text x="400.0" y="555.4" text-anchor="middle" font-size="14" fill="#1C1A17">Patient ikke fastende eller ikke forberedt</text>
+<text x="400.0" y="572.4" text-anchor="middle" font-size="14" fill="#1C1A17">Fælles regel: identificér patienten og kontrollér mærkningen, hver gang.</text>
+</svg>

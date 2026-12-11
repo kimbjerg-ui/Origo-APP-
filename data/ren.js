@@ -23,6 +23,7 @@ OB.REN = {
     ernaering: true, // egne tekster og tegninger, faktatjekket mod Fødevarestyrelsen, NNR 2023 og Sundhedsstyrelsen, intet kopieret
     blodimmun: true, // egne tekster og tegninger, faktatjekket mod Sundhed.dk og Lex, intet kopieret
     kemi: true, // egne tekster og tegninger, faktatjekket mod Sundhed.dk (blodets pH), intet kopieret
+    labteknik: true, // egne tekster og tegninger, faktatjekket mod Sundhed.dk og Ugeskrift for Læger, intet kopieret
     kredslob: true, // egne tekster og diagrammer, Gray (offentligt domæne), jf. RETTIGHEDER.md
     fysiologi: true, // egne tekster og diagrammer, Gray (offentligt domæne)
     patologi: true, // egne tekster og diagrammer, intet kopieret

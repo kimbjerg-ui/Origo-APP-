@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="650" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Laboratorieteknik: pipettering, fortynding og måling</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Nøjagtighed kræver metode, rene redskaber og dokumentation.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="350" height="170" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="137.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Pipettering</text>
+<text x="215.0" y="154.4" text-anchor="middle" font-size="14" fill="#1C1A17">Rigtig pipette til rigtigt volumen</text>
+<text x="215.0" y="171.4" text-anchor="middle" font-size="14" fill="#1C1A17">Lodret pipette, langsomt stempel</text>
+<text x="215.0" y="188.4" text-anchor="middle" font-size="14" fill="#1C1A17">Ny spids for hver prøve</text>
+<text x="215.0" y="205.4" text-anchor="middle" font-size="14" fill="#1C1A17">Aflæs ved øjenhøjde</text>
+<text x="215.0" y="222.4" text-anchor="middle" font-size="14" fill="#1C1A17">Kontrollér kalibrering regelmæssigt</text>
+<rect x="410" y="90" width="350" height="170" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="137.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Fortynding og serier</text>
+<text x="585.0" y="154.4" text-anchor="middle" font-size="14" fill="#1C1A17">c₁ · V₁ = c₂ · V₂</text>
+<text x="585.0" y="171.4" text-anchor="middle" font-size="14" fill="#1C1A17">Fortyndingsfaktor = V slut / V prøve</text>
+<text x="585.0" y="188.4" text-anchor="middle" font-size="14" fill="#1C1A17">Serie: 1:10, 1:100, 1:1000</text>
+<text x="585.0" y="205.4" text-anchor="middle" font-size="14" fill="#1C1A17">Fortynd i flere trin ved store faktorer</text>
+<text x="585.0" y="222.4" text-anchor="middle" font-size="14" fill="#1C1A17">Husk at gange tilbage</text>
+<rect x="40" y="285" width="350" height="150" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="322.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Fotometri</text>
+<text x="215.0" y="339.4" text-anchor="middle" font-size="14" fill="#1C1A17">Lysabsorption A = ε · c · l</text>
+<text x="215.0" y="356.4" text-anchor="middle" font-size="14" fill="#1C1A17">(Lambert-Beers lov)</text>
+<text x="215.0" y="373.4" text-anchor="middle" font-size="14" fill="#1C1A17">Lineær koncentration mod A</text>
+<text x="215.0" y="390.4" text-anchor="middle" font-size="14" fill="#1C1A17">Måling mod blindprøve</text>
+<text x="215.0" y="407.4" text-anchor="middle" font-size="14" fill="#1C1A17">Kalibreringskurve med standarder</text>
+<rect x="410" y="285" width="350" height="150" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="322.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Centrifugering</text>
+<text x="585.0" y="339.4" text-anchor="middle" font-size="14" fill="#1C1A17">Adskiller celler og plasma/serum</text>
+<text x="585.0" y="356.4" text-anchor="middle" font-size="14" fill="#1C1A17">Afbalancér rørene</text>
+<text x="585.0" y="373.4" text-anchor="middle" font-size="14" fill="#1C1A17">Lås låget, følg tid og omdrejninger</text>
+<text x="585.0" y="390.4" text-anchor="middle" font-size="14" fill="#1C1A17">Stop og lad rotoren standse</text>
+<text x="585.0" y="407.4" text-anchor="middle" font-size="14" fill="#1C1A17">før rørene tages ud</text>
+<rect x="40" y="460" width="720" height="170" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="507.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Sikkerhed og kvalitet</text>
+<text x="400.0" y="524.4" text-anchor="middle" font-size="14" fill="#1C1A17">Al biologisk materiale behandles som potentielt smittefarligt</text>
+<text x="400.0" y="541.4" text-anchor="middle" font-size="14" fill="#1C1A17">Handsker og kittel · håndhygiejne · spild afsprittes straks · skarpt i kanylebøtte</text>
+<text x="400.0" y="558.4" text-anchor="middle" font-size="14" fill="#1C1A17">Prøver, kontroller og reagenser mærkes og dateres</text>
+<text x="400.0" y="575.4" text-anchor="middle" font-size="14" fill="#1C1A17">Dokumentation: hvad, hvem, hvornår, hvilket udstyr</text>
+<text x="400.0" y="592.4" text-anchor="middle" font-size="14" fill="#1C1A17">Laboratorier arbejder efter kvalitetsstandarder som ISO 15189</text>
+</svg>

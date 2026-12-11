@@ -217,3 +217,11 @@ Ikke gjort: faglig gennemgang af bioanalytiker eller læge før betalt brug. Ref
 Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-atomer`, `d-ph` og `d-organisk` (`.svg`) er tegnet med kode. Almen kemi er stabil basisviden. Blodets pH (7,35-7,45), kulsyre/bikarbonat-bufferen og acidose/alkalose er faktatjekket mod Sundhed.dk og Lex. Intet er kopieret.
 
 Ikke gjort: faglig gennemgang af en kemi- eller bioanalytikerunderviser før betalt brug.
+
+## Laboratorieteknik og kvalitetssikring (XXXIII), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-proevensvej`, `d-kvalitet` og `d-lab` (`.svg`) er tegnet med kode.
+
+Faktatjekket mod Sundhed.dk (patientforberedelse, prøvetagning og prøvehåndtering; blodprøvetagning i almen praksis) og Ugeskrift for Læger (præanalytiske fejl). Præcision, rigtighed, kontrolkort og Lambert-Beer er standard laboratoriemetode. Intet er kopieret.
+
+Ikke gjort: gennemgang af en bioanalytiker. Laboratoriets egne instrukser går altid forud.

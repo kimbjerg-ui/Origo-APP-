@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="680" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Præcision, rigtighed og kontrol</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Et godt resultat er både præcist og rigtigt.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<circle cx="150" cy="200" r="70" fill="#EFE7D9" stroke="#8A8479" stroke-width="1"/>
+<circle cx="150" cy="200" r="48" fill="#DDE5F4" stroke="#8A8479" stroke-width="1"/>
+<circle cx="150" cy="200" r="26" fill="#B8C8E8" stroke="#8A8479" stroke-width="1"/>
+<circle cx="150" cy="200" r="8" fill="#3E5A9E" stroke="#8A8479" stroke-width="1"/>
+<circle cx="147" cy="202" r="4.5" fill="#B5432A"/>
+<circle cx="154" cy="197" r="4.5" fill="#B5432A"/>
+<circle cx="150" cy="205" r="4.5" fill="#B5432A"/>
+<circle cx="145" cy="199" r="4.5" fill="#B5432A"/>
+<circle cx="152" cy="200" r="4.5" fill="#B5432A"/>
+<text x="150" y="292" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Præcis og rigtig</text>
+<text x="150" y="312" text-anchor="middle" font-size="13" fill="#6E675B">tæt på sandheden</text>
+<circle cx="400" cy="200" r="70" fill="#EFE7D9" stroke="#8A8479" stroke-width="1"/>
+<circle cx="400" cy="200" r="48" fill="#DDE5F4" stroke="#8A8479" stroke-width="1"/>
+<circle cx="400" cy="200" r="26" fill="#B8C8E8" stroke="#8A8479" stroke-width="1"/>
+<circle cx="400" cy="200" r="8" fill="#3E5A9E" stroke="#8A8479" stroke-width="1"/>
+<circle cx="430" cy="228" r="4.5" fill="#B5432A"/>
+<circle cx="436" cy="224" r="4.5" fill="#B5432A"/>
+<circle cx="432" cy="234" r="4.5" fill="#B5432A"/>
+<circle cx="438" cy="230" r="4.5" fill="#B5432A"/>
+<circle cx="428" cy="232" r="4.5" fill="#B5432A"/>
+<text x="400" y="292" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Præcis, ikke rigtig</text>
+<text x="400" y="312" text-anchor="middle" font-size="13" fill="#6E675B">systematisk fejl (bias)</text>
+<circle cx="650" cy="200" r="70" fill="#EFE7D9" stroke="#8A8479" stroke-width="1"/>
+<circle cx="650" cy="200" r="48" fill="#DDE5F4" stroke="#8A8479" stroke-width="1"/>
+<circle cx="650" cy="200" r="26" fill="#B8C8E8" stroke="#8A8479" stroke-width="1"/>
+<circle cx="650" cy="200" r="8" fill="#3E5A9E" stroke="#8A8479" stroke-width="1"/>
+<circle cx="610" cy="225" r="4.5" fill="#B5432A"/>
+<circle cx="680" cy="165" r="4.5" fill="#B5432A"/>
+<circle cx="660" cy="240" r="4.5" fill="#B5432A"/>
+<circle cx="625" cy="170" r="4.5" fill="#B5432A"/>
+<circle cx="692" cy="212" r="4.5" fill="#B5432A"/>
+<text x="650" y="292" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Upræcis</text>
+<text x="650" y="312" text-anchor="middle" font-size="13" fill="#6E675B">tilfældig spredning</text>
+<rect x="60" y="350" width="680" height="70" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="381.4" text-anchor="middle" font-size="14" fill="#1C1A17">Præcision: gentagne målinger ligger tæt (lille standardafvigelse SD)</text>
+<text x="400.0" y="398.4" text-anchor="middle" font-size="14" fill="#1C1A17">Variationskoefficient CV % = SD / middelværdi × 100</text>
+<rect x="60" y="440" width="680" height="200" rx="10" fill="#fff" stroke="#8A8479" stroke-width="2"/>
+<line x1="130" y1="460" x2="730" y2="460" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="120" y="464" text-anchor="end" font-size="12" fill="#6E675B">+3 SD</text>
+<line x1="130" y1="500" x2="730" y2="500" stroke="#D8B0A5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="120" y="504" text-anchor="end" font-size="12" fill="#6E675B">+2 SD</text>
+<line x1="130" y1="540" x2="730" y2="540" stroke="#8A8479" stroke-width="2" stroke-dasharray=""/>
+<text x="120" y="544" text-anchor="end" font-size="12" fill="#6E675B">middel</text>
+<line x1="130" y1="580" x2="730" y2="580" stroke="#D8B0A5" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="120" y="584" text-anchor="end" font-size="12" fill="#6E675B">−2 SD</text>
+<line x1="130" y1="620" x2="730" y2="620" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="120" y="624" text-anchor="end" font-size="12" fill="#6E675B">−3 SD</text>
+<polyline points="150,543 200,536 250,548 300,530 350,545 400,552 450,538 500,520 550,505 600,498 650,490 700,468" fill="none" stroke="#3E5A9E" stroke-width="2"/>
+<circle cx="150" cy="543" r="4" fill="#3E5A9E"/>
+<circle cx="200" cy="536" r="4" fill="#3E5A9E"/>
+<circle cx="250" cy="548" r="4" fill="#3E5A9E"/>
+<circle cx="300" cy="530" r="4" fill="#3E5A9E"/>
+<circle cx="350" cy="545" r="4" fill="#3E5A9E"/>
+<circle cx="400" cy="552" r="4" fill="#3E5A9E"/>
+<circle cx="450" cy="538" r="4" fill="#3E5A9E"/>
+<circle cx="500" cy="520" r="4" fill="#3E5A9E"/>
+<circle cx="550" cy="505" r="4" fill="#3E5A9E"/>
+<circle cx="600" cy="498" r="4" fill="#3E5A9E"/>
+<circle cx="650" cy="490" r="4" fill="#3E5A9E"/>
+<circle cx="700" cy="468" r="4" fill="#3E5A9E"/>
+<text x="400" y="662" text-anchor="middle" font-size="13" fill="#B5432A" font-weight="bold">Kontrolkort: trend opad mod +3 SD betyder fejl. Stop og undersøg.</text>
+</svg>
