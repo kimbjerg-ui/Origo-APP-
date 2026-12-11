@@ -171,3 +171,11 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Almindeligt kendte begreber i evidensbaseret praksis (evidenspyramide, PICO, randomisering, blinding, bias, relativ og absolut risiko, p-værdi, konfidensinterval, peer review), skrevet i egne ord. Ingen tekst eller figurer er kopieret. Ingen tal fra bestemte studier er brugt; eksemplerne er opdigtede og markeret som sådan.
 
 Ikke gjort: faglig gennemgang af en underviser i metode/statistik før betalt brug.
+
+## Folkesundhed og forebyggelse (XXVII), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-forebyggelse`, `d-bestemmere` og `d-kram` (`.svg`) er tegnet med kode.
+
+Faktatjekket mod Sundhedsstyrelsen (anbefalinger om fysisk aktivitet fra 2023: mindst 30 min. dagligt for voksne; alkohol 10-4), borger.dk (motionsråd), Lex (alkohol) og Den Nationale Sundhedsprofil (hovedtendenser). Intet er kopieret. Kun få tal er med, og teksten henviser til sst.dk for de nyeste anbefalinger, fordi de opdateres.
+
+Ikke gjort: faglig gennemgang før betalt brug.

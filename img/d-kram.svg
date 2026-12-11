@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">KRAM: de fire store livsstilsfaktorer</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Kost, rygning, alkohol og motion. Små skridt tæller.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="115" width="350" height="140" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="215.0" y="172.9" text-anchor="middle" font-size="14" fill="#1C1A17">K Kost</text>
+<text x="215.0" y="189.9" text-anchor="middle" font-size="14" fill="#1C1A17">varieret, meget grønt og frugt, fuldkorn,</text>
+<text x="215.0" y="206.9" text-anchor="middle" font-size="14" fill="#1C1A17">mindre sukker, salt og forarbejdet kød</text>
+<rect x="410" y="115" width="350" height="140" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="585.0" y="172.9" text-anchor="middle" font-size="14" fill="#1C1A17">R Rygning</text>
+<text x="585.0" y="189.9" text-anchor="middle" font-size="14" fill="#1C1A17">rygestop gavner i alle aldre.</text>
+<text x="585.0" y="206.9" text-anchor="middle" font-size="14" fill="#1C1A17">Hjælp findes hos kommunen og læge</text>
+<rect x="40" y="280" width="350" height="140" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="337.9" text-anchor="middle" font-size="14" fill="#1C1A17">A Alkohol</text>
+<text x="215.0" y="354.9" text-anchor="middle" font-size="14" fill="#1C1A17">højst 10 genstande om ugen</text>
+<text x="215.0" y="371.9" text-anchor="middle" font-size="14" fill="#1C1A17">og højst 4 ad gangen (10-4)</text>
+<rect x="410" y="280" width="350" height="140" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="337.9" text-anchor="middle" font-size="14" fill="#1C1A17">M Motion</text>
+<text x="585.0" y="354.9" text-anchor="middle" font-size="14" fill="#1C1A17">mindst 30 min. om dagen</text>
+<text x="585.0" y="371.9" text-anchor="middle" font-size="14" fill="#1C1A17">moderat intensitet, helst også styrke</text>
+<text x="400" y="480" text-anchor="middle" font-size="14" fill="#1C1A17">Sundhedsstyrelsen opdaterer anbefalingerne. Tjek altid sst.dk for de nyeste.</text>
+<text x="400" y="510" text-anchor="middle" font-size="13" fill="#6E675B">Rådgivning tager udgangspunkt i, hvad personen selv ønsker og kan.</text>
+</svg>
