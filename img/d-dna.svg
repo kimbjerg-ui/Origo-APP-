@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Fra DNA til protein</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Genet er en opskrift, proteinet er resultatet.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="130" width="170" height="120" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="115.0" y="178.55" text-anchor="middle" font-size="13" fill="#1C1A17">Cellekerne</text>
+<text x="115.0" y="194.55" text-anchor="middle" font-size="13" fill="#1C1A17">DNA i 23 par</text>
+<text x="115.0" y="210.55" text-anchor="middle" font-size="13" fill="#1C1A17">kromosomer</text>
+<line x1="202" y1="190" x2="218" y2="190" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="220" y="130" width="170" height="120" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="305.0" y="170.55" text-anchor="middle" font-size="13" fill="#1C1A17">Gen</text>
+<text x="305.0" y="186.55" text-anchor="middle" font-size="13" fill="#1C1A17">et stykke DNA =</text>
+<text x="305.0" y="202.55" text-anchor="middle" font-size="13" fill="#1C1A17">opskrift</text>
+<text x="305.0" y="218.55" text-anchor="middle" font-size="13" fill="#1C1A17">på ét protein</text>
+<line x1="392" y1="190" x2="408" y2="190" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="410" y="130" width="170" height="120" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="495.0" y="178.55" text-anchor="middle" font-size="13" fill="#1C1A17">mRNA</text>
+<text x="495.0" y="194.55" text-anchor="middle" font-size="13" fill="#1C1A17">kopi af opskriften</text>
+<text x="495.0" y="210.55" text-anchor="middle" font-size="13" fill="#1C1A17">forlader kernen</text>
+<line x1="582" y1="190" x2="598" y2="190" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="600" y="130" width="170" height="120" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="685.0" y="162.55" text-anchor="middle" font-size="13" fill="#1C1A17">Protein</text>
+<text x="685.0" y="178.55" text-anchor="middle" font-size="13" fill="#1C1A17">bygger og styrer</text>
+<text x="685.0" y="194.55" text-anchor="middle" font-size="13" fill="#1C1A17">kroppen:</text>
+<text x="685.0" y="210.55" text-anchor="middle" font-size="13" fill="#1C1A17">enzymer, muskler,</text>
+<text x="685.0" y="226.55" text-anchor="middle" font-size="13" fill="#1C1A17">hormoner</text>
+<text x="205" y="285" text-anchor="middle" font-size="12" fill="#6E675B">transskription</text>
+<text x="585" y="285" text-anchor="middle" font-size="12" fill="#6E675B">translation</text>
+<rect x="40" y="330" width="720" height="70" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="361.4" text-anchor="middle" font-size="14" fill="#1C1A17">Gen + miljø: de fleste sygdomme skyldes begge dele</text>
+<text x="400.0" y="378.4" text-anchor="middle" font-size="14" fill="#1C1A17">(fx kost, rygning, motion, alder, tilfældigheder).</text>
+<rect x="40" y="430" width="720" height="70" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="461.4" text-anchor="middle" font-size="14" fill="#1C1A17">Du har to udgaver (alleler) af hvert gen, én fra hver forælder.</text>
+<text x="400.0" y="478.4" text-anchor="middle" font-size="14" fill="#1C1A17">Små forskelle i DNA er normalt og gør os forskellige.</text>
+</svg>

@@ -5,17 +5,17 @@ OB.FAG = {
   alle: [
     ['Histologi', 'Væv og celler, som man ser dem i mikroskop.'],
   ],
-  fys: { navn: 'fysioterapi', klar: ['oevelser', 'klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'bevaegelser', 'knogler', 'skulder', 'albue', 'hofte', 'fod', 'ryg'], kommer: [['Holdtræning med færdige forløb', 'Øvelser sat sammen til et pas med tidtager.']] },
-  syg: { navn: 'sygepleje', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed'], kommer: [
+  fys: { navn: 'fysioterapi', klar: ['oevelser', 'klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'genetik', 'bevaegelser', 'knogler', 'skulder', 'albue', 'hofte', 'fod', 'ryg'], kommer: [['Holdtræning med færdige forløb', 'Øvelser sat sammen til et pas med tidtager.']] },
+  syg: { navn: 'sygepleje', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'genetik'], kommer: [
   ] },
-  sosu: { navn: 'social- og sundhedsuddannelserne', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed'], kommer: [
+  sosu: { navn: 'social- og sundhedsuddannelserne', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'genetik'], kommer: [
     ['Ernæring og væske', 'Hvad kroppen har brug for, og hvad man ser efter.']
   ] },
-  erg: { navn: 'ergoterapi', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'skulder', 'albue', 'hofte', 'fod', 'ryg'], kommer: [
+  erg: { navn: 'ergoterapi', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'genetik', 'skulder', 'albue', 'hofte', 'fod', 'ryg'], kommer: [
     ['Hånd og finmotorik', 'Anatomien bag greb og daglige aktiviteter.'],
     ['Ergonomi og arbejdsstillinger', 'Belastning og de gode stillinger.'],
     ['Aktivitetsanalyse', 'Hvilke strukturer en aktivitet bruger.']
   ] },
-  med: { navn: 'medicin', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'knogler'], kommer: [['Billeddiagnostik', 'Røntgen, CT og MR som anatomi i snit.']] },
-  andre: { navn: 'dit fag', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed'], kommer: [] }
+  med: { navn: 'medicin', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'genetik', 'knogler'], kommer: [['Billeddiagnostik', 'Røntgen, CT og MR som anatomi i snit.']] },
+  andre: { navn: 'dit fag', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'genetik'], kommer: [] }
 };

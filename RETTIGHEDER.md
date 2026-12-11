@@ -179,3 +179,11 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Faktatjekket mod Sundhedsstyrelsen (anbefalinger om fysisk aktivitet fra 2023: mindst 30 min. dagligt for voksne; alkohol 10-4), borger.dk (motionsråd), Lex (alkohol) og Den Nationale Sundhedsprofil (hovedtendenser). Intet er kopieret. Kun få tal er med, og teksten henviser til sst.dk for de nyeste anbefalinger, fordi de opdateres.
 
 Ikke gjort: faglig gennemgang før betalt brug.
+
+## Genetik (XXVIII), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-dna`, `d-arv` og `d-genklinik` (`.svg`) er tegnet med kode.
+
+Grundbegreber faktatjekket mod NHGRI (genome.gov) og CDC (46 kromosomer i 23 par, to alleler pr. gen, dominant arv 50 %, recessiv arv 25 % når begge forældre er bærere). Intet er kopieret, og intet er hentet fra OpenStax (CC BY-NC-SA). Kapitlet giver ingen genetisk rådgivning og henviser til læge og klinisk genetik.
+
+Ikke gjort: faglig gennemgang før betalt brug.

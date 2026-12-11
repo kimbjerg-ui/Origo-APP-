@@ -18,6 +18,7 @@ OB.REN = {
     etikjura: true, // egne tekster, faktatjekket mod sundhedsloven, sundhed.dk og borger.dk; regler ændrer sig
     evidens: true, // egne tekster og tegninger, almindeligt kendte begreber, intet kopieret
     folkesundhed: true, // egne tekster og tegninger, faktatjekket mod Sundhedsstyrelsen og borger.dk; anbefalinger opdateres
+    genetik: true, // egne tekster og tegninger, faktatjekket mod NHGRI og CDC, intet kopieret
     kredslob: true, // egne tekster og diagrammer, Gray (offentligt domæne), jf. RETTIGHEDER.md
     fysiologi: true, // egne tekster og diagrammer, Gray (offentligt domæne)
     patologi: true, // egne tekster og diagrammer, intet kopieret

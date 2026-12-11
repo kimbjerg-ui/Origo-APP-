@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Arvegange</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">To enkle mønstre, som bruges i slægtsundersøgelser.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="115" width="350" height="40" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="140.6" text-anchor="middle" font-size="16" fill="#fff" font-weight="bold">Dominant arv</text>
+<rect x="410" y="115" width="350" height="40" rx="10" fill="#2F7D74" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="140.6" text-anchor="middle" font-size="16" fill="#fff" font-weight="bold">Recessiv arv</text>
+<rect x="40" y="165" width="350" height="110" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="207.9" text-anchor="middle" font-size="14" fill="#1C1A17">Én ændret kopi er nok.</text>
+<text x="215.0" y="224.9" text-anchor="middle" font-size="14" fill="#1C1A17">Har en forælder tilstanden,</text>
+<text x="215.0" y="241.9" text-anchor="middle" font-size="14" fill="#1C1A17">er der 50 % risiko for barnet.</text>
+<rect x="410" y="165" width="350" height="110" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="207.9" text-anchor="middle" font-size="14" fill="#1C1A17">Der skal to ændrede kopier til.</text>
+<text x="585.0" y="224.9" text-anchor="middle" font-size="14" fill="#1C1A17">Er begge forældre bærere,</text>
+<text x="585.0" y="241.9" text-anchor="middle" font-size="14" fill="#1C1A17">er der 25 % risiko for barnet.</text>
+<text x="175" y="325" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">D</text>
+<text x="235" y="325" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">d</text>
+<text x="120" y="360" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">d</text>
+<text x="120" y="420" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">d</text>
+<rect x="145" y="335" width="58" height="58" rx="10" fill="#F6E4DE" stroke="#8A8479" stroke-width="2"/>
+<text x="174.0" y="369.25" text-anchor="middle" font-size="15" fill="#1C1A17">Dd</text>
+<rect x="205" y="335" width="58" height="58" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="234.0" y="369.25" text-anchor="middle" font-size="15" fill="#1C1A17">dd</text>
+<rect x="145" y="395" width="58" height="58" rx="10" fill="#F6E4DE" stroke="#8A8479" stroke-width="2"/>
+<text x="174.0" y="429.25" text-anchor="middle" font-size="15" fill="#1C1A17">Dd</text>
+<rect x="205" y="395" width="58" height="58" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="234.0" y="429.25" text-anchor="middle" font-size="15" fill="#1C1A17">dd</text>
+<text x="545" y="325" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">R</text>
+<text x="605" y="325" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">r</text>
+<text x="490" y="360" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">R</text>
+<text x="490" y="420" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">r</text>
+<rect x="515" y="335" width="58" height="58" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="544.0" y="369.25" text-anchor="middle" font-size="15" fill="#1C1A17">RR</text>
+<rect x="575" y="335" width="58" height="58" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="604.0" y="369.25" text-anchor="middle" font-size="15" fill="#1C1A17">Rr</text>
+<rect x="515" y="395" width="58" height="58" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="544.0" y="429.25" text-anchor="middle" font-size="15" fill="#1C1A17">Rr</text>
+<rect x="575" y="395" width="58" height="58" rx="10" fill="#F6E4DE" stroke="#8A8479" stroke-width="2"/>
+<text x="604.0" y="429.25" text-anchor="middle" font-size="15" fill="#1C1A17">rr</text>
+<text x="210" y="490" text-anchor="middle" font-size="12" fill="#6E675B">D = ændret. 2 af 4 er påvirkede.</text>
+<text x="580" y="490" text-anchor="middle" font-size="12" fill="#6E675B">r = ændret. 1 af 4 er påvirket, 2 af 4 er bærere.</text>
+<text x="400" y="535" text-anchor="middle" font-size="12" fill="#6E675B">Risikoen gælder for hver graviditet. Mange sygdomme har mere komplekse arvegange.</text>
+</svg>
