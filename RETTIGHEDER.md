@@ -155,3 +155,11 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Indholdet er almindeligt kendte modeller i sundhedsfaglig kommunikation (afsender-budskab-modtager, åbne spørgsmål, aktiv lytning, stress som ubalance mellem krav og ressourcer, forandringens trin, motiverende samtale), skrevet i egne ord. Ingen tekst eller figurer er kopieret, og intet er hentet fra OpenStax (CC BY-NC-SA). Modellernes navne og idéer er ikke ophavsretligt beskyttede, men vi bruger ikke andres formuleringer eller figurer.
 
 Ikke gjort: faglig gennemgang af en psykolog eller sygeplejerske før betalt brug. Kapitlet er undervisning og ikke behandling; det henviser til 112, læge og lægevagt ved akut krise.
+
+## Etik, jura og patientrettigheder (XXV), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-etik`, `d-samtykke` og `d-uheld` (`.svg`) er tegnet med kode.
+
+Faktatjekket mod sundhedslovens regler om informeret samtykke (retsinformation.dk, §§ 15 ff.) og sundhed.dk/borger.dk om samtykke, tavshedspligt og klagevejene. Intet er kopieret. Teksten holder sig til hovedlinjer og henviser til gældende lovtekst og stedets instrukser, fordi reglerne ændrer sig (fx er der lovforslag om rapportering af utilsigtede hændelser og klageadgang). Detaljer om hvem der kan samtykke for børn og inhabile er med vilje ikke gengivet.
+
+Ikke juridisk rådgivning. Ikke gjort: gennemgang af jurist eller underviser før betalt brug (indgår i "jurist-timen").

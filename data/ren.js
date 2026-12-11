@@ -15,6 +15,7 @@ OB.REN = {
     vitale: true, // egne tekster og tre egne tegninger, intet kopieret
     nyrehormon: true, // egne tekster og fire egne tegninger, faktatjek mod NIDDK, Sundhed.dk og Lex, intet kopieret
     psykologi: true, // egne tekster og fire egne tegninger, almindeligt kendte modeller i egne ord, intet kopieret
+    etikjura: true, // egne tekster, faktatjekket mod sundhedsloven, sundhed.dk og borger.dk; regler ændrer sig
     kredslob: true, // egne tekster og diagrammer, Gray (offentligt domæne), jf. RETTIGHEDER.md
     fysiologi: true, // egne tekster og diagrammer, Gray (offentligt domæne)
     patologi: true, // egne tekster og diagrammer, intet kopieret

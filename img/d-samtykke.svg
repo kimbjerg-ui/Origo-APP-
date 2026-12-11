@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Informeret samtykke</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Ingen behandling uden samtykke, medmindre loven siger andet.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="140" width="170" height="120" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="115.0" y="188.55" text-anchor="middle" font-size="13" fill="#1C1A17">1 Information</text>
+<text x="115.0" y="204.55" text-anchor="middle" font-size="13" fill="#1C1A17">om tilstand, forslag,</text>
+<text x="115.0" y="220.55" text-anchor="middle" font-size="13" fill="#1C1A17">fordele og risici</text>
+<line x1="202" y1="200" x2="218" y2="200" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="220" y="140" width="170" height="120" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="305.0" y="188.55" text-anchor="middle" font-size="13" fill="#1C1A17">2 Samtale</text>
+<text x="305.0" y="204.55" text-anchor="middle" font-size="13" fill="#1C1A17">patienten spørger,</text>
+<text x="305.0" y="220.55" text-anchor="middle" font-size="13" fill="#1C1A17">tænker sig om</text>
+<line x1="392" y1="200" x2="408" y2="200" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="410" y="140" width="170" height="120" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="495.0" y="188.55" text-anchor="middle" font-size="13" fill="#1C1A17">3 Samtykke</text>
+<text x="495.0" y="204.55" text-anchor="middle" font-size="13" fill="#1C1A17">frit, af patienten</text>
+<text x="495.0" y="220.55" text-anchor="middle" font-size="13" fill="#1C1A17">(mundtligt eller skriftligt)</text>
+<line x1="582" y1="200" x2="598" y2="200" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="600" y="140" width="170" height="120" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="685.0" y="188.55" text-anchor="middle" font-size="13" fill="#1C1A17">4 Journal</text>
+<text x="685.0" y="204.55" text-anchor="middle" font-size="13" fill="#1C1A17">noteres, kan</text>
+<text x="685.0" y="220.55" text-anchor="middle" font-size="13" fill="#1C1A17">tilbagekaldes når som helst</text>
+<rect x="40" y="310" width="720" height="70" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="341.4" text-anchor="middle" font-size="14" fill="#1C1A17">Mangler patienten evnen til at samtykke, gælder særlige regler</text>
+<text x="400.0" y="358.4" text-anchor="middle" font-size="14" fill="#1C1A17">(fx pårørende, værge eller lægens vurdering). Spørg din leder.</text>
+<text x="400" y="430" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Tavshedspligt: oplysninger deles kun med samtykke eller efter loven.</text>
+<text x="400" y="460" text-anchor="middle" font-size="14" fill="#6E675B">Du må heller ikke tale om patienter, hvor andre kan høre det.</text>
+</svg>

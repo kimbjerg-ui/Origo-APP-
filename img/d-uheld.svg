@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Når noget går galt</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Fortæl det, så systemet kan lære. Det handler ikke om at udpege skyldige.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="290" y="110" width="220" height="70" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="141.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Noget går galt</text>
+<text x="400.0" y="159.25" text-anchor="middle" font-size="15" fill="#1C1A17">(fejl eller næsten-fejl)</text>
+<rect x="30" y="260" width="170" height="120" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="115.0" y="308.55" text-anchor="middle" font-size="13" fill="#1C1A17">Patienten først</text>
+<text x="115.0" y="324.55" text-anchor="middle" font-size="13" fill="#1C1A17">hjælp, sig det som</text>
+<text x="115.0" y="340.55" text-anchor="middle" font-size="13" fill="#1C1A17">det er</text>
+<line x1="400" y1="182" x2="115" y2="258" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="220" y="260" width="170" height="120" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="308.55" text-anchor="middle" font-size="13" fill="#1C1A17">Fortæl lederen</text>
+<text x="305.0" y="324.55" text-anchor="middle" font-size="13" fill="#1C1A17">og ret op, hvis du</text>
+<text x="305.0" y="340.55" text-anchor="middle" font-size="13" fill="#1C1A17">kan</text>
+<line x1="400" y1="182" x2="305" y2="258" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="410" y="260" width="170" height="120" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="495.0" y="316.55" text-anchor="middle" font-size="13" fill="#1C1A17">Indberet</text>
+<text x="495.0" y="332.55" text-anchor="middle" font-size="13" fill="#1C1A17">efter stedets regler</text>
+<line x1="400" y1="182" x2="495" y2="258" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="600" y="260" width="170" height="120" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="308.55" text-anchor="middle" font-size="13" fill="#1C1A17">Læring</text>
+<text x="685.0" y="324.55" text-anchor="middle" font-size="13" fill="#1C1A17">hvad skete, hvorfor,</text>
+<text x="685.0" y="340.55" text-anchor="middle" font-size="13" fill="#1C1A17">hvordan undgås det</text>
+<line x1="400" y1="182" x2="685" y2="258" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="430" width="720" height="60" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="456.55" text-anchor="middle" font-size="13" fill="#1C1A17">Patienter kan også klage eller søge erstatning. Regler og instanser ændrer sig,</text>
+<text x="400.0" y="472.55" text-anchor="middle" font-size="13" fill="#1C1A17">så tjek altid stedets vejledning og sundhed.dk eller borger.dk.</text>
+</svg>

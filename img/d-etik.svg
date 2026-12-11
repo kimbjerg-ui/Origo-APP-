@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Fire etiske principper</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Bruges til at tænke højt, når noget er svært.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="120" width="350" height="150" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="182.25" text-anchor="middle" font-size="15" fill="#1C1A17">Autonomi</text>
+<text x="215.0" y="200.25" text-anchor="middle" font-size="15" fill="#1C1A17">Patienten bestemmer over sig selv.</text>
+<text x="215.0" y="218.25" text-anchor="middle" font-size="15" fill="#1C1A17">Informér og respektér valg.</text>
+<rect x="410" y="120" width="350" height="150" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="191.25" text-anchor="middle" font-size="15" fill="#1C1A17">Gør godt</text>
+<text x="585.0" y="209.25" text-anchor="middle" font-size="15" fill="#1C1A17">Handl til patientens bedste.</text>
+<rect x="40" y="290" width="350" height="150" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="215.0" y="361.25" text-anchor="middle" font-size="15" fill="#1C1A17">Gør ikke skade</text>
+<text x="215.0" y="379.25" text-anchor="middle" font-size="15" fill="#1C1A17">Undgå skade og unødig risiko.</text>
+<rect x="410" y="290" width="350" height="150" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="352.25" text-anchor="middle" font-size="15" fill="#1C1A17">Retfærdighed</text>
+<text x="585.0" y="370.25" text-anchor="middle" font-size="15" fill="#1C1A17">Behandl ens lige, og fordel</text>
+<text x="585.0" y="388.25" text-anchor="middle" font-size="15" fill="#1C1A17">ressourcer rimeligt.</text>
+<text x="400" y="490" text-anchor="middle" font-size="14" fill="#1C1A17">Principperne kan trække i hver sin retning. Så drøfter man dem, helst sammen.</text>
+</svg>
