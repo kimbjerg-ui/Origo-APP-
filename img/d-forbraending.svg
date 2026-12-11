@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Fedt, kulhydrat og protein bliver til ATP</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Tre brændstoffer mødes i samme forbrænding i mitokondrierne.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="95" width="170" height="70" rx="10" fill="#F1E7C6" stroke="#8A8479" stroke-width="2"/>
+<text x="125.0" y="126.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Kulhydrat</text>
+<text x="125.0" y="144.25" text-anchor="middle" font-size="15" fill="#1C1A17">glukose</text>
+<rect x="40" y="190" width="170" height="70" rx="10" fill="#F3E3DD" stroke="#8A8479" stroke-width="2"/>
+<text x="125.0" y="221.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Fedt</text>
+<text x="125.0" y="239.25" text-anchor="middle" font-size="15" fill="#1C1A17">fedtsyrer</text>
+<rect x="40" y="285" width="170" height="70" rx="10" fill="#E2E8F4" stroke="#8A8479" stroke-width="2"/>
+<text x="125.0" y="316.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Protein</text>
+<text x="125.0" y="334.25" text-anchor="middle" font-size="15" fill="#1C1A17">aminosyrer</text>
+<line x1="210" y1="130" x2="300" y2="260" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="210" y1="225" x2="300" y2="260" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="210" y1="320" x2="300" y2="260" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="300" y="225" width="160" height="70" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="380.0" y="256.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Små enheder</text>
+<text x="380.0" y="274.25" text-anchor="middle" font-size="15" fill="#1C1A17">(acetyl)</text>
+<line x1="460" y1="260" x2="520" y2="260" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="520" y="130" width="250" height="260" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="645.0" y="229.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Mitokondriet</text>
+<text x="645.0" y="247.25" text-anchor="middle" font-size="15" fill="#1C1A17">Citronsyrecyklus og</text>
+<text x="645.0" y="265.25" text-anchor="middle" font-size="15" fill="#1C1A17">elektrontransport</text>
+<text x="645.0" y="283.25" text-anchor="middle" font-size="15" fill="#1C1A17"></text>
+<text x="645.0" y="301.25" text-anchor="middle" font-size="15" fill="#1C1A17">Her bruges ilt</text>
+<line x1="645" y1="390" x2="645" y2="440" stroke="#2F7D74" stroke-width="4" marker-end="url(#a)"/>
+<rect x="520" y="440" width="250" height="70" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="645.0" y="480.6" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">ATP + kuldioxid + vand</text>
+<text x="300" y="420" text-anchor="middle" font-size="13" fill="#6E675B">Uden ilt går forbrændingen i stå,</text>
+<text x="300" y="440" text-anchor="middle" font-size="13" fill="#6E675B">og cellen må bruge den anaerobe vej.</text>
+</svg>

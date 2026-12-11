@@ -20,7 +20,7 @@ Hvad der vises styres af `data/ren.js` (kapitler, 3D, Gray, OpenStax) og `config
 | Health Icons | CC0 | 8 ikoner på forsiden | Vises. Kreditering ikke påkrævet, nævnt alligevel |
 | Gray's Anatomy (1918) | Offentligt domæne | 131 plancher i brug (140 filer i `img/`) | Vises fra 10. dec. 2026 (`gray: true`). Se tjek nedenfor |
 | BodyParts3D | CC BY 4.0 | Grundlag for 3D-modeller | Vises. Krediteret |
-| Egne tekster, quizzer og SVG-diagrammer | Origo | Alle kapitler, også XV Biomekanik (10. dec. 2026) | Vises |
+| Egne tekster, quizzer og SVG-diagrammer | Origo | Alle kapitler, også XV Biomekanik, XVII Biokemi og metabolisme, XVIII Hygiejne og smitteforebyggelse og XIX Forflytning og løft (11. dec. 2026) | Vises |
 
 ### Tjek af Gray-plancherne (10. dec. 2026)
 
@@ -85,3 +85,11 @@ Det der ikke er gjort: hver fil er ikke sammenlignet pixel for pixel med Commons
 - Neuroscience (Ju): https://ecampusontario.pressbooks.pub/neuroscience/
 - Biomechanics of Human Movement: https://pressbooks.bccampus.ca/humanbiomechanics
 - Digital Histology: https://scholarscompass.vcu.edu/oacc/9
+
+## Nye kapitler 11. dec. 2026 (XVII, XVIII, XIX)
+
+Tekster skrevet af Claude som Origos egne, på dansk og engelsk. Tegningerne (`img/d-atp`, `d-glukose`, `d-forbraending`, `d-smittekaede`, `d-fem-oejeblikke`, `d-smittevej`, `d-loft-arm`, `d-forflytning-valg`, `d-forebyg`, alle `.svg`) er tegnet med kode og indeholder ingen kopierede elementer. Kapitlerne gengiver faglige hovedlinjer og kopierer ingen formuleringer.
+
+Faglig reference (kun som baggrund, intet kopieret): standardlærebøger i human fysiologi og biokemi, WHO's retningslinjer for håndhygiejne (de fem øjeblikke), Statens Serum Instituts og Sundhedsstyrelsens hygiejnevejledninger og Arbejdstilsynets vejledninger om manuelt arbejde.
+
+Ikke gjort: en faglig gennemgang af en kyndig person (fx en sygeplejerske eller en klinisk biokemiker). Det anbefales, før kapitlerne bruges i betalt undervisning. Kapitlerne XVIII og XIX er undervisning og ikke instruktioner til en bestemt patient.

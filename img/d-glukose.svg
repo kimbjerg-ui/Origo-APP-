@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Fra mad til glukose i cellen</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Insulin og glukagon holder blodsukkeret i balance.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="150" height="70" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="115.0" y="121.25" text-anchor="middle" font-size="15" fill="#1C1A17">Mad</text>
+<text x="115.0" y="139.25" text-anchor="middle" font-size="15" fill="#1C1A17">kulhydrat</text>
+<rect x="240" y="90" width="150" height="70" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="315.0" y="121.25" text-anchor="middle" font-size="15" fill="#1C1A17">Tarmen</text>
+<text x="315.0" y="139.25" text-anchor="middle" font-size="15" fill="#1C1A17">spaltes til glukose</text>
+<rect x="440" y="90" width="150" height="70" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="515.0" y="121.25" text-anchor="middle" font-size="15" fill="#1C1A17">Blodet</text>
+<text x="515.0" y="139.25" text-anchor="middle" font-size="15" fill="#1C1A17">blodsukker stiger</text>
+<rect x="640" y="90" width="130" height="70" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="705.0" y="121.25" text-anchor="middle" font-size="15" fill="#1C1A17">Celler</text>
+<text x="705.0" y="139.25" text-anchor="middle" font-size="15" fill="#1C1A17">optager glukose</text>
+<line x1="190" y1="125" x2="240" y2="125" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="390" y1="125" x2="440" y2="125" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="590" y1="125" x2="640" y2="125" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="60" y="230" width="300" height="50" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="210.0" y="260.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Blodsukkeret stiger</text>
+<line x1="210" y1="280" x2="210" y2="320" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="60" y="320" width="300" height="50" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="210.0" y="350.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Bugspytkirtlen udskiller INSULIN</text>
+<line x1="210" y1="370" x2="210" y2="410" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="60" y="410" width="300" height="70" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="210.0" y="441.25" text-anchor="middle" font-size="15" fill="#1C1A17">Celler optager glukose</text>
+<text x="210.0" y="459.25" text-anchor="middle" font-size="15" fill="#1C1A17">Leveren lagrer glykogen</text>
+<line x1="210" y1="480" x2="210" y2="510" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<text x="210" y="528" text-anchor="middle" font-size="14" fill="#2F7D74" font-weight="bold">Blodsukkeret falder</text>
+<rect x="440" y="230" width="300" height="50" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="590.0" y="260.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Blodsukkeret falder</text>
+<line x1="590" y1="280" x2="590" y2="320" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="440" y="320" width="300" height="50" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="590.0" y="350.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Bugspytkirtlen udskiller GLUKAGON</text>
+<line x1="590" y1="370" x2="590" y2="410" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="440" y="410" width="300" height="70" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="590.0" y="441.25" text-anchor="middle" font-size="15" fill="#1C1A17">Leveren frigiver glukose</text>
+<text x="590.0" y="459.25" text-anchor="middle" font-size="15" fill="#1C1A17">fra sit glykogenlager</text>
+<line x1="590" y1="480" x2="590" y2="510" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<text x="590" y="528" text-anchor="middle" font-size="14" fill="#2F7D74" font-weight="bold">Blodsukkeret stiger</text>
+</svg>

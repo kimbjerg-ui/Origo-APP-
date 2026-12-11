@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Fire lag i forebyggelsen</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Hvert lag tager en del af belastningen. Teknik alene er det svageste.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="130" y="95" width="540" height="76" rx="10" fill="#F6F1E6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="128.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Planlæg</text>
+<text x="400.0" y="148.95" text-anchor="middle" font-size="17" fill="#1C1A17">tænk over opgaven, patienten og rummet</text>
+<circle cx="100" cy="133" r="18" fill="#3E5A9E"/>
+<text x="100" y="139.3" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">1</text>
+<line x1="400" y1="171" x2="400" y2="195" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="130" y="195" width="540" height="76" rx="10" fill="#F6F1E6" stroke="#2F7D74" stroke-width="2"/>
+<text x="400.0" y="228.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Brug hjælpemidler</text>
+<text x="400.0" y="248.95" text-anchor="middle" font-size="17" fill="#1C1A17">hæve-sænke-seng, glidelagen, lift</text>
+<circle cx="100" cy="233" r="18" fill="#2F7D74"/>
+<text x="100" y="239.3" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">2</text>
+<line x1="400" y1="271" x2="400" y2="295" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="130" y="295" width="540" height="76" rx="10" fill="#F6F1E6" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="328.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Brug teknik</text>
+<text x="400.0" y="348.95" text-anchor="middle" font-size="17" fill="#1C1A17">tæt på, stabil base, ingen vridning</text>
+<circle cx="100" cy="333" r="18" fill="#B5432A"/>
+<text x="100" y="339.3" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">3</text>
+<line x1="400" y1="371" x2="400" y2="395" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="130" y="395" width="540" height="76" rx="10" fill="#F6F1E6" stroke="#B08A1E" stroke-width="2"/>
+<text x="400.0" y="428.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Variér</text>
+<text x="400.0" y="448.95" text-anchor="middle" font-size="17" fill="#1C1A17">skift opgaver og stillinger i løbet af dagen</text>
+<circle cx="100" cy="433" r="18" fill="#B08A1E"/>
+<text x="100" y="439.3" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">4</text>
+<text x="400" y="510" text-anchor="middle" font-size="14" fill="#6E675B">Lyt til tidlige tegn som stivhed og ømhed, og sig det til din vejleder.</text>
+</svg>

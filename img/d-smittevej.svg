@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Tre smitteveje</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Kontakt, dråber og luft. Hver har sin forebyggelse.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="230" height="60" rx="10" fill="#EFE7D9" stroke="#B5432A" stroke-width="2"/>
+<text x="155.0" y="116.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Kontakt</text>
+<text x="155.0" y="134.25" text-anchor="middle" font-size="15" fill="#1C1A17">hænder, udstyr, overflader</text>
+<rect x="65" y="175" width="70" height="40" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="100.0" y="199.55" text-anchor="middle" font-size="13" fill="#1C1A17">Hånd</text>
+<line x1="135" y1="195" x2="175" y2="195" stroke="#B5432A" stroke-width="3" marker-end="url(#a)"/>
+<rect x="175" y="175" width="70" height="40" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="210.0" y="199.55" text-anchor="middle" font-size="13" fill="#1C1A17">Flade</text>
+<text x="155" y="270" text-anchor="middle" font-size="14" fill="#B5432A" font-weight="bold">Forebyggelse</text>
+<text x="155" y="298" text-anchor="middle" font-size="14" fill="#1C1A17">Håndhygiejne</text>
+<text x="155" y="324" text-anchor="middle" font-size="14" fill="#1C1A17">Handsker og forklæde</text>
+<text x="155" y="350" text-anchor="middle" font-size="14" fill="#1C1A17">efter behov</text>
+<text x="155" y="376" text-anchor="middle" font-size="14" fill="#1C1A17">Rengør udstyr</text>
+<rect x="290" y="90" width="230" height="60" rx="10" fill="#EFE7D9" stroke="#3E5A9E" stroke-width="2"/>
+<text x="405.0" y="116.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Dråber</text>
+<text x="405.0" y="134.25" text-anchor="middle" font-size="15" fill="#1C1A17">hoste, nys, tale, kort afstand</text>
+<circle cx="330" cy="195" r="14" fill="#3E5A9E"/>
+<circle cx="365" cy="190" r="5" fill="#3E5A9E"/>
+<circle cx="395" cy="205" r="5" fill="#3E5A9E"/>
+<circle cx="420" cy="185" r="5" fill="#3E5A9E"/>
+<circle cx="445" cy="210" r="5" fill="#3E5A9E"/>
+<circle cx="470" cy="195" r="5" fill="#3E5A9E"/>
+<text x="405" y="235" text-anchor="middle" font-size="12" fill="#6E675B">rækker kort</text>
+<text x="405" y="270" text-anchor="middle" font-size="14" fill="#3E5A9E" font-weight="bold">Forebyggelse</text>
+<text x="405" y="298" text-anchor="middle" font-size="14" fill="#1C1A17">Mundbind og visir</text>
+<text x="405" y="324" text-anchor="middle" font-size="14" fill="#1C1A17">Afstand</text>
+<text x="405" y="350" text-anchor="middle" font-size="14" fill="#1C1A17">Håndhygiejne</text>
+<rect x="540" y="90" width="230" height="60" rx="10" fill="#EFE7D9" stroke="#2F7D74" stroke-width="2"/>
+<text x="655.0" y="116.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Luftbåren</text>
+<text x="655.0" y="134.25" text-anchor="middle" font-size="15" fill="#1C1A17">meget små partikler i luften</text>
+<circle cx="580" cy="195" r="14" fill="#2F7D74"/>
+<circle cx="610" cy="175" r="2.5" fill="#2F7D74"/>
+<circle cx="630" cy="215" r="2.5" fill="#2F7D74"/>
+<circle cx="655" cy="185" r="2.5" fill="#2F7D74"/>
+<circle cx="680" cy="210" r="2.5" fill="#2F7D74"/>
+<circle cx="705" cy="180" r="2.5" fill="#2F7D74"/>
+<circle cx="730" cy="205" r="2.5" fill="#2F7D74"/>
+<circle cx="640" cy="195" r="2.5" fill="#2F7D74"/>
+<circle cx="700" cy="195" r="2.5" fill="#2F7D74"/>
+<text x="655" y="235" text-anchor="middle" font-size="12" fill="#6E675B">bliver i luften</text>
+<text x="655" y="270" text-anchor="middle" font-size="14" fill="#2F7D74" font-weight="bold">Forebyggelse</text>
+<text x="655" y="298" text-anchor="middle" font-size="14" fill="#1C1A17">Særlige værnemidler</text>
+<text x="655" y="324" text-anchor="middle" font-size="14" fill="#1C1A17">Særligt rum</text>
+<text x="655" y="350" text-anchor="middle" font-size="14" fill="#1C1A17">Følg instruksen</text>
+<text x="400" y="430" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Basale hygiejniske principper gælder ved alle patienter.</text>
+<text x="400" y="456" text-anchor="middle" font-size="13" fill="#6E675B">Værnemidler vælges efter, hvilken vej smitten kan tage, og efter arbejdsstedets instruks.</text>
+</svg>

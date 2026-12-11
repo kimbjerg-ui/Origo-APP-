@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">ATP: cellens energivaluta</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">ATP spaltes og afgiver energi. Cellen bygger det op igen og igen.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="80" y="100" width="220" height="90" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="190.0" y="141.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">ATP</text>
+<text x="190.0" y="159.25" text-anchor="middle" font-size="15" fill="#1C1A17">adenosin + 3 fosfater</text>
+<rect x="500" y="100" width="220" height="90" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="610.0" y="132.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">ADP + fosfat</text>
+<text x="610.0" y="150.25" text-anchor="middle" font-size="15" fill="#1C1A17">adenosin + 2 fosfater</text>
+<text x="610.0" y="168.25" text-anchor="middle" font-size="15" fill="#1C1A17">+ et frit fosfat</text>
+<line x1="300" y1="128" x2="500" y2="128" stroke="#B5432A" stroke-width="4" marker-end="url(#a)"/>
+<text x="400" y="108" text-anchor="middle" font-size="13" fill="#B5432A" font-weight="bold">Spaltning: energi frigives</text>
+<line x1="500" y1="165" x2="300" y2="165" stroke="#2F7D74" stroke-width="4" marker-end="url(#a)"/>
+<text x="400" y="192" text-anchor="middle" font-size="13" fill="#2F7D74" font-weight="bold">Genopbygning: energi fra mad</text>
+<text x="400" y="240" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Tre energisystemer: hvor længe de rækker</text>
+<text x="120" y="285" text-anchor="start" font-size="13" fill="#6E675B">Tid</text>
+<text x="170" y="285" text-anchor="middle" font-size="13" fill="#6E675B">0</text>
+<text x="330" y="285" text-anchor="middle" font-size="13" fill="#6E675B">10 sek.</text>
+<text x="500" y="285" text-anchor="middle" font-size="13" fill="#6E675B">2 min.</text>
+<text x="680" y="285" text-anchor="middle" font-size="13" fill="#6E675B">timer</text>
+<line x1="170" y1="294" x2="700" y2="294" stroke="#8A8479" stroke-width="2"/>
+<rect x="170" y="310" width="160" height="52" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="250.0" y="332.4" text-anchor="middle" font-size="14" fill="#1C1A17">Kreatinfosfat</text>
+<text x="250.0" y="349.4" text-anchor="middle" font-size="14" fill="#1C1A17">hurtigst, få sekunder</text>
+<rect x="300" y="378" width="250" height="52" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="425.0" y="400.4" text-anchor="middle" font-size="14" fill="#1C1A17">Anaerob glykolyse</text>
+<text x="425.0" y="417.4" text-anchor="middle" font-size="14" fill="#1C1A17">uden ilt, giver laktat</text>
+<rect x="430" y="446" width="270" height="52" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="565.0" y="468.4" text-anchor="middle" font-size="14" fill="#1C1A17">Aerob forbrænding</text>
+<text x="565.0" y="485.4" text-anchor="middle" font-size="14" fill="#1C1A17">med ilt, mest ATP, kan holde i timer</text>
+<text x="400" y="530" text-anchor="middle" font-size="13" fill="#6E675B">Systemerne arbejder altid sammen. Det, der fylder mest, afhænger af hvor hårdt og hvor længe.</text>
+</svg>

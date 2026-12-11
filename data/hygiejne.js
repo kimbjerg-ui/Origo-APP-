@@ -1,0 +1,91 @@
+// Origo · Kapitel XVIII: Hygiejne og smitteforebyggelse. Tekst og tegninger: Origo, skrevet til dette kapitel. Dansk og engelsk skrives samlet.
+// Faglig reference (intet kopieret): WHO's retningslinjer for håndhygiejne ("de fem øjeblikke") og Statens Serum Instituts og Sundhedsstyrelsens vejledninger om hygiejne.
+// Kapitlet er undervisning. Følg altid din arbejdsplads' egne hygiejneinstrukser og din vejleders besked.
+(function () {
+  const t = (da, en) => ({ __t: [da, en] });
+  const pick = (v, i) => Array.isArray(v) ? v.map(x => pick(x, i)) : v && v.__t ? v.__t[i] : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pick(x, i)])) : v;
+  Object.assign(OB.PLANCHER, {
+    'd-smittekaede': { t: 'Smittekæden', d: 'Seks led, der hænger sammen. Brydes ét led, stopper smitten.', src: 'img/d-smittekaede.svg' },
+    'd-fem-oejeblikke': { t: 'De fem øjeblikke for håndhygiejne', d: 'Hvornår hænderne skal desinficeres i forhold til patienten og omgivelserne.', src: 'img/d-fem-oejeblikke.svg' },
+    'd-smittevej': { t: 'Tre smitteveje', d: 'Kontakt, dråber og luftbåren smitte, og hvad man gør ved hver.', src: 'img/d-smittevej.svg' }
+  });
+  const LES = [
+    { nr: 'I', min: 8, plancher: ['d-smittekaede'],
+      titel: t('Smittekæden', 'The chain of infection'),
+      intro: t('En infektion kræver, at flere led hænger sammen. Når du kender leddene, ved du, hvor du kan afbryde smitten.', 'An infection requires several links to connect. When you know the links, you know where to break the spread.'),
+      afsnit: [
+        { h: t('Fem led', 'Five links'),
+          p: t('<ol><li><b>Smittekilde:</b> det, der indeholder mikroorganismerne, fx en person, en genstand eller vand.</li><li><b>Reservoir og udgang:</b> hvor mikroberne sidder, og hvordan de forlader kilden, fx via hoste, afføring, sår eller blod.</li><li><b>Smitteoverførsel:</b> vejen fra kilde til ny person.</li><li><b>Indgang:</b> hvor mikroberne kommer ind, fx luftveje, slimhinder, sår eller kateter.</li><li><b>Modtagelig person:</b> en, der kan blive syg. Alder, sygdom og medicin spiller ind.</li></ol><p>Man kan bryde kæden mange steder. Det er derfor, flere forebyggende tiltag samlet virker bedre end ét.</p>',
+               '<ol><li><b>Source:</b> what contains the microorganisms, such as a person, an object or water.</li><li><b>Reservoir and exit:</b> where the microbes sit and how they leave the source, for example via cough, faeces, wounds or blood.</li><li><b>Transmission:</b> the route from source to a new person.</li><li><b>Entry:</b> where the microbes get in, for example airways, mucous membranes, wounds or catheters.</li><li><b>Susceptible person:</b> someone who can become ill. Age, illness and medication play a part.</li></ol><p>The chain can be broken at many points. That is why several measures together work better than one.</p>') },
+        { h: t('Mikroorganismer', 'Microorganisms'),
+          p: t('<p>De vigtigste grupper er <b>bakterier</b>, <b>virus</b>, <b>svampe</b> og <b>parasitter</b>. De fleste er ufarlige eller nyttige, men nogle kan give sygdom. Bakterier kan behandles med antibiotika, mens virus ikke påvirkes af det. Derfor er forebyggelse så vigtig, og derfor bør antibiotika ikke bruges unødvendigt. Det kan skabe resistens.</p>',
+               '<p>The main groups are <b>bacteria</b>, <b>viruses</b>, <b>fungi</b> and <b>parasites</b>. Most are harmless or useful, but some can cause disease. Bacteria can be treated with antibiotics, while viruses are not affected. That is why prevention matters so much, and why antibiotics should not be used unnecessarily. It can create resistance.</p>') },
+        { h: t('Kroppens egne forsvar', 'The body\'s own defences'),
+          p: t('<p>Huden og slimhinderne er første barriere. Mavesyre, tårer og slim hjælper også. Hvis mikrober kommer forbi, tager immunforsvaret over. Nogle mennesker har et svækket forsvar, fx ældre, nyfødte, patienter i kemoterapi og mennesker med bestemte sygdomme. De er mere sårbare, så hygiejnen skal være ekstra omhyggelig omkring dem.</p>',
+               '<p>The skin and mucous membranes are the first barrier. Stomach acid, tears and mucus help too. If microbes get past, the immune system takes over. Some people have weakened defences, for example older people, newborns, patients on chemotherapy and people with certain diseases. They are more vulnerable, so hygiene must be extra careful around them.</p>') }
+      ],
+      strukturer: [],
+      klinik: t('<p>I praksis er de hyppigste veje fra patient til patient via sundhedspersonalets hænder og via fælles udstyr. Derfor er det ikke kun den, der virker syg, du skal tænke på. Basal hygiejne bruges ved alle.</p>',
+               '<p>In practice, the most frequent routes from patient to patient are via health professionals\' hands and via shared equipment. So it is not only the visibly ill person you need to think about. Basic hygiene applies to everyone.</p>'),
+      quiz: [
+        { q: t('Hvad kaldes personen, der kan blive syg i smittekæden?', 'What is the person who may become ill called in the chain of infection?'), a: [t('Den modtagelige person', 'The susceptible person'), t('Smittekilden', 'The source'), t('Reservoiret', 'The reservoir'), t('Overførslen', 'The transmission')], r: 0, x: t('Det er det sidste led i kæden.', 'It is the last link in the chain.') },
+        { q: t('Hvad virker antibiotika på?', 'What do antibiotics act on?'), a: [t('Bakterier', 'Bacteria'), t('Virus', 'Viruses'), t('Alle mikroorganismer', 'All microorganisms'), t('Ingen', 'None')], r: 0, x: t('Virus påvirkes ikke af antibiotika.', 'Viruses are not affected by antibiotics.') },
+        { q: t('Hvilket er en af kroppens første barrierer mod smitte?', 'Which is one of the body\'s first barriers against infection?'), a: [t('Huden', 'The skin'), t('Knoglerne', 'The bones'), t('Musklerne', 'The muscles'), t('Fedtvævet', 'The fat tissue')], r: 0, x: t('Hud og slimhinder holder mange mikrober ude.', 'Skin and mucous membranes keep many microbes out.') },
+        { q: t('Hvorfor virker flere tiltag bedre end ét?', 'Why do several measures work better than one?'), a: [t('De bryder flere led i kæden', 'They break several links in the chain'), t('De tager mere tid', 'They take more time'), t('De er dyrere', 'They cost more'), t('De gør patienten tryg', 'They make the patient feel safe')], r: 0, x: t('Hvis ét led svigter, kan et andet stadig stoppe smitten.', 'If one link fails, another can still stop the spread.') }
+      ] },
+
+    { nr: 'II', min: 8, plancher: ['d-fem-oejeblikke'],
+      titel: t('Håndhygiejne', 'Hand hygiene'),
+      intro: t('Rene hænder er det enkleste og mest effektive værn mod smitte. Her lærer du hvornår og hvordan.', 'Clean hands are the simplest and most effective protection against infection. Here you learn when and how.'),
+      afsnit: [
+        { h: t('De fem øjeblikke', 'The five moments'),
+          p: t('<p>WHO beskriver fem situationer, hvor hænderne skal desinficeres:</p><ol><li><b>Før kontakt med patienten.</b></li><li><b>Før en ren eller steril procedure</b>, fx sårpleje eller kateter.</li><li><b>Efter risiko for kontakt med kropsvæsker</b>, fx blod, urin eller afføring.</li><li><b>Efter kontakt med patienten.</b></li><li><b>Efter kontakt med patientens omgivelser</b>, fx seng og udstyr.</li></ol>',
+               '<p>WHO describes five situations in which hands should be disinfected:</p><ol><li><b>Before touching the patient.</b></li><li><b>Before a clean or sterile procedure</b>, for example wound care or a catheter.</li><li><b>After risk of contact with body fluids</b>, such as blood, urine or faeces.</li><li><b>After touching the patient.</b></li><li><b>After touching the patient\'s surroundings</b>, for example the bed and equipment.</li></ol>') },
+        { h: t('Håndsprit eller håndvask?', 'Hand rub or hand washing?'),
+          p: t('<p>Når hænderne ikke er synligt snavsede, er <b>alkoholbaseret håndsprit</b> hurtigere og skånsommere og virker mod de fleste mikrober. Den skal dække alle hudflader og gnides, til hænderne er tørre. Håndvask med vand og sæbe bruges, når hænderne er synligt snavsede, og ved visse sygdomme, hvor sprit ikke er nok. Instruksen på dit arbejdssted siger, hvilke. Husk at håndvask og håndsprit ikke skal bruges oven i hinanden.</p>',
+               '<p>When hands are not visibly dirty, <b>alcohol-based hand rub</b> is faster and gentler and works against most microbes. It must cover all skin surfaces and be rubbed in until the hands are dry. Washing with soap and water is used when hands are visibly dirty and for certain diseases where rub is not enough. Your workplace instruction says which. Remember that washing and rub should not be used one on top of the other.</p>') },
+        { h: t('Hænder og arme', 'Hands and arms'),
+          p: t('<p>For at hygiejnen virker, skal hænder og underarme være frie: korte, rene negle, ingen kunstige negle, ingen ure, ringe eller armbånd, og bare underarme i patientnært arbejde. Sår på hænderne dækkes med vandtæt plaster. Det er en del af den sundhedsfaglige adfærd, ikke et tilvalg.</p>',
+               '<p>For hygiene to work, hands and forearms must be free: short, clean nails, no artificial nails, no watches, rings or bracelets, and bare forearms in work close to patients. Wounds on the hands are covered with waterproof dressings. This is part of professional behaviour, not an option.</p>') }
+      ],
+      strukturer: [],
+      klinik: t('<p>Hudproblemer som tørhed og eksem er almindelige blandt sundhedspersonale, fordi man vasker og spritter ofte. Brug hudpleje efter instruks og sig det til din vejleder, hvis huden bliver dårlig. Revnet hud er sværere at gøre ren og kan være en indgangsvej.</p>',
+               '<p>Skin problems such as dryness and eczema are common among health professionals because of frequent washing and rubbing. Use skin care as instructed and tell your supervisor if your skin gets worse. Cracked skin is harder to clean and can be an entry route.</p>'),
+      quiz: [
+        { q: t('Hvornår skal du bruge håndvask frem for håndsprit?', 'When should you use hand washing rather than hand rub?'), a: [t('Når hænderne er synligt snavsede', 'When the hands are visibly dirty'), t('Altid før patientkontakt', 'Always before patient contact'), t('Kun efter frokost', 'Only after lunch'), t('Kun når patienten beder om det', 'Only when the patient asks')], r: 0, x: t('Sprit virker ikke godt på synligt snavs.', 'Rub does not work well on visible dirt.') },
+        { q: t('Hvor mange øjeblikke for håndhygiejne beskriver WHO?', 'How many moments for hand hygiene does WHO describe?'), a: [t('Fem', 'Five'), t('To', 'Two'), t('Tre', 'Three'), t('Ti', 'Ten')], r: 0, x: t('De fem øjeblikke dækker før og efter patient, procedurer og omgivelser.', 'The five moments cover before and after the patient, procedures and surroundings.') },
+        { q: t('Hvad gælder for ure og ringe i patientnært arbejde?', 'What applies to watches and rings in work close to patients?'), a: [t('De tages af', 'They are taken off'), t('De må gerne bæres', 'They may be worn'), t('Kun ure må bæres', 'Only watches may be worn'), t('Kun ringe må bæres', 'Only rings may be worn')], r: 0, x: t('Smykker og ure gør rengøringen af huden dårligere.', 'Jewellery and watches make cleaning the skin harder.') },
+        { q: t('Hvad skal håndsprit gøres, til den har virket?', 'What must hand rub be done until, so it works?'), a: [t('Gnides til hænderne er tørre', 'Rubbed in until hands are dry'), t('Tørres af med papir', 'Wiped off with paper'), t('Skylles af', 'Rinsed off'), t('Sættes på handsker', 'Put under gloves')], r: 0, x: t('Den skal dække alle hudflader og have tid til at virke.', 'It must cover all skin surfaces and have time to work.') }
+      ] },
+
+    { nr: 'III', min: 9, plancher: ['d-smittevej'],
+      titel: t('Smitteveje og værnemidler', 'Routes of transmission and protective equipment'),
+      intro: t('Smitte kan gå forskellige veje. Når du kender dem, kan du vælge de værnemidler, der passer.', 'Infection can travel in different ways. When you know them, you can choose the protective equipment that fits.'),
+      afsnit: [
+        { h: t('Tre hovedveje', 'Three main routes'),
+          p: t('<ul><li><b>Kontaktsmitte:</b> direkte fra hud til hud eller indirekte via hænder, udstyr og overflader. Det er den hyppigste vej i sundhedsvæsenet.</li><li><b>Dråbesmitte:</b> store dråber fra hoste, nys og tale, der rammer slimhinderne på kort afstand og ikke bliver hængende i luften.</li><li><b>Luftbåren smitte:</b> meget små partikler, der kan blive i luften og nå længere. Det kræver ofte særlige værnemidler og rum.</li></ul>',
+               '<ul><li><b>Contact transmission:</b> directly skin to skin or indirectly via hands, equipment and surfaces. This is the most frequent route in health care.</li><li><b>Droplet transmission:</b> large droplets from coughing, sneezing and talking that hit mucous membranes at short range and do not stay in the air.</li><li><b>Airborne transmission:</b> very small particles that can stay in the air and travel further. This often requires special protective equipment and rooms.</li></ul>') },
+        { h: t('Basale hygiejniske principper', 'Standard precautions'),
+          p: t('<p>De basale principper bruges ved <b>alle</b> patienter, uanset om man ved, om de er smittebærere: håndhygiejne, rene arbejdsdragter, korrekt håndtering af skarpe genstande, håndtering af affald og tøj og rengøring af udstyr mellem patienter. Man bruger værnemidler, hvis man forventer kontakt med blod eller kropsvæsker.</p>',
+               '<p>Standard precautions are used for <b>all</b> patients, whether or not they are known to carry infection: hand hygiene, clean work clothes, correct handling of sharps, handling of waste and linen, and cleaning of equipment between patients. Protective equipment is used if contact with blood or body fluids is expected.</p>') },
+        { h: t('Værnemidler', 'Protective equipment'),
+          p: t('<p>Handsker, forklæde, mundbind og visir eller briller bruges til at skærme sig selv og patienten. Handsker erstatter ikke håndhygiejne, og de skal skiftes mellem patienter og mellem urene og rene opgaver. Når værnemidlerne tages af, gælder en simpel regel: tag det mest forurenede af først, rør kun det, der er ydersiden, når du skal af, og afslut altid med håndhygiejne. Følg din arbejdsplads\' trin for trin-instruks, fordi rækkefølgen kan afhænge af udstyret.</p>',
+               '<p>Gloves, aprons, surgical masks and visors or goggles protect yourself and the patient. Gloves do not replace hand hygiene, and they must be changed between patients and between dirty and clean tasks. When removing equipment, a simple rule applies: take off the most contaminated items first, touch only the outside when you remove it, and always finish with hand hygiene. Follow your workplace\'s step-by-step instruction, because the order can depend on the equipment.</p>') }
+      ],
+      strukturer: [],
+      klinik: t('<p>Når en patient er isoleret, kan det føles ensomt. Forklar, hvorfor værnemidlerne bruges, og sørg for, at patienten stadig bliver set og hørt. God hygiejne og god omsorg står ikke i modsætning til hinanden.</p>',
+               '<p>A patient in isolation can feel lonely. Explain why the protective equipment is used, and make sure the patient is still seen and heard. Good hygiene and good care are not opposites.</p>'),
+      quiz: [
+        { q: t('Hvad er den hyppigste smittevej i sundhedsvæsenet?', 'What is the most frequent route of transmission in health care?'), a: [t('Kontaktsmitte', 'Contact transmission'), t('Luftbåren smitte', 'Airborne transmission'), t('Smitte via vand', 'Waterborne transmission'), t('Smitte via insekter', 'Insect-borne transmission')], r: 0, x: t('Hænder og udstyr er de typiske overførere.', 'Hands and equipment are the typical carriers.') },
+        { q: t('Hvornår bruges de basale hygiejniske principper?', 'When are standard precautions used?'), a: [t('Ved alle patienter', 'With all patients'), t('Kun ved kendt smitte', 'Only with known infection'), t('Kun ved børn', 'Only with children'), t('Kun på sygehuse', 'Only in hospitals')], r: 0, x: t('Man kan ikke altid se, hvem der bærer smitte.', 'You cannot always tell who carries infection.') },
+        { q: t('Hvad gælder for handsker og håndhygiejne?', 'What applies to gloves and hand hygiene?'), a: [t('Handsker erstatter ikke håndhygiejne', 'Gloves do not replace hand hygiene'), t('Handsker gør håndhygiejne overflødig', 'Gloves make hand hygiene unnecessary'), t('Handsker skal bæres hele vagten', 'Gloves must be worn all shift'), t('Handsker er forbudt', 'Gloves are forbidden')], r: 0, x: t('Hænderne skal stadig desinficeres efter handskerne er taget af.', 'Hands still need disinfecting after the gloves are removed.') },
+        { q: t('Hvad skal man gøre først, når værnemidler tages af?', 'What should you do first when taking off protective equipment?'), a: [t('Tage det mest forurenede af først', 'Remove the most contaminated item first'), t('Tage mundbind af først', 'Remove the mask first'), t('Gå i omklædningsrummet', 'Go to the changing room'), t('Smide alt i samme pose', 'Throw everything in the same bag')], r: 0, x: t('Slut af med håndhygiejne og følg stedets instruks.', 'Finish with hand hygiene and follow the local instruction.') }
+      ] }
+  ];
+  OB.LEKTIONER = OB.LEKTIONER || {};
+  OB.LEKTIONER.hygiejne = pick(LES, 0);
+  OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
+  OB.LEKTIONER_EN.hygiejne = pick(LES, 1);
+  OB.KAPITLER.push({ id: 'hygiejne', nr: 'XVIII', titel: 'Hygiejne og smitteforebyggelse', klar: true, intro: 'Smittekæden, håndhygiejne og de fem øjeblikke, smitteveje og værnemidler. Egne tekster og tegninger. Følg altid dit arbejdssteds instruks.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { hygiejne: { titel: 'Hygiene and infection prevention', intro: 'The chain of infection, hand hygiene and the five moments, routes of transmission and protective equipment. Own texts and drawings. Always follow your workplace instruction.' } });
+})();
