@@ -21,6 +21,7 @@ OB.REN = {
     genetik: true, // egne tekster og tegninger, faktatjekket mod NHGRI og CDC, intet kopieret
     akut: true, // egne tekster og tegninger efter ERC 2025 / Dansk Råd for Genoplivning; erstatter ikke kursus
     ernaering: true, // egne tekster og tegninger, faktatjekket mod Fødevarestyrelsen, NNR 2023 og Sundhedsstyrelsen, intet kopieret
+    blodimmun: true, // egne tekster og tegninger, faktatjekket mod Sundhed.dk og Lex, intet kopieret
     kredslob: true, // egne tekster og diagrammer, Gray (offentligt domæne), jf. RETTIGHEDER.md
     fysiologi: true, // egne tekster og diagrammer, Gray (offentligt domæne)
     patologi: true, // egne tekster og diagrammer, intet kopieret

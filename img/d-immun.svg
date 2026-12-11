@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="620" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Immunsystemet</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Medfødt: hurtigt og bredt. Erhvervet: langsomt, målrettet og med hukommelse.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="350" height="60" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="125.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Medfødt (innat) immunsystem</text>
+<rect x="410" y="90" width="350" height="60" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="125.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Erhvervet (adaptivt) immunsystem</text>
+<rect x="40" y="175" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="201.4" text-anchor="middle" font-size="14" fill="#1C1A17">Barrierer: hud, slimhinder,</text>
+<text x="215.0" y="218.4" text-anchor="middle" font-size="14" fill="#1C1A17">mavesyre, tårer</text>
+<rect x="410" y="175" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="201.4" text-anchor="middle" font-size="14" fill="#1C1A17">Antigenpræsenterende celler</text>
+<text x="585.0" y="218.4" text-anchor="middle" font-size="14" fill="#1C1A17">viser et antigen for T-cellerne</text>
+<rect x="40" y="245" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="271.4" text-anchor="middle" font-size="14" fill="#1C1A17">Makrofager og granulocytter</text>
+<text x="215.0" y="288.4" text-anchor="middle" font-size="14" fill="#1C1A17">æder mikrober</text>
+<rect x="410" y="245" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="271.4" text-anchor="middle" font-size="14" fill="#1C1A17">T-hjælperceller styrer,</text>
+<text x="585.0" y="288.4" text-anchor="middle" font-size="14" fill="#1C1A17">T-dræberceller dræber celler</text>
+<rect x="40" y="315" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="341.4" text-anchor="middle" font-size="14" fill="#1C1A17">NK-celler dræber inficerede</text>
+<text x="215.0" y="358.4" text-anchor="middle" font-size="14" fill="#1C1A17">og forandrede celler</text>
+<rect x="410" y="315" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="341.4" text-anchor="middle" font-size="14" fill="#1C1A17">B-celler bliver til plasmaceller</text>
+<text x="585.0" y="358.4" text-anchor="middle" font-size="14" fill="#1C1A17">og laver antistoffer</text>
+<rect x="40" y="385" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="419.9" text-anchor="middle" font-size="14" fill="#1C1A17">Betændelse, feber, komplement</text>
+<rect x="410" y="385" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="411.4" text-anchor="middle" font-size="14" fill="#1C1A17">Hukommelsesceller giver</text>
+<text x="585.0" y="428.4" text-anchor="middle" font-size="14" fill="#1C1A17">hurtigere svar næste gang</text>
+<rect x="40" y="470" width="720" height="70" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="501.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Vaccine = træning af det erhvervede system uden sygdom</text>
+<text x="400.0" y="518.4" text-anchor="middle" font-size="14" fill="#1C1A17">Allergi = overreaktion mod uskadeligt stof · Autoimmunitet = angreb på kroppens egne celler</text>
+<text x="400" y="580" text-anchor="middle" font-size="14" fill="#6E675B">Kun det erhvervede system har immunologisk hukommelse.</text>
+</svg>

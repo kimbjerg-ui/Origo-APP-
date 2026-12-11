@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="650" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Blodtyper og blodtransfusion</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">ABO og RhD. Blodtypen sidder på de røde blodlegemers overflade.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="60" y="90" width="160" height="56" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="122.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Blodtype</text>
+<rect x="230" y="90" width="190" height="56" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="325.0" y="114.4" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Antigen på</text>
+<text x="325.0" y="131.4" text-anchor="middle" font-size="14" fill="#fff">erytrocyt</text>
+<rect x="430" y="90" width="160" height="56" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="510.0" y="114.4" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Antistof i</text>
+<text x="510.0" y="131.4" text-anchor="middle" font-size="14" fill="#fff">plasma</text>
+<rect x="600" y="90" width="140" height="56" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="122.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Andel i DK</text>
+<rect x="60" y="156" width="160" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="186.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">A</text>
+<rect x="230" y="156" width="190" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="325.0" y="186.25" text-anchor="middle" font-size="15" fill="#1C1A17">A</text>
+<rect x="430" y="156" width="160" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="510.0" y="186.25" text-anchor="middle" font-size="15" fill="#1C1A17">anti-B</text>
+<rect x="600" y="156" width="140" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="186.25" text-anchor="middle" font-size="15" fill="#1C1A17">ca. 44 %</text>
+<rect x="60" y="214" width="160" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="244.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">B</text>
+<rect x="230" y="214" width="190" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="325.0" y="244.25" text-anchor="middle" font-size="15" fill="#1C1A17">B</text>
+<rect x="430" y="214" width="160" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="510.0" y="244.25" text-anchor="middle" font-size="15" fill="#1C1A17">anti-A</text>
+<rect x="600" y="214" width="140" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="244.25" text-anchor="middle" font-size="15" fill="#1C1A17">ca. 10 %</text>
+<rect x="60" y="272" width="160" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="302.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">AB</text>
+<rect x="230" y="272" width="190" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="325.0" y="302.25" text-anchor="middle" font-size="15" fill="#1C1A17">A og B</text>
+<rect x="430" y="272" width="160" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="510.0" y="302.25" text-anchor="middle" font-size="15" fill="#1C1A17">ingen</text>
+<rect x="600" y="272" width="140" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="302.25" text-anchor="middle" font-size="15" fill="#1C1A17">ca. 4 %</text>
+<rect x="60" y="330" width="160" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="360.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">0</text>
+<rect x="230" y="330" width="190" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="325.0" y="360.25" text-anchor="middle" font-size="15" fill="#1C1A17">ingen</text>
+<rect x="430" y="330" width="160" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="510.0" y="360.25" text-anchor="middle" font-size="15" fill="#1C1A17">anti-A og anti-B</text>
+<rect x="600" y="330" width="140" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="360.25" text-anchor="middle" font-size="15" fill="#1C1A17">ca. 42 %</text>
+<rect x="60" y="400" width="680" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="434.9" text-anchor="middle" font-size="14" fill="#1C1A17">RhD-positiv ca. 85 %, RhD-negativ ca. 15 % (uafhængigt af ABO)</text>
+<rect x="60" y="480" width="680" height="130" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="400.0" y="515.9" text-anchor="middle" font-size="14" fill="#1C1A17">Transfusion: giv ABO- og RhD-forligeligt blod.</text>
+<text x="400.0" y="532.9" text-anchor="middle" font-size="14" fill="#1C1A17">Identitet og blodtype kontrolleres altid ved sengen.</text>
+<text x="400.0" y="549.9" text-anchor="middle" font-size="14" fill="#1C1A17">0 RhD-negativ bruges kun i akut nød.</text>
+<text x="400.0" y="566.9" text-anchor="middle" font-size="14" fill="#1C1A17">RhD-negativ mor kan danne antistoffer mod barnets</text>
+<text x="400.0" y="583.9" text-anchor="middle" font-size="14" fill="#1C1A17">RhD-positive blod. Forebygges med anti-D.</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Blodets bestanddele</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Plasma og celler. Alle blodceller dannes i knoglemarven.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="60" y="90" width="680" height="70" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="121.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Fuldblod</text>
+<text x="400.0" y="139.25" text-anchor="middle" font-size="15" fill="#1C1A17">Plasma ca. 55 % · celler ca. 45 % (hæmatokrit)</text>
+<rect x="60" y="190" width="200" height="150" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="160.0" y="235.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Røde blodlegemer</text>
+<text x="160.0" y="252.9" text-anchor="middle" font-size="14" fill="#1C1A17">(erytrocytter)</text>
+<text x="160.0" y="269.9" text-anchor="middle" font-size="14" fill="#1C1A17"></text>
+<text x="160.0" y="286.9" text-anchor="middle" font-size="14" fill="#1C1A17">Hæmoglobin binder ilt</text>
+<text x="160.0" y="303.9" text-anchor="middle" font-size="14" fill="#1C1A17">Lever ca. 120 dage</text>
+<rect x="300" y="190" width="200" height="150" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="227.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Hvide blodlegemer</text>
+<text x="400.0" y="244.4" text-anchor="middle" font-size="14" fill="#1C1A17">(leukocytter)</text>
+<text x="400.0" y="261.4" text-anchor="middle" font-size="14" fill="#1C1A17"></text>
+<text x="400.0" y="278.4" text-anchor="middle" font-size="14" fill="#1C1A17">Immunforsvar</text>
+<text x="400.0" y="295.4" text-anchor="middle" font-size="14" fill="#1C1A17">Granulocytter, lymfocytter,</text>
+<text x="400.0" y="312.4" text-anchor="middle" font-size="14" fill="#1C1A17">monocytter</text>
+<rect x="540" y="190" width="200" height="150" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="640.0" y="227.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Blodplader</text>
+<text x="640.0" y="244.4" text-anchor="middle" font-size="14" fill="#1C1A17">(trombocytter)</text>
+<text x="640.0" y="261.4" text-anchor="middle" font-size="14" fill="#1C1A17"></text>
+<text x="640.0" y="278.4" text-anchor="middle" font-size="14" fill="#1C1A17">Stopper blødning</text>
+<text x="640.0" y="295.4" text-anchor="middle" font-size="14" fill="#1C1A17">Dannes af kæmpeceller</text>
+<text x="640.0" y="312.4" text-anchor="middle" font-size="14" fill="#1C1A17">i knoglemarven</text>
+<line x1="160" y1="160" x2="160" y2="190" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="400" y1="160" x2="400" y2="190" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="640" y1="160" x2="640" y2="190" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="60" y="380" width="680" height="70" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="411.4" text-anchor="middle" font-size="14" fill="#1C1A17">Plasma indeholder vand, proteiner (albumin, antistoffer, koagulationsfaktorer),</text>
+<text x="400.0" y="428.4" text-anchor="middle" font-size="14" fill="#1C1A17">salte, hormoner og næringsstoffer</text>
+<rect x="60" y="480" width="680" height="80" rx="10" fill="#FBF8F2" stroke="#B5432A" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="400.0" y="516.4" text-anchor="middle" font-size="14" fill="#1C1A17">Hæmoglobin (Hb), voksne i Danmark: kvinder ca. 117-153 g/L, mænd ca. 134-170 g/L</text>
+<text x="400.0" y="533.4" text-anchor="middle" font-size="14" fill="#1C1A17">Lavt Hb = blodmangel (anæmi): træthed, åndenød, hjertebanken. Laboratorierne kan afvige lidt.</text>
+</svg>

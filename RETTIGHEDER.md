@@ -203,3 +203,11 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Faktatjekket mod Fødevarestyrelsen (De officielle Kostråd 2021, seks fødevaregrupper), Nordic Nutrition Recommendations 2023 via sundhed.dk (mættet fedt højst 10 E %, ældre 15-20 E % protein) og Sundhedsstyrelsens vejledning om underernæring og NRS-2002. Intet er kopieret. Energiværdier (4/4/9 kcal pr. g) er almen viden.
 
 Ikke gjort: gennemgang af en klinisk diætist før betalt brug.
+
+## Blod og immunsystem (XXXI), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-blodceller`, `d-immun` og `d-blodtype` (`.svg`) er tegnet med kode.
+
+Faktatjekket mod Sundhed.dk (hæmoglobin, immunsystemet, blodtyper/AB0, rhesus) og Lex (blodtyper og immunitet). Danske Hb-intervaller siden 2013: kvinder 117-153 g/L, mænd 134-170 g/L (offentliggjort i Biochemia Medica 2017). Fordeling af blodtyper i Danmark er fra Lex. Intet er kopieret.
+
+Ikke gjort: faglig gennemgang af bioanalytiker eller læge før betalt brug. Referenceintervaller varierer mellem laboratorier.
