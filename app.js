@@ -26,6 +26,8 @@ if (LANG === 'en') {
   for (const [id, ls] of Object.entries(OB.LEKTIONER_EN || {})) { const b = OB.LEKTIONER[id]; if (b) ls.forEach((o, i) => b[i] && Object.assign(b[i], o)); }
   for (const [id, o] of Object.entries(OB.KAPITLER_EN || {})) { const k = OB.KAPITLER.find(x => x.id === id); if (k) Object.assign(k, o); }
 }
+// Plancher, der ikke findes i denne variant (fx OpenStax i den rene), fjernes fra lektionerne, så de ikke går i stykker.
+for (const L of [OB.LEKTIONER, OB.LEKTIONER_EN || {}]) for (const arr of Object.values(L)) for (const l of arr) if (l && Array.isArray(l.plancher)) l.plancher = l.plancher.filter(x => OB.PLANCHER[x]);
 const KAPS = OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && (!k.skjult || k.kun3d)); // kun3d: skjult kapitel, men 3D og anatomi-quiz må bruge dets strukturer (rene varianten)
 const KAP = Object.fromEntries(KAPS.map(k => [k.id, k]));
 const LES = id => OB.LEKTIONER[id];

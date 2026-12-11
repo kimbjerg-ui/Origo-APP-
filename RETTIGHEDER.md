@@ -125,3 +125,17 @@ Faglig reference (kun som baggrund, intet kopieret): standardlærebøger i fysio
 Bevidst valgt: kapitlet om vitale tegn angiver ingen talgrænser for normalt, fordi grænser, målemetoder og meldekriterier aftales på den enkelte arbejdsplads. Kapitlet henviser til stedets egne instrukser.
 
 Ikke gjort: faglig gennemgang af en kyndig person (fx en sygeplejerske eller neurolog) før betalt brug. Især XXII bør gennemgås af en sygeplejerske.
+
+## Fem kapitler åbnet i den rene variant, 11. dec. 2026
+
+Åbnet i `data/ren.js`: VIII Hjerte, lunger og kredsløb (`kredslob`), IX Fysiologi under arbejde (`fysiologi`), X Patologi og farmakologi (`patologi`), XI Fordøjelse og ernæring (`fordoejelse`) og XII Farmakologi (`farmakologi`).
+
+Grundlag: filhovederne siger, at tekst og diagrammer er skrevet af Origo, og at plancherne er Gray (1918, offentligt domæne). Der er søgt efter OpenStax, Servier og andre kilder i filerne uden fund, og alle egne diagrammer og Gray-filer findes i `img/`. Det er en gennemgang af filerne, ikke en uafhængig kontrol af hver sætning.
+
+OpenStax-plancher fjernes automatisk i den rene variant (`os-...`, 16 i kredsløb og 11 i fysiologi). `app.js` fjerner nu plancher, der ikke findes, fra lektionerne. Lektionerne er derfor uden de figurer og er ikke ændret i øvrigt. Egne erstatningstegninger kan laves senere.
+
+Farmakologi indeholder links til Medicin.dk som henvisning. Teksten er skrevet af Origo, har ingen doser, og siderne er ikke kopieret.
+
+Ikke gjort: faglig gennemgang. Patologi indeholder genoplivning og farmakologi medicin, så begge skal gennemgås af en kyndig person, før betalt brug.
+
+Stadig skjult: de anatomiske kapitler (Bevægelser, Knogler, Skulder, Albue, Hofte, Fod, Ryg). Åbent punkt 4 (kilde til muskeldata) skal afklares først.

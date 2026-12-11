@@ -13,8 +13,12 @@ OB.REN = {
     mikrobiologi: true, // egne tekster og tre egne tegninger, intet kopieret (OpenStax er CC BY-NC-SA og bruges ikke)
     nervesystem: true, // egne tekster og tre egne tegninger, intet kopieret
     vitale: true, // egne tekster og tre egne tegninger, intet kopieret
+    kredslob: true, // egne tekster og diagrammer, Gray (offentligt domæne), jf. RETTIGHEDER.md
+    fysiologi: true, // egne tekster og diagrammer, Gray (offentligt domæne)
+    patologi: true, // egne tekster og diagrammer, intet kopieret
+    fordoejelse: true, // egne tekster og diagrammer, intet kopieret
+    farmakologi: true, // egne tekster, ingen doser, links til Medicin.dk som henvisning
     // bevaegelser: false, knogler: false, skulder: false, albue: false, hofte: false, fod: false, ryg: false,
-    // kredslob: false, fysiologi: false, patologi: false, fordoejelse: false
   },
   d3: true,        // true: 3D-modeller og anatomi-quiz virker, selv om kapitlerne er skjult (bruger kun deres strukturlister, ingen kapiteltekst)
   gray: true,      // Gray's Anatomy (1918), offentligt domæne. Tjekket 10. dec. 2026: alle plancher gennemset, stikprøve mod Gray fig. 235. Se RETTIGHEDER.md.
