@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">MR: magnet og radiobølger</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Ingen ioniserende stråling. Billedet kommer fra brintatomer.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="350" height="170" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="145.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Sådan virker MR</text>
+<text x="215.0" y="162.9" text-anchor="middle" font-size="14" fill="#1C1A17">Kraftig magnet retter brintatomerne ind.</text>
+<text x="215.0" y="179.9" text-anchor="middle" font-size="14" fill="#1C1A17">Radiobølger slår dem ud af balance.</text>
+<text x="215.0" y="196.9" text-anchor="middle" font-size="14" fill="#1C1A17">Når de falder tilbage, sender de et signal.</text>
+<text x="215.0" y="213.9" text-anchor="middle" font-size="14" fill="#1C1A17">Computeren danner billeder i mange planer.</text>
+<rect x="410" y="90" width="350" height="170" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="137.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Styrker</text>
+<text x="585.0" y="154.4" text-anchor="middle" font-size="14" fill="#1C1A17">God til bløde væv: hjerne, rygmarv,</text>
+<text x="585.0" y="171.4" text-anchor="middle" font-size="14" fill="#1C1A17">muskler, sener, led, bækken.</text>
+<text x="585.0" y="188.4" text-anchor="middle" font-size="14" fill="#1C1A17">Ingen ioniserende stråling.</text>
+<text x="585.0" y="205.4" text-anchor="middle" font-size="14" fill="#1C1A17">Foretrækkes ofte til børn.</text>
+<text x="585.0" y="222.4" text-anchor="middle" font-size="14" fill="#1C1A17">Mange billedtyper (sekvenser).</text>
+<rect x="40" y="285" width="720" height="120" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="324.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">SIKKERHED: magnetfeltet er altid tændt</text>
+<text x="400.0" y="341.4" text-anchor="middle" font-size="14" fill="#1C1A17">Ingen magnetiske genstande ind i scannerrummet: nøgler, sakse, iltflasker, ståltøj.</text>
+<text x="400.0" y="358.4" text-anchor="middle" font-size="14" fill="#1C1A17">Der udfyldes et MR-kontrolskema for hver patient før scanning. Spørg til implantater:</text>
+<text x="400.0" y="375.4" text-anchor="middle" font-size="14" fill="#1C1A17">pacemaker (visse typer er godkendt), insulinpumpe, clips i hjernen, høreimplantat, metalsplinter.</text>
+<rect x="40" y="430" width="350" height="190" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="495.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Under scanningen</text>
+<text x="215.0" y="512.9" text-anchor="middle" font-size="14" fill="#1C1A17">Patienten ligger stille. Støjen er kraftig,</text>
+<text x="215.0" y="529.9" text-anchor="middle" font-size="14" fill="#1C1A17">så høreværn bruges. Der er kontakt</text>
+<text x="215.0" y="546.9" text-anchor="middle" font-size="14" fill="#1C1A17">via kaldeanlæg. Undersøgelsen tager tid.</text>
+<text x="215.0" y="563.9" text-anchor="middle" font-size="14" fill="#1C1A17">Trange rum kan være svære for nogle.</text>
+<rect x="410" y="430" width="350" height="190" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="585.0" y="495.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Kontraststof ved MR</text>
+<text x="585.0" y="512.9" text-anchor="middle" font-size="14" fill="#1C1A17">Oftest gadolinium, sprøjtes i en blodåre.</text>
+<text x="585.0" y="529.9" text-anchor="middle" font-size="14" fill="#1C1A17">Bruges kun, når det giver ekstra information.</text>
+<text x="585.0" y="546.9" text-anchor="middle" font-size="14" fill="#1C1A17">Forsigtighed ved nyresygdom.</text>
+<text x="585.0" y="563.9" text-anchor="middle" font-size="14" fill="#1C1A17">Der tjekkes for allergi og nyrefunktion.</text>
+</svg>

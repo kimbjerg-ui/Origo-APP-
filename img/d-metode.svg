@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="700" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Ultralyd og valg af metode</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Hver metode har styrker og begrænsninger.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="720" height="100" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="127.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Ultralyd: et lydhoved sender lydbølger (ca. 3-20 MHz) ind i kroppen og opfanger ekkoerne.</text>
+<text x="400.0" y="144.9" text-anchor="middle" font-size="14" fill="#1C1A17">Ekkoets tid giver dybden, styrken giver lysstyrken. Ingen ioniserende stråling og ingen kendte skadevirkninger.</text>
+<text x="400.0" y="161.9" text-anchor="middle" font-size="14" fill="#1C1A17">Begrænset af luft og knogle, som blokerer lyden.</text>
+<rect x="40" y="215" width="140" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="110.0" y="239.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Metode</text>
+<rect x="190" y="215" width="230" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="239.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Styrke</text>
+<rect x="430" y="215" width="190" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="525.0" y="239.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Begrænsning</text>
+<rect x="630" y="215" width="130" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="695.0" y="239.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Ioniserende?</text>
+<rect x="40" y="265" width="140" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="110.0" y="297.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Røntgen</text>
+<rect x="190" y="265" width="230" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="297.55" text-anchor="middle" font-size="13" fill="#1C1A17">Knogler, lunger, hurtig</text>
+<rect x="430" y="265" width="190" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="525.0" y="297.55" text-anchor="middle" font-size="13" fill="#1C1A17">2D, bløde væv svagt</text>
+<rect x="630" y="265" width="130" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="695.0" y="297.55" text-anchor="middle" font-size="13" fill="#1C1A17">Ja</text>
+<rect x="40" y="329" width="140" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="110.0" y="361.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">CT</text>
+<rect x="190" y="329" width="230" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="353.55" text-anchor="middle" font-size="13" fill="#1C1A17">Hurtig, knogler, lunger,</text>
+<text x="305.0" y="369.55" text-anchor="middle" font-size="13" fill="#1C1A17">akut</text>
+<rect x="430" y="329" width="190" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="525.0" y="361.55" text-anchor="middle" font-size="13" fill="#1C1A17">Højere dosis</text>
+<rect x="630" y="329" width="130" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="695.0" y="361.55" text-anchor="middle" font-size="13" fill="#1C1A17">Ja</text>
+<rect x="40" y="393" width="140" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="110.0" y="425.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">MR</text>
+<rect x="190" y="393" width="230" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="425.55" text-anchor="middle" font-size="13" fill="#1C1A17">Bløde væv, hjerne, led</text>
+<rect x="430" y="393" width="190" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="525.0" y="425.55" text-anchor="middle" font-size="13" fill="#1C1A17">Tid, metal, støj</text>
+<rect x="630" y="393" width="130" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="695.0" y="425.55" text-anchor="middle" font-size="13" fill="#1C1A17">Nej</text>
+<rect x="40" y="457" width="140" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="110.0" y="489.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Ultralyd</text>
+<rect x="190" y="457" width="230" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="481.55" text-anchor="middle" font-size="13" fill="#1C1A17">Bløde organer, graviditet,</text>
+<text x="305.0" y="497.55" text-anchor="middle" font-size="13" fill="#1C1A17">hjerte</text>
+<rect x="430" y="457" width="190" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="525.0" y="481.55" text-anchor="middle" font-size="13" fill="#1C1A17">Luft og knogle</text>
+<text x="525.0" y="497.55" text-anchor="middle" font-size="13" fill="#1C1A17">blokerer</text>
+<rect x="630" y="457" width="130" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="695.0" y="489.55" text-anchor="middle" font-size="13" fill="#1C1A17">Nej</text>
+<rect x="40" y="540" width="720" height="140" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="400.0" y="572.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Valg af metode</text>
+<text x="400.0" y="589.4" text-anchor="middle" font-size="14" fill="#1C1A17">Spørg først: hvad skal besvares, og hvad er mest skånsomt?</text>
+<text x="400.0" y="606.4" text-anchor="middle" font-size="14" fill="#1C1A17">Berettigelse: hvis ultralyd eller MR kan svare, undgå stråling.</text>
+<text x="400.0" y="623.4" text-anchor="middle" font-size="14" fill="#1C1A17">I akutte situationer vinder ofte hastighed: CT.</text>
+<text x="400.0" y="640.4" text-anchor="middle" font-size="14" fill="#1C1A17">Børn og gravide: vælg metoder uden ioniserende stråling, hvor det er muligt.</text>
+<text x="400.0" y="657.4" text-anchor="middle" font-size="14" fill="#1C1A17">Radiologen vurderer, radiografen tager billederne.</text>
+</svg>
