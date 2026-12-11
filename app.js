@@ -36,15 +36,30 @@ const SEMS = [...new Set(Object.values(SEM).flat())].sort();
 // Semestrene er fysioterapiens (KP). Andre uddannelser ser alt, undtagen at sygepleje og andre sundhedsfag får led- og regionsanatomien skjult som fordybelse, indtil de slår den til.
 const ikkeFys = () => !!S.udd && S.udd !== 'fys';
 const FORDYB = new Set(['skulder', 'albue', 'hofte', 'fod', 'ryg']);
-const fordybSkjult = () => (S.udd === 'syg' || S.udd === 'andre') && !S.alle;
+const fordybSkjult = () => (S.udd === 'syg' || S.udd === 'sosu' || S.udd === 'andre') && !S.alle;
 const semOn = n => ikkeFys() || !Array.isArray(S.sem) || S.sem.includes(n);
 const kapSyn = k => !!k && !k.skjult && !(FORDYB.has(k.id) && fordybSkjult()) && (!SEM[k.id] || SEM[k.id].some(semOn));
 const kapSyn3 = k => kapSyn(k) || (!!k && !!k.kun3d && kapSyn({ ...k, skjult: false }));
 const FORST = ['fysiologi', 'kredslob', 'patologi', 'farmakologi', 'fordoejelse'];
 // Andre uddannelser end fysioterapi får fysiologi, kredsløb, patologi og fordøjelse først.
 const kapListe = () => { const l = OB.KAPITLER.filter(kapSyn); return ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
-const alleBar = () => (S.udd === 'syg' || S.udd === 'andre') ? `<div class="sembar" role="group" aria-label="Fordybelse"><span class="mut">Led og regioner (skulder, albue, hofte, fod, ryg)</span><button type="button" class="chip semc${S.alle ? ' on' : ''}" data-alle aria-pressed="${!!S.alle}">${S.alle ? 'Vises' : 'Skjult som fordybelse'}</button></div>` : '';
+const alleBar = () => (S.udd === 'syg' || S.udd === 'sosu' || S.udd === 'andre') ? `<div class="sembar" role="group" aria-label="Fordybelse"><span class="mut">Led og regioner (skulder, albue, hofte, fod, ryg)</span><button type="button" class="chip semc${S.alle ? ' on' : ''}" data-alle aria-pressed="${!!S.alle}">${S.alle ? 'Vises' : 'Skjult som fordybelse'}</button></div>` : '';
 const semBar = () => ikkeFys() ? alleBar() : `<div class="sembar" role="group" aria-label="Semestre"><span class="mut">Mine semestre</span>${SEMS.map(n => `<button type="button" class="chip semc${semOn(n) ? ' on' : ''}" data-sem="${n}" aria-pressed="${semOn(n)}">${n}. semester</button>`).join('')}</div>`;
+// Til dig: hvad der er klar og hvad der er på vej for den valgte faggruppe. Viser kun kapitler, der faktisk er synlige.
+function tilDigKort() {
+  const F = OB.FAG; if (!F) return '';
+  const g = F[S.udd];
+  if (!g) return `<section class="tildig card" aria-labelledby="td"><h2 id="td">Til dig</h2><p class="mut">Vælg din uddannelse ovenfor, så viser Origo, hvad der er klar til netop dig, og hvad der er på vej.</p></section>`;
+  const klar = g.klar.map(id => OB.KAPITLER.find(k => k.id === id)).filter(k => k && kapSyn(k) && OB.LEKTIONER[k.id]);
+  const kommer = [...g.kommer, ...F.alle];
+  return `<section class="tildig card" aria-labelledby="td"><h2 id="td">Til dig inden for ${esc(g.navn)}</h2>
+  <h3>Klar nu</h3>
+  <div class="tdk">${klar.map(k => `<a class="chip" href="#${k.id}-1">${esc(k.titel)}</a>`).join('') || '<span class="mut">Kapitler til dit fag er under udarbejdelse.</span>'}</div>
+  <p class="mut small">For alle uddannelser: 3D-anatomi, anatomiske billeder, kort med gentagelse, quiz og dine egne noter.</p>
+  <h3>På vej</h3>
+  <ul class="tdl">${kommer.map(([t, d]) => `<li><b>${esc(t)}</b><span class="mut"> · ${esc(d)}</span></li>`).join('')}</ul>
+  <p class="mut small">Indholdet skrives af Origo og bygger på faglig litteratur. Der er ingen datoer, og intet her er lovet.</p></section>`;
+}
 // Min profil: uddannelse og mål. Gemmes i S og følger med brugerens data.
 const profilKort = () => `<section class="profil card" aria-labelledby="pf"><h2 id="pf">Min profil</h2>
   <p class="mut">Vælg din uddannelse. Anatomi og fysiologi i Origo gælder alle sundhedsuddannelser.</p>
@@ -89,7 +104,7 @@ if (S.scope3d !== 'alle' && (!KAP[S.scope3d] || !KAP[S.scope3d].r3d)) S.scope3d 
 if (!Array.isArray(S.sem) || !S.sem.length) S.sem = null;
 if (!Array.isArray(S.mine)) S.mine = [];
 if (!S.fejl || typeof S.fejl !== 'object' || Array.isArray(S.fejl)) S.fejl = {};
-const UDD = [['fys', 'Fysioterapi'], ['syg', 'Sygepleje'], ['erg', 'Ergoterapi'], ['med', 'Medicin'], ['andre', 'Andre sundhedsfag']];
+const UDD = [['fys', 'Fysioterapi'], ['syg', 'Sygepleje'], ['sosu', 'SOSU'], ['erg', 'Ergoterapi'], ['med', 'Medicin'], ['andre', 'Andre sundhedsfag']];
 if (!UDD.some(([k]) => k === S.udd)) S.udd = '';
 S.alle = !!S.alle;
 S.uddAndet = String(S.uddAndet || '').slice(0, 60); S.maal = String(S.maal || '').slice(0, 140);
@@ -537,6 +552,7 @@ function home() {
   ${(() => { const S8 = [['skeleton', 'Skelet', 'sv-skelet'], ['heart-organ', 'Hjerte', 'sv-hjerte-snit'], ['lungs', 'Lunger', 'sv-lunger'], ['neurology', 'Hjerne', 'sv-hjerne'], ['nerve', 'Nerver', 'sv-nerve'], ['stomach', 'Fordøjelse', 'sv-fordojelse'], ['kidneys', 'Nyrer', 'sv-nyre'], ['ear', 'Øre', 'sv-oere']].filter(x => OB.PLANCHER[x[2]]); return S8.length ? `<div class="osys" role="group" aria-label="Organsystemer">${S8.map(x => `<button type="button" class="os" data-pl="${x[2]}"><i style="--ic:url(ikoner/hi/${x[0]}.svg)"></i><span>${x[1]}</span></button>`).join('')}</div>` : ''; })()}
   ${(() => { const v = Object.keys(OB.PLANCHER).filter(i => OB.PLANCHER[i].sv); return v.length ? `<a class="bilstrip" href="#opslag"><div class="bsh"><span class="eyebrow">Anatomiske billeder</span><span class="t">${v.length} illustrationer til skelet, hjerte, nerver og organer</span></div><div class="bsg">${['sv-skelet', 'sv-hjerte-snit', 'sv-hjerne', 'sv-lunger'].filter(i => OB.PLANCHER[i]).map(i => `<img src="${src(i)}" alt="" loading="lazy">`).join('')}</div></a>` : ''; })()}
   ${profilKort()}
+  ${tilDigKort()}
   <div id="exBox" hidden class="card" style="margin:-10px 0 24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   <div class="duo">
     ${TOM ? `<a class="cont" href="#noter"><span class="eyebrow">Kom i gang</span><span class="t">Læg dit eget stof ind</span><p>Upload dine noter, slides og PDF'er under Mit stof, og få kort og spørgsmål ud fra dem.</p><span style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;position:relative"><span class="btn acc">Åbn Mit stof</span></span></a>` : `<a class="cont" href="#${last}">
