@@ -225,3 +225,11 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Faktatjekket mod Sundhed.dk (patientforberedelse, prøvetagning og prøvehåndtering; blodprøvetagning i almen praksis) og Ugeskrift for Læger (præanalytiske fejl). Præcision, rigtighed, kontrolkort og Lambert-Beer er standard laboratoriemetode. Intet er kopieret.
 
 Ikke gjort: gennemgang af en bioanalytiker. Laboratoriets egne instrukser går altid forud.
+
+## Hæmostase og klinisk biokemi (XXXIV), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-haemostase`, `d-koag` og `d-nyrekem` (`.svg`) er tegnet med kode.
+
+Faktatjekket mod Lex (hæmostase, blodkoagulation, nyrefunktionstest) og Sundhed.dk (INR, blødningstendens, kreatinin, eGFR og stadier af kronisk nyresygdom). Intet er kopieret. APTT beskrives efter almindelig laboratorieviden.
+
+Ikke gjort: gennemgang af bioanalytiker eller læge før betalt brug. Doser og INR-mål er ikke med, de fastsættes af lægen.

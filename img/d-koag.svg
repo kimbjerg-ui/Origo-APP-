@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Koagulationsprøver og blødningstendens</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Hvilken prøve peger på hvilket led i hæmostasen?</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="200" height="44" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="117.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Prøve</text>
+<rect x="250" y="90" width="250" height="44" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="375.0" y="117.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Måler</text>
+<rect x="510" y="90" width="250" height="44" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="635.0" y="117.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Bruges til</text>
+<rect x="40" y="144" width="200" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="177.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Trombocyttal</text>
+<rect x="250" y="144" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="375.0" y="176.55" text-anchor="middle" font-size="13" fill="#1C1A17">Blodplader</text>
+<rect x="510" y="144" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="635.0" y="176.55" text-anchor="middle" font-size="13" fill="#1C1A17">Primær hæmostase</text>
+<rect x="40" y="210" width="200" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="243.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">INR</text>
+<rect x="250" y="210" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="375.0" y="234.55" text-anchor="middle" font-size="13" fill="#1C1A17">FII, FVII, FX</text>
+<text x="375.0" y="250.55" text-anchor="middle" font-size="13" fill="#1C1A17">(ekstern/fælles vej)</text>
+<rect x="510" y="210" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="635.0" y="234.55" text-anchor="middle" font-size="13" fill="#1C1A17">Følger behandling med</text>
+<text x="635.0" y="250.55" text-anchor="middle" font-size="13" fill="#1C1A17">K-vitamin-antagonist</text>
+<rect x="40" y="276" width="200" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="309.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">APTT</text>
+<rect x="250" y="276" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="375.0" y="308.55" text-anchor="middle" font-size="13" fill="#1C1A17">Intern og fælles vej</text>
+<rect x="510" y="276" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="635.0" y="308.55" text-anchor="middle" font-size="13" fill="#1C1A17">Fx hæmofili, heparinbehandling</text>
+<rect x="40" y="342" width="200" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="375.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Fibrinogen</text>
+<rect x="250" y="342" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="375.0" y="374.55" text-anchor="middle" font-size="13" fill="#1C1A17">Danner fibrin</text>
+<rect x="510" y="342" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="635.0" y="366.55" text-anchor="middle" font-size="13" fill="#1C1A17">Lav ved svær blødning eller</text>
+<text x="635.0" y="382.55" text-anchor="middle" font-size="13" fill="#1C1A17">sygdom</text>
+<rect x="40" y="425" width="350" height="190" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="499.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Mistanke om defekt primær hæmostase</text>
+<text x="215.0" y="516.4" text-anchor="middle" font-size="14" fill="#1C1A17">Næseblod, tandkødsblødning, rigelig menstruation,</text>
+<text x="215.0" y="533.4" text-anchor="middle" font-size="14" fill="#1C1A17">blå mærker</text>
+<text x="215.0" y="550.4" text-anchor="middle" font-size="14" fill="#1C1A17">Typisk: blodplader eller von Willebrand-faktor</text>
+<rect x="410" y="425" width="350" height="190" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="585.0" y="499.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Mistanke om koagulationsdefekt</text>
+<text x="585.0" y="516.4" text-anchor="middle" font-size="14" fill="#1C1A17">Spontan blødning i led eller muskler,</text>
+<text x="585.0" y="533.4" text-anchor="middle" font-size="14" fill="#1C1A17">langvarig blødning efter lille indgreb</text>
+<text x="585.0" y="550.4" text-anchor="middle" font-size="14" fill="#1C1A17">Typisk: mangel på koagulationsfaktorer</text>
+</svg>
