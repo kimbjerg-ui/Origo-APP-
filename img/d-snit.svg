@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="700" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Aksiale snit: bryst og mave</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Set nedefra. Patientens højre side er til venstre i billedet.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<ellipse cx="210" cy="260" rx="125" ry="85" fill="#EFE7D9" stroke="#8A8479" stroke-width="3"/>
+<text x="50" y="260" font-size="14" font-weight="700" fill="#B5432A">H</text><text x="358" y="260" font-size="14" font-weight="700" fill="#3E5A9E">V</text>
+<path d="M 110 205 Q 100 255 135 295 Q 175 300 185 255 Q 180 205 150 190 Z" fill="#1C1A17" opacity=".85"/>
+<path d="M 310 205 Q 320 255 285 295 Q 245 300 235 255 Q 240 205 270 190 Z" fill="#1C1A17" opacity=".85"/>
+<ellipse cx="220" cy="255" rx="38" ry="34" fill="#B5432A" opacity=".75"/>
+<circle cx="210" cy="325" r="16" fill="#8A8479"/><circle cx="234" cy="310" r="8" fill="#3E5A9E"/>
+<rect x="196" y="176" width="28" height="8" rx="3" fill="#8A8479"/>
+<text x="220" y="257" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">hjerte</text>
+<text x="234" y="296" text-anchor="middle" font-size="12" fill="#3E5A9E" font-weight="bold">aorta</text>
+<text x="210" y="170" text-anchor="middle" font-size="12" fill="#6E675B" font-weight="bold">brystben</text>
+<text x="148" y="265" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">lunge</text>
+<text x="272" y="265" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">lunge</text>
+<text x="210" y="372" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Brystkassen (aksialt)</text>
+<ellipse cx="590" cy="260" rx="125" ry="85" fill="#EFE7D9" stroke="#8A8479" stroke-width="3"/>
+<text x="430" y="260" font-size="14" font-weight="700" fill="#B5432A">H</text><text x="738" y="260" font-size="14" font-weight="700" fill="#3E5A9E">V</text>
+<path d="M 475 215 Q 470 270 520 295 Q 575 290 580 230 Q 560 190 510 195 Z" fill="#B7774E" opacity=".85"/>
+<ellipse cx="685" cy="285" rx="22" ry="38" fill="#8E5BA8" opacity=".8"/>
+<ellipse cx="645" cy="230" rx="30" ry="22" fill="#D9A441" opacity=".85"/>
+<circle cx="590" cy="322" r="16" fill="#8A8479"/><circle cx="578" cy="290" r="9" fill="#3E5A9E" opacity=".8"/><circle cx="602" cy="290" r="7" fill="#B5432A"/>
+<ellipse cx="542" cy="308" rx="14" ry="18" fill="#2F7D74"/><ellipse cx="638" cy="308" rx="14" ry="18" fill="#2F7D74"/>
+<text x="520" y="230" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">lever</text>
+<text x="645" y="232" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">mavesæk</text>
+<text x="685" y="288" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">milt</text>
+<text x="578" y="272" text-anchor="middle" font-size="12" fill="#3E5A9E" font-weight="bold">VCI</text>
+<text x="604" y="272" text-anchor="middle" font-size="12" fill="#B5432A" font-weight="bold">A</text>
+<text x="502" y="312" text-anchor="middle" font-size="12" fill="#2F7D74" font-weight="bold">nyre</text>
+<text x="638" y="340" text-anchor="middle" font-size="12" fill="#2F7D74" font-weight="bold">nyre</text>
+<text x="590" y="372" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Overmaven (aksialt)</text>
+<rect x="40" y="395" width="720" height="125" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="400.0" y="428.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Tommelfingerregel for aksiale billeder</text>
+<text x="400.0" y="445.4" text-anchor="middle" font-size="14" fill="#1C1A17">Man ser patienten nedefra, som stod man ved fødderne. Patientens højre side er til venstre i billedet.</text>
+<text x="400.0" y="462.4" text-anchor="middle" font-size="14" fill="#1C1A17">Leveren ligger til patientens højre, milten til venstre. Hjertet peger mod venstre.</text>
+<text x="400.0" y="479.4" text-anchor="middle" font-size="14" fill="#1C1A17">Rygsøjlen (grå cirkel) ligger nederst (bagtil), brystbenet øverst (fortil).</text>
+<text x="400.0" y="496.4" text-anchor="middle" font-size="14" fill="#1C1A17">VCI = nedre hulvene, A = aorta.</text>
+<rect x="40" y="545" width="720" height="130" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="580.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Systematisk gennemgang</text>
+<text x="400.0" y="597.9" text-anchor="middle" font-size="14" fill="#1C1A17">1. Tjek orienteringen og planen. 2. Find faste punkter: rygsøjle, aorta, brystben.</text>
+<text x="400.0" y="614.9" text-anchor="middle" font-size="14" fill="#1C1A17">3. Gå fra yderst til inderst: hud og fedt, muskler, knogler, organer.</text>
+<text x="400.0" y="631.9" text-anchor="middle" font-size="14" fill="#1C1A17">4. Sammenlign højre og venstre side.</text>
+<text x="400.0" y="648.9" text-anchor="middle" font-size="14" fill="#1C1A17">5. Rul gennem snittene op og ned, så du ser, hvordan strukturerne hænger sammen.</text>
+</svg>

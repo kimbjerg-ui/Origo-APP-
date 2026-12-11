@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Sådan ser vævet ud i de forskellige billeder</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Samme krop, forskellige gråtoner.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="120" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="100.0" y="114.55" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">Væv</text>
+<rect x="170" y="90" width="150" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="245.0" y="114.55" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">Røntgen / CT</text>
+<rect x="330" y="90" width="130" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="395.0" y="114.55" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">MR (T1)</text>
+<rect x="470" y="90" width="130" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="535.0" y="114.55" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">MR (T2)</text>
+<rect x="610" y="90" width="150" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="114.55" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">Ultralyd</text>
+<rect x="40" y="140" width="120" height="58" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="100.0" y="173.2" text-anchor="middle" font-size="12" fill="#1C1A17" font-weight="bold">Luft</text>
+<rect x="170" y="140" width="150" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="245.0" y="173.2" text-anchor="middle" font-size="12" fill="#1C1A17">Sort</text>
+<rect x="330" y="140" width="130" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="395.0" y="165.7" text-anchor="middle" font-size="12" fill="#1C1A17">Sort (intet</text>
+<text x="395.0" y="180.7" text-anchor="middle" font-size="12" fill="#1C1A17">signal)</text>
+<rect x="470" y="140" width="130" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="535.0" y="173.2" text-anchor="middle" font-size="12" fill="#1C1A17">Sort</text>
+<rect x="610" y="140" width="150" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="173.2" text-anchor="middle" font-size="12" fill="#1C1A17">Blokerer lyden</text>
+<rect x="40" y="206" width="120" height="58" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="100.0" y="239.2" text-anchor="middle" font-size="12" fill="#1C1A17" font-weight="bold">Fedt</text>
+<rect x="170" y="206" width="150" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="245.0" y="239.2" text-anchor="middle" font-size="12" fill="#1C1A17">Mørkegrå</text>
+<rect x="330" y="206" width="130" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="395.0" y="239.2" text-anchor="middle" font-size="12" fill="#1C1A17">Lyst</text>
+<rect x="470" y="206" width="130" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="535.0" y="239.2" text-anchor="middle" font-size="12" fill="#1C1A17">Lysegrå til lys</text>
+<rect x="610" y="206" width="150" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="239.2" text-anchor="middle" font-size="12" fill="#1C1A17">Varierer</text>
+<rect x="40" y="272" width="120" height="58" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="100.0" y="305.2" text-anchor="middle" font-size="12" fill="#1C1A17" font-weight="bold">Vand / væske</text>
+<rect x="170" y="272" width="150" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="245.0" y="305.2" text-anchor="middle" font-size="12" fill="#1C1A17">Mørkegrå</text>
+<rect x="330" y="272" width="130" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="395.0" y="305.2" text-anchor="middle" font-size="12" fill="#1C1A17">Mørk</text>
+<rect x="470" y="272" width="130" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="535.0" y="305.2" text-anchor="middle" font-size="12" fill="#1C1A17">Meget lyst</text>
+<rect x="610" y="272" width="150" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="305.2" text-anchor="middle" font-size="12" fill="#1C1A17">Sort (ekkofri)</text>
+<rect x="40" y="338" width="120" height="58" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="100.0" y="363.7" text-anchor="middle" font-size="12" fill="#1C1A17" font-weight="bold">Muskel /</text>
+<text x="100.0" y="378.7" text-anchor="middle" font-size="12" fill="#1C1A17">organer</text>
+<rect x="170" y="338" width="150" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="245.0" y="371.2" text-anchor="middle" font-size="12" fill="#1C1A17">Grå</text>
+<rect x="330" y="338" width="130" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="395.0" y="371.2" text-anchor="middle" font-size="12" fill="#1C1A17">Mellemgrå</text>
+<rect x="470" y="338" width="130" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="535.0" y="371.2" text-anchor="middle" font-size="12" fill="#1C1A17">Mellemgrå</text>
+<rect x="610" y="338" width="150" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="371.2" text-anchor="middle" font-size="12" fill="#1C1A17">Grå med mønster</text>
+<rect x="40" y="404" width="120" height="58" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="100.0" y="437.2" text-anchor="middle" font-size="12" fill="#1C1A17" font-weight="bold">Knogle</text>
+<rect x="170" y="404" width="150" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="245.0" y="437.2" text-anchor="middle" font-size="12" fill="#1C1A17">Hvid</text>
+<rect x="330" y="404" width="130" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="395.0" y="437.2" text-anchor="middle" font-size="12" fill="#1C1A17">Mørk, marv lys</text>
+<rect x="470" y="404" width="130" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="535.0" y="437.2" text-anchor="middle" font-size="12" fill="#1C1A17">Mørk</text>
+<rect x="610" y="404" width="150" height="58" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="429.7" text-anchor="middle" font-size="12" fill="#1C1A17">Hvid kant, skygge</text>
+<text x="685.0" y="444.7" text-anchor="middle" font-size="12" fill="#1C1A17">bagved</text>
+<rect x="40" y="480" width="720" height="140" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="520.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Husk</text>
+<text x="400.0" y="537.9" text-anchor="middle" font-size="14" fill="#1C1A17">CT viser tæthed: tæt væv er lyst, luft er sort. MR viser vævets vand og fedt, og udseendet afhænger af sekvensen.</text>
+<text x="400.0" y="554.9" text-anchor="middle" font-size="14" fill="#1C1A17">T1 viser fedt lyst. T2 viser væske lyst. Det er en god hjælp til at gætte, hvilken sekvens man ser på.</text>
+<text x="400.0" y="571.9" text-anchor="middle" font-size="14" fill="#1C1A17">Ultralyd viser grænser mellem væv. Væske er sort, og knogle giver en hvid kant med en skygge bagved.</text>
+<text x="400.0" y="588.9" text-anchor="middle" font-size="14" fill="#1C1A17">Kontraststof gør kar og nogle væv lysere.</text>
+</svg>
