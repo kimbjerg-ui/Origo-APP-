@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Pulsen og blodtrykket</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">To mål, der fortæller om hjertet og kredsløbet.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="100" width="340" height="150" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="210.0" y="153.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Puls</text>
+<text x="210.0" y="171.25" text-anchor="middle" font-size="15" fill="#1C1A17">antal hjerteslag pr. minut</text>
+<text x="210.0" y="189.25" text-anchor="middle" font-size="15" fill="#1C1A17">mærkes fx ved håndleddet</text>
+<text x="210.0" y="207.25" text-anchor="middle" font-size="15" fill="#1C1A17">Se på tempo, regelmæssighed og styrke</text>
+<rect x="420" y="100" width="340" height="150" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="590.0" y="153.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Blodtryk</text>
+<text x="590.0" y="171.25" text-anchor="middle" font-size="15" fill="#1C1A17">trykket i arterierne</text>
+<text x="590.0" y="189.25" text-anchor="middle" font-size="15" fill="#1C1A17">øvre tal: hjertet trækker sig sammen</text>
+<text x="590.0" y="207.25" text-anchor="middle" font-size="15" fill="#1C1A17">nedre tal: hjertet hviler</text>
+<text x="400" y="290" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Sådan observerer du</text>
+<rect x="40" y="315" width="170" height="120" rx="10" fill="#FFFFFF" stroke="#2F7D74" stroke-width="2"/>
+<text x="125.0" y="356.7" text-anchor="middle" font-size="12" fill="#1C1A17" font-weight="bold">Hvile</text>
+<text x="125.0" y="371.7" text-anchor="middle" font-size="12" fill="#1C1A17">Patienten sidder eller</text>
+<text x="125.0" y="386.7" text-anchor="middle" font-size="12" fill="#1C1A17">ligger roligt, før du</text>
+<text x="125.0" y="401.7" text-anchor="middle" font-size="12" fill="#1C1A17">måler</text>
+<rect x="222" y="315" width="170" height="120" rx="10" fill="#FFFFFF" stroke="#3E5A9E" stroke-width="2"/>
+<text x="307.0" y="364.2" text-anchor="middle" font-size="12" fill="#1C1A17" font-weight="bold">Tæl og mærk</text>
+<text x="307.0" y="379.2" text-anchor="middle" font-size="12" fill="#1C1A17">Tæl i fuldt minut ved</text>
+<text x="307.0" y="394.2" text-anchor="middle" font-size="12" fill="#1C1A17">uregelmæssig puls</text>
+<rect x="404" y="315" width="170" height="120" rx="10" fill="#FFFFFF" stroke="#B08A1E" stroke-width="2"/>
+<text x="489.0" y="356.7" text-anchor="middle" font-size="12" fill="#1C1A17" font-weight="bold">Notér</text>
+<text x="489.0" y="371.7" text-anchor="middle" font-size="12" fill="#1C1A17">Skriv værdi, tidspunkt</text>
+<text x="489.0" y="386.7" text-anchor="middle" font-size="12" fill="#1C1A17">og hvordan patienten</text>
+<text x="489.0" y="401.7" text-anchor="middle" font-size="12" fill="#1C1A17">havde det</text>
+<rect x="586" y="315" width="170" height="120" rx="10" fill="#FFFFFF" stroke="#B5432A" stroke-width="2"/>
+<text x="671.0" y="356.7" text-anchor="middle" font-size="12" fill="#1C1A17" font-weight="bold">Reagér</text>
+<text x="671.0" y="371.7" text-anchor="middle" font-size="12" fill="#1C1A17">Sig det, hvis noget</text>
+<text x="671.0" y="386.7" text-anchor="middle" font-size="12" fill="#1C1A17">afviger fra det vante</text>
+<text x="671.0" y="401.7" text-anchor="middle" font-size="12" fill="#1C1A17">eller fra aftalen</text>
+<text x="400" y="478" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Grænser for normalt aftales lokalt og afhænger af patienten.</text>
+</svg>

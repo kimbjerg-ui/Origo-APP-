@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">At melde videre: SBAR</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">En fast rækkefølge, så beskeden er kort og klar.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<circle cx="70" cy="135" r="26" fill="#B5432A"/>
+<text x="70" y="144.1" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">S</text>
+<rect x="120" y="100" width="630" height="70" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="435.0" y="131.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Situation</text>
+<text x="435.0" y="149.25" text-anchor="middle" font-size="15" fill="#1C1A17">Hvem er du, hvem er patienten, hvad er problemet nu?</text>
+<circle cx="70" cy="230" r="26" fill="#3E5A9E"/>
+<text x="70" y="239.1" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">B</text>
+<rect x="120" y="195" width="630" height="70" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="435.0" y="226.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Baggrund</text>
+<text x="435.0" y="244.25" text-anchor="middle" font-size="15" fill="#1C1A17">Relevant sygehistorie, indlæggelsesårsag og medicin</text>
+<circle cx="70" cy="325" r="26" fill="#2F7D74"/>
+<text x="70" y="334.1" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">A</text>
+<rect x="120" y="290" width="630" height="70" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="435.0" y="321.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Aktuelt</text>
+<text x="435.0" y="339.25" text-anchor="middle" font-size="15" fill="#1C1A17">Målinger, tegn og hvordan det har udviklet sig</text>
+<circle cx="70" cy="420" r="26" fill="#B08A1E"/>
+<text x="70" y="429.1" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">R</text>
+<rect x="120" y="385" width="630" height="70" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="435.0" y="416.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Anbefaling</text>
+<text x="435.0" y="434.25" text-anchor="middle" font-size="15" fill="#1C1A17">Hvad ønsker eller foreslår du, og hvor hurtigt?</text>
+<text x="400" y="495" text-anchor="middle" font-size="14" fill="#6E675B">SBAR bruges mange steder, men følg altid stedets egen model.</text>
+</svg>

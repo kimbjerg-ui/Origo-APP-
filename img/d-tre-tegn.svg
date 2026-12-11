@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Temperatur, vejrtrækning og bevidsthed</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Tre hurtige tegn, der siger meget om patientens tilstand.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="110" width="240" height="50" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="150.0" y="140.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Temperatur</text>
+<rect x="30" y="170" width="240" height="150" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="150.0" y="225.55" text-anchor="middle" font-size="13" fill="#1C1A17">Feber kan være tegn på</text>
+<text x="150.0" y="241.55" text-anchor="middle" font-size="13" fill="#1C1A17">infektion</text>
+<text x="150.0" y="257.55" text-anchor="middle" font-size="13" fill="#1C1A17">Lav temperatur kan også være</text>
+<text x="150.0" y="273.55" text-anchor="middle" font-size="13" fill="#1C1A17">alvorligt</text>
+<rect x="280" y="110" width="240" height="50" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="140.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Vejrtrækning</text>
+<rect x="280" y="170" width="240" height="150" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="233.55" text-anchor="middle" font-size="13" fill="#1C1A17">Tæl frekvens i et minut</text>
+<text x="400.0" y="249.55" text-anchor="middle" font-size="13" fill="#1C1A17">Se på dybde, anstrengelse og</text>
+<text x="400.0" y="265.55" text-anchor="middle" font-size="13" fill="#1C1A17">lyd</text>
+<rect x="530" y="110" width="240" height="50" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="650.0" y="140.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Bevidsthed</text>
+<rect x="530" y="170" width="240" height="150" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="650.0" y="233.55" text-anchor="middle" font-size="13" fill="#1C1A17">Er patienten vågen, klar og</text>
+<text x="650.0" y="249.55" text-anchor="middle" font-size="13" fill="#1C1A17">orienteret? Ny forvirring er</text>
+<text x="650.0" y="265.55" text-anchor="middle" font-size="13" fill="#1C1A17">et alvorligt tegn</text>
+<rect x="30" y="350" width="720" height="60" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="390.0" y="385.6" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">Ændring over tid er ofte vigtigere end ét enkelt tal</text>
+<rect x="30" y="430" width="720" height="60" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="390.0" y="464.9" text-anchor="middle" font-size="14" fill="#1C1A17">Mange steder samles tegnene i en tidlig varslingsscore. Følg stedets skema og eskalering</text>
+</svg>

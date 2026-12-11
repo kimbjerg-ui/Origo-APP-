@@ -115,3 +115,13 @@ Ikke gjort: faglig gennemgang af en kyndig person (fx en sygeplejerske eller kli
 | Applied Human Anatomy (Virginia Tech) | Gul. CC BY 4.0 kun set i en tredjepartsliste. Skal tjekkes på bogens egen side |
 | Åbne bøger til ergoterapi, radiografi, tandpleje og jordemødre | Rød. Dem, der er fundet, er CC BY-NC eller CC BY-NC-SA, eller licensen er uklar |
 | NCBI Bookshelf | Kunne ikke læses (adgangskontrol). Omgås ikke. Tjekkes manuelt, hvis den bruges |
+
+## Nervesystem og sanser (XXI) og Vitale tegn og observation (XXII), 11. dec. 2026
+
+Tekster skrevet af Claude som Origos egne, på dansk og engelsk. Tegningerne `img/d-nervecelle`, `d-nervesystem`, `d-refleksbue`, `d-puls-tryk`, `d-tre-tegn` og `d-sbar` (`.svg`) er tegnet med kode og indeholder ingen kopierede elementer. Der er ikke hentet tekst eller figurer fra OpenStax (CC BY-NC-SA).
+
+Faglig reference (kun som baggrund, intet kopieret): standardlærebøger i fysiologi, neurologi og sygepleje samt almindelig klinisk praksis.
+
+Bevidst valgt: kapitlet om vitale tegn angiver ingen talgrænser for normalt, fordi grænser, målemetoder og meldekriterier aftales på den enkelte arbejdsplads. Kapitlet henviser til stedets egne instrukser.
+
+Ikke gjort: faglig gennemgang af en kyndig person (fx en sygeplejerske eller neurolog) før betalt brug. Især XXII bør gennemgås af en sygeplejerske.

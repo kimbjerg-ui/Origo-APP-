@@ -11,6 +11,8 @@ OB.REN = {
     hygiejne: true, // egne tekster og tre egne tegninger, faglig reference (WHO, SSI), intet kopieret
     forflytning: true, // egne tekster og tre egne tegninger, faglig reference (Arbejdstilsynet), intet kopieret
     mikrobiologi: true, // egne tekster og tre egne tegninger, intet kopieret (OpenStax er CC BY-NC-SA og bruges ikke)
+    nervesystem: true, // egne tekster og tre egne tegninger, intet kopieret
+    vitale: true, // egne tekster og tre egne tegninger, intet kopieret
     // bevaegelser: false, knogler: false, skulder: false, albue: false, hofte: false, fod: false, ryg: false,
     // kredslob: false, fysiologi: false, patologi: false, fordoejelse: false
   },

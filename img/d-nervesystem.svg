@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Nervesystemets inddeling</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Centralt og perifert, og de to dele af det perifere.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="280" y="90" width="240" height="60" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="126.3" text-anchor="middle" font-size="18" fill="#1C1A17" font-weight="bold">Nervesystemet</text>
+<rect x="60" y="200" width="260" height="90" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="190.0" y="241.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Centralnervesystemet</text>
+<text x="190.0" y="259.25" text-anchor="middle" font-size="15" fill="#1C1A17">hjerne og rygmarv</text>
+<rect x="480" y="200" width="260" height="90" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="610.0" y="241.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Det perifere nervesystem</text>
+<text x="610.0" y="258.4" text-anchor="middle" font-size="14" fill="#1C1A17">nerver uden for hjerne og rygmarv</text>
+<line x1="400" y1="150" x2="190" y2="200" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="400" y1="150" x2="610" y2="200" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="380" y="340" width="170" height="100" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="465.0" y="377.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Somatisk</text>
+<text x="465.0" y="394.9" text-anchor="middle" font-size="14" fill="#1C1A17">viljestyret: muskler</text>
+<text x="465.0" y="411.9" text-anchor="middle" font-size="14" fill="#1C1A17">og sanser</text>
+<rect x="570" y="340" width="200" height="100" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="670.0" y="377.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Autonomt</text>
+<text x="670.0" y="394.9" text-anchor="middle" font-size="14" fill="#1C1A17">ikke viljestyret: hjerte,</text>
+<text x="670.0" y="411.9" text-anchor="middle" font-size="14" fill="#1C1A17">kar, tarm, kirtler</text>
+<line x1="560" y1="290" x2="465" y2="340" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="640" y1="290" x2="670" y2="340" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="570" y="455" width="200" height="48" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="475.55" text-anchor="middle" font-size="13" fill="#1C1A17">Sympatisk: aktiverer</text>
+<text x="670.0" y="491.55" text-anchor="middle" font-size="13" fill="#1C1A17">Parasympatisk: hviler</text>
+<line x1="670" y1="440" x2="670" y2="455" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<text x="190" y="330" text-anchor="middle" font-size="14" fill="#6E675B">Behandler og samler</text>
+<text x="190" y="350" text-anchor="middle" font-size="14" fill="#6E675B">information</text>
+</svg>

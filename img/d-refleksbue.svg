@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Refleksbuen</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Hurtigt svar uden om hjernens bevidste del.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="25" y="120" width="180" height="90" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="115.0" y="153.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">1. Receptor</text>
+<text x="115.0" y="169.55" text-anchor="middle" font-size="13" fill="#1C1A17">mærker fx varme</text>
+<text x="115.0" y="185.55" text-anchor="middle" font-size="13" fill="#1C1A17">eller et slag</text>
+<rect x="215" y="120" width="180" height="90" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="305.0" y="161.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">2. Sensorisk nerve</text>
+<text x="305.0" y="177.55" text-anchor="middle" font-size="13" fill="#1C1A17">leder til rygmarven</text>
+<rect x="405" y="120" width="180" height="90" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="495.0" y="153.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">3. Rygmarv</text>
+<text x="495.0" y="169.55" text-anchor="middle" font-size="13" fill="#1C1A17">skifter signalet</text>
+<text x="495.0" y="185.55" text-anchor="middle" font-size="13" fill="#1C1A17">over</text>
+<rect x="595" y="120" width="180" height="90" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="685.0" y="161.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">4. Motorisk nerve</text>
+<text x="685.0" y="177.55" text-anchor="middle" font-size="13" fill="#1C1A17">leder til musklen</text>
+<line x1="205" y1="165" x2="215" y2="165" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="395" y1="165" x2="405" y2="165" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="585" y1="165" x2="595" y2="165" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="215" y="270" width="340" height="70" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="385.0" y="301.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">5. Muskel trækker sig sammen</text>
+<text x="385.0" y="319.25" text-anchor="middle" font-size="15" fill="#1C1A17">og hånden trækkes væk</text>
+<line x1="685" y1="210" x2="520" y2="270" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<text x="400" y="385" text-anchor="middle" font-size="14" fill="#6E675B">Samtidig sendes signalet op til hjernen,</text>
+<text x="400" y="405" text-anchor="middle" font-size="14" fill="#6E675B">så du opdager det og mærker smerten bagefter.</text>
+<rect x="120" y="440" width="560" height="50" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="469.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Eksempel på klinisk reflekstest: knæreflekstesten</text>
+</svg>

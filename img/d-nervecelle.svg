@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Nervecellen og signalets vej</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Signalet går i én retning: ind, gennem cellen og videre.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="150" width="130" height="90" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="95.0" y="191.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Dendritter</text>
+<text x="95.0" y="208.4" text-anchor="middle" font-size="14" fill="#1C1A17">modtager signalet</text>
+<rect x="190" y="150" width="150" height="90" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="265.0" y="191.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Cellelegeme</text>
+<text x="265.0" y="208.4" text-anchor="middle" font-size="14" fill="#1C1A17">med cellekerne</text>
+<rect x="370" y="150" width="210" height="90" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="475.0" y="182.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Akson</text>
+<text x="475.0" y="199.9" text-anchor="middle" font-size="14" fill="#1C1A17">leder signalet som</text>
+<text x="475.0" y="216.9" text-anchor="middle" font-size="14" fill="#1C1A17">elektrisk impuls</text>
+<rect x="610" y="150" width="160" height="90" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="690.0" y="182.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Synapse</text>
+<text x="690.0" y="199.9" text-anchor="middle" font-size="14" fill="#1C1A17">overfører til næste</text>
+<text x="690.0" y="216.9" text-anchor="middle" font-size="14" fill="#1C1A17">celle med signalstof</text>
+<line x1="160" y1="195" x2="190" y2="195" stroke="#8A8479" stroke-width="4" marker-end="url(#a)"/>
+<line x1="340" y1="195" x2="370" y2="195" stroke="#8A8479" stroke-width="4" marker-end="url(#a)"/>
+<line x1="580" y1="195" x2="610" y2="195" stroke="#8A8479" stroke-width="4" marker-end="url(#a)"/>
+<rect x="395" y="262" width="160" height="14" rx="7" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="475" y="300" text-anchor="middle" font-size="13" fill="#6E675B">Myelin gør impulsen hurtigere</text>
+<text x="400" y="360" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Tre slags nerveceller</text>
+<rect x="30" y="380" width="230" height="80" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="145.0" y="416.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Sensoriske</text>
+<text x="145.0" y="433.4" text-anchor="middle" font-size="14" fill="#1C1A17">fra krop til hjerne og rygmarv</text>
+<rect x="285" y="380" width="230" height="80" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="400.0" y="416.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Interneuroner</text>
+<text x="400.0" y="432.55" text-anchor="middle" font-size="13" fill="#1C1A17">forbinder inde i centralnervesystemet</text>
+<rect x="540" y="380" width="230" height="80" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="655.0" y="416.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Motoriske</text>
+<text x="655.0" y="433.4" text-anchor="middle" font-size="14" fill="#1C1A17">fra hjerne og rygmarv til muskler</text>
+</svg>
