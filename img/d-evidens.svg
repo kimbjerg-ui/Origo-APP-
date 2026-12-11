@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Evidenspyramiden</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Jo højere oppe, jo mindre risiko for fejl i undersøgelsen. Men alle niveauer har værdi.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="300.0" y="110" width="200" height="64" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="400.0" y="138.55" text-anchor="middle" font-size="13" fill="#1C1A17">Systematiske oversigter</text>
+<text x="400.0" y="154.55" text-anchor="middle" font-size="13" fill="#1C1A17">samler mange undersøgelser</text>
+<rect x="235.0" y="188" width="330" height="64" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="216.55" text-anchor="middle" font-size="13" fill="#1C1A17">Randomiserede forsøg</text>
+<text x="400.0" y="232.55" text-anchor="middle" font-size="13" fill="#1C1A17">tilfældig fordeling til grupper</text>
+<rect x="170.0" y="266" width="460" height="64" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="294.55" text-anchor="middle" font-size="13" fill="#1C1A17">Kohorte- og case-control-studier</text>
+<text x="400.0" y="310.55" text-anchor="middle" font-size="13" fill="#1C1A17">observerer grupper over tid</text>
+<rect x="105.0" y="344" width="590" height="64" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="372.55" text-anchor="middle" font-size="13" fill="#1C1A17">Case-serier og case-rapporter</text>
+<text x="400.0" y="388.55" text-anchor="middle" font-size="13" fill="#1C1A17">få patienter, beskrivelse</text>
+<rect x="40.0" y="422" width="720" height="64" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="450.55" text-anchor="middle" font-size="13" fill="#1C1A17">Ekspertudsagn og erfaring</text>
+<text x="400.0" y="466.55" text-anchor="middle" font-size="13" fill="#1C1A17">vigtigt, men kan tage fejl</text>
+<text x="400" y="530" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Evidens + din faglige erfaring + patientens ønsker = god praksis.</text>
+</svg>

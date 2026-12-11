@@ -163,3 +163,11 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Faktatjekket mod sundhedslovens regler om informeret samtykke (retsinformation.dk, §§ 15 ff.) og sundhed.dk/borger.dk om samtykke, tavshedspligt og klagevejene. Intet er kopieret. Teksten holder sig til hovedlinjer og henviser til gældende lovtekst og stedets instrukser, fordi reglerne ændrer sig (fx er der lovforslag om rapportering af utilsigtede hændelser og klageadgang). Detaljer om hvem der kan samtykke for børn og inhabile er med vilje ikke gengivet.
 
 Ikke juridisk rådgivning. Ikke gjort: gennemgang af jurist eller underviser før betalt brug (indgår i "jurist-timen").
+
+## Videnskabelig metode og evidens (XXVI), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-evidens`, `d-forsoeg` og `d-kritisk` (`.svg`) er tegnet med kode.
+
+Almindeligt kendte begreber i evidensbaseret praksis (evidenspyramide, PICO, randomisering, blinding, bias, relativ og absolut risiko, p-værdi, konfidensinterval, peer review), skrevet i egne ord. Ingen tekst eller figurer er kopieret. Ingen tal fra bestemte studier er brugt; eksemplerne er opdigtede og markeret som sådan.
+
+Ikke gjort: faglig gennemgang af en underviser i metode/statistik før betalt brug.

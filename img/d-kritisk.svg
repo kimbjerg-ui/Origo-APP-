@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">At læse en undersøgelse kritisk</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Fem spørgsmål, du kan stille til enhver artikel.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="105" width="160" height="68" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="120.0" y="144.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">Hvem?</text>
+<rect x="210" y="105" width="550" height="68" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="485.0" y="135.4" text-anchor="middle" font-size="14" fill="#1C1A17">Hvilke personer blev undersøgt, og ligner de mine</text>
+<text x="485.0" y="152.4" text-anchor="middle" font-size="14" fill="#1C1A17">patienter?</text>
+<rect x="40" y="187" width="160" height="68" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="120.0" y="226.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">Hvad?</text>
+<rect x="210" y="187" width="550" height="68" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="485.0" y="225.9" text-anchor="middle" font-size="14" fill="#1C1A17">Hvad blev sammenlignet med hvad?</text>
+<rect x="40" y="269" width="160" height="68" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="120.0" y="308.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">Hvordan?</text>
+<rect x="210" y="269" width="550" height="68" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="485.0" y="307.9" text-anchor="middle" font-size="14" fill="#1C1A17">Var der kontrolgruppe, randomisering og blinding?</text>
+<rect x="40" y="351" width="160" height="68" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="120.0" y="390.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">Hvor stor?</text>
+<rect x="210" y="351" width="550" height="68" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="485.0" y="389.9" text-anchor="middle" font-size="14" fill="#1C1A17">Hvor stor var effekten, og hvor sikker er den?</text>
+<rect x="40" y="433" width="160" height="68" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="120.0" y="472.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">Hvem betalte?</text>
+<rect x="210" y="433" width="550" height="68" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="485.0" y="471.9" text-anchor="middle" font-size="14" fill="#1C1A17">Er der interessekonflikter?</text>
+<text x="400" y="540" text-anchor="middle" font-size="13" fill="#6E675B">Et enkelt forsøg beviser sjældent noget alene. Se efter flere, der peger samme vej.</text>
+</svg>

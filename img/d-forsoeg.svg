@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Forsøg og skævhed</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Fire ting, der gør en undersøgelse til at stole på.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="120" width="350" height="125" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="170.4" text-anchor="middle" font-size="14" fill="#1C1A17">Kontrolgruppe</text>
+<text x="215.0" y="187.4" text-anchor="middle" font-size="14" fill="#1C1A17">sammenlign med dem, der ikke får</text>
+<text x="215.0" y="204.4" text-anchor="middle" font-size="14" fill="#1C1A17">indsatsen</text>
+<rect x="410" y="120" width="350" height="125" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="170.4" text-anchor="middle" font-size="14" fill="#1C1A17">Randomisering</text>
+<text x="585.0" y="187.4" text-anchor="middle" font-size="14" fill="#1C1A17">tilfældig fordeling gør</text>
+<text x="585.0" y="204.4" text-anchor="middle" font-size="14" fill="#1C1A17">grupperne ens</text>
+<rect x="40" y="270" width="350" height="125" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="320.4" text-anchor="middle" font-size="14" fill="#1C1A17">Blinding</text>
+<text x="215.0" y="337.4" text-anchor="middle" font-size="14" fill="#1C1A17">deltagere og/eller forskere ved</text>
+<text x="215.0" y="354.4" text-anchor="middle" font-size="14" fill="#1C1A17">ikke, hvem der får hvad</text>
+<rect x="410" y="270" width="350" height="125" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="320.4" text-anchor="middle" font-size="14" fill="#1C1A17">Nok deltagere</text>
+<text x="585.0" y="337.4" text-anchor="middle" font-size="14" fill="#1C1A17">små forsøg kan give tilfældige</text>
+<text x="585.0" y="354.4" text-anchor="middle" font-size="14" fill="#1C1A17">udslag</text>
+<rect x="40" y="430" width="720" height="80" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="466.4" text-anchor="middle" font-size="14" fill="#1C1A17">Sammenhæng er ikke det samme som årsag.</text>
+<text x="400.0" y="483.4" text-anchor="middle" font-size="14" fill="#1C1A17">Fx: is og drukneulykker stiger begge om sommeren, men is er ikke årsagen.</text>
+</svg>
