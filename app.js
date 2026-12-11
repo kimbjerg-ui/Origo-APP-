@@ -38,14 +38,16 @@ const SEMS = [...new Set(Object.values(SEM).flat())].sort();
 // Semestrene er fysioterapiens (KP). Andre uddannelser ser alt, undtagen at sygepleje og andre sundhedsfag får led- og regionsanatomien skjult som fordybelse, indtil de slår den til.
 const ikkeFys = () => !!S.udd && S.udd !== 'fys';
 const FORDYB = new Set(['skulder', 'albue', 'hofte', 'fod', 'ryg']);
-const fordybSkjult = () => (S.udd === 'syg' || S.udd === 'sosu' || S.udd === 'andre') && !S.alle;
+const fordybSkjult = () => (S.udd === 'syg' || S.udd === 'sosu' || S.udd === 'andre' || S.udd === 'rad' || S.udd === 'bio') && !S.alle;
 const semOn = n => ikkeFys() || !Array.isArray(S.sem) || S.sem.includes(n);
 const kapSyn = k => !!k && !k.skjult && !(FORDYB.has(k.id) && fordybSkjult()) && (!SEM[k.id] || SEM[k.id].some(semOn));
 const kapSyn3 = k => kapSyn(k) || (!!k && !!k.kun3d && kapSyn({ ...k, skjult: false }));
-const FORST = ['fysiologi', 'kredslob', 'patologi', 'farmakologi', 'fordoejelse'];
+const FORST_ALLE = ['fysiologi', 'kredslob', 'patologi', 'farmakologi', 'fordoejelse'];
+const FORST_UDD = { rad: ['straaling', 'billeddiag', 'snitanatomi', 'nuklear', 'fysiologi', 'kredslob'], bio: ['blodimmun', 'kemi', 'labteknik', 'haemostase', 'fysiologi', 'patologi'] };
+const FORST_LISTE = () => FORST_UDD[S.udd] || FORST_ALLE;
 // Andre uddannelser end fysioterapi får fysiologi, kredsløb, patologi og fordøjelse først.
-const kapListe = () => { const l = OB.KAPITLER.filter(kapSyn); return ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
-const alleBar = () => (S.udd === 'syg' || S.udd === 'sosu' || S.udd === 'andre') ? `<div class="sembar" role="group" aria-label="Fordybelse"><span class="mut">Led og regioner (skulder, albue, hofte, fod, ryg)</span><button type="button" class="chip semc${S.alle ? ' on' : ''}" data-alle aria-pressed="${!!S.alle}">${S.alle ? 'Vises' : 'Skjult som fordybelse'}</button></div>` : '';
+const kapListe = () => { const l = OB.KAPITLER.filter(kapSyn); const FORST = FORST_LISTE(); return ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
+const alleBar = () => (S.udd === 'syg' || S.udd === 'sosu' || S.udd === 'andre' || S.udd === 'rad' || S.udd === 'bio') ? `<div class="sembar" role="group" aria-label="Fordybelse"><span class="mut">Led og regioner (skulder, albue, hofte, fod, ryg)</span><button type="button" class="chip semc${S.alle ? ' on' : ''}" data-alle aria-pressed="${!!S.alle}">${S.alle ? 'Vises' : 'Skjult som fordybelse'}</button></div>` : '';
 const semBar = () => ikkeFys() ? alleBar() : `<div class="sembar" role="group" aria-label="Semestre"><span class="mut">Mine semestre</span>${SEMS.map(n => `<button type="button" class="chip semc${semOn(n) ? ' on' : ''}" data-sem="${n}" aria-pressed="${semOn(n)}">${n}. semester</button>`).join('')}</div>`;
 // Til dig: hvad der er klar og hvad der er på vej for den valgte faggruppe. Viser kun kapitler, der faktisk er synlige.
 function tilDigKort() {
@@ -66,9 +68,9 @@ function tilDigKort() {
 const profilKort = () => `<section class="profil card" aria-labelledby="pf"><h2 id="pf">Min profil</h2>
   <p class="mut">Vælg din uddannelse. Anatomi og fysiologi i Origo gælder alle sundhedsuddannelser.</p>
   <div class="sembar" role="group" aria-label="Uddannelse">${UDD.map(([k, t]) => `<button type="button" class="chip semc${S.udd === k ? ' on' : ''}" data-udd="${k}" aria-pressed="${S.udd === k}">${t}</button>`).join('')}</div>
-  ${S.udd === 'andre' ? `<input class="pfin" id="pfAndet" type="text" maxlength="60" value="${esc(S.uddAndet)}" placeholder="Hvilken uddannelse? Fx radiografi, jordemoder, bioanalytiker" aria-label="Din uddannelse">` : ''}
+  ${S.udd === 'andre' ? `<input class="pfin" id="pfAndet" type="text" maxlength="60" value="${esc(S.uddAndet)}" placeholder="Hvilken uddannelse? Fx jordemoder eller tandpleje" aria-label="Din uddannelse">` : ''}
   <input class="pfin" id="pfMaal" type="text" maxlength="140" value="${esc(S.maal)}" placeholder="Dit mål, fx bestå anatomieksamen i januar" aria-label="Dit mål">
-  ${S.udd && S.udd !== 'fys' ? `<p class="mut small">Fysiologi, kredsløb, patologi og fordøjelse står først i kapitlerne for din uddannelse. Du kan også indsætte dine egne slides, PowerPoints og andet under Mit stof.${S.udd === 'syg' || S.udd === 'andre' ? ' Led- og regionsanatomien er skjult som fordybelse, og du kan slå den til under Kapitler.' : ''} Sygepleje- og andre uddannelsesspecifikke cases er ikke lavet endnu.</p>` : ''}</section>`;
+  ${S.udd && S.udd !== 'fys' ? `<p class="mut small">De mest relevante kapitler for din uddannelse står først. Du kan også indsætte dine egne slides, PowerPoints og andet under Mit stof.${S.udd === 'syg' || S.udd === 'andre' ? ' Led- og regionsanatomien er skjult som fordybelse, og du kan slå den til under Kapitler.' : ''} Sygepleje- og andre uddannelsesspecifikke cases er ikke lavet endnu.</p>` : ''}</section>`;
 function profilWire() {
   $$('[data-udd]').forEach(b => b.onclick = () => { S.udd = S.udd === b.dataset.udd ? '' : b.dataset.udd; SIDX = null; EIDX = null; save(); route(); });
   $$('[data-alle]').forEach(b => b.onclick = () => { S.alle = !S.alle; SIDX = null; EIDX = null; save(); route(); });
@@ -106,7 +108,7 @@ if (S.scope3d !== 'alle' && (!KAP[S.scope3d] || !KAP[S.scope3d].r3d)) S.scope3d 
 if (!Array.isArray(S.sem) || !S.sem.length) S.sem = null;
 if (!Array.isArray(S.mine)) S.mine = [];
 if (!S.fejl || typeof S.fejl !== 'object' || Array.isArray(S.fejl)) S.fejl = {};
-const UDD = [['fys', 'Fysioterapi'], ['syg', 'Sygepleje'], ['sosu', 'SOSU'], ['erg', 'Ergoterapi'], ['med', 'Medicin'], ['andre', 'Andre sundhedsfag']];
+const UDD = [['fys', 'Fysioterapi'], ['syg', 'Sygepleje'], ['sosu', 'SOSU'], ['erg', 'Ergoterapi'], ['med', 'Medicin'], ['rad', 'Radiografi'], ['bio', 'Bioanalytik'], ['andre', 'Andre sundhedsfag']];
 if (!UDD.some(([k]) => k === S.udd)) S.udd = '';
 S.alle = !!S.alle;
 S.uddAndet = String(S.uddAndet || '').slice(0, 60); S.maal = String(S.maal || '').slice(0, 140);
