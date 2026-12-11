@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Negativ feedback: eksemplet skjoldbruskkirtlen</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Hormonet hæmmer selv de led, der får det til at stige.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="120" width="200" height="90" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="140.0" y="161.1" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">Hypothalamus</text>
+<text x="140.0" y="180.1" text-anchor="middle" font-size="16" fill="#1C1A17">TRH</text>
+<rect x="300" y="120" width="200" height="90" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="400.0" y="161.1" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">Hypofysen</text>
+<text x="400.0" y="180.1" text-anchor="middle" font-size="16" fill="#1C1A17">TSH</text>
+<rect x="560" y="120" width="200" height="90" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="660.0" y="161.1" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">Skjoldbruskkirtlen</text>
+<text x="660.0" y="180.1" text-anchor="middle" font-size="16" fill="#1C1A17">T3 og T4</text>
+<line x1="240" y1="165" x2="300" y2="165" stroke="#8A8479" stroke-width="4" marker-end="url(#a)"/>
+<line x1="500" y1="165" x2="560" y2="165" stroke="#8A8479" stroke-width="4" marker-end="url(#a)"/>
+<rect x="300" y="260" width="200" height="70" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="291.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Kroppens celler</text>
+<text x="400.0" y="308.4" text-anchor="middle" font-size="14" fill="#1C1A17">stofskiftet stiger</text>
+<line x1="660" y1="210" x2="520" y2="260" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<path d="M660,210 L660,380 L140,380" stroke="#B5432A" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+<line x1="140" y1="380" x2="140" y2="212" stroke="#B5432A" stroke-width="3" marker-end="url(#a)"/>
+<text x="400" y="408" text-anchor="middle" font-size="15" fill="#B5432A" font-weight="bold">Nok hormon i blodet: de øverste led bremses</text>
+<text x="400" y="470" text-anchor="middle" font-size="14" fill="#6E675B">Samme princip bruges i mange hormonsystemer.</text>
+</svg>

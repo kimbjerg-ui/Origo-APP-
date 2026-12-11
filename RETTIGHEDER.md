@@ -139,3 +139,11 @@ Farmakologi indeholder links til Medicin.dk som henvisning. Teksten er skrevet a
 Ikke gjort: faglig gennemgang. Patologi indeholder genoplivning og farmakologi medicin, så begge skal gennemgås af en kyndig person, før betalt brug.
 
 Stadig skjult: de anatomiske kapitler (Bevægelser, Knogler, Skulder, Albue, Hofte, Fod, Ryg). Åbent punkt 4 (kilde til muskeldata) skal afklares først.
+
+## Nyre, væske og hormoner (XXIII), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-nefron`, `d-vaeskerum`, `d-kirtler` og `d-feedback` (`.svg`) er tegnet med kode og indeholder ingen kopierede elementer.
+
+Tal og hovedlinjer er faktatjekket mod NIDDK (offentligt domæne i USA, kilde skal angives ved gengivelse; vi gengiver ikke tekst), Sundhed.dk (ca. 180 liter filtrat og 1-2 liter urin i døgnet) og Lex (nyrefunktion og GFR). Intet er kopieret. Der er ikke hentet tekst eller figurer fra OpenStax (CC BY-NC-SA).
+
+Ikke gjort: faglig gennemgang af en kyndig person (fx en sygeplejerske eller læge) før betalt brug. Kapitlet angiver ingen talgrænser for blodprøver eller medicin.

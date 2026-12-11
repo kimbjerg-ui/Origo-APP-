@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Hormonkirtlerne</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Kirtler sender hormoner ud i blodet.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="100" width="240" height="140" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="150.0" y="157.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Hypothalamus og hypofyse</text>
+<text x="150.0" y="175.25" text-anchor="middle" font-size="15" fill="#1C1A17">Styrer mange af de andre</text>
+<text x="150.0" y="193.25" text-anchor="middle" font-size="15" fill="#1C1A17">kirtler</text>
+<rect x="280" y="100" width="240" height="140" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="400.0" y="166.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Skjoldbruskkirtlen</text>
+<text x="400.0" y="184.25" text-anchor="middle" font-size="15" fill="#1C1A17">Stofskiftet</text>
+<rect x="530" y="100" width="240" height="140" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="650.0" y="166.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Biskjoldbruskkirtlerne</text>
+<text x="650.0" y="184.25" text-anchor="middle" font-size="15" fill="#1C1A17">Calcium i blodet</text>
+<rect x="30" y="270" width="240" height="140" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="150.0" y="336.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Binyrerne</text>
+<text x="150.0" y="354.25" text-anchor="middle" font-size="15" fill="#1C1A17">Stress, salt og væske</text>
+<rect x="280" y="270" width="240" height="140" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="400.0" y="327.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Bugspytkirtlen</text>
+<text x="400.0" y="345.25" text-anchor="middle" font-size="15" fill="#1C1A17">Blodsukker: insulin og</text>
+<text x="400.0" y="363.25" text-anchor="middle" font-size="15" fill="#1C1A17">glukagon</text>
+<rect x="530" y="270" width="240" height="140" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="650.0" y="336.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Æggestokke og testikler</text>
+<text x="650.0" y="354.25" text-anchor="middle" font-size="15" fill="#1C1A17">Kønshormoner</text>
+<text x="400" y="470" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Hormoner virker kun på celler, der har en passende receptor.</text>
+</svg>

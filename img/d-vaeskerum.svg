@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 570" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="570" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Kroppens væske og hormonerne, der styrer den</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Vand fordeler sig mellem cellerne og det, der er uden for dem.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="440" height="80" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="260.0" y="126.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Inde i cellerne</text>
+<text x="260.0" y="144.25" text-anchor="middle" font-size="15" fill="#1C1A17">ca. to tredjedele af kropsvandet</text>
+<rect x="480" y="90" width="280" height="80" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="620.0" y="126.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Uden for cellerne</text>
+<text x="620.0" y="142.55" text-anchor="middle" font-size="13" fill="#1C1A17">ca. en tredjedel: blodplasma og vævsvæske</text>
+<rect x="40" y="195" width="350" height="90" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="215.0" y="228.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">ADH</text>
+<text x="215.0" y="244.55" text-anchor="middle" font-size="13" fill="#1C1A17">Hypothalamus og hypofyse</text>
+<text x="215.0" y="260.55" text-anchor="middle" font-size="13" fill="#1C1A17">Nyren holder på vand. Giver også tørst</text>
+<rect x="410" y="195" width="350" height="90" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="585.0" y="228.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Aldosteron</text>
+<text x="585.0" y="244.55" text-anchor="middle" font-size="13" fill="#1C1A17">Binyrebarken</text>
+<text x="585.0" y="260.55" text-anchor="middle" font-size="13" fill="#1C1A17">Nyren holder på natrium og vand</text>
+<rect x="40" y="320" width="350" height="160" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="215.0" y="370.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Tegn på for lidt væske</text>
+<text x="215.0" y="387.9" text-anchor="middle" font-size="14" fill="#1C1A17">Tørst og tør mund</text>
+<text x="215.0" y="404.9" text-anchor="middle" font-size="14" fill="#1C1A17">Mørk urin og lidt urin</text>
+<text x="215.0" y="421.9" text-anchor="middle" font-size="14" fill="#1C1A17">Træthed og svimmelhed</text>
+<text x="215.0" y="438.9" text-anchor="middle" font-size="14" fill="#1C1A17">Hurtig puls og lavt blodtryk</text>
+<rect x="410" y="320" width="350" height="160" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="585.0" y="370.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Tegn på for meget væske</text>
+<text x="585.0" y="387.9" text-anchor="middle" font-size="14" fill="#1C1A17">Hævelse, især ankler og ben</text>
+<text x="585.0" y="404.9" text-anchor="middle" font-size="14" fill="#1C1A17">Vægtøgning på kort tid</text>
+<text x="585.0" y="421.9" text-anchor="middle" font-size="14" fill="#1C1A17">Åndenød ved liggende stilling</text>
+<text x="585.0" y="438.9" text-anchor="middle" font-size="14" fill="#1C1A17">Kan være tegn på hjerte- eller nyresygdom</text>
+<text x="400" y="525" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Ældre mærker tørst dårligere. Spørg og observér.</text>
+</svg>

@@ -13,6 +13,7 @@ OB.REN = {
     mikrobiologi: true, // egne tekster og tre egne tegninger, intet kopieret (OpenStax er CC BY-NC-SA og bruges ikke)
     nervesystem: true, // egne tekster og tre egne tegninger, intet kopieret
     vitale: true, // egne tekster og tre egne tegninger, intet kopieret
+    nyrehormon: true, // egne tekster og fire egne tegninger, faktatjek mod NIDDK, Sundhed.dk og Lex, intet kopieret
     kredslob: true, // egne tekster og diagrammer, Gray (offentligt domæne), jf. RETTIGHEDER.md
     fysiologi: true, // egne tekster og diagrammer, Gray (offentligt domæne)
     patologi: true, // egne tekster og diagrammer, intet kopieret
