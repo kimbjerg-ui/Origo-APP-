@@ -1,0 +1,86 @@
+// Origo · Kapitel XXX: Ernæring og sundhed. Tekst og tegninger: Origo, skrevet til dette kapitel. Dansk og engelsk skrives samlet.
+// Faglig reference (intet kopieret): Fødevarestyrelsens De officielle Kostråd (altomkost.dk, borger.dk), Nordic Nutrition Recommendations 2023 (via sundhed.dk), Sundhedsstyrelsens vejledning om underernæring og NRS-2002. Energiværdier (4/4/9 kcal pr. g) er almen viden. Ingen tekst fra OpenStax.
+// Kapitlet er undervisning, ikke kostvejledning til den enkelte. Individuelle kostplaner laves af en klinisk diætist. Anbefalinger opdateres: tjek altomkost.dk og sst.dk.
+(function () {
+  const t = (da, en) => ({ __t: [da, en] });
+  const pick = (v, i) => Array.isArray(v) ? v.map(x => pick(x, i)) : v && v.__t ? v.__t[i] : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pick(x, i)])) : v;
+  Object.assign(OB.PLANCHER, {
+    'd-energi': { t: 'Næringsstoffer og energi', d: 'Kulhydrat, protein, fedt, vitaminer, mineraler, vand og fibre.', src: 'img/d-energi.svg' },
+    'd-kostraad': { t: 'Kostrådscirklen: seks fødevaregrupper', d: 'Mest planter, varieret og ikke for meget.', src: 'img/d-kostraad.svg' },
+    'd-undernaering': { t: 'Underernæring: opspor, planlæg, følg op', d: 'Fra screening til opfølgning. Måltidet som del af behandlingen.', src: 'img/d-undernaering.svg' }
+  });
+  const LES = [
+    { nr: 'I', min: 9, plancher: ['d-energi'],
+      titel: t('Næringsstoffer og energi', 'Nutrients and energy'),
+      intro: t('Maden giver kroppen energi og byggesten. Her er de grundlæggende begreber, du skal kende i alle sundhedsfag.', 'Food gives the body energy and building blocks. Here are the basic concepts you need to know in all health professions.'),
+      afsnit: [
+        { h: t('Makronæringsstoffer', 'Macronutrients'),
+          p: t('<p><b>Kulhydrat</b> og <b>protein</b> giver hver omkring 4 kcal pr. gram, <b>fedt</b> omkring 9 kcal pr. gram, og alkohol omkring 7. Kulhydrat er kroppens hurtigste energikilde og vigtig for hjerne og muskler. Protein bruges til opbygning og vedligehold af muskler, hud, enzymer og immunforsvar. Fedt er energilager og bruges til hormoner og optagelse af fedtopløselige vitaminer (A, D, E og K).</p>',
+               '<p><b>Carbohydrate</b> and <b>protein</b> each give about 4 kcal per gram, <b>fat</b> about 9 kcal per gram, and alcohol about 7. Carbohydrate is the body\'s fastest energy source and important for brain and muscles. Protein is used to build and maintain muscles, skin, enzymes and the immune system. Fat is an energy store and is used for hormones and absorption of fat-soluble vitamins (A, D, E and K).</p>') },
+        { h: t('Mikronæringsstoffer, vand og fibre', 'Micronutrients, water and fibre'),
+          p: t('<p><b>Vitaminer</b> og <b>mineraler</b> kræves i små mængder, men er nødvendige, fx D-vitamin og calcium til knogler, jern til røde blodlegemer og jod til skjoldbruskkirtlen. De giver ikke energi. <b>Vand</b> er nødvendigt for alle processer (se kapitlet om væske). <b>Kostfibre</b> kommer fra planter og støtter tarmfunktion og mæthed.</p>',
+               '<p><b>Vitamins</b> and <b>minerals</b> are needed in small amounts but are essential, for example vitamin D and calcium for bone, iron for red blood cells and iodine for the thyroid. They give no energy. <b>Water</b> is needed for all processes (see the chapter on fluid). <b>Dietary fibre</b> comes from plants and supports bowel function and fullness.</p>') },
+        { h: t('Anbefalinger', 'Recommendations'),
+          p: t('<p>De nordiske næringsstofanbefalinger (seneste udgave 2023) fastsætter blandt andet, at <b>mættet fedt</b> bør begrænses til højst 10 % af energien. For ældre fra 70 år anbefales relativt mere protein (15-20 % af energien, svarende til cirka 1,2-1,5 g pr. kg kropsvægt pr. dag). Behovet varierer med alder, vægt, aktivitet og sygdom, og individuelle behov afgøres af en diætist eller læge.</p>',
+               '<p>The Nordic nutrient recommendations (latest edition 2023) state, among other things, that <b>saturated fat</b> should be limited to at most 10% of energy. For people aged 70 and over, relatively more protein is recommended (15-20% of energy, corresponding to about 1.2-1.5 g per kg body weight per day). Needs vary with age, weight, activity and disease, and individual needs are decided by a dietitian or doctor.</p>') }
+      ],
+      strukturer: [],
+      klinik: t('<p>Når du vejleder, så brug de officielle anbefalinger og undgå at gengive tal fra hukommelsen. Henvis til diætist ved sygdom, graviditet, allergi eller usædvanlige behov.</p>', '<p>When advising, use the official recommendations and avoid quoting figures from memory. Refer to a dietitian for illness, pregnancy, allergy or unusual needs.</p>'),
+      quiz: [
+        { q: t('Hvor mange kcal giver 1 gram fedt cirka?', 'About how many kcal does 1 gram of fat give?'), a: [t('9', '9'), t('4', '4'), t('7', '7'), t('2', '2')], r: 0, x: t('Kulhydrat og protein giver omkring 4.', 'Carbohydrate and protein give about 4.') },
+        { q: t('Hvilket stof giver ikke energi?', 'Which substance gives no energy?'), a: [t('Vitaminer og mineraler', 'Vitamins and minerals'), t('Protein', 'Protein'), t('Kulhydrat', 'Carbohydrate'), t('Fedt', 'Fat')], r: 0, x: t('De er dog nødvendige i små mængder.', 'They are however needed in small amounts.') },
+        { q: t('Hvad bruges protein især til?', 'What is protein mainly used for?'), a: [t('Opbygning og vedligehold af muskler, hud og immunforsvar', 'Building and maintaining muscles, skin and the immune system'), t('Kun som brændstof', 'Only as fuel'), t('Kun til væske', 'Only for fluid'), t('Kun til fordøjelse', 'Only for digestion')], r: 0, x: t('Protein kan også bruges til energi, men det er ikke hovedopgaven.', 'Protein can also be used for energy, but that is not its main job.') },
+        { q: t('Hvem afgør individuelle ernæringsbehov ved sygdom?', 'Who decides individual nutritional needs in illness?'), a: [t('En diætist eller læge', 'A dietitian or doctor'), t('Man gætter', 'You guess'), t('Patientens pårørende alene', 'The patient\'s relatives alone'), t('Ingen', 'Nobody')], r: 0, x: t('Brug de officielle anbefalinger som ramme.', 'Use the official recommendations as a framework.') }
+      ] },
+    { nr: 'II', min: 8, plancher: ['d-kostraad'],
+      titel: t('De officielle kostråd', 'The official dietary guidelines'),
+      intro: t('Danmarks kostråd gælder raske voksne og børn og er både sunde og klimavenlige.', 'Denmark\'s dietary guidelines apply to healthy adults and children and are both healthy and climate-friendly.'),
+      afsnit: [
+        { h: t('Hvad står der?', 'What do they say?'),
+          p: t('<p>Fødevarestyrelsens <b>De officielle Kostråd</b> fra 2021 anbefaler en kost, der er sund og samtidig klimavenlig. Hovedbudskabet er at spise <b>planterigt, varieret og ikke for meget</b>: flere grøntsager, frugt, fuldkorn, bælgfrugter og nødder, mere fisk og mindre kød, planteolier frem for hårdt fedt og mindre af det søde, salte og fede. Vand er den bedste tørstslukker. Nøglehullet kan hjælpe med at vælge.</p>',
+               '<p>The Danish Veterinary and Food Administration\'s <b>Official Dietary Guidelines</b> from 2021 recommend a diet that is healthy and climate-friendly at the same time. The main message is to eat <b>plant-rich, varied and not too much</b>: more vegetables, fruit, whole grains, legumes and nuts, more fish and less meat, plant oils rather than hard fats and less of the sweet, salty and fatty. Water is the best thirst quencher. The Keyhole label can help with choosing.</p>') },
+        { h: t('Kostrådscirklen', 'The dietary circle'),
+          p: t('<p>Kostrådscirklen deler maden i seks grupper: <b>grøntsager og frugt</b>, <b>mad med fuldkorn og kartofler</b>, <b>bælgfrugter</b>, <b>nødder, frø og planteolier</b>, <b>mejeriprodukter og æg</b> og <b>fisk og kød</b>. Den viser forholdet mellem grupperne i vægt, ikke en opskrift på ét måltid.</p>',
+               '<p>The dietary circle divides food into six groups: <b>vegetables and fruit</b>, <b>whole grain foods and potatoes</b>, <b>legumes</b>, <b>nuts, seeds and plant oils</b>, <b>dairy and eggs</b> and <b>fish and meat</b>. It shows the relationship between groups by weight, not a recipe for one meal.</p>') },
+        { h: t('Vejledning i praksis', 'Advice in practice'),
+          p: t('<p>Start hos personen: hvad spiser de i dag, hvad er svært, og hvad kunne være et lille første skridt? Husk, at økonomi, tid, køkkenfærdigheder og kultur påvirker, hvad man kan spise. Kostrådene er til raske. Ved sygdom, kræftbehandling, nyresvigt, diabetes eller underernæring gælder særlige hensyn, og man henviser til en diætist.</p>',
+               '<p>Start with the person: what do they eat today, what is difficult, and what could be a small first step? Remember that economy, time, cooking skills and culture affect what one can eat. The guidelines are for healthy people. In illness, cancer treatment, kidney failure, diabetes or undernutrition special considerations apply, and you refer to a dietitian.</p>') }
+      ],
+      strukturer: [],
+      klinik: t('<p>"Spis sundt" er for vagt. Brug konkrete, små mål, fx "en ekstra grøntsag til aftensmad" eller "vand i stedet for sodavand". Se kapitlerne om psykologi og folkesundhed.</p>', '<p>"Eat healthily" is too vague. Use concrete, small goals, for example "an extra vegetable at dinner" or "water instead of soda". See the chapters on psychology and public health.</p>'),
+      quiz: [
+        { q: t('Hvad er hovedbudskabet i De officielle Kostråd?', 'What is the main message of the Official Dietary Guidelines?'), a: [t('Spis planterigt, varieret og ikke for meget', 'Eat plant-rich, varied and not too much'), t('Spis kun kød', 'Eat only meat'), t('Spring måltider over', 'Skip meals'), t('Drik juice i stedet for vand', 'Drink juice instead of water')], r: 0, x: t('Kostrådene er både sunde og klimavenlige.', 'The guidelines are both healthy and climate-friendly.') },
+        { q: t('Hvor mange fødevaregrupper har Kostrådscirklen?', 'How many food groups does the dietary circle have?'), a: [t('Seks', 'Six'), t('Tre', 'Three'), t('Ti', 'Ten'), t('To', 'Two')], r: 0, x: t('Fx grøntsager og frugt, fuldkorn, bælgfrugter og fisk og kød.', 'For example vegetables and fruit, whole grains, legumes and fish and meat.') },
+        { q: t('Hvem gælder kostrådene primært for?', 'Who do the dietary guidelines primarily apply to?'), a: [t('Raske', 'Healthy people'), t('Alle syge', 'All sick people'), t('Kun børn', 'Only children'), t('Kun ældre', 'Only older people')], r: 0, x: t('Ved sygdom henviser man til en diætist.', 'In illness you refer to a dietitian.') },
+        { q: t('Hvad er en god måde at vejlede på?', 'What is a good way to advise?'), a: [t('Konkrete, små mål', 'Concrete, small goals'), t('Sige "spis sundt"', 'Saying "eat healthily"'), t('Skræmme personen', 'Frightening the person'), t('Give en lang liste af forbud', 'Giving a long list of prohibitions')], r: 0, x: t('Spørg først, hvad personen kan og vil.', 'First ask what the person can and wants to do.') }
+      ] },
+    { nr: 'III', min: 9, plancher: ['d-undernaering'],
+      titel: t('Ernæring hos syge og ældre', 'Nutrition in the ill and elderly'),
+      intro: t('Syge og ældre spiser ofte for lidt. Underernæring forsinker helbredelse og øger risikoen for komplikationer.', 'Ill and older people often eat too little. Undernutrition delays healing and increases the risk of complications.'),
+      afsnit: [
+        { h: t('Ernæringsrisiko og underernæring', 'Nutritional risk and undernutrition'),
+          p: t('<p><b>Ernæringsrisiko</b> er risiko for underernæring. Underernæring ses ved uplanlagt vægttab, lavt BMI eller lav muskelmasse sammen med nedsat indtag eller sygdom. Konsekvenser er nedsat immunforsvar, nedsat funktionsevne, dårlig sårheling, flere indlæggelser og øget dødelighed. I Danmark screenes patienter på sygehuset med et valideret værktøj, fx <b>NRS-2002</b>, og borgere i eget hjem vurderes efter lokale redskaber.</p>',
+               '<p><b>Nutritional risk</b> is the risk of undernutrition. Undernutrition shows as unplanned weight loss, low BMI or low muscle mass together with reduced intake or disease. Consequences are weakened immune system, reduced function, poor wound healing, more admissions and increased mortality. In Denmark, hospital patients are screened with a validated tool, for example <b>NRS-2002</b>, and people at home are assessed with local tools.</p>') },
+        { h: t('Opspor, planlæg, behandl, følg op', 'Detect, plan, treat, follow up'),
+          p: t('<p>Når en patient er i ernæringsrisiko, laves en <b>ernæringsplan</b>: hvorfor spiser personen for lidt (kvalme, smerter, tyggeproblemer, tørst mund, depression, ensomhed, medicin), hvad er behovet for energi, protein og væske, og hvad kan gøres. Der serveres typisk <b>energi- og proteintæt kost</b> i små, hyppige måltider, eventuelt med ernæringsdrikke eller tilskud efter aftale med læge eller diætist. Vægt og indtag følges.</p>',
+               '<p>When a patient is at nutritional risk, a <b>nutrition plan</b> is made: why is the person eating too little (nausea, pain, chewing problems, dry mouth, depression, loneliness, medication), what is the need for energy, protein and fluid, and what can be done. Typically <b>energy- and protein-dense food</b> is served in small, frequent meals, possibly with nutritional drinks or supplements agreed with the doctor or dietitian. Weight and intake are followed.</p>') },
+        { h: t('Måltidet som en del af behandlingen', 'The meal as part of treatment'),
+          p: t('<p>Gode rammer øger indtaget: ro, ren og pæn anretning, rigtig siddestilling, hjælp til at åbne emballage og skære mad, tid og selskab. Spørg til præferencer og kultur. Vær opmærksom på synkebesvær (dysfagi) og tegn som hoste ved spisning, og meld det videre. Husk væske: ældre mærker tørst dårligere (se kapitlet om væske).</p>',
+               '<p>Good conditions increase intake: calm, clean and attractive presentation, proper sitting position, help opening packaging and cutting food, time and company. Ask about preferences and culture. Be alert to swallowing difficulty (dysphagia) and signs such as coughing while eating, and report it. Remember fluid: older people feel thirst less (see the chapter on fluid).</p>') }
+      ],
+      strukturer: [],
+      klinik: t('<p>Vægttab hos en ældre er sjældent "bare alder". Spørg, meld videre og dokumentér. Små måltider og en ven ved bordet kan gøre mere end ernæringsdrikke alene.</p>', '<p>Weight loss in an older person is rarely "just age". Ask, report and document. Small meals and a companion at the table can do more than nutritional drinks alone.</p>'),
+      quiz: [
+        { q: t('Hvad står NRS-2002 for?', 'What is NRS-2002?'), a: [t('Et valideret værktøj til at opspore ernæringsrisiko på sygehuset', 'A validated tool for detecting nutritional risk in hospital'), t('Et lægemiddel', 'A drug'), t('En kostplan for raske', 'A diet plan for healthy people'), t('En blodprøve', 'A blood test')], r: 0, x: t('Det bruges ved indlæggelse.', 'It is used on admission.') },
+        { q: t('Hvilket tegn kan tyde på underernæring?', 'Which sign can suggest undernutrition?'), a: [t('Uplanlagt vægttab', 'Unplanned weight loss'), t('Planlagt vægttab hos en rask', 'Planned weight loss in a healthy person'), t('Høj muskelmasse', 'High muscle mass'), t('Stor appetit', 'Big appetite')], r: 0, x: t('Spørg, hvorfor personen spiser for lidt.', 'Ask why the person eats too little.') },
+        { q: t('Hvilken kost serveres typisk ved ernæringsrisiko?', 'What kind of food is typically served at nutritional risk?'), a: [t('Energi- og proteintæt kost i små, hyppige måltider', 'Energy- and protein-dense food in small, frequent meals'), t('Kun slankekost', 'Only diet food'), t('Kun flydende kost uden aftale', 'Only liquid food without agreement'), t('Ingenting', 'Nothing')], r: 0, x: t('Evt. ernæringsdrikke efter aftale med læge eller diætist.', 'Possibly nutritional drinks as agreed with a doctor or dietitian.') },
+        { q: t('Hvad gør du, hvis en patient hoster, når hun spiser?', 'What do you do if a patient coughs when she eats?'), a: [t('Melder det videre, det kan være synkebesvær', 'Report it, it may be swallowing difficulty'), t('Ignorerer det', 'Ignore it'), t('Giver hende mere mad hurtigt', 'Give her more food quickly'), t('Lader hende spise alene', 'Let her eat alone')], r: 0, x: t('Synkebesvær kan give lungebetændelse.', 'Swallowing difficulty can cause pneumonia.') }
+      ] }
+  ];
+  OB.LEKTIONER = OB.LEKTIONER || {};
+  OB.LEKTIONER.ernaering = pick(LES, 0);
+  OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
+  OB.LEKTIONER_EN.ernaering = pick(LES, 1);
+  OB.KAPITLER.push({ id: 'ernaering', nr: 'XXX', titel: 'Ernæring og sundhed', klar: true, intro: 'Næringsstoffer og energi, De officielle Kostråd, og ernæring hos syge og ældre. Egne tekster og tegninger.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { ernaering: { titel: 'Nutrition and health', intro: 'Nutrients and energy, the Official Dietary Guidelines, and nutrition in the ill and elderly. Own texts and drawings.' } });
+})();

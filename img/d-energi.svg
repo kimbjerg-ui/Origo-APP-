@@ -1,16 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
-<rect width="800" height="520" fill="#FBF8F2"/>
-<text x="400" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Energisystemerne ved maksimalt arbejde</text>
-<g transform="translate(90 70)">
-<line x1="0" y1="360" x2="640" y2="360" stroke="#1C1A17" stroke-width="2"/><line x1="0" y1="0" x2="0" y2="360" stroke="#1C1A17" stroke-width="2"/>
-<g font-size="12" fill="#4A443D"><text x="-8" y="364" text-anchor="end">0</text><text x="-8" y="184" text-anchor="end">50</text><text x="-8" y="8" text-anchor="end">100 %</text>
-<text x="0" y="380" text-anchor="middle">0</text><text x="35" y="380" text-anchor="middle">10 s</text><text x="107" y="380" text-anchor="middle">30 s</text><text x="213" y="380" text-anchor="middle">1 min</text><text x="427" y="380" text-anchor="middle">2 min</text><text x="640" y="380" text-anchor="middle">3 min</text></g>
-<text x="320" y="408" text-anchor="middle" font-size="13" font-weight="bold">Tid med maksimal indsats</text>
-<text transform="translate(-58 180) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold">Andel af energien</text>
-<path d="M0 30 C 20 40, 40 200, 80 300 C 110 345, 160 355, 640 358" stroke="#B23A1E" stroke-width="4" fill="none"/>
-<path d="M0 330 C 40 200, 80 120, 130 110 C 200 110, 260 220, 360 300 C 450 340, 560 350, 640 350" stroke="#7A6A3A" stroke-width="4" fill="none"/>
-<path d="M0 352 C 80 340, 150 300, 230 220 C 320 120, 450 70, 640 50" stroke="#2F5F9E" stroke-width="4" fill="none"/>
-<g font-size="14" font-weight="bold"><text x="52" y="60" fill="#B23A1E">ATP-CP</text><text x="150" y="100" fill="#7A6A3A">Anaerob glykolyse</text><text x="470" y="44" fill="#2F5F9E">Aerob forbrænding</text></g>
-</g>
-<g font-size="12" fill="#4A443D"><text x="90" y="500">Kurverne er skematiske. Alle tre systemer kører hele tiden; kurverne viser, hvilket der dominerer.</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Næringsstoffer og energi</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Kroppen får energi fra tre grupper. Vitaminer og mineraler giver ingen energi.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="115" width="240" height="210" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="150.0" y="190.9" text-anchor="middle" font-size="14" fill="#1C1A17">Kulhydrat</text>
+<text x="150.0" y="207.9" text-anchor="middle" font-size="14" fill="#1C1A17">Hurtig energi, hjernens og</text>
+<text x="150.0" y="224.9" text-anchor="middle" font-size="14" fill="#1C1A17">musklernes brændstof</text>
+<text x="150.0" y="241.9" text-anchor="middle" font-size="14" fill="#1C1A17"></text>
+<text x="150.0" y="258.9" text-anchor="middle" font-size="14" fill="#1C1A17">4 kcal pr. g</text>
+<rect x="290" y="115" width="240" height="210" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="410.0" y="182.4" text-anchor="middle" font-size="14" fill="#1C1A17">Protein</text>
+<text x="410.0" y="199.4" text-anchor="middle" font-size="14" fill="#1C1A17">Opbygning og vedligehold</text>
+<text x="410.0" y="216.4" text-anchor="middle" font-size="14" fill="#1C1A17">af muskler, hud og</text>
+<text x="410.0" y="233.4" text-anchor="middle" font-size="14" fill="#1C1A17">immunforsvar</text>
+<text x="410.0" y="250.4" text-anchor="middle" font-size="14" fill="#1C1A17"></text>
+<text x="410.0" y="267.4" text-anchor="middle" font-size="14" fill="#1C1A17">4 kcal pr. g</text>
+<rect x="550" y="115" width="240" height="210" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="670.0" y="190.9" text-anchor="middle" font-size="14" fill="#1C1A17">Fedt</text>
+<text x="670.0" y="207.9" text-anchor="middle" font-size="14" fill="#1C1A17">Energilager, hormoner,</text>
+<text x="670.0" y="224.9" text-anchor="middle" font-size="14" fill="#1C1A17">fedtopløselige vitaminer</text>
+<text x="670.0" y="241.9" text-anchor="middle" font-size="14" fill="#1C1A17"></text>
+<text x="670.0" y="258.9" text-anchor="middle" font-size="14" fill="#1C1A17">9 kcal pr. g</text>
+<rect x="40" y="350" width="350" height="95" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="394.05" text-anchor="middle" font-size="13" fill="#1C1A17">Vitaminer og mineraler</text>
+<text x="215.0" y="410.05" text-anchor="middle" font-size="13" fill="#1C1A17">små mængder, store opgaver (fx D-vitamin, jern, calcium)</text>
+<rect x="410" y="350" width="350" height="95" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="394.05" text-anchor="middle" font-size="13" fill="#1C1A17">Vand og kostfibre</text>
+<text x="585.0" y="410.05" text-anchor="middle" font-size="13" fill="#1C1A17">væske til alle processer, fibre til tarmene og mæthed</text>
+<rect x="40" y="470" width="720" height="80" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="506.55" text-anchor="middle" font-size="13" fill="#1C1A17">Alkohol giver også energi (ca. 7 kcal pr. g), men ingen gavnlige næringsstoffer.</text>
+<text x="400.0" y="522.55" text-anchor="middle" font-size="13" fill="#1C1A17">Behov varierer med alder, vægt, aktivitet og sygdom.</text>
 </svg>

@@ -195,3 +195,11 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Faktatjekket mod Dansk Råd for Genoplivning / ERC Guidelines 2025 (ring 112 ved bevidstløshed, 30:2, 100-120 tryk i minuttet, 5-6 cm), Dansk Cardiologisk Selskabs NBV, sundhed.dk (stabilt sideleje, blødning) og Falcks førstehjælpsprincipper (tre hovedpunkter). Intet er kopieret. Kapitlet står kun for de bærende hovedlinjer og henviser til kursus og genoplivning.dk, fordi retningslinjerne opdateres cirka hvert femte år.
 
 Ikke gjort: gennemgang af en førstehjælpsinstruktør eller læge før betalt brug. Det er særligt vigtigt her, fordi fejl kan koste liv. Kapitlet er mærket "erstatter ikke et kursus".
+
+## Ernæring og sundhed (XXX), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-energi`, `d-kostraad` og `d-undernaering` (`.svg`) er tegnet med kode. Kostrådscirklen er tegnet på ny som simple søjler uden Fødevarestyrelsens grafik eller logo. Søjlernes længde er kun vejledende. Fødevarestyrelsens egne materialer må ikke ændres, og vi bruger dem ikke.
+
+Faktatjekket mod Fødevarestyrelsen (De officielle Kostråd 2021, seks fødevaregrupper), Nordic Nutrition Recommendations 2023 via sundhed.dk (mættet fedt højst 10 E %, ældre 15-20 E % protein) og Sundhedsstyrelsens vejledning om underernæring og NRS-2002. Intet er kopieret. Energiværdier (4/4/9 kcal pr. g) er almen viden.
+
+Ikke gjort: gennemgang af en klinisk diætist før betalt brug.

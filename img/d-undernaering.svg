@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Underernæring: opspor, planlæg, følg op</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Hos syge og ældre er for lidt mad en risiko i sig selv.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="115" width="160" height="90" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="120.0" y="165.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">1 Opspor</text>
+<rect x="210" y="115" width="550" height="90" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="485.0" y="148.55" text-anchor="middle" font-size="13" fill="#1C1A17">Screening ved indlæggelse</text>
+<text x="485.0" y="164.55" text-anchor="middle" font-size="13" fill="#1C1A17">(fx NRS-2002) og i hjemmet.</text>
+<text x="485.0" y="180.55" text-anchor="middle" font-size="13" fill="#1C1A17">Vægt, vægttab, appetit, sygdom.</text>
+<rect x="40" y="220" width="160" height="90" rx="10" fill="#2F7D74" stroke="#2F7D74" stroke-width="2"/>
+<text x="120.0" y="270.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">2 Planlæg</text>
+<rect x="210" y="220" width="550" height="90" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="485.0" y="253.55" text-anchor="middle" font-size="13" fill="#1C1A17">Behov for energi, protein og væske.</text>
+<text x="485.0" y="269.55" text-anchor="middle" font-size="13" fill="#1C1A17">Hvorfor spiser personen for lidt?</text>
+<text x="485.0" y="285.55" text-anchor="middle" font-size="13" fill="#1C1A17">Tyggeproblemer, kvalme, smerter, ensomhed.</text>
+<rect x="40" y="325" width="160" height="90" rx="10" fill="#2F7D74" stroke="#2F7D74" stroke-width="2"/>
+<text x="120.0" y="375.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">3 Behandl</text>
+<rect x="210" y="325" width="550" height="90" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="485.0" y="358.55" text-anchor="middle" font-size="13" fill="#1C1A17">Små, hyppige måltider, energi- og</text>
+<text x="485.0" y="374.55" text-anchor="middle" font-size="13" fill="#1C1A17">proteintæt kost. Evt. drikke eller</text>
+<text x="485.0" y="390.55" text-anchor="middle" font-size="13" fill="#1C1A17">tilskud efter aftale med diætist/læge.</text>
+<rect x="40" y="430" width="160" height="90" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="120.0" y="480.95" text-anchor="middle" font-size="17" fill="#fff" font-weight="bold">4 Følg op</text>
+<rect x="210" y="430" width="550" height="90" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="485.0" y="463.55" text-anchor="middle" font-size="13" fill="#1C1A17">Vej og registrér. Evaluér.</text>
+<text x="485.0" y="479.55" text-anchor="middle" font-size="13" fill="#1C1A17">Giv besked til næste led</text>
+<text x="485.0" y="495.55" text-anchor="middle" font-size="13" fill="#1C1A17">ved udskrivelse.</text>
+<text x="400" y="560" text-anchor="middle" font-size="13" fill="#1C1A17">Hjælp ved måltidet: ro, pænt anrettet mad, rigtig siddestilling og tid.</text>
+</svg>
