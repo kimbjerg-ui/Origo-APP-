@@ -132,7 +132,7 @@ Ikke gjort: faglig gennemgang af en kyndig person (fx en sygeplejerske eller neu
 
 Grundlag: filhovederne siger, at tekst og diagrammer er skrevet af Origo, og at plancherne er Gray (1918, offentligt domæne). Der er søgt efter OpenStax, Servier og andre kilder i filerne uden fund, og alle egne diagrammer og Gray-filer findes i `img/`. Det er en gennemgang af filerne, ikke en uafhængig kontrol af hver sætning.
 
-OpenStax-plancher fjernes automatisk i den rene variant (`os-...`, 16 i kredsløb og 11 i fysiologi). `app.js` fjerner nu plancher, der ikke findes, fra lektionerne. Lektionerne er derfor uden de figurer og er ikke ændret i øvrigt. Egne erstatningstegninger kan laves senere.
+OpenStax-plancher fjernes automatisk i den rene variant (`os-...`, 10 i kredsløb og 11 i fysiologi). `app.js` fjerner nu plancher, der ikke findes, fra lektionerne. Lektionerne er derfor uden de figurer og er ikke ændret i øvrigt. Egne erstatningstegninger kan laves senere.
 
 Farmakologi indeholder links til Medicin.dk som henvisning. Teksten er skrevet af Origo, har ingen doser, og siderne er ikke kopieret.
 
