@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Hvor kommer strålingen fra?</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Tre måder at bruge stråling i sundhedsvæsenet.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="95" width="230" height="230" rx="10" fill="#EFE7D9" stroke="#1C1A17" stroke-width="2"/>
+<text x="155.0" y="180.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Røntgen og CT</text>
+<text x="155.0" y="197.9" text-anchor="middle" font-size="14" fill="#1C1A17">Strålekilden er uden for patienten.</text>
+<text x="155.0" y="214.9" text-anchor="middle" font-size="14" fill="#1C1A17">Strålen går igennem kroppen.</text>
+<text x="155.0" y="231.9" text-anchor="middle" font-size="14" fill="#1C1A17">Detektorer måler resultatet.</text>
+<text x="155.0" y="248.9" text-anchor="middle" font-size="14" fill="#1C1A17">Formål: billede af anatomi.</text>
+<rect x="285" y="95" width="230" height="230" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="180.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Nuklearmedicin</text>
+<text x="400.0" y="197.9" text-anchor="middle" font-size="14" fill="#1C1A17">Strålekilden er inde i patienten</text>
+<text x="400.0" y="214.9" text-anchor="middle" font-size="14" fill="#1C1A17">(radioaktivt sporstof).</text>
+<text x="400.0" y="231.9" text-anchor="middle" font-size="14" fill="#1C1A17">Kamera måler udefra.</text>
+<text x="400.0" y="248.9" text-anchor="middle" font-size="14" fill="#1C1A17">Formål: billede af funktion.</text>
+<rect x="530" y="95" width="230" height="230" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="645.0" y="180.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Strålebehandling</text>
+<text x="645.0" y="197.9" text-anchor="middle" font-size="14" fill="#1C1A17">Strålekilden er en maskine</text>
+<text x="645.0" y="214.9" text-anchor="middle" font-size="14" fill="#1C1A17">eller en kilde ved svulsten.</text>
+<text x="645.0" y="231.9" text-anchor="middle" font-size="14" fill="#1C1A17">Høj dosis mod et lille område.</text>
+<text x="645.0" y="248.9" text-anchor="middle" font-size="14" fill="#1C1A17">Formål: at ødelægge kræftceller.</text>
+<rect x="40" y="350" width="720" height="170" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="400.0" y="405.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Fælles for alle tre</text>
+<text x="400.0" y="422.9" text-anchor="middle" font-size="14" fill="#1C1A17">Man bruger kun stråling, når gevinsten opvejer risikoen (berettigelse).</text>
+<text x="400.0" y="439.9" text-anchor="middle" font-size="14" fill="#1C1A17">Dosis holdes så lav som muligt, uden at billedet eller behandlingen mister værdi (optimering).</text>
+<text x="400.0" y="456.9" text-anchor="middle" font-size="14" fill="#1C1A17">Personalet beskytter sig med tid, afstand og afskærmning.</text>
+<text x="400.0" y="473.9" text-anchor="middle" font-size="14" fill="#1C1A17">Patientens egne rettigheder og samtykke gælder altid.</text>
+</svg>

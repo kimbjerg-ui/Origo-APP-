@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Strålebehandling af kræft</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Ioniserende stråling rettes præcist mod svulsten.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<ellipse cx="200" cy="260" rx="125" ry="90" fill="#EFE7D9" stroke="#8A8479" stroke-width="3"/><circle cx="200" cy="260" r="30" fill="#B5432A" opacity=".9"/><text x="200" y="264" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">svulst</text>
+<line x1="200" y1="110" x2="200" y2="230" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="200" cy="110" r="7" fill="#3E5A9E"/>
+<line x1="347" y1="185" x2="226" y2="245" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="347" cy="185" r="7" fill="#3E5A9E"/>
+<line x1="347" y1="335" x2="226" y2="275" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="347" cy="335" r="7" fill="#3E5A9E"/>
+<line x1="200" y1="410" x2="200" y2="290" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="200" cy="410" r="7" fill="#3E5A9E"/>
+<line x1="53" y1="335" x2="174" y2="275" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="53" cy="335" r="7" fill="#3E5A9E"/>
+<line x1="53" y1="185" x2="174" y2="245" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="53" cy="185" r="7" fill="#3E5A9E"/>
+<text x="200" y="445" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Felter fra flere retninger mødes i svulsten</text>
+<rect x="360" y="90" width="400" height="130" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="560.0" y="125.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Hvordan?</text>
+<text x="560.0" y="142.9" text-anchor="middle" font-size="14" fill="#1C1A17">Oftest en lineær accelerator, der laver</text>
+<text x="560.0" y="159.9" text-anchor="middle" font-size="14" fill="#1C1A17">røntgenstråler (fotoner) eller elektroner.</text>
+<text x="560.0" y="176.9" text-anchor="middle" font-size="14" fill="#1C1A17">Strålingen er lokalbehandling: kun</text>
+<text x="560.0" y="193.9" text-anchor="middle" font-size="14" fill="#1C1A17">området, der rammes, påvirkes.</text>
+<rect x="360" y="235" width="400" height="120" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="560.0" y="265.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Hvorfor virker det?</text>
+<text x="560.0" y="282.9" text-anchor="middle" font-size="14" fill="#1C1A17">Kræftceller er mere følsomme end normale</text>
+<text x="560.0" y="299.9" text-anchor="middle" font-size="14" fill="#1C1A17">celler, og normale celler kan bedre</text>
+<text x="560.0" y="316.9" text-anchor="middle" font-size="14" fill="#1C1A17">reparere sig selv. Behandlingen gives derfor</text>
+<text x="560.0" y="333.9" text-anchor="middle" font-size="14" fill="#1C1A17">som flere mindre doser over tid (fraktioner).</text>
+<rect x="360" y="370" width="400" height="110" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="560.0" y="404.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Brachyterapi</text>
+<text x="560.0" y="421.4" text-anchor="middle" font-size="14" fill="#1C1A17">Strålekilden placeres tæt ved eller inde</text>
+<text x="560.0" y="438.4" text-anchor="middle" font-size="14" fill="#1C1A17">i svulsten, fx ved livmoderhalskræft</text>
+<text x="560.0" y="455.4" text-anchor="middle" font-size="14" fill="#1C1A17">eller prostatakræft.</text>
+<rect x="40" y="500" width="720" height="120" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="539.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Bivirkninger</text>
+<text x="400.0" y="556.4" text-anchor="middle" font-size="14" fill="#1C1A17">Kommer fra det væv, der er ramt: fx hud, slimhinder og spytkirtler ved hoved-halsområdet.</text>
+<text x="400.0" y="573.4" text-anchor="middle" font-size="14" fill="#1C1A17">Træthed og kvalme er almindelige. De fleste ændringer under behandlingen er forbigående,</text>
+<text x="400.0" y="590.4" text-anchor="middle" font-size="14" fill="#1C1A17">men der kan komme senfølger. Onkologen informerer om det enkelte forløb.</text>
+</svg>

@@ -28,6 +28,7 @@ OB.REN = {
     straaling: true, // egne tekster og tegninger, faktatjekket mod Lex og strålebeskyttelsesloven, intet kopieret
     billeddiag: true, // egne tekster og tegninger, faktatjekket mod Lex og Sundhed.dk, intet kopieret
     snitanatomi: true, // egne tekster og tegninger
+    nuklear: true, // egne tekster og tegninger
     kredslob: true, // egne tekster og diagrammer, Gray (offentligt domæne), jf. RETTIGHEDER.md
     fysiologi: true, // egne tekster og diagrammer, Gray (offentligt domæne)
     patologi: true, // egne tekster og diagrammer, intet kopieret

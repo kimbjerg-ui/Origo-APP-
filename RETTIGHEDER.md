@@ -255,3 +255,9 @@ Ikke gjort: gennemgang af en radiograf eller radiolog før betalt brug. Kontrast
 Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-planer`, `d-snit` og `d-graatoner` (`.svg`) er tegnet med kode. Faktagrundlag: standard anatomisk terminologi om snitplaner samt Lex og Sundhed.dk om CT, MR og ultralyd. Intet er kopieret.
 
 Ikke gjort: gennemgang af en radiograf eller radiolog før betalt brug.
+
+## Nuklearmedicin og strålebehandling (XXXVIII), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-nuklear`, `d-straaleterapi` og `d-straaletyper` (`.svg`) er tegnet med kode. Faktatjekket mod Lex (nuklearmedicin, scintigrafi, SPECT-scanning, radioaktive lægemidler, strålebehandling) og Sundhed.dk (strålebehandling og bivirkninger). Intet er kopieret. Doser og halveringstider er bevidst udeladt.
+
+Ikke gjort: gennemgang af en radiograf eller onkolog før betalt brug.
