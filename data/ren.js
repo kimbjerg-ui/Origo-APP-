@@ -10,6 +10,7 @@ OB.REN = {
     biokemi: true, // egne tekster og tre egne tegninger, ingen eksterne kilder
     hygiejne: true, // egne tekster og tre egne tegninger, faglig reference (WHO, SSI), intet kopieret
     forflytning: true, // egne tekster og tre egne tegninger, faglig reference (Arbejdstilsynet), intet kopieret
+    mikrobiologi: true, // egne tekster og tre egne tegninger, intet kopieret (OpenStax er CC BY-NC-SA og bruges ikke)
     // bevaegelser: false, knogler: false, skulder: false, albue: false, hofte: false, fod: false, ryg: false,
     // kredslob: false, fysiologi: false, patologi: false, fordoejelse: false
   },

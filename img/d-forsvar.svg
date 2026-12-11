@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 575" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="575" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Kroppens forsvar i tre lag</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Fra hurtig barriere til målrettet hukommelse.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="520" height="110" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="300.0" y="132.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">1. Barrierer</text>
+<text x="300.0" y="150.25" text-anchor="middle" font-size="15" fill="#1C1A17">Hud, slimhinder, mavesyre, tårer og slim</text>
+<text x="300.0" y="168.25" text-anchor="middle" font-size="15" fill="#1C1A17">Holder de fleste mikrober ude</text>
+<rect x="590" y="90" width="170" height="110" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="675.0" y="149.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Straks</text>
+<rect x="40" y="225" width="520" height="135" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="300.0" y="270.75" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">2. Det hurtige, ikke-målrettede forsvar</text>
+<text x="300.0" y="288.75" text-anchor="middle" font-size="15" fill="#1C1A17">Fagocytter æder mikrober</text>
+<text x="300.0" y="306.75" text-anchor="middle" font-size="15" fill="#1C1A17">Betændelse: rødme, varme, hævelse, smerte</text>
+<text x="300.0" y="324.75" text-anchor="middle" font-size="15" fill="#1C1A17">Feber hjælper forsvaret</text>
+<rect x="590" y="225" width="170" height="135" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="675.0" y="297.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Minutter til timer</text>
+<rect x="40" y="375" width="520" height="135" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="300.0" y="420.75" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">3. Det målrettede forsvar</text>
+<text x="300.0" y="438.75" text-anchor="middle" font-size="15" fill="#1C1A17">B-celler laver antistoffer</text>
+<text x="300.0" y="456.75" text-anchor="middle" font-size="15" fill="#1C1A17">T-celler styrer forsvaret og dræber inficerede celler</text>
+<text x="300.0" y="474.75" text-anchor="middle" font-size="15" fill="#1C1A17">Hukommelsesceller gør forsvaret hurtigere næste gang</text>
+<rect x="590" y="375" width="170" height="135" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="675.0" y="430.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Dage første gang</text>
+<text x="675.0" y="447.4" text-anchor="middle" font-size="14" fill="#1C1A17">Meget hurtigere</text>
+<text x="675.0" y="464.4" text-anchor="middle" font-size="14" fill="#1C1A17">næste gang</text>
+<line x1="300" y1="200" x2="300" y2="222" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="300" y1="360" x2="300" y2="372" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<text x="400" y="545" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Vaccination træner det målrettede forsvar uden at give sygdommen.</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 575" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="575" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Sådan opstår resistens</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Antibiotika giver de resistente bakterier plads.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="92" width="220" height="36" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="115.6" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">Før behandling</text>
+<rect x="30" y="138" width="220" height="230" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="140.0" y="258.25" text-anchor="middle" font-size="15" fill="#1C1A17"></text>
+<text x="140" y="396" text-anchor="middle" font-size="13" fill="#6E675B">De fleste bakterier er følsomme.</text>
+<text x="140" y="416" text-anchor="middle" font-size="13" fill="#6E675B">Nogle få er tilfældigt resistente.</text>
+<rect x="290" y="92" width="220" height="36" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="115.6" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">Under behandling</text>
+<rect x="290" y="138" width="220" height="230" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="400.0" y="258.25" text-anchor="middle" font-size="15" fill="#1C1A17"></text>
+<text x="400" y="396" text-anchor="middle" font-size="13" fill="#6E675B">Antibiotika dræber de følsomme.</text>
+<text x="400" y="416" text-anchor="middle" font-size="13" fill="#6E675B">Den resistente overlever.</text>
+<rect x="550" y="92" width="220" height="36" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="660.0" y="115.6" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">Efter behandling</text>
+<rect x="550" y="138" width="220" height="230" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="660.0" y="258.25" text-anchor="middle" font-size="15" fill="#1C1A17"></text>
+<text x="660" y="396" text-anchor="middle" font-size="13" fill="#6E675B">Den resistente formerer sig</text>
+<text x="660" y="416" text-anchor="middle" font-size="13" fill="#6E675B">og bliver til flertallet.</text>
+<circle cx="70" cy="190" r="12" fill="#3E5A9E"/>
+<circle cx="117" cy="190" r="12" fill="#3E5A9E"/>
+<circle cx="164" cy="190" r="12" fill="#3E5A9E"/>
+<circle cx="211" cy="190" r="12" fill="#3E5A9E"/>
+<circle cx="70" cy="252" r="12" fill="#3E5A9E"/>
+<circle cx="117" cy="252" r="12" fill="#3E5A9E"/>
+<circle cx="164" cy="252" r="12" fill="#B5432A"/>
+<circle cx="211" cy="252" r="12" fill="#3E5A9E"/>
+<circle cx="70" cy="314" r="12" fill="#3E5A9E"/>
+<circle cx="117" cy="314" r="12" fill="#3E5A9E"/>
+<circle cx="164" cy="314" r="12" fill="#3E5A9E"/>
+<circle cx="211" cy="314" r="12" fill="#3E5A9E"/>
+<circle cx="330" cy="190" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="377" cy="190" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="424" cy="190" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="471" cy="190" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="330" cy="252" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="377" cy="252" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="424" cy="252" r="12" fill="#B5432A"/>
+<circle cx="471" cy="252" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="330" cy="314" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="377" cy="314" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="424" cy="314" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="471" cy="314" r="12" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="590" cy="190" r="12" fill="#B5432A"/>
+<circle cx="637" cy="190" r="12" fill="#B5432A"/>
+<circle cx="684" cy="190" r="12" fill="#B5432A"/>
+<circle cx="731" cy="190" r="12" fill="#B5432A"/>
+<circle cx="590" cy="252" r="12" fill="#B5432A"/>
+<circle cx="637" cy="252" r="12" fill="#B5432A"/>
+<circle cx="684" cy="252" r="12" fill="#B5432A"/>
+<circle cx="731" cy="252" r="12" fill="#B5432A"/>
+<circle cx="590" cy="314" r="12" fill="#B5432A"/>
+<circle cx="637" cy="314" r="12" fill="#B5432A"/>
+<circle cx="684" cy="314" r="12" fill="#B5432A"/>
+<circle cx="731" cy="314" r="12" fill="#B5432A"/>
+<line x1="252" y1="250" x2="288" y2="250" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="512" y1="250" x2="548" y2="250" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<circle cx="70" cy="460" r="10" fill="#3E5A9E"/>
+<text x="88" y="465" text-anchor="start" font-size="13" fill="#1C1A17">følsom</text>
+<circle cx="190" cy="460" r="10" fill="#B5432A"/>
+<text x="208" y="465" text-anchor="start" font-size="13" fill="#1C1A17">resistent</text>
+<circle cx="330" cy="460" r="10" fill="none" stroke="#8A8479" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="348" y="465" text-anchor="start" font-size="13" fill="#1C1A17">dræbt</text>
+<text x="400" y="525" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Jo mere antibiotika der bruges, jo større fordel får de resistente.</text>
+<text x="400" y="548" text-anchor="middle" font-size="14" fill="#6E675B">Brug det kun, når der er brug for det, og hold hygiejnen høj.</text>
+</svg>

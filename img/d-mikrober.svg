@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 605" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="605" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Fire grupper af mikroorganismer</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Forskellige i opbygning, størrelse og behandling.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="88" width="170" height="70" rx="10" fill="#FBF8F2" stroke="#2F7D74" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="115.0" y="128.25" text-anchor="middle" font-size="15" fill="#1C1A17"></text>
+<rect x="30" y="168" width="170" height="40" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="115.0" y="193.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Bakterier</text>
+<rect x="30" y="218" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="115.0" y="244.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Opbygning</text>
+<text x="115.0" y="260.55" text-anchor="middle" font-size="13" fill="#1C1A17">Én celle uden</text>
+<text x="115.0" y="276.55" text-anchor="middle" font-size="13" fill="#1C1A17">cellekerne</text>
+<rect x="30" y="304" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="115.0" y="338.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Størrelse</text>
+<text x="115.0" y="354.55" text-anchor="middle" font-size="13" fill="#1C1A17">ca. 1-10 µm</text>
+<rect x="30" y="390" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="115.0" y="416.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Eksempel</text>
+<text x="115.0" y="432.55" text-anchor="middle" font-size="13" fill="#1C1A17">E. coli,</text>
+<text x="115.0" y="448.55" text-anchor="middle" font-size="13" fill="#1C1A17">streptokokker</text>
+<rect x="30" y="476" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="115.0" y="510.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Behandling</text>
+<text x="115.0" y="526.55" text-anchor="middle" font-size="13" fill="#1C1A17">Antibiotika</text>
+<rect x="220" y="88" width="170" height="70" rx="10" fill="#FBF8F2" stroke="#3E5A9E" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="305.0" y="128.25" text-anchor="middle" font-size="15" fill="#1C1A17"></text>
+<rect x="220" y="168" width="170" height="40" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="305.0" y="193.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Virus</text>
+<rect x="220" y="218" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="244.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Opbygning</text>
+<text x="305.0" y="260.55" text-anchor="middle" font-size="13" fill="#1C1A17">Arvemateriale i en</text>
+<text x="305.0" y="276.55" text-anchor="middle" font-size="13" fill="#1C1A17">proteinskal. Ikke en celle</text>
+<rect x="220" y="304" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="338.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Størrelse</text>
+<text x="305.0" y="354.55" text-anchor="middle" font-size="13" fill="#1C1A17">ca. 20-300 nm</text>
+<rect x="220" y="390" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="416.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Eksempel</text>
+<text x="305.0" y="432.55" text-anchor="middle" font-size="13" fill="#1C1A17">Influenza,</text>
+<text x="305.0" y="448.55" text-anchor="middle" font-size="13" fill="#1C1A17">forkølelsesvirus</text>
+<rect x="220" y="476" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="502.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Behandling</text>
+<text x="305.0" y="518.55" text-anchor="middle" font-size="13" fill="#1C1A17">Vaccine og nogle</text>
+<text x="305.0" y="534.55" text-anchor="middle" font-size="13" fill="#1C1A17">antivirale midler</text>
+<rect x="410" y="88" width="170" height="70" rx="10" fill="#FBF8F2" stroke="#B08A1E" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="495.0" y="128.25" text-anchor="middle" font-size="15" fill="#1C1A17"></text>
+<rect x="410" y="168" width="170" height="40" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="495.0" y="193.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Svampe</text>
+<rect x="410" y="218" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="495.0" y="244.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Opbygning</text>
+<text x="495.0" y="260.55" text-anchor="middle" font-size="13" fill="#1C1A17">Celler med kerne.</text>
+<text x="495.0" y="276.55" text-anchor="middle" font-size="13" fill="#1C1A17">Gær og skimmel</text>
+<rect x="410" y="304" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="495.0" y="338.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Størrelse</text>
+<text x="495.0" y="354.55" text-anchor="middle" font-size="13" fill="#1C1A17">ca. 3-10 µm (gær)</text>
+<rect x="410" y="390" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="495.0" y="416.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Eksempel</text>
+<text x="495.0" y="432.55" text-anchor="middle" font-size="13" fill="#1C1A17">Trøske,</text>
+<text x="495.0" y="448.55" text-anchor="middle" font-size="13" fill="#1C1A17">fodsvamp</text>
+<rect x="410" y="476" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="495.0" y="510.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Behandling</text>
+<text x="495.0" y="526.55" text-anchor="middle" font-size="13" fill="#1C1A17">Svampemidler</text>
+<rect x="600" y="88" width="170" height="70" rx="10" fill="#FBF8F2" stroke="#B5432A" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="685.0" y="128.25" text-anchor="middle" font-size="15" fill="#1C1A17"></text>
+<rect x="600" y="168" width="170" height="40" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="685.0" y="193.95" text-anchor="middle" font-size="17" fill="#1C1A17" font-weight="bold">Parasitter</text>
+<rect x="600" y="218" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="244.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Opbygning</text>
+<text x="685.0" y="260.55" text-anchor="middle" font-size="13" fill="#1C1A17">Celler med kerne,</text>
+<text x="685.0" y="276.55" text-anchor="middle" font-size="13" fill="#1C1A17">lever på eller i en vært</text>
+<rect x="600" y="304" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="330.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Størrelse</text>
+<text x="685.0" y="346.55" text-anchor="middle" font-size="13" fill="#1C1A17">Fra mikroskopisk</text>
+<text x="685.0" y="362.55" text-anchor="middle" font-size="13" fill="#1C1A17">til flere meter</text>
+<rect x="600" y="390" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="416.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Eksempel</text>
+<text x="685.0" y="432.55" text-anchor="middle" font-size="13" fill="#1C1A17">Fnat, lus,</text>
+<text x="685.0" y="448.55" text-anchor="middle" font-size="13" fill="#1C1A17">malaria</text>
+<rect x="600" y="476" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="685.0" y="502.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Behandling</text>
+<text x="685.0" y="518.55" text-anchor="middle" font-size="13" fill="#1C1A17">Midler mod</text>
+<text x="685.0" y="534.55" text-anchor="middle" font-size="13" fill="#1C1A17">parasitter</text>
+<rect x="85" y="108" width="60" height="30" rx="15" fill="#2F7D74"/><path d="M85,123 q-14,-12 -26,0" stroke="#2F7D74" stroke-width="3" fill="none"/>
+<circle cx="305" cy="123" r="17" fill="#3E5A9E"/>
+<line x1="322.0" y1="123.0" x2="332.0" y2="123.0" stroke="#3E5A9E" stroke-width="3"/><circle cx="333.0" cy="123.0" r="3.5" fill="#3E5A9E"/>
+<line x1="318.8" y1="133.0" x2="326.8" y2="138.9" stroke="#3E5A9E" stroke-width="3"/><circle cx="327.7" cy="139.5" r="3.5" fill="#3E5A9E"/>
+<line x1="310.3" y1="139.2" x2="313.3" y2="148.7" stroke="#3E5A9E" stroke-width="3"/><circle cx="313.7" cy="149.6" r="3.5" fill="#3E5A9E"/>
+<line x1="299.7" y1="139.2" x2="296.7" y2="148.7" stroke="#3E5A9E" stroke-width="3"/><circle cx="296.3" cy="149.6" r="3.5" fill="#3E5A9E"/>
+<line x1="291.2" y1="133.0" x2="283.2" y2="138.9" stroke="#3E5A9E" stroke-width="3"/><circle cx="282.3" cy="139.5" r="3.5" fill="#3E5A9E"/>
+<line x1="288.0" y1="123.0" x2="278.0" y2="123.0" stroke="#3E5A9E" stroke-width="3"/><circle cx="277.0" cy="123.0" r="3.5" fill="#3E5A9E"/>
+<line x1="291.2" y1="113.0" x2="283.2" y2="107.1" stroke="#3E5A9E" stroke-width="3"/><circle cx="282.3" cy="106.5" r="3.5" fill="#3E5A9E"/>
+<line x1="299.7" y1="106.8" x2="296.7" y2="97.3" stroke="#3E5A9E" stroke-width="3"/><circle cx="296.3" cy="96.4" r="3.5" fill="#3E5A9E"/>
+<line x1="310.3" y1="106.8" x2="313.3" y2="97.3" stroke="#3E5A9E" stroke-width="3"/><circle cx="313.7" cy="96.4" r="3.5" fill="#3E5A9E"/>
+<line x1="318.8" y1="113.0" x2="326.8" y2="107.1" stroke="#3E5A9E" stroke-width="3"/><circle cx="327.7" cy="106.5" r="3.5" fill="#3E5A9E"/>
+<circle cx="468" cy="130" r="11" fill="#B08A1E"/>
+<circle cx="492" cy="114" r="11" fill="#B08A1E"/>
+<circle cx="516" cy="128" r="11" fill="#B08A1E"/>
+<circle cx="540" cy="112" r="11" fill="#B08A1E"/>
+<path d="M468,130 L492,114 L516,128 L540,112" stroke="#B08A1E" stroke-width="3" fill="none"/>
+<path d="M648,128 q12,-26 24,0 t24,0 t24,0 t24,0" stroke="#B5432A" stroke-width="9" fill="none" stroke-linecap="round"/>
+<text x="400" y="592" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Antibiotika virker kun på bakterier, ikke på virus.</text>
+</svg>

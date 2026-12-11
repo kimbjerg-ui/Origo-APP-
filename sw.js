@@ -3,11 +3,11 @@
 // og den sidst hentede version, når der ikke er. 'no-cache' får browseren til at
 // spørge serveren hver gang i stedet for at bruge sin egen 10-minutters cache. Kun filer fra Origo selv gemmes,
 // aldrig login eller fremgang (Supabase) og aldrig andre sider.
-const CACHE = 'origo-ren-v48';
+const CACHE = 'origo-ren-v49';
 const SKAL = [
   './', 'index.html', 'app.html', 'app.js', 'eksamen.js', 'filer.js', 'i18n.js', 'navne.js', 'lang/en.js', 'lang/plancher-en.js', 'viewer3d.js', 'config.js',
   'data/skulder.js', 'data/albue.js', 'data/hofte.js', 'data/fod.js', 'data/ryg.js',
-  'data/kredslob.js', 'data/fysiologi.js', 'data/patologi.js', 'data/fysiologi-en.js', 'data/grundlag-en.js', 'data/ben-ryg-en.js', 'data/arm-en.js', 'data/kredslob-en.js', 'data/fordoejelse-en.js', 'data/patologi-en.js', 'data/farmakologi.js', 'data/fordoejelse.js', 'data/grundlag.js', 'data/tjek.js', 'data/ren.js', 'data/faggrupper.js', 'data/biokemi.js', 'data/hygiejne.js', 'data/forflytning.js', 'data/credits.js', 'data/servier.js', 'synopsis.js', 'ai.js', 'tutor.js', 'grupper.js',
+  'data/kredslob.js', 'data/fysiologi.js', 'data/patologi.js', 'data/fysiologi-en.js', 'data/grundlag-en.js', 'data/ben-ryg-en.js', 'data/arm-en.js', 'data/kredslob-en.js', 'data/fordoejelse-en.js', 'data/patologi-en.js', 'data/farmakologi.js', 'data/fordoejelse.js', 'data/grundlag.js', 'data/tjek.js', 'data/ren.js', 'data/faggrupper.js', 'data/biokemi.js', 'data/hygiejne.js', 'data/forflytning.js', 'data/mikrobiologi.js', 'data/credits.js', 'data/servier.js', 'synopsis.js', 'ai.js', 'tutor.js', 'grupper.js',
   'vendor/jszip.min.js', 'vendor/fonts/fonts.css?v=84', 'vendor/fonts/fraunces-latin-400-italic.woff2', 'vendor/fonts/fraunces-latin-500-italic.woff2', 'vendor/fonts/fraunces-latin-500-normal.woff2', 'vendor/fonts/fraunces-latin-600-normal.woff2', 'vendor/fonts/fraunces-latin-ext-400-italic.woff2', 'vendor/fonts/fraunces-latin-ext-500-italic.woff2', 'vendor/fonts/fraunces-latin-ext-500-normal.woff2', 'vendor/fonts/fraunces-latin-ext-600-normal.woff2', 'vendor/fonts/ibm-plex-sans-latin-400-normal.woff2', 'vendor/fonts/ibm-plex-sans-latin-500-normal.woff2', 'vendor/fonts/ibm-plex-sans-latin-600-normal.woff2', 'vendor/fonts/ibm-plex-sans-latin-ext-400-normal.woff2', 'vendor/fonts/ibm-plex-sans-latin-ext-500-normal.woff2', 'vendor/fonts/ibm-plex-sans-latin-ext-600-normal.woff2', 'manifest.webmanifest', 'ikoner/ikon.svg', 'ikoner/hi/skeleton.svg', 'ikoner/hi/heart-organ.svg', 'ikoner/hi/lungs.svg', 'ikoner/hi/neurology.svg', 'ikoner/hi/nerve.svg', 'ikoner/hi/stomach.svg', 'ikoner/hi/kidneys.svg', 'ikoner/hi/ear.svg', 'ikoner/ikon-192.png'
 ];
 

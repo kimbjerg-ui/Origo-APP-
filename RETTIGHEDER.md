@@ -44,6 +44,8 @@ Det der ikke er gjort: hver fil er ikke sammenlignet pixel for pixel med Commons
 |---|---|
 | OpenStax Anatomy & Physiology 2e | CC BY-NC-SA 4.0 på OpenStax' egen forside (tjekket 10. dec. 2026). Forsiden angiver også, at kommercielle aktører skal kontakte OpenStax, og at bogen ikke må bruges i generative AI-tjenester uden skriftlig tilladelse. `openstax: false` i `data/ren.js` |
 | OpenStax Concepts of Biology | CC BY-NC-SA 4.0 (tjekket 10. dec. 2026) |
+| OpenStax Microbiology | CC BY-NC-SA 4.0 og forbud mod brug i AI-modeller uden skriftlig tilladelse (tjekket 11. dec. 2026 på bogens forord). Min tidligere antagelse om CC BY var forkert |
+| OpenStax Biology 2e | CC BY-NC-SA 4.0 og samme AI-forbud på bogens forord (tjekket 11. dec. 2026). Ældre udgaver og afledte værker kan stå som CC BY, men er ikke afklaret |
 | OpenStax Introduction to Behavioral Neuroscience | CC BY-NC-SA 4.0 |
 | UW Physiology | Ikke fundet, eller "All Rights Reserved" |
 | Skolens materiale (`privat.bin`) | Ikke ryddet. `kpMateriale: false` |
@@ -93,3 +95,23 @@ Tekster skrevet af Claude som Origos egne, på dansk og engelsk. Tegningerne (`i
 Faglig reference (kun som baggrund, intet kopieret): standardlærebøger i human fysiologi og biokemi, WHO's retningslinjer for håndhygiejne (de fem øjeblikke), Statens Serum Instituts og Sundhedsstyrelsens hygiejnevejledninger og Arbejdstilsynets vejledninger om manuelt arbejde.
 
 Ikke gjort: en faglig gennemgang af en kyndig person (fx en sygeplejerske eller en klinisk biokemiker). Det anbefales, før kapitlerne bruges i betalt undervisning. Kapitlerne XVIII og XIX er undervisning og ikke instruktioner til en bestemt patient.
+
+
+## Mikrobiologi og infektion (XX), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-mikrober`, `d-forsvar` og `d-resistens` (`.svg`) er tegnet med kode og indeholder ingen kopierede elementer. Der er ikke hentet tekst eller figurer fra OpenStax Microbiology eller Biology 2e, da begge er CC BY-NC-SA.
+
+Faglig reference (kun som baggrund, intet kopieret): Statens Serum Instituts og Sundhedsstyrelsens vejledninger om infektion, antibiotika og vaccination samt WHO's materiale om antimikrobiel resistens.
+
+Ikke gjort: faglig gennemgang af en kyndig person (fx en sygeplejerske eller klinisk mikrobiolog) før betalt brug.
+
+## Kilder undersøgt til mere indhold, 11. dec. 2026
+
+| Kilde | Licens og vurdering |
+|---|---|
+| Open RN (Chippewa Valley Technical College), fx Nursing Fundamentals | Grøn. CC BY 4.0 "except where otherwise noted" (tjekket på bogens side). Kræver kreditering og angivelse af ændringer. Amerikansk praksis, så tekst skal tilpasses dansk praksis. Hvert billede tjekkes for sig. Ikke brugt endnu |
+| NIH BioArt Source | Grøn med forbehold. Vilkårene siger gratis til alle formål inkl. kommercielle. Kreditlinje: "Illustration from NIAID NIH BioArt Source (bioart.niaid.nih.gov/bioart/###)". Licensen skal tjekkes pr. billede. Ikke brugt endnu |
+| Wellcome Collection | Gul. Mange værker er Public Domain Mark eller CC BY 4.0, men tjekkes pr. værk. Ikke brugt endnu |
+| Applied Human Anatomy (Virginia Tech) | Gul. CC BY 4.0 kun set i en tredjepartsliste. Skal tjekkes på bogens egen side |
+| Åbne bøger til ergoterapi, radiografi, tandpleje og jordemødre | Rød. Dem, der er fundet, er CC BY-NC eller CC BY-NC-SA, eller licensen er uklar |
+| NCBI Bookshelf | Kunne ikke læses (adgangskontrol). Omgås ikke. Tjekkes manuelt, hvis den bruges |
