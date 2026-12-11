@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="650" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Organisk kemi: funktionelle grupper</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Kulstofskelettet er ens. Gruppen på det bestemmer egenskaberne.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="60" y="95" width="150" height="52" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="135.0" y="126.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Hydroxyl</text>
+<rect x="220" y="95" width="120" height="52" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="280.0" y="127.3" text-anchor="middle" font-size="18" fill="#1C1A17" font-weight="bold">–OH</text>
+<rect x="350" y="95" width="390" height="52" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="545.0" y="125.9" text-anchor="middle" font-size="14" fill="#1C1A17">Alkoholer, sukkerstoffer. Vandopløselig.</text>
+<rect x="60" y="157" width="150" height="52" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="135.0" y="188.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Carboxyl</text>
+<rect x="220" y="157" width="120" height="52" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="280.0" y="189.3" text-anchor="middle" font-size="18" fill="#1C1A17" font-weight="bold">–COOH</text>
+<rect x="350" y="157" width="390" height="52" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="545.0" y="187.9" text-anchor="middle" font-size="14" fill="#1C1A17">Syrer: aminosyrer, fedtsyrer, mælkesyre. Afgiver H⁺.</text>
+<rect x="60" y="219" width="150" height="52" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="135.0" y="250.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Amino</text>
+<rect x="220" y="219" width="120" height="52" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="280.0" y="251.3" text-anchor="middle" font-size="18" fill="#1C1A17" font-weight="bold">–NH₂</text>
+<rect x="350" y="219" width="390" height="52" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="545.0" y="249.9" text-anchor="middle" font-size="14" fill="#1C1A17">Aminosyrer og proteiner. Kan optage H⁺ (base).</text>
+<rect x="60" y="281" width="150" height="52" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="135.0" y="312.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Carbonyl</text>
+<rect x="220" y="281" width="120" height="52" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="280.0" y="313.3" text-anchor="middle" font-size="18" fill="#1C1A17" font-weight="bold">C=O</text>
+<rect x="350" y="281" width="390" height="52" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="545.0" y="311.9" text-anchor="middle" font-size="14" fill="#1C1A17">Aldehyder og ketoner. Glukose, ketonstoffer.</text>
+<rect x="60" y="343" width="150" height="52" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="135.0" y="374.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Fosfat</text>
+<rect x="220" y="343" width="120" height="52" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="280.0" y="375.3" text-anchor="middle" font-size="18" fill="#1C1A17" font-weight="bold">–PO₄</text>
+<rect x="350" y="343" width="390" height="52" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="545.0" y="373.9" text-anchor="middle" font-size="14" fill="#1C1A17">ATP, DNA, cellemembran. Bærer energi.</text>
+<rect x="60" y="425" width="680" height="60" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="400.0" y="451.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Fire byggesten: kulhydrater (monosakkarider), fedtstoffer (fedtsyrer + glycerol),</text>
+<text x="400.0" y="468.4" text-anchor="middle" font-size="14" fill="#1C1A17">proteiner (aminosyrer), nukleinsyrer (nukleotider)</text>
+<rect x="60" y="505" width="680" height="120" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="400.0" y="552.9" text-anchor="middle" font-size="14" fill="#1C1A17">Små enheder bindes til store: kondensation (vand fraspaltes).</text>
+<text x="400.0" y="569.9" text-anchor="middle" font-size="14" fill="#1C1A17">Store spaltes til små: hydrolyse (vand tilføjes). Fordøjelse = hydrolyse.</text>
+<text x="400.0" y="586.9" text-anchor="middle" font-size="14" fill="#1C1A17">Isomerer har samme formel men forskellig opbygning (fx glukose og fruktose).</text>
+</svg>

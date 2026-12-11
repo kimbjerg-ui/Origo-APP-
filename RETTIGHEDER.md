@@ -211,3 +211,9 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Faktatjekket mod Sundhed.dk (hæmoglobin, immunsystemet, blodtyper/AB0, rhesus) og Lex (blodtyper og immunitet). Danske Hb-intervaller siden 2013: kvinder 117-153 g/L, mænd 134-170 g/L (offentliggjort i Biochemia Medica 2017). Fordeling af blodtyper i Danmark er fra Lex. Intet er kopieret.
 
 Ikke gjort: faglig gennemgang af bioanalytiker eller læge før betalt brug. Referenceintervaller varierer mellem laboratorier.
+
+## Kemi for sundhedsfag (XXXII), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-atomer`, `d-ph` og `d-organisk` (`.svg`) er tegnet med kode. Almen kemi er stabil basisviden. Blodets pH (7,35-7,45), kulsyre/bikarbonat-bufferen og acidose/alkalose er faktatjekket mod Sundhed.dk og Lex. Intet er kopieret.
+
+Ikke gjort: faglig gennemgang af en kemi- eller bioanalytikerunderviser før betalt brug.
