@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Dosis og enheder</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Fra energi i vævet til risiko for skade.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="200" height="44" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="117.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Størrelse</text>
+<rect x="250" y="90" width="190" height="44" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="345.0" y="117.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Enhed</text>
+<rect x="450" y="90" width="310" height="44" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="605.0" y="117.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Betydning</text>
+<rect x="40" y="144" width="200" height="60" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="178.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Absorberet dosis</text>
+<rect x="250" y="144" width="190" height="60" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="345.0" y="178.9" text-anchor="middle" font-size="14" fill="#1C1A17">Gray (Gy) = J/kg</text>
+<rect x="450" y="144" width="310" height="60" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="605.0" y="178.55" text-anchor="middle" font-size="13" fill="#1C1A17">Energi, der er afsat i vævet pr. kg</text>
+<rect x="40" y="214" width="200" height="60" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="248.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Ækvivalent dosis</text>
+<rect x="250" y="214" width="190" height="60" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="345.0" y="248.9" text-anchor="middle" font-size="14" fill="#1C1A17">Sievert (Sv)</text>
+<rect x="450" y="214" width="310" height="60" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="605.0" y="248.55" text-anchor="middle" font-size="13" fill="#1C1A17">Tager højde for strålingstypen</text>
+<rect x="40" y="284" width="200" height="60" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="318.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Effektiv dosis</text>
+<rect x="250" y="284" width="190" height="60" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="345.0" y="318.9" text-anchor="middle" font-size="14" fill="#1C1A17">Sievert (Sv)</text>
+<rect x="450" y="284" width="310" height="60" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="605.0" y="310.55" text-anchor="middle" font-size="13" fill="#1C1A17">Tager også højde for hvilke organer,</text>
+<text x="605.0" y="326.55" text-anchor="middle" font-size="13" fill="#1C1A17">der er bestrålet</text>
+<rect x="40" y="354" width="200" height="60" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="388.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Aktivitet</text>
+<rect x="250" y="354" width="190" height="60" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="345.0" y="388.9" text-anchor="middle" font-size="14" fill="#1C1A17">Becquerel (Bq)</text>
+<rect x="450" y="354" width="310" height="60" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="605.0" y="380.55" text-anchor="middle" font-size="13" fill="#1C1A17">Antal henfald pr. sekund i et</text>
+<text x="605.0" y="396.55" text-anchor="middle" font-size="13" fill="#1C1A17">radioaktivt stof</text>
+<text x="400" y="445" text-anchor="middle" font-size="13" fill="#6E675B">Små doser angives i milli- (mSv) og mikro- (µSv).</text>
+<rect x="40" y="470" width="350" height="150" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="215.0" y="515.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Deterministiske virkninger</text>
+<text x="215.0" y="532.9" text-anchor="middle" font-size="14" fill="#1C1A17">Kræver en tærskeldosis.</text>
+<text x="215.0" y="549.9" text-anchor="middle" font-size="14" fill="#1C1A17">Alvorlighed stiger med dosis.</text>
+<text x="215.0" y="566.9" text-anchor="middle" font-size="14" fill="#1C1A17">Fx hudrødme, grå stær, strålesyge</text>
+<text x="215.0" y="583.9" text-anchor="middle" font-size="14" fill="#1C1A17">ved meget høje doser.</text>
+<rect x="410" y="470" width="350" height="150" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="585.0" y="515.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Stokastiske virkninger</text>
+<text x="585.0" y="532.9" text-anchor="middle" font-size="14" fill="#1C1A17">Ingen sikker tærskel.</text>
+<text x="585.0" y="549.9" text-anchor="middle" font-size="14" fill="#1C1A17">Sandsynligheden stiger med dosis.</text>
+<text x="585.0" y="566.9" text-anchor="middle" font-size="14" fill="#1C1A17">Kræft og arvelige skader.</text>
+<text x="585.0" y="583.9" text-anchor="middle" font-size="14" fill="#1C1A17">Derfor holdes doser så lave som muligt.</text>
+</svg>

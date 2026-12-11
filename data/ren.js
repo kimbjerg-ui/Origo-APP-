@@ -25,6 +25,7 @@ OB.REN = {
     kemi: true, // egne tekster og tegninger, faktatjekket mod Sundhed.dk (blodets pH), intet kopieret
     labteknik: true, // egne tekster og tegninger, faktatjekket mod Sundhed.dk og Ugeskrift for Læger, intet kopieret
     haemostase: true, // egne tekster og tegninger, faktatjekket mod Lex og Sundhed.dk, intet kopieret
+    straaling: true, // egne tekster og tegninger, faktatjekket mod Lex og strålebeskyttelsesloven, intet kopieret
     kredslob: true, // egne tekster og diagrammer, Gray (offentligt domæne), jf. RETTIGHEDER.md
     fysiologi: true, // egne tekster og diagrammer, Gray (offentligt domæne)
     patologi: true, // egne tekster og diagrammer, intet kopieret

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Ioniserende stråling og røntgenrøret</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Røntgen: elektromagnetisk stråling, der kan ionisere væv.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="720" height="70" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="121.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Ioniserende stråling kan løsrive elektroner fra atomer og dermed skade væv og DNA.</text>
+<text x="400.0" y="138.4" text-anchor="middle" font-size="14" fill="#1C1A17">Fotoner: røntgen og gamma · Partikler: alfa, beta, neutroner</text>
+<rect x="60" y="195" width="320" height="130" rx="14" fill="#fff" stroke="#8A8479" stroke-width="2"/>
+<text x="220" y="218" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Røntgenrør (vakuum)</text>
+<rect x="85" y="245" width="60" height="50" rx="6" fill="#2F7D74"/>
+<text x="115" y="275" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">Katode</text>
+<polygon points="290,240 330,240 345,300 290,300" fill="#B5432A"/>
+<text x="312" y="275" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">Anode</text>
+<line x1="150" y1="270" x2="285" y2="270" stroke="#3E5A9E" stroke-width="3" marker-end="url(#a)"/>
+<text x="218" y="262" text-anchor="middle" font-size="12" fill="#3E5A9E">elektroner</text>
+<line x1="320" y1="305" x2="320" y2="345" stroke="#B5432A" stroke-width="3" marker-end="url(#a)"/>
+<text x="320" y="365" text-anchor="middle" font-size="13" fill="#B5432A" font-weight="bold">røntgenstråler</text>
+<rect x="400" y="195" width="360" height="170" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="580.0" y="242.4" text-anchor="middle" font-size="14" fill="#1C1A17">kV (rørspænding): bestemmer energien</text>
+<text x="580.0" y="259.4" text-anchor="middle" font-size="14" fill="#1C1A17">og dermed gennemtrængeligheden</text>
+<text x="580.0" y="276.4" text-anchor="middle" font-size="14" fill="#1C1A17">mA og tid (mAs): bestemmer mængden</text>
+<text x="580.0" y="293.4" text-anchor="middle" font-size="14" fill="#1C1A17">af stråling</text>
+<text x="580.0" y="310.4" text-anchor="middle" font-size="14" fill="#1C1A17">Størstedelen af energien bliver varme,</text>
+<text x="580.0" y="327.4" text-anchor="middle" font-size="14" fill="#1C1A17">kun en lille del bliver røntgenstråling</text>
+<rect x="40" y="395" width="720" height="70" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="426.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Når røntgenstråler rammer væv: de absorberes, passerer uændret, eller spredes.</text>
+<text x="400.0" y="443.4" text-anchor="middle" font-size="14" fill="#1C1A17">Kun det, der passerer uændret til detektoren, giver billedinformation.</text>
+<rect x="40" y="485" width="350" height="135" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="514.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Billeddannelsen</text>
+<text x="215.0" y="531.9" text-anchor="middle" font-size="14" fill="#1C1A17">Knogler (meget kalk) svækker meget</text>
+<text x="215.0" y="548.9" text-anchor="middle" font-size="14" fill="#1C1A17">og er lyse på billedet.</text>
+<text x="215.0" y="565.9" text-anchor="middle" font-size="14" fill="#1C1A17">Luft og gas svækker lidt</text>
+<text x="215.0" y="582.9" text-anchor="middle" font-size="14" fill="#1C1A17">og er mørke.</text>
+<text x="215.0" y="599.9" text-anchor="middle" font-size="14" fill="#1C1A17">Blødt væv ligger imellem.</text>
+<rect x="410" y="485" width="350" height="135" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="585.0" y="523.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Sekundær (spredt) stråling</text>
+<text x="585.0" y="540.4" text-anchor="middle" font-size="14" fill="#1C1A17">giver sløring og ekstra dosis.</text>
+<text x="585.0" y="557.4" text-anchor="middle" font-size="14" fill="#1C1A17">Mindskes med blænder</text>
+<text x="585.0" y="574.4" text-anchor="middle" font-size="14" fill="#1C1A17">(lille felt) og raster</text>
+<text x="585.0" y="591.4" text-anchor="middle" font-size="14" fill="#1C1A17">(sluger skråtgående stråling).</text>
+</svg>

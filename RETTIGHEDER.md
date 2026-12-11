@@ -233,3 +233,11 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Faktatjekket mod Lex (hæmostase, blodkoagulation, nyrefunktionstest) og Sundhed.dk (INR, blødningstendens, kreatinin, eGFR og stadier af kronisk nyresygdom). Intet er kopieret. APTT beskrives efter almindelig laboratorieviden.
 
 Ikke gjort: gennemgang af bioanalytiker eller læge før betalt brug. Doser og INR-mål er ikke med, de fastsættes af lægen.
+
+## Strålefysik og strålebeskyttelse (XXXV), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-straaling`, `d-dosis` og `d-beskyttelse` (`.svg`) er tegnet med kode.
+
+Faktatjekket mod Lex (røntgenstråling, røntgenundersøgelse, billeddannelsen) og strålebeskyttelsesloven (lov nr. 23 af 15. januar 2018, retsinformation.dk) samt Sundhedsstyrelsens vejledninger (berettigelse, optimering, dosisgrænser). Tal for dosisgrænser og baggrundsstråling er med vilje udeladt, fordi de ændres. Intet er kopieret.
+
+Ikke gjort: gennemgang af en radiograf eller stråle­fysiker før betalt brug.
