@@ -147,3 +147,11 @@ Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/
 Tal og hovedlinjer er faktatjekket mod NIDDK (offentligt domæne i USA, kilde skal angives ved gengivelse; vi gengiver ikke tekst), Sundhed.dk (ca. 180 liter filtrat og 1-2 liter urin i døgnet) og Lex (nyrefunktion og GFR). Intet er kopieret. Der er ikke hentet tekst eller figurer fra OpenStax (CC BY-NC-SA).
 
 Ikke gjort: faglig gennemgang af en kyndig person (fx en sygeplejerske eller læge) før betalt brug. Kapitlet angiver ingen talgrænser for blodprøver eller medicin.
+
+## Psykologi og kommunikation (XXIV), 11. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-kommunikation`, `d-samtale`, `d-stress` og `d-forandring` (`.svg`) er tegnet med kode og indeholder ingen kopierede elementer.
+
+Indholdet er almindeligt kendte modeller i sundhedsfaglig kommunikation (afsender-budskab-modtager, åbne spørgsmål, aktiv lytning, stress som ubalance mellem krav og ressourcer, forandringens trin, motiverende samtale), skrevet i egne ord. Ingen tekst eller figurer er kopieret, og intet er hentet fra OpenStax (CC BY-NC-SA). Modellernes navne og idéer er ikke ophavsretligt beskyttede, men vi bruger ikke andres formuleringer eller figurer.
+
+Ikke gjort: faglig gennemgang af en psykolog eller sygeplejerske før betalt brug. Kapitlet er undervisning og ikke behandling; det henviser til 112, læge og lægevagt ved akut krise.

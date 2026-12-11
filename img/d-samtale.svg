@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Den gode samtale</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Fire redskaber, der virker i næsten alle samtaler.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="120" width="60" height="80" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="70.0" y="169.1" text-anchor="middle" font-size="26" fill="#fff" font-weight="bold">1</text>
+<rect x="110" y="120" width="650" height="80" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="435.0" y="147.25" text-anchor="middle" font-size="15" fill="#1C1A17">Åbne spørgsmål</text>
+<text x="435.0" y="165.25" text-anchor="middle" font-size="15" fill="#1C1A17">"Fortæl mig, hvordan det har været?"</text>
+<text x="435.0" y="183.25" text-anchor="middle" font-size="15" fill="#1C1A17">Ikke kun ja/nej-spørgsmål.</text>
+<rect x="40" y="230" width="60" height="80" rx="10" fill="#2F7D74" stroke="#2F7D74" stroke-width="2"/>
+<text x="70.0" y="279.1" text-anchor="middle" font-size="26" fill="#fff" font-weight="bold">2</text>
+<rect x="110" y="230" width="650" height="80" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="435.0" y="257.25" text-anchor="middle" font-size="15" fill="#1C1A17">Aktiv lytning</text>
+<text x="435.0" y="275.25" text-anchor="middle" font-size="15" fill="#1C1A17">Se på personen, nik, vent,</text>
+<text x="435.0" y="293.25" text-anchor="middle" font-size="15" fill="#1C1A17">undgå at afbryde.</text>
+<rect x="40" y="340" width="60" height="80" rx="10" fill="#3E5A9E" stroke="#3E5A9E" stroke-width="2"/>
+<text x="70.0" y="389.1" text-anchor="middle" font-size="26" fill="#fff" font-weight="bold">3</text>
+<rect x="110" y="340" width="650" height="80" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="435.0" y="367.25" text-anchor="middle" font-size="15" fill="#1C1A17">Spejling og opsummering</text>
+<text x="435.0" y="385.25" text-anchor="middle" font-size="15" fill="#1C1A17">"Hvis jeg forstår dig rigtigt, ...?"</text>
+<text x="435.0" y="403.25" text-anchor="middle" font-size="15" fill="#1C1A17">Sig kort det, du har hørt.</text>
+<rect x="40" y="450" width="60" height="80" rx="10" fill="#2F7D74" stroke="#2F7D74" stroke-width="2"/>
+<text x="70.0" y="499.1" text-anchor="middle" font-size="26" fill="#fff" font-weight="bold">4</text>
+<rect x="110" y="450" width="650" height="80" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="435.0" y="477.25" text-anchor="middle" font-size="15" fill="#1C1A17">Anerkendelse</text>
+<text x="435.0" y="495.25" text-anchor="middle" font-size="15" fill="#1C1A17">"Det lyder svært."</text>
+<text x="435.0" y="513.25" text-anchor="middle" font-size="15" fill="#1C1A17">Vis, at du har forstået følelsen.</text>
+<text x="400" y="575" text-anchor="middle" font-size="14" fill="#B5432A">Undgå: at love for meget, at afvise ("det skal nok gå") og at skynde dig videre.</text>
+</svg>

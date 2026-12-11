@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Stress: belastning og ressourcer</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Stress opstår, når kravene overstiger det, du føler, du kan klare.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="60" y="130" width="300" height="110" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="210.0" y="172.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Krav</text>
+<text x="210.0" y="190.25" text-anchor="middle" font-size="15" fill="#1C1A17">arbejde, tid, ansvar,</text>
+<text x="210.0" y="208.25" text-anchor="middle" font-size="15" fill="#1C1A17">sorg, uro</text>
+<rect x="440" y="130" width="300" height="110" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="590.0" y="172.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Ressourcer</text>
+<text x="590.0" y="190.25" text-anchor="middle" font-size="15" fill="#1C1A17">søvn, støtte, overblik,</text>
+<text x="590.0" y="208.25" text-anchor="middle" font-size="15" fill="#1C1A17">pauser, indflydelse</text>
+<polygon points="400,300 300,340 500,340" fill="#8A8479"/><rect x="250" y="340" width="300" height="12" fill="#8A8479"/>
+<text x="400" y="400" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Balance = trivsel. Ubalance over tid = stress.</text>
+<rect x="60" y="430" width="200" height="90" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="160.0" y="463.55" text-anchor="middle" font-size="13" fill="#1C1A17">Tegn i kroppen</text>
+<text x="160.0" y="479.55" text-anchor="middle" font-size="13" fill="#1C1A17">hjertebanken, spændinger,</text>
+<text x="160.0" y="495.55" text-anchor="middle" font-size="13" fill="#1C1A17">dårlig søvn</text>
+<rect x="300" y="430" width="200" height="90" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="463.55" text-anchor="middle" font-size="13" fill="#1C1A17">Tegn i tanker</text>
+<text x="400.0" y="479.55" text-anchor="middle" font-size="13" fill="#1C1A17">koncentration, glemsomhed,</text>
+<text x="400.0" y="495.55" text-anchor="middle" font-size="13" fill="#1C1A17">irritabilitet</text>
+<rect x="540" y="430" width="200" height="90" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="640.0" y="463.55" text-anchor="middle" font-size="13" fill="#1C1A17">Tegn i adfærd</text>
+<text x="640.0" y="479.55" text-anchor="middle" font-size="13" fill="#1C1A17">trækker sig, spiser/sover</text>
+<text x="640.0" y="495.55" text-anchor="middle" font-size="13" fill="#1C1A17">anderledes</text>
+</svg>

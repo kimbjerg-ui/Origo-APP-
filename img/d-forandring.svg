@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Forandringens trin</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Mennesker er ikke altid klar til at ændre vaner. Mød dem, hvor de er.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="380" width="140" height="120" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="110.0" y="428.55" text-anchor="middle" font-size="13" fill="#1C1A17">Ikke overvejet</text>
+<text x="110.0" y="444.55" text-anchor="middle" font-size="13" fill="#1C1A17">"Det er ikke et</text>
+<text x="110.0" y="460.55" text-anchor="middle" font-size="13" fill="#1C1A17">problem."</text>
+<rect x="188" y="325" width="140" height="120" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="258.0" y="381.55" text-anchor="middle" font-size="13" fill="#1C1A17">Overvejer</text>
+<text x="258.0" y="397.55" text-anchor="middle" font-size="13" fill="#1C1A17">"Måske, men ..."</text>
+<rect x="336" y="270" width="140" height="120" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="406.0" y="318.55" text-anchor="middle" font-size="13" fill="#1C1A17">Forbereder</text>
+<text x="406.0" y="334.55" text-anchor="middle" font-size="13" fill="#1C1A17">"Hvordan kunne</text>
+<text x="406.0" y="350.55" text-anchor="middle" font-size="13" fill="#1C1A17">jeg gøre det?"</text>
+<rect x="484" y="215" width="140" height="120" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="554.0" y="263.55" text-anchor="middle" font-size="13" fill="#1C1A17">Handler</text>
+<text x="554.0" y="279.55" text-anchor="middle" font-size="13" fill="#1C1A17">Begynder at</text>
+<text x="554.0" y="295.55" text-anchor="middle" font-size="13" fill="#1C1A17">ændre vanen</text>
+<rect x="632" y="160" width="140" height="120" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="702.0" y="200.55" text-anchor="middle" font-size="13" fill="#1C1A17">Fastholder</text>
+<text x="702.0" y="216.55" text-anchor="middle" font-size="13" fill="#1C1A17">Holder fast,</text>
+<text x="702.0" y="232.55" text-anchor="middle" font-size="13" fill="#1C1A17">også når det er</text>
+<text x="702.0" y="248.55" text-anchor="middle" font-size="13" fill="#1C1A17">svært</text>
+<text x="400" y="115" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Man kan rykke frem og tilbage. Tilbagefald hører med.</text>
+<text x="400" y="540" text-anchor="middle" font-size="13" fill="#6E675B">Spørg i stedet for at belære. Hvad er vigtigt for dig? Hvad kunne være et lille første skridt?</text>
+</svg>
