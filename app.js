@@ -637,7 +637,7 @@ function chapters() {
   const tv = kapTvaer();
   app.innerHTML = `<div class="kick">Lær</div><h1 style="margin-bottom:8px">Kapitler</h1><p class="lead" style="margin-bottom:22px">Korte lektioner med plancher, tekst, klinik og en test til sidst.</p>
   ${semBar()}${S.udd ? `<h2 class="lagh">Dit studie</h2>` : ''}${fagGrupper(kapListe())}
-  ${tv.length ? `<h2 class="lagh">Tværfagligt</h2><p class="mut small" style="margin-bottom:6px">Stof fra andre fag, som også er relevant for dit studie.</p>${fagGrupper(tv)}` : ''}
+  ${tv.length ? `<details class="mere tv"><summary>Tværfagligt · ${tv.length} kapitler</summary><p class="mut small" style="margin-bottom:6px">Stof fra andre fag, som også er relevant for dit studie.</p>${fagGrupper(tv)}</details>` : ''}
   ${kapAndre().length ? `<p style="margin-top:26px"><a class="btn line" href="#fag">Udforsk andre fag</a></p>` : ''}`;
   semWire();
 }
