@@ -51,6 +51,12 @@ const FORST_UDD = { rad: ['straaling', 'billeddiag', 'snitanatomi', 'nuklear', '
 const FORST_LISTE = () => FORST_UDD[S.udd] || FORST_ALLE;
 // Andre uddannelser end fysioterapi får fysiologi, kredsløb, patologi og fordøjelse først.
 const kapListe = () => { const l = OB.KAPITLER.filter(k => kapSyn(k) && lagAf(k) === 'K'); const FORST = FORST_LISTE(); return ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
+const fagGrupper = list => {
+  const F = OB.FAGOMR || [], ud = [];
+  for (const f of F) { const ks = list.filter(k => f.kaps.includes(k.id)); if (ks.length) ud.push([f.navn, ks, list.indexOf(ks[0])]); }
+  const rest = list.filter(k => !F.some(f => f.kaps.includes(k.id))); if (rest.length) ud.push(['Andet', rest, list.indexOf(rest[0])]);
+  return ud.sort((a, b) => a[2] - b[2]).map(([n, ks]) => `<h3 class="fagh">${esc(n)}</h3><div class="kgrid">${ks.map(kapCard).join('')}</div>`).join('');
+};
 const kapTvaer = () => OB.KAPITLER.filter(k => kapSyn(k) && k.klar && KAP[k.id] && lagAf(k) === 'T');
 const kapAndre = () => OB.KAPITLER.filter(k => kapSyn(k) && k.klar && KAP[k.id] && lagAf(k) === '-');
 const alleBar = () => '';
@@ -628,9 +634,10 @@ ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><
 }
 
 function chapters() {
-  app.innerHTML = `<div class="kick">Lær</div><h1 style="margin-bottom:8px">Kapitler</h1><p class="lead" style="margin-bottom:26px">Hvert kapitel er en række korte lektioner med plancher, 3D eller diagrammer, tekst, klinik og en test til sidst. Start med kapitel I, hvis anatomiens sprog er nyt for dig.</p>
-  ${semBar()}<div class="kgrid">${kapListe().map(kapCard).join('')}</div>
-  ${kapTvaer().length ? `<h2 style="margin:30px 0 6px">Tværfagligt</h2><p class="mut small" style="margin-bottom:12px">Stof fra andre fag, som også er relevant for dit studie.</p><div class="kgrid">${kapTvaer().map(kapCard).join('')}</div>` : ''}
+  const tv = kapTvaer();
+  app.innerHTML = `<div class="kick">Lær</div><h1 style="margin-bottom:8px">Kapitler</h1><p class="lead" style="margin-bottom:22px">Korte lektioner med plancher, tekst, klinik og en test til sidst.</p>
+  ${semBar()}${S.udd ? `<h2 class="lagh">Dit studie</h2>` : ''}${fagGrupper(kapListe())}
+  ${tv.length ? `<h2 class="lagh">Tværfagligt</h2><p class="mut small" style="margin-bottom:6px">Stof fra andre fag, som også er relevant for dit studie.</p>${fagGrupper(tv)}` : ''}
   ${kapAndre().length ? `<p style="margin-top:26px"><a class="btn line" href="#fag">Udforsk andre fag</a></p>` : ''}`;
   semWire();
 }
@@ -873,10 +880,10 @@ function practice() {
   app.innerHTML = `<div class="prac"><div class="kick">Øvelser</div><h1>Øv dig</h1>
     <p class="lead">Repetitionen husker, hvad du kan, og spørger oftere om det, du glemmer. 3D-runden tester, om du kan genkende musklerne på modellen.</p>
     <div class="modes" role="group" aria-label="Vælg øvelse"><button class="mode" data-m="kort" aria-pressed="${pmode === 'kort'}">Dagens repetition</button><button class="mode" data-m="3d" aria-pressed="${pmode === '3d'}">Find i 3D</button><button class="mode" data-m="anat" aria-pressed="${pmode === 'anat'}">Anatomi-quiz</button><button class="mode" data-m="egne" aria-pressed="${pmode === 'egne'}">Egne kort</button></div>
-    <div class="v3bar" role="group" aria-label="Vælg kapitel" style="padding:0;border:0;margin:-8px 0 20px"${scopes.length ? '' : ' hidden'}>${scopes.map(([id, t]) => `<button class="pill" data-s="${id}" aria-pressed="${id === cur}">${esc(t)}</button>`).join('')}</div>
+    <div class="scopew" style="margin:-8px 0 20px"${scopes.length ? '' : ' hidden'}><label class="mut small" for="scopeSel">Kapitel</label><select id="scopeSel" class="scopesel" aria-label="Vælg kapitel">${scopes.map(([id, t]) => `<option value="${id}"${id === cur ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
     <div id="pBody"></div></div>`;
   $('.modes').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { pmode = b.dataset.m; practice(); } };
-  app.querySelector('[aria-label="Vælg kapitel"]').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; if (pmode === 'kort') S.scope = b.dataset.s; else S.scope3d = b.dataset.s; save(); practice(); };
+  $('#scopeSel').onchange = e => { const v = e.target.value; if (pmode === 'kort') S.scope = v; else S.scope3d = v; save(); practice(); };
   pmode === 'kort' ? cardRound() : pmode === 'egne' ? mine() : pmode === 'anat' ? anatQuiz(S.scope3d) : find3d(S.scope3d);
 }
 function cardRound() {
@@ -1127,33 +1134,40 @@ async function anatQuiz(kap) {
 
 // ---------- opslag ----------
 let lsel = null;
-function lookup() {
+let LQ = '', LCAT = '', LFRA = false;
+const smalLook = () => matchMedia('(max-width:800px)').matches;
+function lookup(arg) {
+  if (arg !== undefined) lsel = arg || null;
   app.innerHTML = `<div class="kick">Opslag</div><h1 style="margin-bottom:22px">Slå op</h1>
-  <div class="look"><div class="llist"><input type="search" id="lq" placeholder="Søg muskel, nerve, knogle eller funktion" aria-label="Søg"><div class="lres" id="lres"></div></div><div class="ldet" id="ldet"></div></div>`;
+  <div class="look${lsel && smalLook() ? ' open' : ''}" id="look"><div class="llist"><input type="search" id="lq" placeholder="Søg muskel, nerve, knogle eller funktion" aria-label="Søg" value="${esc(LQ)}"><div class="lcats" id="lcats" role="group" aria-label="Vælg en gruppe"></div><div class="lres" id="lres"></div></div><div class="ldet" id="ldet"></div></div>`;
   const items = [
     ...Object.entries(OB.MUSKLER).filter(([k]) => kapsOf(k).length).map(([k, m]) => ({ g: 'Muskler', k, t: m.n, s: [m.n, m.o, m.i, m.inn, m.f, m.g].join(' ') })),
     ...Object.entries(OB.NERVER).map(([k, n]) => ({ g: 'Nerver', k: 'n:' + k, t: n.n, s: [n.n, n.til, n.fra, n.note].join(' ') })),
     ...Object.entries(OB.KNOGLER).map(([k, b]) => ({ g: 'Knogler', k, t: b.n, s: [b.n, b.da, ...b.punkter].join(' ') })),
     { g: 'Plancher', k: 'plancher', t: 'Alle plancher', s: 'planche gray billede tegning' }
   ];
+  const GRP = [['Muskler', 'Muskler'], ['Nerver', 'Nerver'], ['Knogler', 'Knogler'], ['Plancher', 'Billeder']];
   function list(f) {
-    f = (f || '').toLowerCase().trim();
-    const hit = items.filter(x => !f || x.s.toLowerCase().includes(f));
+    f = (f || '').toLowerCase().trim(); LQ = $('#lq') ? $('#lq').value : f;
+    $('#lcats').innerHTML = GRP.map(([g, n]) => `<button type="button" class="chip semc${LCAT === g ? ' on' : ''}" data-cat="${g}" aria-pressed="${LCAT === g}">${n} <span class="mut">${items.filter(x => x.g === g && g !== 'Plancher').length || Object.keys(OB.PLANCHER).length}</span></button>`).join('');
+    if (!f && !LCAT) { $('#lres').innerHTML = ''; return; }
+    const hit = items.filter(x => (!f || x.s.toLowerCase().includes(f)) && (!LCAT || x.g === LCAT));
     $('#lres').innerHTML = hit.length ? ['Muskler', 'Nerver', 'Knogler', 'Plancher'].map(g => { const h = hit.filter(x => x.g === g); return h.length ? `<div class="grp">${g}</div>` + h.map(x => `<button data-k="${x.k}" aria-pressed="${x.k === lsel}">${esc(x.t)}</button>`).join('') : ''; }).join('') : '<p class="mut" style="padding:14px;margin:0">Ingen træf.</p>';
   }
   const gal = ids => `<div class="gal">${ids.map(id => `<button data-pl="${id}"${OB.PLANCHER[id].sv ? ' class="sv"' : ''}><img src="${src(id)}" alt="" loading="lazy"><span>${esc(OB.PLANCHER[id].t)}</span></button>`).join('')}</div>`;
   const galG = () => { const ids = Object.keys(OB.PLANCHER), gr = [...new Set(ids.map(i => OB.PLANCHER[i].sv ? OB.PLANCHER[i].g : 'Plancher'))]; return gr.map(g => { const l = ids.filter(i => (OB.PLANCHER[i].sv ? OB.PLANCHER[i].g : 'Plancher') === g); return `<h3 class="galh">${esc(g === 'Plancher' ? 'Plancher' : g === 'Anatomi' ? 'Anatomiske illustrationer' : g === 'Patologi' ? 'Sygdomme (patologi)' : 'Fysiologi')} <span class="mut">${l.length}</span></h3>${gal(l)}`; }).join(''); };
   async function det(k) {
-    lsel = k; list($('#lq').value); const d = $('#ldet');
-    if (!k || k === 'plancher') {
-      d.innerHTML = `<h2>Plancher og illustrationer</h2><p class="mut" style="margin:0">${Object.keys(OB.PLANCHER).length} billeder. Tryk på et billede for at se det i fuld størrelse.</p>${galG()}`;
+    lsel = k; list($('#lq').value); const d = $('#ldet'); const bar = '<div class="lbar"><button type="button" class="btn line" id="lBackBtn">‹ Tilbage</button></div>';
+    if (!k) { d.innerHTML = '<p class="mut lhint">Vælg en muskel, nerve eller knogle, eller søg øverst.</p>'; return; }
+    if (k === 'plancher') {
+      d.innerHTML = bar + `<h2>Plancher og illustrationer</h2><p class="mut" style="margin:0">${Object.keys(OB.PLANCHER).length} billeder. Tryk på et billede for at se det i fuld størrelse.</p>${galG()}`;
       d.onclick = e => { const b = e.target.closest('[data-pl]'); if (b) openPlate(b.dataset.pl); };
       return;
     }
-    if (k.startsWith('n:')) { d.innerHTML = ncard(k.slice(2)); return; }
+    if (k.startsWith('n:')) { d.innerHTML = bar + ncard(k.slice(2)); return; }
     const pl = Object.entries(OB.PL_M).filter(([id, ms]) => ms.includes(k) && OB.PLANCHER[id]).map(([id]) => id);
-    if (OB.MUSKLER[k]) d.innerHTML = mcard(k) + `<div class="fig"><div class="v3" id="lv" style="height:min(56vh,460px)"></div></div>` + (pl.length ? `<h3>Ses på plancherne</h3>${gal(pl)}` : '');
-    else { const b = OB.KNOGLER[k]; d.innerHTML = `<div class="card mcard"><div class="eyebrow">Knogle</div><h3>${esc(b.n)} <span class="mut" style="font-style:normal;font-size:16px">· ${esc(b.da)}</span></h3><p style="margin:0;color:var(--ink2)">Knoglepunkter: ${esc(b.punkter.join(', '))}.</p></div><div class="fig"><div class="v3" id="lv" style="height:min(56vh,460px)"></div></div>`; }
+    if (OB.MUSKLER[k]) d.innerHTML = bar + mcard(k) + `<div class="fig"><div class="v3" id="lv" style="height:min(56vh,460px)"></div></div>` + (pl.length ? `<h3>Ses på plancherne</h3>${gal(pl)}` : '');
+    else { const b = OB.KNOGLER[k]; d.innerHTML = bar + `<div class="card mcard"><div class="eyebrow">Knogle</div><h3>${esc(b.n)} <span class="mut" style="font-style:normal;font-size:16px">· ${esc(b.da)}</span></h3><p style="margin:0;color:var(--ink2)">Knoglepunkter: ${esc(b.punkter.join(', '))}.</p></div><div class="fig"><div class="v3" id="lv" style="height:min(56vh,460px)"></div></div>`; }
     d.querySelector('.gal')?.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (b) openPlate(b.dataset.pl); });
     const K = KAP[kapsOf(k).filter(c => KAP[c].r3d && KAP[c].r3d.includes(k)).at(-1)];
     if (!K) { $('#lv')?.closest('.fig')?.remove(); return; }
@@ -1171,8 +1185,13 @@ function lookup() {
     }
   }
   list(); $('#lq').oninput = e => list(e.target.value);
-  $('#lres').onclick = e => { const b = e.target.closest('[data-k]'); if (b) det(b.dataset.k); };
-  det(lsel || 'plancher');
+  $('#lcats').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; LCAT = LCAT === b.dataset.cat ? '' : b.dataset.cat; list($('#lq').value); };
+  const aabn = k => { if (smalLook()) { LFRA = true; location.hash = '#opslag/' + encodeURIComponent(k); } else det(k); };
+  const tilbage = () => { if (LFRA) { LFRA = false; history.back(); } else location.hash = '#opslag'; };
+  $('#lres').onclick = e => { const b = e.target.closest('[data-k]'); if (b) aabn(b.dataset.k); };
+  $('#ldet').addEventListener('click', e => { if (e.target.closest('#lBackBtn')) tilbage(); });
+  det(lsel || null);
+  if (lsel && smalLook()) window.scrollTo(0, 0);
 }
 
 // ---------- noter ----------
@@ -1361,7 +1380,7 @@ function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
   const les = parseLesson(h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
-  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('tutor') ? 'oev' : h.startsWith('grupper') ? 'hjem' : h === 'overblik' ? 'hjem' : h;
+  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'oev' : h.startsWith('grupper') ? 'hjem' : h === 'overblik' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) lesson(les[0], les[1]);
   else if (kap) chapter(h);
@@ -1369,7 +1388,8 @@ function route() {
   else if (h === 'laer') chapters();
   else if (h === 'fag') fagSide();
   else if (h === 'oev') practice();
-  else if (h === 'opslag') lookup();
+  else if (h === 'opslag') lookup(null);
+  else if (h.startsWith('opslag/')) lookup(decodeURIComponent(h.slice(7)));
   else if (h === 'noter') notes();
   else if (h === 'filer' || h.startsWith('filer/')) { flushNote = null; filer({ app, S, save, route, dialog, noteBox, noteWire, swipe, touch, newId, toast, tabs: stofTabs, findBegreb, has3d, planteFor, src, sky: () => CLOUD.user ? CLOUD.sb : null, login: () => konto('ind') }, h.slice(6)); }
   else if (h === 'privatliv') privatliv();

@@ -319,6 +319,9 @@ export const PATTERNS = [
     'SOSU': 'Social and healthcare assistant', 'Radiografi': 'Radiography', 'Bioanalytik': 'Biomedical laboratory science',
     'Skift uddannelse': 'Change programme', 'Andet fag': 'Other subject', 'Sprog · Language': 'Language',
     'Anatomi': 'Anatomy', 'Fysiologi': 'Physiology', 'Sygdom og behandling': 'Disease and treatment', 'Kemi og biokemi': 'Chemistry and biochemistry',
+    '‹ Tilbage': '‹ Back', 'Vælg en muskel, nerve eller knogle, eller søg øverst.': 'Choose a muscle, nerve or bone, or search above.',
+    'Dit studie': 'Your programme', 'Korte lektioner med plancher, tekst, klinik og en test til sidst.': 'Short lessons with plates, text, clinical notes and a test at the end.',
+    'Kapitel': 'Chapter', 'Billeder': 'Images', 'Andet': 'Other', 'Vælg en gruppe': 'Choose a group',
     'Blod og laboratorie': 'Blood and laboratory', 'Stråling og billeder': 'Radiation and imaging', 'Klinisk praksis': 'Clinical practice', 'Fag og samfund': 'Profession and society'
   };
   for (const [k, v] of Object.entries(NY)) if (!(k in EXACT)) EXACT[k] = v;
