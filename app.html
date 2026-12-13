@@ -601,7 +601,13 @@ header.top{backdrop-filter:none}
 .topin>nav.main a{min-height:0;width:48px;height:48px;padding:0;justify-content:center;gap:8px;border:0;border-radius:24px;font:600 14px var(--sans);transition:background .2s,width .2s}
 .topin>nav.main a svg{display:block}.topin>nav.main a span{display:none}
 .topin>nav.main a[aria-current=page]{width:auto;padding:0 16px;background:var(--acc);color:var(--on-acc)}.topin>nav.main a[aria-current=page] span{display:inline}
-main.wrap{padding-bottom:120px}footer{padding-bottom:110px}
+main.wrap{padding-bottom:96px}footer{padding-bottom:84px}
+/* faner i bunden: ikon og navn på alle */
+.topin>nav.main{left:0;right:0;bottom:0;height:auto;padding:6px 6px max(8px,env(safe-area-inset-bottom));border-radius:0;border-width:1px 0 0;box-shadow:none;justify-content:space-around;gap:2px}
+.topin>nav.main a{flex:1 1 0;width:auto;height:auto;min-height:52px;padding:6px 2px;flex-direction:column;gap:3px;border-radius:12px;font:500 11.5px/1.1 var(--sans);color:var(--mut)}
+.topin>nav.main a span{display:block;white-space:nowrap}
+.topin>nav.main a[aria-current=page]{width:auto;padding:6px 2px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc-ink);font-weight:600}
+.topin>nav.main a[aria-current=page] span{display:block}
 }
 </style>
 </head>
@@ -635,28 +641,28 @@ main.wrap{padding-bottom:120px}footer{padding-bottom:110px}
 <script src="data/cellebiologi.js?v=84"></script>
 <script src="data/klinfys.js?v=84"></script>
 <script src="data/biomekanik.js?v=84"></script>
-<script src="data/biokemi.js?v=110"></script>
-<script src="data/hygiejne.js?v=110"></script>
-<script src="data/forflytning.js?v=110"></script>
-<script src="data/mikrobiologi.js?v=110"></script>
-<script src="data/nervesystem.js?v=110"></script>
-<script src="data/vitale.js?v=110"></script>
-<script src="data/nyrehormon.js?v=110"></script>
-<script src="data/psykologi.js?v=110"></script>
-<script src="data/etikjura.js?v=110"></script>
-<script src="data/evidens.js?v=110"></script>
-<script src="data/folkesundhed.js?v=110"></script>
-<script src="data/genetik.js?v=110"></script>
-<script src="data/akut.js?v=110"></script>
-<script src="data/ernaering.js?v=110"></script>
-<script src="data/blodimmun.js?v=110"></script>
-<script src="data/kemi.js?v=110"></script>
-<script src="data/labteknik.js?v=110"></script>
-<script src="data/haemostase.js?v=110"></script>
-<script src="data/straaling.js?v=110"></script>
-<script src="data/billeddiag.js?v=110"></script>
-<script src="data/snitanatomi.js?v=110"></script>
-<script src="data/nuklear.js?v=110"></script>
+<script src="data/biokemi.js?v=111"></script>
+<script src="data/hygiejne.js?v=111"></script>
+<script src="data/forflytning.js?v=111"></script>
+<script src="data/mikrobiologi.js?v=111"></script>
+<script src="data/nervesystem.js?v=111"></script>
+<script src="data/vitale.js?v=111"></script>
+<script src="data/nyrehormon.js?v=111"></script>
+<script src="data/psykologi.js?v=111"></script>
+<script src="data/etikjura.js?v=111"></script>
+<script src="data/evidens.js?v=111"></script>
+<script src="data/folkesundhed.js?v=111"></script>
+<script src="data/genetik.js?v=111"></script>
+<script src="data/akut.js?v=111"></script>
+<script src="data/ernaering.js?v=111"></script>
+<script src="data/blodimmun.js?v=111"></script>
+<script src="data/kemi.js?v=111"></script>
+<script src="data/labteknik.js?v=111"></script>
+<script src="data/haemostase.js?v=111"></script>
+<script src="data/straaling.js?v=111"></script>
+<script src="data/billeddiag.js?v=111"></script>
+<script src="data/snitanatomi.js?v=111"></script>
+<script src="data/nuklear.js?v=111"></script>
 <script src="data/fordoejelse.js?v=84"></script>
 <script src="data/fordoejelse-en.js?v=84"></script>
 <script src="data/grundlag.js?v=84"></script>
@@ -669,9 +675,9 @@ main.wrap{padding-bottom:120px}footer{padding-bottom:110px}
 <script src="config.js?v=84"></script>
 <script src="data/servier.js?v=84"></script>
 <script src="data/credits.js?v=84"></script>
-<script src="data/faggrupper.js?v=110"></script>
+<script src="data/faggrupper.js?v=111"></script>
 <script src="data/ren.js?v=84"></script>
-<script type="module" src="app.js?v=110"></script>
+<script type="module" src="app.js?v=111"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
