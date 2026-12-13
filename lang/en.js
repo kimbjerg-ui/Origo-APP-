@@ -303,3 +303,28 @@ export const PATTERNS = [
   ['{#} kort er gemt under Egne kort og kommer med i Dagens repetition.', "{#} cards saved under My cards and added to Today's review."],
   ['Hvad vil du lære i dag?', 'What do you want to learn today?']
 ];
+
+// Forside, uddannelsesvalg og lag (fag og lag, se data/faggrupper.js). Kun tekster, der ikke allerede er oversat.
+{
+  const NY = {
+    'Hvad læser du?': 'What are you studying?',
+    'Så står kernestoffet til dit studie først. Alt andet kan du stadig finde.': 'Then the core material for your programme comes first. You can still find everything else.',
+    'Så viser Origo kernestoffet til dit studie først. Alt andet kan du stadig finde under Tværfagligt og Udforsk andre fag.': 'Origo then shows the core material for your programme first. You can still find everything else under Cross-disciplinary and Explore other subjects.',
+    'Tværfagligt': 'Cross-disciplinary', 'Udforsk andre fag': 'Explore other subjects', 'Dine kapitler': 'Your chapters',
+    'Din fremgang og profil': 'Your progress and profile', 'Mere i Origo': 'More in Origo', 'Start': 'Start',
+    'Velkommen til Origo': 'Welcome to Origo', 'Din uddannelse': 'Your programme', 'Spring over': 'Skip', 'Luk': 'Close',
+    'Stof fra andre fag, som også er relevant for dit studie.': 'Material from other subjects that is also relevant to your programme.',
+    'Se alle kapitler': 'See all chapters', 'Vis færre kapitler': 'Show fewer chapters', 'Tilbage til forsiden': 'Back to the home page',
+    'Der er ikke noget skjult på dit studie. Alt ligger under Kapitler.': 'Nothing is hidden for your programme. Everything is under Chapters.',
+    'SOSU': 'Social and healthcare assistant', 'Radiografi': 'Radiography', 'Bioanalytik': 'Biomedical laboratory science',
+    'Skift uddannelse': 'Change programme', 'Andet fag': 'Other subject', 'Sprog · Language': 'Language',
+    'Anatomi': 'Anatomy', 'Fysiologi': 'Physiology', 'Sygdom og behandling': 'Disease and treatment', 'Kemi og biokemi': 'Chemistry and biochemistry',
+    'Blod og laboratorie': 'Blood and laboratory', 'Stråling og billeder': 'Radiation and imaging', 'Klinisk praksis': 'Clinical practice', 'Fag og samfund': 'Profession and society'
+  };
+  for (const [k, v] of Object.entries(NY)) if (!(k in EXACT)) EXACT[k] = v;
+  PATTERNS.push(
+    ['Tværfagligt · {#} kapitler', 'Cross-disciplinary · {#} chapters'], ['Se alle kapitler ({#})', 'See all chapters ({#})'],
+    ['· ca. {#} min', '· about {#} min'],
+    ['Det her er ikke kernestof på {*}, men du er velkommen til at læse med. Din fremgang bliver gemt.', 'This is not core material for {*}, but you are welcome to read along. Your progress is saved.']
+  );
+}

@@ -536,14 +536,18 @@ function tur(i = 0) {
 let VISALLE = false;
 const uddNavn = () => S.udd === 'andre' && S.uddAndet ? S.uddAndet : (UDD.find(u => u[0] === S.udd) || [0, ''])[1];
 const uddChips = () => `<div class="sembar" role="group" aria-label="Uddannelse">${UDD.map(([k, t]) => `<button type="button" class="chip semc${S.udd === k ? ' on' : ''}" data-vu="${k}" aria-pressed="${S.udd === k}">${t}</button>`).join('')}</div>`;
+const sprogChips = () => `<div class="sembar" role="group" aria-label="Sprog"><span class="mut">Sprog · Language</span>${SPROG.map(([k, n]) => `<button type="button" class="chip semc${k === LANG ? ' on' : ''}" data-sprog="${k}" aria-pressed="${k === LANG}" data-no-t>${n}</button>`).join('')}</div>`;
+const sprogWire = root => root.querySelectorAll('[data-sprog]').forEach(b => b.onclick = () => { if (b.dataset.sprog !== LANG) saetSprog(b.dataset.sprog); });
 const studieKort = () => `<section class="card studiek" aria-labelledby="sk"><h2 id="sk">Hvad læser du?</h2><p class="mut">Så står kernestoffet til dit studie først. Alt andet kan du stadig finde.</p>${uddChips()}</section>`;
 function vaelgStudie(k) { S.udd = k; SIDX = null; EIDX = null; save(); route(); }
 function studieDialog(velkomst) {
   const { d, close } = dialog(`<div class="eyebrow">${velkomst ? 'Velkommen til Origo' : 'Din uddannelse'}</div><h2>Hvad læser du?</h2>
-    <p class="mut">Så viser Origo kernestoffet til dit studie først. Alt andet kan du stadig finde under Tværfagligt og Udforsk andre fag.</p>${uddChips()}
+    ${velkomst ? sprogChips() : ''}<p class="mut">Så viser Origo kernestoffet til dit studie først. Alt andet kan du stadig finde under Tværfagligt og Udforsk andre fag.</p>${uddChips()}
     <div class="accr"><button class="btn" data-spring>${velkomst ? 'Spring over' : 'Luk'}</button></div>`, 'velk');
-  d.querySelectorAll('[data-vu]').forEach(b => b.onclick = () => { close(); vaelgStudie(b.dataset.vu); });
-  d.querySelector('[data-spring]').onclick = () => { close(); if (velkomst && !S.udd) vaelgStudie('andre'); };
+  const set = () => { try { localStorage.setItem('origo-velkommen', '1'); } catch (e) { } };
+  sprogWire(d);
+  d.querySelectorAll('[data-vu]').forEach(b => b.onclick = () => { set(); close(); vaelgStudie(b.dataset.vu); });
+  d.querySelector('[data-spring]').onclick = () => { set(); close(); if (velkomst && !S.udd) vaelgStudie('andre'); };
 }
 // Forsiden viser kun det kapitel, man er i gang med, og de næste tre. Resten ligger under "Se alle kapitler".
 function kapVis() { const l = kapListe(); if (VISALLE || l.length <= 4) return l; const [k] = parseLesson(S.sidst) || ['']; const i = Math.max(0, l.findIndex(x => x.id === k)); return l.slice(i, i + 4).concat(l.slice(0, Math.max(0, i + 4 - l.length))).slice(0, 4); }
@@ -591,6 +595,7 @@ function home() {
   <div class="wk"><div class="wkh"><b>Din uge</b><span>${igen === 0 ? 'Sidste dag' : igen + (igen === 1 ? ' dag tilbage' : ' dage tilbage')}</span></div><div class="wkd">${uge}</div></div>
   <div class="sembar" role="group" aria-label="Anatomiske navne"><span class="mut">Anatomiske navne</span>${VALG.map(([k, t]) => `<button type="button" class="chip semc${NAVNSPROG === k ? ' on' : ''}" data-nv="${k}" aria-pressed="${NAVNSPROG === k}">${t}</button>`).join('')}</div>
   ${S.udd === 'fys' ? semBar() : ''}
+  ${sprogChips()}
   ${S.udd ? profilKort() : ''}
   </details>
   <div id="exBox" hidden class="card" style="margin:-10px 0 24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
@@ -611,6 +616,7 @@ ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><
     : `<p class="mut" style="margin:0">Her samler Origo det, du svarer forkert på, så du ved, hvad du skal øve. Tag en lektion eller en repetitionsrunde for at komme i gang.</p>`}</section>` : ''}`;
   semWire(); profilWire();
   $$('[data-vu]').forEach(b => b.onclick = () => vaelgStudie(b.dataset.vu));
+  sprogWire(app);
   $('#skiftStudie') && ($('#skiftStudie').onclick = () => studieDialog(false));
   $('#visAlle') && ($('#visAlle').onclick = () => { VISALLE = !VISALLE; home(); });
   $$('[data-nv]').forEach(b => b.onclick = () => saetNavne(b.dataset.nv));
@@ -694,7 +700,6 @@ function velkomst(tving) {
   let set = false; try { set = localStorage.getItem('origo-velkommen') === '1'; } catch (e) { }
   if (tving) { studieDialog(false); return; }
   if (set || S.udd) return;
-  try { localStorage.setItem('origo-velkommen', '1'); } catch (e) { }
   studieDialog(true);
 }
 
