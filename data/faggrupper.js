@@ -21,3 +21,28 @@ OB.FAG = {
   bio: { navn: 'bioanalytik', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'genetik', 'akut', 'ernaering', 'blodimmun', 'kemi', 'labteknik', 'haemostase', 'straaling', 'billeddiag', 'snitanatomi', 'nuklear'], kommer: [['Cellebiologi og mikroskopi i dybden', 'Farvninger og celletyper.'], ['Patologi og histologi', 'Vævsprøver og diagnostik.']] },
   andre: { navn: 'dit fag', klar: ['klinfys', 'cellebiologi', 'fysiologi', 'kredslob', 'fordoejelse', 'patologi', 'biomekanik', 'biokemi', 'hygiejne', 'forflytning', 'mikrobiologi', 'nervesystem', 'vitale', 'farmakologi', 'nyrehormon', 'psykologi', 'etikjura', 'evidens', 'folkesundhed', 'genetik', 'akut', 'ernaering', 'blodimmun', 'kemi', 'labteknik', 'haemostase', 'straaling', 'billeddiag', 'snitanatomi', 'nuklear'], kommer: [] }
 };
+
+// Fag og lag. Hvert kapitel hører til ét fag. For hver uddannelse er hvert fag enten
+// K = kerne (vises først), T = tværfagligt (foldet, men let at nå) eller - = skjult (kan opsøges under "Udforsk andre fag" og i søgning).
+// Første udkast, ikke fagligt tjekket. Ret her, så følger forsiden med. Intet slettes, og fremgang bevares, når man skifter uddannelse.
+OB.FAGOMR = [
+  { id: 'anat', navn: 'Anatomi', kaps: ['bevaegelser', 'knogler', 'skulder', 'albue', 'hofte', 'fod', 'ryg', 'snitanatomi'] },
+  { id: 'fys', navn: 'Fysiologi', kaps: ['fysiologi', 'kredslob', 'fordoejelse', 'nervesystem', 'nyrehormon', 'klinfys', 'cellebiologi'] },
+  { id: 'syg', navn: 'Sygdom og behandling', kaps: ['patologi', 'farmakologi', 'mikrobiologi', 'genetik', 'akut'] },
+  { id: 'kem', navn: 'Kemi og biokemi', kaps: ['kemi', 'biokemi'] },
+  { id: 'blod', navn: 'Blod og laboratorie', kaps: ['blodimmun', 'haemostase', 'labteknik'] },
+  { id: 'straal', navn: 'Stråling og billeder', kaps: ['straaling', 'billeddiag', 'nuklear'] },
+  { id: 'klin', navn: 'Klinisk praksis', kaps: ['vitale', 'hygiejne', 'forflytning', 'biomekanik', 'ernaering'] },
+  { id: 'samf', navn: 'Fag og samfund', kaps: ['psykologi', 'etikjura', 'evidens', 'folkesundhed'] }
+];
+OB.LAG = {
+  //        anat  fys   syg   kem   blod  straal klin samf
+  fys:   { anat: 'K', fys: 'K', syg: 'K', kem: 'T', blod: 'T', straal: 'T', klin: 'K', samf: 'K' },
+  syg:   { anat: 'T', fys: 'K', syg: 'K', kem: 'T', blod: 'T', straal: '-', klin: 'K', samf: 'K' },
+  sosu:  { anat: 'T', fys: 'K', syg: 'K', kem: '-', blod: 'T', straal: '-', klin: 'K', samf: 'K' },
+  erg:   { anat: 'K', fys: 'K', syg: 'K', kem: '-', blod: '-', straal: '-', klin: 'K', samf: 'K' },
+  med:   { anat: 'K', fys: 'K', syg: 'K', kem: 'K', blod: 'K', straal: 'T', klin: 'T', samf: 'T' },
+  rad:   { anat: 'K', fys: 'K', syg: 'T', kem: 'T', blod: 'T', straal: 'K', klin: 'T', samf: 'K' },
+  bio:   { anat: '-', fys: 'K', syg: 'K', kem: 'K', blod: 'K', straal: '-', klin: '-', samf: 'T' },
+  andre: { anat: 'K', fys: 'K', syg: 'K', kem: 'T', blod: 'T', straal: 'T', klin: 'K', samf: 'K' }
+};

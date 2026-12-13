@@ -37,17 +37,23 @@ const SEM = { bevaegelser: [1, 2], knogler: [1, 2], skulder: [1, 2], albue: [1, 
 const SEMS = [...new Set(Object.values(SEM).flat())].sort();
 // Semestrene er fysioterapiens (KP). Andre uddannelser ser alt, undtagen at sygepleje og andre sundhedsfag får led- og regionsanatomien skjult som fordybelse, indtil de slår den til.
 const ikkeFys = () => !!S.udd && S.udd !== 'fys';
-const FORDYB = new Set(['skulder', 'albue', 'hofte', 'fod', 'ryg']);
-const fordybSkjult = () => (S.udd === 'syg' || S.udd === 'sosu' || S.udd === 'andre' || S.udd === 'rad' || S.udd === 'bio') && !S.alle;
+
+
 const semOn = n => ikkeFys() || !Array.isArray(S.sem) || S.sem.includes(n);
-const kapSyn = k => !!k && !k.skjult && !(FORDYB.has(k.id) && fordybSkjult()) && (!SEM[k.id] || SEM[k.id].some(semOn));
+const kapSyn = k => !!k && !k.skjult && (!SEM[k.id] || SEM[k.id].some(semOn));
 const kapSyn3 = k => kapSyn(k) || (!!k && !!k.kun3d && kapSyn({ ...k, skjult: false }));
+// Lag: hvert kapitel hører til ét fag, og hver uddannelse har kerne (K), tværfagligt (T) eller skjult (-) pr. fag. Se data/faggrupper.js.
+// Skjulte kapitler er stadig i appen: de kan åbnes under "Udforsk andre fag" og findes i søgning. Uden valgt uddannelse er alt kerne.
+const fagAf = id => (OB.FAGOMR || []).find(f => f.kaps.includes(id));
+const lagAf = k => { const t = OB.LAG && OB.LAG[S.udd]; if (!S.udd || !t || !k) return 'K'; const f = fagAf(k.id); return f ? (t[f.id] || 'T') : 'T'; };
 const FORST_ALLE = ['fysiologi', 'kredslob', 'patologi', 'farmakologi', 'fordoejelse'];
 const FORST_UDD = { rad: ['straaling', 'billeddiag', 'snitanatomi', 'nuklear', 'fysiologi', 'kredslob'], bio: ['blodimmun', 'kemi', 'labteknik', 'haemostase', 'fysiologi', 'patologi'] };
 const FORST_LISTE = () => FORST_UDD[S.udd] || FORST_ALLE;
 // Andre uddannelser end fysioterapi får fysiologi, kredsløb, patologi og fordøjelse først.
-const kapListe = () => { const l = OB.KAPITLER.filter(kapSyn); const FORST = FORST_LISTE(); return ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
-const alleBar = () => (S.udd === 'syg' || S.udd === 'sosu' || S.udd === 'andre' || S.udd === 'rad' || S.udd === 'bio') ? `<div class="sembar" role="group" aria-label="Fordybelse"><span class="mut">Led og regioner (skulder, albue, hofte, fod, ryg)</span><button type="button" class="chip semc${S.alle ? ' on' : ''}" data-alle aria-pressed="${!!S.alle}">${S.alle ? 'Vises' : 'Skjult som fordybelse'}</button></div>` : '';
+const kapListe = () => { const l = OB.KAPITLER.filter(k => kapSyn(k) && lagAf(k) === 'K'); const FORST = FORST_LISTE(); return ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
+const kapTvaer = () => OB.KAPITLER.filter(k => kapSyn(k) && k.klar && KAP[k.id] && lagAf(k) === 'T');
+const kapAndre = () => OB.KAPITLER.filter(k => kapSyn(k) && k.klar && KAP[k.id] && lagAf(k) === '-');
+const alleBar = () => '';
 const semBar = () => ikkeFys() ? alleBar() : `<div class="sembar" role="group" aria-label="Semestre"><span class="mut">Mine semestre</span>${SEMS.map(n => `<button type="button" class="chip semc${semOn(n) ? ' on' : ''}" data-sem="${n}" aria-pressed="${semOn(n)}">${n}. semester</button>`).join('')}</div>`;
 // Til dig: hvad der er klar og hvad der er på vej for den valgte faggruppe. Viser kun kapitler, der faktisk er synlige.
 function tilDigKort() {
@@ -477,8 +483,8 @@ document.addEventListener('keydown', e => {
 // ---------- visninger ----------
 const kapCard = k => {
   if (!k.klar || !KAP[k.id]) return `<div class="kap off"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:0"></i></span><small>Bygges om til det nye format</small></div>`;
-  const n = lessonDone(k.id), L = LES(k.id);
-  return `<a class="kap on" href="#${k.id}"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:${Math.round(n / L.length * 100)}%"></i></span><small>${n} af ${L.length} lektioner</small></a>`;
+  const n = lessonDone(k.id), L = LES(k.id), pl = (L[0] && L[0].plancher || [])[0];
+  return `<a class="kap on" href="#${k.id}">${pl ? `<img class="th" src="${src(pl)}" alt="" loading="lazy">` : ''}<span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:${Math.round(n / L.length * 100)}%"></i></span><small>${n} af ${L.length} lektioner</small></a>`;
 };
 function parseLesson(h) { const m = /^([a-z]+)-(\d+)$/.exec(h || ''); return m && kapSyn(KAP[m[1]]) && LES(m[1])[+m[2] - 1] ? [m[1], +m[2] - 1] : null; }
 
@@ -528,6 +534,17 @@ function tur(i = 0) {
   const n = $('#turN'); if (n) n.onclick = () => tur(i + 1);
 }
 let VISALLE = false;
+const uddNavn = () => S.udd === 'andre' && S.uddAndet ? S.uddAndet : (UDD.find(u => u[0] === S.udd) || [0, ''])[1];
+const uddChips = () => `<div class="sembar" role="group" aria-label="Uddannelse">${UDD.map(([k, t]) => `<button type="button" class="chip semc${S.udd === k ? ' on' : ''}" data-vu="${k}" aria-pressed="${S.udd === k}">${t}</button>`).join('')}</div>`;
+const studieKort = () => `<section class="card studiek" aria-labelledby="sk"><h2 id="sk">Hvad læser du?</h2><p class="mut">Så står kernestoffet til dit studie først. Alt andet kan du stadig finde.</p>${uddChips()}</section>`;
+function vaelgStudie(k) { S.udd = k; SIDX = null; EIDX = null; save(); route(); }
+function studieDialog(velkomst) {
+  const { d, close } = dialog(`<div class="eyebrow">${velkomst ? 'Velkommen til Origo' : 'Din uddannelse'}</div><h2>Hvad læser du?</h2>
+    <p class="mut">Så viser Origo kernestoffet til dit studie først. Alt andet kan du stadig finde under Tværfagligt og Udforsk andre fag.</p>${uddChips()}
+    <div class="accr"><button class="btn" data-spring>${velkomst ? 'Spring over' : 'Luk'}</button></div>`, 'velk');
+  d.querySelectorAll('[data-vu]').forEach(b => b.onclick = () => { close(); vaelgStudie(b.dataset.vu); });
+  d.querySelector('[data-spring]').onclick = () => { close(); if (velkomst && !S.udd) vaelgStudie('andre'); };
+}
 // Forsiden viser kun det kapitel, man er i gang med, og de næste tre. Resten ligger under "Se alle kapitler".
 function kapVis() { const l = kapListe(); if (VISALLE || l.length <= 4) return l; const [k] = parseLesson(S.sidst) || ['']; const i = Math.max(0, l.findIndex(x => x.id === k)); return l.slice(i, i + 4).concat(l.slice(0, Math.max(0, i + 4 - l.length))).slice(0, 4); }
 function home() {
@@ -546,13 +563,9 @@ function home() {
   const igen = 6 - ugedag;
   app.innerHTML = `
   <div class="hero">
-    <div><div class="kick">For sundhedsfaglige</div><h1>Hvad vil du lære i <i style="font-weight:500">${tid}</i>?</h1></div>
-    <div class="stats">
-      <div class="stat">${days !== null && days >= 0 ? `<b>${days}</b><span>dage til eksamen · <button id="setEx">ændr</button></span>` : `<b>–</b><span><button id="setEx">Sæt eksamensdato</button></span>`}</div>
-      <div class="stat"><b class="acc">${known}</b><span>af ${SYNC.length} kort sidder</span></div>
-    </div>
+    <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>Hvad vil du lære i <i style="font-weight:500">${tid}</i>?</h1></div>
   </div>
-  ${S.udd ? '' : profilKort()}
+  ${S.udd ? '' : studieKort()}
   <div class="duo">
     ${TOM ? `<a class="cont" href="#noter"><span class="eyebrow">Kom i gang</span><span class="t">Læg dit eget stof ind</span><p>Upload dine noter, slides og PDF'er under Mit stof, og få kort og spørgsmål ud fra dem.</p><span style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;position:relative"><span class="btn acc">Åbn Mit stof</span></span></a>` : `<a class="cont" href="#${last}">
       <img src="${src(les.plancher[0])}" alt="">
@@ -561,14 +574,19 @@ function home() {
       <p>${esc(les.intro)}</p>
       <span style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;position:relative"><span class="btn acc">${S.done[last] ? 'Gennemgå igen' : started ? 'Fortsæt lektionen' : 'Start lektionen'}</span><span class="note">Kapitlet er ${pct} % færdigt</span></span>
     </a>`}
-    <div class="card rep">
-      <span class="eyebrow">Dagens repetition</span>
-      <span class="n">${due} <span style="font-size:20px;font-weight:500">kort</span></span>
-      <span style="color:var(--ink2)">Det, du er ved at glemme, og nogle nye. Omkring ${Math.max(1, Math.round(due * 0.4))} minutter.</span>
-      <a class="btn line" href="#oev" id="goRep" style="margin-top:auto">Start runden</a>
+    <div class="card rep slim">
+      <div><span class="eyebrow">Dagens repetition</span><span class="n">${due} <span style="font-size:18px;font-weight:500">kort</span> <span class="mut" style="font-size:14px;font-weight:400">· ca. ${Math.max(1, Math.round(due * 0.4))} min</span></span></div>
+      <a class="btn line" href="#oev" id="goRep">Start</a>
     </div>
   </div>
+  <section aria-labelledby="kh" class="dk"><h2 id="kh">Dine kapitler</h2>${semBar()}<div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<button type="button" class="btn line" id="visAlle" style="margin-top:14px">${VISALLE ? 'Vis færre kapitler' : `Se alle kapitler (${kapListe().length})`}</button>` : ''}
+  ${kapTvaer().length ? `<details class="mere tv"><summary>Tværfagligt · ${kapTvaer().length} kapitler</summary><p class="mut small">Stof fra andre fag, som også er relevant for dit studie.</p><div class="kgrid">${kapTvaer().map(kapCard).join('')}</div></details>` : ''}
+  ${kapAndre().length ? `<a class="btn line" href="#fag" style="margin-top:6px">Udforsk andre fag</a>` : ''}</section>
   <details class="mere"><summary>Din uge, streak og anatomiske navne</summary>
+  <div class="stats" style="margin:14px 0">
+      <div class="stat">${days !== null && days >= 0 ? `<b>${days}</b><span>dage til eksamen · <button id="setEx">ændr</button></span>` : `<b>–</b><span><button id="setEx">Sæt eksamensdato</button></span>`}</div>
+      <div class="stat"><b class="acc">${known}</b><span>af ${SYNC.length} kort sidder</span></div>
+    </div>
   <div class="dstats"><div class="dst"><span>Dage i træk</span><b>${strk}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg></b></div><div class="dst"><span>Point</span><b>${S.xp}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6L21 12l-6.5 3L12 21l-2.5-6L3 12l6.5-3z"/></svg></b></div></div>
   <div class="wk"><div class="wkh"><b>Din uge</b><span>${igen === 0 ? 'Sidste dag' : igen + (igen === 1 ? ' dag tilbage' : ' dage tilbage')}</span></div><div class="wkd">${uge}</div></div>
   <div class="sembar" role="group" aria-label="Anatomiske navne"><span class="mut">Anatomiske navne</span>${VALG.map(([k, t]) => `<button type="button" class="chip semc${NAVNSPROG === k ? ' on' : ''}" data-nv="${k}" aria-pressed="${NAVNSPROG === k}">${t}</button>`).join('')}</div>
@@ -578,7 +596,7 @@ function home() {
   ${(() => { const S8 = [['skeleton', 'Skelet', 'sv-skelet'], ['heart-organ', 'Hjerte', 'sv-hjerte-snit'], ['lungs', 'Lunger', 'sv-lunger'], ['neurology', 'Hjerne', 'sv-hjerne'], ['nerve', 'Nerver', 'sv-nerve'], ['stomach', 'Fordøjelse', 'sv-fordojelse'], ['kidneys', 'Nyrer', 'sv-nyre'], ['ear', 'Øre', 'sv-oere']].filter(x => OB.PLANCHER[x[2]]); return S8.length ? `<div class="osys" role="group" aria-label="Organsystemer">${S8.map(x => `<button type="button" class="os" data-pl="${x[2]}"><i style="--ic:url(ikoner/hi/${x[0]}.svg)"></i><span>${x[1]}</span></button>`).join('')}</div>` : ''; })()}
   ${(() => { const v = Object.keys(OB.PLANCHER).filter(i => OB.PLANCHER[i].sv); return v.length ? `<a class="bilstrip" href="#opslag"><div class="bsh"><span class="eyebrow">Anatomiske billeder</span><span class="t">${v.length} illustrationer til skelet, hjerte, nerver og organer</span></div><div class="bsg">${['sv-skelet', 'sv-hjerte-snit', 'sv-hjerne', 'sv-lunger'].filter(i => OB.PLANCHER[i]).map(i => `<img src="${src(i)}" alt="" loading="lazy">`).join('')}</div></a>` : ''; })()}
   </details>
-  ${S.udd ? `<details class="mere"><summary>Min profil · ${esc((UDD.find(u => u[0] === S.udd) || [0, ''])[1])}</summary>${profilKort()}</details><details class="mere"><summary>Til dig: klar nu og på vej</summary>${tilDigKort()}</details>` : ''}
+  ${S.udd ? `<details class="mere"><summary>Min profil · ${esc((UDD.find(u => u[0] === S.udd) || [0, ''])[1])}</summary>${profilKort()}</details>` : ''}
   <div id="exBox" hidden class="card" style="margin:-10px 0 24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   <details class="mere"><summary>Mere i Origo: eksamen, grupper, overblik og tutor</summary>
   ${!REN && semOn(2) ? `<a class="exban" href="#eksamen"><span><span class="eyebrow">Eksamen · 2. semester</span><b>Regioner, generelle spørgsmål, fysiologi og prøveeksamen</b><span class="mut">Modelbesvarelser, stikord og mundtlig træning på tid.</span></span><span class="btn line">Åbn eksamen →</span></a>` : ''}
@@ -588,11 +606,12 @@ function home() {
   ${!REN && semOn(2) ? `<a class="exban" href="#synopsis"><span><span class="eyebrow">Eksamen · 2. semester · del 1</span><b>Synopsis-hjælper til holdtræning</b><span class="mut">Vælg målgruppe og træningsform, og få hjælp til synopsis og eksamination.</span></span><span class="btn line">Åbn hjælperen →</span></a>` : ''}
   ${!REN && (semOn(2) || semOn(3)) ? `<a class="exban" href="#eks/fys"><span><span class="eyebrow">Eksamen · 3. semester · humanfysiologi</span><b>Fysiologi-eksamen: de kendte spørgsmål</b><span class="mut">Kredsløb, åndedræt, muskler, træning og stofskifte med stikord, modelbesvarelser og quiz.</span></span><span class="btn line">Åbn</span></a>` : ''}
   </details>
-  <section aria-labelledby="kh" style="margin-bottom:34px"><h2 id="kh" style="margin-bottom:14px">Kapitler</h2>${semBar()}<div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<button type="button" class="btn line" id="visAlle" style="margin-top:14px">${VISALLE ? 'Vis færre kapitler' : `Se alle kapitler (${kapListe().length})`}</button>` : ''}</section>
-  <section class="card" aria-labelledby="wh"><h2 id="wh" style="font-size:22px;margin-bottom:8px">Det driller dig lige nu</h2>${weak.length
+  ${weak.length ? `<section class="card" aria-labelledby="wh"><h2 id="wh" style="font-size:22px;margin-bottom:8px">Det driller dig lige nu</h2>${weak.length
     ? `<ul class="plain weak">${weak.map(([id, s]) => `<li><span>${CARD[id].q}</span><span>${s.w} forkert, ${s.r} rigtigt</span></li>`).join('')}</ul>`
-    : `<p class="mut" style="margin:0">Her samler Origo det, du svarer forkert på, så du ved, hvad du skal øve. Tag en lektion eller en repetitionsrunde for at komme i gang.</p>`}</section>`;
+    : `<p class="mut" style="margin:0">Her samler Origo det, du svarer forkert på, så du ved, hvad du skal øve. Tag en lektion eller en repetitionsrunde for at komme i gang.</p>`}</section>` : ''}`;
   semWire(); profilWire();
+  $$('[data-vu]').forEach(b => b.onclick = () => vaelgStudie(b.dataset.vu));
+  $('#skiftStudie') && ($('#skiftStudie').onclick = () => studieDialog(false));
   $('#visAlle') && ($('#visAlle').onclick = () => { VISALLE = !VISALLE; home(); });
   $$('[data-nv]').forEach(b => b.onclick = () => saetNavne(b.dataset.nv));
   $('#setEx').onclick = () => { const b = $('#exBox'); b.hidden = !b.hidden; if (!b.hidden) $('#exD').focus(); };
@@ -604,8 +623,17 @@ function home() {
 
 function chapters() {
   app.innerHTML = `<div class="kick">Lær</div><h1 style="margin-bottom:8px">Kapitler</h1><p class="lead" style="margin-bottom:26px">Hvert kapitel er en række korte lektioner med plancher, 3D eller diagrammer, tekst, klinik og en test til sidst. Start med kapitel I, hvis anatomiens sprog er nyt for dig.</p>
-  ${semBar()}<div class="kgrid">${kapListe().map(kapCard).join('')}</div>`;
+  ${semBar()}<div class="kgrid">${kapListe().map(kapCard).join('')}</div>
+  ${kapTvaer().length ? `<h2 style="margin:30px 0 6px">Tværfagligt</h2><p class="mut small" style="margin-bottom:12px">Stof fra andre fag, som også er relevant for dit studie.</p><div class="kgrid">${kapTvaer().map(kapCard).join('')}</div>` : ''}
+  ${kapAndre().length ? `<p style="margin-top:26px"><a class="btn line" href="#fag">Udforsk andre fag</a></p>` : ''}`;
   semWire();
+}
+
+function fagSide() {
+  const a = kapAndre(), grp = (OB.FAGOMR || []).map(f => [f, a.filter(k => f.kaps.includes(k.id))]).filter(x => x[1].length);
+  app.innerHTML = `<div class="kick">Lær</div><h1 style="margin-bottom:8px">Udforsk andre fag</h1><p class="lead" style="margin-bottom:26px">${a.length ? `Det her er ikke kernestof på ${esc(uddNavn() || 'dit studie')}, men du er velkommen til at læse med. Din fremgang bliver gemt.` : 'Der er ikke noget skjult på dit studie. Alt ligger under Kapitler.'}</p>
+  ${grp.map(([f, ks]) => `<h2 style="margin:26px 0 12px">${esc(f.navn)}</h2><div class="kgrid">${ks.map(kapCard).join('')}</div>`).join('')}
+  <p style="margin-top:28px"><a class="btn line" href="#hjem">Tilbage til forsiden</a></p>`;
 }
 
 function chapter(kap) {
@@ -664,18 +692,10 @@ function feedback() {
 }
 function velkomst(tving) {
   let set = false; try { set = localStorage.getItem('origo-velkommen') === '1'; } catch (e) { }
-  if (set && !tving) return;
-  const { d, close } = dialog(`<div class="eyebrow">Velkommen til betaen</div><h2>Origo er dit øvebord til anatomi og fysiologi</h2>
-    <ul>
-      <li><i>1</i><div><b>Lær</b><span>Lektioner med plancher, figurer og 3D. I 3D kan du skrælle musklerne af lag for lag.</span></div></li>
-      <li><i>2</i><div><b>Øvelser</b><span>Dagens repetition giver dig de kort, du er ved at glemme. Find i 3D træner, hvor musklerne sidder.</span></div></li>
-      <li><i>3</i><div><b>Egne kort</b><span>Skriv dine egne kort til alle fag under Øvelser.</span></div></li>
-      <li><i>4</i><div><b>Giv feedback</b><span>Knappen øverst. Brug den, når noget driller eller mangler.</span></div></li>
-    </ul>
-    <p class="mut">Alt virker uden profil. Med en profil følger din fremgang med på alle dine enheder.</p>
-    <div class="accr"><button class="btn acc" data-x autofocus>Kom i gang</button>${CFG.supabaseUrl && !CLOUD.user ? '<button class="btn" data-op>Opret profil</button>' : ''}</div>`, 'velk');
+  if (tving) { studieDialog(false); return; }
+  if (set || S.udd) return;
   try { localStorage.setItem('origo-velkommen', '1'); } catch (e) { }
-  d.querySelector('[data-op]')?.addEventListener('click', () => { close(); konto('op'); });
+  studieDialog(true);
 }
 
 // ---------- skræl lag i 3D ----------
@@ -1240,7 +1260,7 @@ let SIDX = null;
 function fastIdx() {
   if (SIDX) return SIDX;
   const a = [];
-  for (const k of KAPS.filter(kapSyn)) LES(k.id).forEach((l, i) => a.push({ g: 'Lektioner', t: l.titel, sub: `Kapitel ${k.nr} · ${k.titel}`, b: plain([l.intro, ...l.afsnit.map(x => x.h + '. ' + x.p), l.klinik].join(' ')), go: `#${k.id}-${i + 1}` }));
+  for (const k of KAPS.filter(kapSyn)) LES(k.id).forEach((l, i) => a.push({ g: 'Lektioner', t: l.titel, sub: `Kapitel ${k.nr} · ${k.titel}${lagAf(k) === '-' ? ' · Andet fag' : ''}`, b: plain([l.intro, ...l.afsnit.map(x => x.h + '. ' + x.p), l.klinik].join(' ')), go: `#${k.id}-${i + 1}` }));
   for (const [k, m] of Object.entries(OB.MUSKLER)) if (kapsOf(k).length) a.push({ g: 'Muskler', t: m.n, sub: m.g, b: `Udspring: ${m.o}. Hæfte: ${m.i}. Innervation: ${m.inn} (${m.rod}). Funktion: ${m.f}.`, look: k });
   for (const [k, n] of Object.entries(OB.NERVER)) a.push({ g: 'Nerver', t: n.n, sub: n.rod, b: `${n.fra}. Forsyner ${n.til}. ${n.note || ''}`, look: 'n:' + k });
   for (const [k, b] of Object.entries(OB.KNOGLER)) a.push({ g: 'Knogler', t: b.n, sub: b.da, b: b.punkter.join(', '), look: k });
@@ -1336,12 +1356,13 @@ function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
   const les = parseLesson(h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
-  const sec = les || kap ? 'laer' : h.startsWith('eks') || h === 'synopsis' ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('tutor') ? 'oev' : h.startsWith('grupper') ? 'hjem' : h === 'overblik' ? 'hjem' : h;
+  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('tutor') ? 'oev' : h.startsWith('grupper') ? 'hjem' : h === 'overblik' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) lesson(les[0], les[1]);
   else if (kap) chapter(h);
   else if (REN && (h === 'eksamen' || h.startsWith('eks/') || h === 'synopsis')) location.hash = '#hjem';
   else if (h === 'laer') chapters();
+  else if (h === 'fag') fagSide();
   else if (h === 'oev') practice();
   else if (h === 'opslag') lookup();
   else if (h === 'noter') notes();

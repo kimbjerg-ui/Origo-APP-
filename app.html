@@ -80,6 +80,16 @@ main.wrap{padding-top:36px;padding-bottom:80px}
 .sembar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px}.chip.semc{border:1px solid var(--line);background:transparent;cursor:pointer;min-height:36px}.chip.semc.on{background:var(--acc);color:#10140a;border-color:var(--acc);font-weight:600}
 .lvls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.anf{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.anf label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink2)}.anin{font:16px var(--sans);min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--ink);flex:1;min-width:180px}textarea.anin{resize:vertical}.sr{position:absolute;left:-9999px}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.kap .th{width:100%;height:64px;object-fit:cover;border-radius:8px;background:var(--s2,var(--line));margin-bottom:4px}
+.studieb{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.studieb span{opacity:.6}
+.studiek{margin-bottom:24px}.studiek h2{font-size:22px;margin-bottom:6px}
+.rep.slim{flex:1 1 100%;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px}
+.rep.slim .n{display:block;font-size:26px}
+.dk{margin-bottom:34px}.dk h2{margin-bottom:14px}
+.dk>.kgrid,details.tv .kgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+@media(max-width:600px){.kap{padding:10px;gap:4px}.kap .th{height:54px}.kap b{font-size:15px;line-height:1.25}.dk>.kgrid,details.tv .kgrid{grid-template-columns:1fr 1fr;gap:10px}}
+details.tv{margin-top:14px}details.tv .kgrid{margin:4px 0 16px}
 .kap{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;background:var(--s1);border:1px solid var(--line);color:var(--ink);text-decoration:none}
 .kap .nr{font:500 13px var(--serif);color:var(--mut)}
 .kap.on{border-color:var(--acc)}.kap.on .nr{color:var(--acc-ink)}
@@ -621,28 +631,28 @@ main.wrap{padding-bottom:120px}footer{padding-bottom:110px}
 <script src="data/cellebiologi.js?v=84"></script>
 <script src="data/klinfys.js?v=84"></script>
 <script src="data/biomekanik.js?v=84"></script>
-<script src="data/biokemi.js?v=108"></script>
-<script src="data/hygiejne.js?v=108"></script>
-<script src="data/forflytning.js?v=108"></script>
-<script src="data/mikrobiologi.js?v=108"></script>
-<script src="data/nervesystem.js?v=108"></script>
-<script src="data/vitale.js?v=108"></script>
-<script src="data/nyrehormon.js?v=108"></script>
-<script src="data/psykologi.js?v=108"></script>
-<script src="data/etikjura.js?v=108"></script>
-<script src="data/evidens.js?v=108"></script>
-<script src="data/folkesundhed.js?v=108"></script>
-<script src="data/genetik.js?v=108"></script>
-<script src="data/akut.js?v=108"></script>
-<script src="data/ernaering.js?v=108"></script>
-<script src="data/blodimmun.js?v=108"></script>
-<script src="data/kemi.js?v=108"></script>
-<script src="data/labteknik.js?v=108"></script>
-<script src="data/haemostase.js?v=108"></script>
-<script src="data/straaling.js?v=108"></script>
-<script src="data/billeddiag.js?v=108"></script>
-<script src="data/snitanatomi.js?v=108"></script>
-<script src="data/nuklear.js?v=108"></script>
+<script src="data/biokemi.js?v=109"></script>
+<script src="data/hygiejne.js?v=109"></script>
+<script src="data/forflytning.js?v=109"></script>
+<script src="data/mikrobiologi.js?v=109"></script>
+<script src="data/nervesystem.js?v=109"></script>
+<script src="data/vitale.js?v=109"></script>
+<script src="data/nyrehormon.js?v=109"></script>
+<script src="data/psykologi.js?v=109"></script>
+<script src="data/etikjura.js?v=109"></script>
+<script src="data/evidens.js?v=109"></script>
+<script src="data/folkesundhed.js?v=109"></script>
+<script src="data/genetik.js?v=109"></script>
+<script src="data/akut.js?v=109"></script>
+<script src="data/ernaering.js?v=109"></script>
+<script src="data/blodimmun.js?v=109"></script>
+<script src="data/kemi.js?v=109"></script>
+<script src="data/labteknik.js?v=109"></script>
+<script src="data/haemostase.js?v=109"></script>
+<script src="data/straaling.js?v=109"></script>
+<script src="data/billeddiag.js?v=109"></script>
+<script src="data/snitanatomi.js?v=109"></script>
+<script src="data/nuklear.js?v=109"></script>
 <script src="data/fordoejelse.js?v=84"></script>
 <script src="data/fordoejelse-en.js?v=84"></script>
 <script src="data/grundlag.js?v=84"></script>
@@ -655,9 +665,9 @@ main.wrap{padding-bottom:120px}footer{padding-bottom:110px}
 <script src="config.js?v=84"></script>
 <script src="data/servier.js?v=84"></script>
 <script src="data/credits.js?v=84"></script>
-<script src="data/faggrupper.js?v=108"></script>
+<script src="data/faggrupper.js?v=109"></script>
 <script src="data/ren.js?v=84"></script>
-<script type="module" src="app.js?v=108"></script>
+<script type="module" src="app.js?v=109"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
