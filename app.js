@@ -490,7 +490,7 @@ document.addEventListener('keydown', e => {
 const kapCard = k => {
   if (!k.klar || !KAP[k.id]) return `<div class="kap off"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:0"></i></span><small>Bygges om til det nye format</small></div>`;
   const n = lessonDone(k.id), L = LES(k.id), pl = (L[0] && L[0].plancher || [])[0];
-  return `<a class="kap on" href="#${k.id}">${pl ? `<img class="th" src="${src(pl)}" alt="" loading="lazy">` : ''}<span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:${Math.round(n / L.length * 100)}%"></i></span><small>${n} af ${L.length} lektioner</small></a>`;
+  return `<a class="kap on" href="#${k.id}"><img class="th" src="img/cover/${k.id}.svg" alt="" loading="lazy" onerror="${pl ? `this.onerror=null;this.src='${src(pl)}'` : 'this.remove()'}"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:${Math.round(n / L.length * 100)}%"></i></span><small>${n} af ${L.length} lektioner</small></a>`;
 };
 function parseLesson(h) { const m = /^([a-z]+)-(\d+)$/.exec(h || ''); return m && kapSyn(KAP[m[1]]) && LES(m[1])[+m[2] - 1] ? [m[1], +m[2] - 1] : null; }
 

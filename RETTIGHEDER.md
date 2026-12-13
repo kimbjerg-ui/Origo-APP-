@@ -261,3 +261,7 @@ Ikke gjort: gennemgang af en radiograf eller radiolog før betalt brug.
 Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-nuklear`, `d-straaleterapi` og `d-straaletyper` (`.svg`) er tegnet med kode. Faktatjekket mod Lex (nuklearmedicin, scintigrafi, SPECT-scanning, radioaktive lægemidler, strålebehandling) og Sundhed.dk (strålebehandling og bivirkninger). Intet er kopieret. Doser og halveringstider er bevidst udeladt.
 
 Ikke gjort: gennemgang af en radiograf eller onkolog før betalt brug.
+
+## Kapitelcovers (13. dec. 2026)
+
+`img/cover/<kapitel-id>.svg` (37 filer) er tegnet med kode (`gen/cover.py`, Python) af Claude som Origos egne enkle ikoner: cirkler, linjer og kurver. Ingen eksterne billeder, fonte eller forlæg. Farven følger fag (Anatomi, Fysiologi osv.). Kan bruges kommercielt uden kilde.
