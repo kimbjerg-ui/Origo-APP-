@@ -340,6 +340,35 @@ for (const [k, m] of Object.entries(OB.MUSKLER)) {
     CARDS.push({ id: `m:${k}:${f}`, kaps, q: `${FIELD[f]} <i class="la">${esc(m.n)}</i>?`, a: m[f], d: all, x: `${m.n}: ${f === 'inn' ? m.inn + ' (' + m.rod + ')' : m[f]}.` });
   }
 }
+// Omvendte og udvidede anatomikort, bygget af de samme data: fra fæste, udspring og nerve til muskel, muskelgruppe, nerve ud fra det, den forsyner, og knoglepunkter (fremspring, fossae). Svarmuligheder, der kunne være rigtige på samme måde, tages ikke med.
+const lcA = v => String(v).toLowerCase(), baseA = v => lcA(v).split(',')[0].trim(), overlapA = (a, b) => { const x = baseA(a), y = baseA(b); return x === y || x.includes(y) || y.includes(x); };
+const REV = { i: 'Hvilken muskel hæfter på', o: 'Hvilken muskel udspringer fra', inn: 'Hvilken muskel innerveres af' };
+for (const [k, m] of Object.entries(OB.MUSKLER)) {
+  const kaps = kapsOf(k); if (!kaps.length) continue;
+  const near = Object.entries(OB.MUSKLER).filter(([k2]) => k2 !== k && kapsOf(k2).some(c => kaps.includes(c))).map(([, x]) => x);
+  for (const f of Object.keys(REV)) {
+    if (!m[f]) continue;
+    const ok = x => x.n !== m.n && x[f] && !overlapA(x[f], m[f]);
+    let d = near.filter(ok).map(x => x.n); if (d.length < 3) d = Object.values(OB.MUSKLER).filter(ok).map(x => x.n);
+    if (d.length >= 3) CARDS.push({ id: `mr:${k}:${f}`, kaps, q: `${REV[f]} <i class="la">${esc(m[f])}</i>?`, a: m.n, d: [...new Set(d)], x: `${m.n}: ${f === 'inn' ? m.inn + ' (' + m.rod + ')' : m[f]}.` });
+  }
+  if (m.g) { const d = Object.values(OB.MUSKLER).filter(x => x.g && x.g !== m.g).map(x => x.n); if (d.length >= 3) CARDS.push({ id: `mg:${k}`, kaps, q: `Hvilken af disse hører til gruppen <i class="la">${esc(m.g)}</i>?`, a: m.n, d, x: `${m.n} hører til ${m.g}.` }); }
+}
+for (const [k, n] of Object.entries(OB.NERVER)) {
+  const kaps = kapsOf('n:' + k); if (!kaps.length || !n.til) continue;
+  const d = Object.values(OB.NERVER).filter(x => x.n !== n.n && !overlapA(x.til, n.til)).map(x => x.n);
+  if (d.length >= 3) CARDS.push({ id: `nr:${k}`, kaps, q: `Hvilken nerve innerverer ${esc(n.til.split('. ')[0].replace(/\.$/, ''))}?`, a: n.n, d, x: `${n.n} (${n.rod}) innerverer ${n.til}.` });
+}
+for (const [k, b] of Object.entries(OB.KNOGLER)) {
+  const kaps = kapsOf(k); if (!kaps.length || !b.punkter) continue;
+  const andre = Object.entries(OB.KNOGLER).filter(([k2]) => k2 !== k);
+  b.punkter.forEach((p, j) => {
+    const d1 = andre.filter(([, x]) => !(x.punkter || []).some(q => overlapA(q, p))).map(([, x]) => x.n);
+    if (d1.length >= 3) CARDS.push({ id: `bp:${k}:${j}`, kaps, q: `Hvilken knogle har <i class="la">${esc(p)}</i>?`, a: b.n, d: d1, x: `${p} sidder på ${b.n}.` });
+    const d2 = andre.flatMap(([, x]) => x.punkter || []).filter(q => !b.punkter.some(z => overlapA(z, q)));
+    if (d2.length >= 3) CARDS.push({ id: `bq:${k}:${j}`, kaps, q: `Hvilket af disse sidder på <i class="la">${esc(b.n)}</i>?`, a: p, d: [...new Set(d2)], x: `${p} sidder på ${b.n}.` });
+  });
+}
 for (const [k, n] of Object.entries(OB.NERVER)) {
   const kaps = kapsOf('n:' + k); const use = kaps.length ? kaps : KAPS[0] ? [KAPS[0].id] : [];
   const all = Object.values(OB.NERVER).map(x => x.til).filter(v => v !== n.til);
