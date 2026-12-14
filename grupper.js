@@ -30,9 +30,9 @@ export async function gruppeSync(ctx, tvang) {
 export async function grupper(ctx, path) {
   X = ctx;
   const sb = X.sb(), u = X.user();
-  if (!sb) { X.app.innerHTML = `<div class="grp"><div class="kick">Studiegrupper</div><h1>Studiegrupper</h1><p class="lead">Profiler er ikke slået til endnu, så grupper er ikke tilgængelige.</p></div>`; return; }
+  if (!sb) { X.app.innerHTML = `<div class="grp">${X.stof ? X.stof() : '<div class="kick">Studiegrupper</div><h1>Studiegrupper</h1>'}<h2 style="margin-top:18px">Studiegrupper</h2><p class="lead">Profiler er ikke slået til endnu, så grupper er ikke tilgængelige.</p></div>`; return; }
   if (!u) {
-    X.app.innerHTML = `<div class="grp"><div class="kick">Studiegrupper</div><h1>Studiegrupper</h1><p class="lead">Arbejd sammen med dem, du læser med. I deler kort, noter, filer og quiz-udfordringer og kan se hinandens fremgang.</p><div class="card" style="padding:20px"><p>Du skal være logget ind for at bruge grupper, så gruppen ved, hvem der er hvem.</p><button class="btn acc" id="gLog">Log ind eller opret profil</button></div></div>`;
+    X.app.innerHTML = `<div class="grp">${X.stof ? X.stof() : '<div class="kick">Studiegrupper</div><h1>Studiegrupper</h1>'}<h2 style="margin-top:18px">Studiegrupper</h2><p class="lead">Arbejd sammen med dem, du læser med. I deler kort, noter, filer og quiz-udfordringer og kan se hinandens fremgang.</p><div class="card" style="padding:20px"><p>Du skal være logget ind for at bruge grupper, så gruppen ved, hvem der er hvem.</p><button class="btn acc" id="gLog">Log ind eller opret profil</button></div></div>`;
     X.app.querySelector('#gLog').onclick = () => X.login(); return;
   }
   const id = path.split('/')[0];
@@ -50,7 +50,7 @@ async function liste() {
   const mine = (data || []).filter(r => r.user_id === me), antal = {};
   (data || []).forEach(r => antal[r.gruppe_id] = (antal[r.gruppe_id] || 0) + 1);
   X.S.grupper = mine.map(r => r.gruppe_id); X.save();
-  X.app.innerHTML = `<div class="grp"><div class="kick">Studiegrupper</div><h1>Studiegrupper</h1>
+  X.app.innerHTML = `<div class="grp">${X.stof ? X.stof() : '<div class="kick">Studiegrupper</div><h1>Studiegrupper</h1>'}<h2 style="margin-top:18px">Studiegrupper</h2>
     <p class="lead">Lav en gruppe og del koden med dem, du læser med. I kan lave fælles kort og noter, dele filer som tekst, se hinandens fremgang og udfordre hinanden i quiz.</p>
     <div class="grow"><button class="btn acc" id="gNy">Opret gruppe</button><button class="btn" id="gJoin">Deltag med kode</button></div>
     ${mine.length ? `<div class="ggrid">${mine.map(r => `<a class="card gtile" href="#grupper/${r.gruppe_id}"><b>${esc(r.grupper?.navn || 'Gruppe')}</b><span class="mut">${antal[r.gruppe_id]} ${antal[r.gruppe_id] === 1 ? 'medlem' : 'medlemmer'} · du hedder ${esc(r.kaldenavn || '')}</span></a>`).join('')}</div>` : '<p class="mut" style="margin-top:22px">Du er ikke med i nogen gruppe endnu.</p>'}

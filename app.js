@@ -2,10 +2,10 @@ import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
 import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=69';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=69';
+import { grupper, gruppeSync } from './grupper.js?v=70';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=69';
 import { synopsis } from './synopsis.js?v=69';
-import { tutor } from './tutor.js?v=69';
+import { tutor } from './tutor.js?v=70';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
 startSprog();
@@ -497,7 +497,7 @@ const kapCard = k => {
 function parseLesson(h) { const m = /^([a-z]+)-(\d+)$/.exec(h || ''); return m && kapSyn(KAP[m[1]]) && LES(m[1])[+m[2] - 1] ? [m[1], +m[2] - 1] : null; }
 
 // ---------- studiegrupper ----------
-const GCTX = () => ({ app, S, save, route, toast, dialog, newId, nId, OB, KAPS, KAP, kapSyn, streak, touch, filMeta, filTekst, filTilfoej, sb: () => CLOUD.sb, user: () => CLOUD.user, login: () => konto('ind') });
+const GCTX = () => ({ stof: () => stofTabs('grupper'), app, S, save, route, toast, dialog, newId, nId, OB, KAPS, KAP, kapSyn, streak, touch, filMeta, filTekst, filTilfoej, sb: () => CLOUD.sb, user: () => CLOUD.user, login: () => konto('ind') });
 // ---------- overblik ----------
 function overblik() {
   const t = dayStr(), vis = KAPS.filter(kapSyn);
@@ -609,9 +609,7 @@ function home() {
   <div id="exBox" hidden class="card" style="margin:-10px 0 24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   <details class="mere"><summary>Mere i Origo</summary>
   ${!REN && semOn(2) ? `<a class="exban" href="#eksamen"><span><span class="eyebrow">Eksamen · 2. semester</span><b>Regioner, generelle spørgsmål, fysiologi og prøveeksamen</b><span class="mut">Modelbesvarelser, stikord og mundtlig træning på tid.</span></span><span class="btn line">Åbn eksamen →</span></a>` : ''}
-  <a class="exban" href="#grupper"><span><span class="eyebrow">Studiegrupper</span><b>Læs sammen med dem, du læser med</b><span class="mut">Fælles kort, noter og filer, quiz-udfordringer og hinandens fremgang. Man deltager med en kode.</span></span><span class="btn line">Åbn grupperne →</span></a>
   <a class="exban" href="#overblik"><span><span class="eyebrow">Dit overblik</span><b>Se, hvad der sidder, og hvad du skal øve</b><span class="mut">Fremgang pr. kapitel, styrker og svagheder og dine næste skridt.</span></span><span class="btn line">Åbn overblikket →</span></a>
-  <a class="exban" href="#tutor"><span><span class="eyebrow">Nyt · Øvelser</span><b>Spørg din tutor</b><span class="mut">Stil et spørgsmål og få svar fra lektionerne, eksamenssvarene og dine egne noter, med kilde. Den gætter ikke.</span></span><span class="btn acc">Prøv tutoren →</span></a>
   ${!REN && semOn(2) ? `<a class="exban" href="#synopsis"><span><span class="eyebrow">Eksamen · 2. semester · del 1</span><b>Synopsis-hjælper til holdtræning</b><span class="mut">Vælg målgruppe og træningsform, og få hjælp til synopsis og eksamination.</span></span><span class="btn line">Åbn hjælperen →</span></a>` : ''}
   ${!REN && (semOn(2) || semOn(3)) ? `<a class="exban" href="#eks/fys"><span><span class="eyebrow">Eksamen · 3. semester · humanfysiologi</span><b>Fysiologi-eksamen: de kendte spørgsmål</b><span class="mut">Kredsløb, åndedræt, muskler, træning og stofskifte med stikord, modelbesvarelser og quiz.</span></span><span class="btn line">Åbn</span></a>` : ''}
 ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><span>Tag en rundtur på 30 sekunder</span></button>'}
@@ -756,7 +754,7 @@ function lesson(kap, i) {
     <section class="card quiz" id="quiz" aria-live="polite"></section>
     <nav style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${i > 0 ? `<a class="btn ghost" href="#${kap}-${i}">← ${esc(L[i - 1].titel)}</a>` : '<span></span>'}${i < L.length - 1 ? `<a class="btn ghost" href="#${kap}-${i + 2}">${esc(L[i + 1].titel)} →</a>` : ''}</nav>
   </article></div>`;
-  eksLoad().then(() => { const el = $('#brug'); if (!el) return; const E = eksForLekt(kap, i + 1); el.innerHTML = `<h2>Brug det her</h2><div class="echips"><a class="chip" href="#tutor/${kap}/${encodeURIComponent(l.titel)}">Spørg tutoren om lektionen</a><a class="chip" href="#oev">Øv kortene</a>${E.map(e => `<a class="chip" href="#eks/${esc(e.id)}">Eksamen: ${esc(e.titel)}</a>`).join('')}<a class="chip" href="#overblik">Se din fremgang</a></div>`; });
+  eksLoad().then(() => { const el = $('#brug'); if (!el) return; const E = eksForLekt(kap, i + 1); el.innerHTML = `<h2>Brug det her</h2><div class="echips"><a class="chip" href="#tutor/${kap}/${encodeURIComponent(l.titel)}">Spørg om lektionen</a><a class="chip" href="#oev">Øv kortene</a>${E.map(e => `<a class="chip" href="#eks/${esc(e.id)}">Eksamen: ${esc(e.titel)}</a>`).join('')}<a class="chip" href="#overblik">Se din fremgang</a></div>`; });
   const fig = { tab: l.anim ? 'an' : 'pl', p: 0, v: null };
   const body = $('#fBody');
   function plates() {
@@ -1275,7 +1273,7 @@ function notes() {
 }
 
 const stofTabs = a => `<div class="kick">Dit eget materiale</div><h1 style="margin-bottom:4px">Mit stof</h1>
-  <div class="modes" role="group" aria-label="Vælg"><a class="mode" href="#noter" aria-pressed="${a === 'noter'}">Noter</a><a class="mode" href="#filer" aria-pressed="${a === 'filer'}">Slides og PDF</a></div>`;
+  <div class="modes" role="group" aria-label="Vælg"><a class="mode" href="#noter" aria-pressed="${a === 'noter'}">Noter</a><a class="mode" href="#filer" aria-pressed="${a === 'filer'}">Slides og PDF</a><a class="mode" href="#grupper" aria-pressed="${a === 'grupper'}">Grupper</a></div>`;
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3200); }
 
 // ---------- søg ----------
@@ -1382,7 +1380,7 @@ function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
   const les = parseLesson(h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
-  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'oev' : h.startsWith('grupper') ? 'hjem' : h === 'overblik' ? 'hjem' : h;
+  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) lesson(les[0], les[1]);
   else if (kap) chapter(h);

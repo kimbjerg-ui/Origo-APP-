@@ -17,7 +17,7 @@ export const EXACT = {
   'Uddannelse': 'Programme', 'Din uddannelse': 'Your programme', 'Hvilken uddannelse? Fx radiografi, jordemoder, bioanalytiker': 'Which programme? E.g. radiography, midwifery, biomedical laboratory science',
   'Anatomiske navne': 'Anatomical names',
   // menu, header, footer
-  'Hjem': 'Home', 'Lær': 'Learn', 'Øv': 'Practise', 'Øvelser': 'Exercises', 'Opslag': 'Look up', 'Eksamen': 'Exam', 'Mit stof': 'Library',
+  'Hjem': 'Home', 'Lær': 'Learn', 'Øv': 'Practise', 'Øvelser': 'Exercises', 'Opslag': 'Look up', 'Eksamen': 'Exam', 'Mit stof': 'Library', 'Spørg': 'Ask', 'Grupper': 'Groups', 'Spørg om lektionen': 'Ask about this lesson',
   'Søg': 'Search', 'Søg (tast /)': 'Search (press /)', 'Hovedmenu': 'Main menu', 'Beta': 'Beta', 'Giv feedback': 'Feedback',
   'Origo er i beta. Tak fordi du tester!': 'Origo is in beta. Thanks for testing!', 'Origo – Studieapp til sundhedsuddannelserne': 'Origo – Study app for health programmes',
   'Planche i fuld størrelse': 'Plate in full size', 'Luk': 'Close', 'Forrige': 'Previous', 'Næste': 'Next',

@@ -12,12 +12,12 @@ export function tutor(ctx) {
   const { app, S, OB, visKap, noteHref, $ } = ctx, filer = ctx.filer ? ctx.filer() : [];
   const nøgle = (OB.EKS ? 'e' : '-') + (S.noter || []).length + ':' + (S.noter || []).map(n => (n.x || '').length).join(',') + ':' + OB.KAPITLER.filter(visKap).length + ':' + filer.map(f => f.id + f.antal).join(',');
   if (!ix || ixNøgle !== nøgle) { ix = byggIndeks({ OB, S, visKap, noteHref, filer }); ixNøgle = nøgle; }
-  const emner = [['alt', 'Alt materiale'], ...OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && visKap(k)).map(k => [k.id, k.titel]), ['eksamen', 'Eksamensspørgsmål'], ...((S.noter || []).length ? [['noter', 'Mine noter']] : []), ...(filer.length ? [['filer', 'Mine filer']] : [])];
+  const emner = [['alt', 'Alt materiale'], ...OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && visKap(k)).map(k => [k.id, k.titel]), ...(OB.EKS ? [['eksamen', 'Eksamensspørgsmål']] : []), ...((S.noter || []).length ? [['noter', 'Mine noter']] : []), ...(filer.length ? [['filer', 'Mine filer']] : [])];
   if (ctx.start?.kap && emner.some(([id]) => id === ctx.start.kap)) kap = ctx.start.kap;
   if (!emner.some(([id]) => id === kap)) kap = 'alt';
 
   app.innerHTML = `<div class="tut"><div class="kick">Øvelser · Tutor</div><h1>Spørg din tutor</h1>
-    <p class="lead">Tutoren svarer kun med det, der står i Origos lektioner, eksamenssvar og dine egne noter og filer. Står svaret ikke der, siger den det. Den er ikke en AI-model, så den kan ikke finde på noget.</p>
+    <p class="lead">Tutoren svarer kun med det, der står i Origos lektioner${OB.EKS ? ', eksamenssvar' : ''} og dine egne noter og filer. Står svaret ikke der, siger den det. Den er ikke en AI-model, så den kan ikke finde på noget.</p>
     <div class="tutbar"><label>Emne <select id="tK">${emner.map(([id, t]) => `<option value="${esc(id)}"${id === kap ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
       <div class="modes" role="group" aria-label="Niveau" id="tN">${NIV.map(([id, t]) => `<button class="mode" data-n="${id}" aria-pressed="${id === niveau}">${t}</button>`).join('')}</div></div>
     <div id="tLog" class="tlog" aria-live="polite"></div>
