@@ -22,7 +22,13 @@ OB.LEKTIONER.fysiologi = [
       { q: 'Hvilket signalstof frigives ved den motoriske endeplade?', a: ['Noradrenalin', 'Acetylcholin', 'Dopamin', 'Serotonin'], r: 1, x: 'Acetylcholin binder til receptorer på muskelfiberen.' },
       { q: 'Hvad binder calcium til for at starte kontraktionen?', a: ['Actin', 'Myosin', 'Troponin', 'Tropomyosin'], r: 2, x: 'Calcium binder til troponin, der flytter tropomyosin væk fra actins bindingssteder.' },
       { q: 'Hvad bliver ikke kortere, når sarkomeret kontraherer?', a: ['I-båndet', 'H-zonen', 'A-båndet', 'Afstanden mellem Z-linjerne'], r: 2, x: 'A-båndet svarer til myosinets længde og ændrer sig ikke.' },
-      { q: 'Hvad bruges ATP til i krydsbrocyklus?', a: ['Kun til at trække', 'Til at løsne myosinhovedet fra actin', 'Til at frigive acetylcholin', 'Til at danne calcium'], r: 1, x: 'ATP løsner myosinhovedet, så det kan gøre klar til et nyt træk.' }
+      { q: 'Hvad bruges ATP til i krydsbrocyklus?', a: ['Kun til at give myosinhovedet kraft til at trække', 'Til at løsne myosinhovedet fra actin', 'Til at frigive acetylcholin fra nerveenden', 'Til at danne calcium i sarkoplasmatisk reticulum'], r: 1, x: 'ATP løsner myosinhovedet, så det kan gøre klar til et nyt træk.' },
+      { t: 'sf', q: 'I øjets muskler styrer én nervecelle få fibre, så bevægelsen bliver præcis.', r: true, x: 'I lårets muskler styrer én nervecelle hundredvis af fibre, så der kommer kraft.' },
+      { t: 'sf', q: 'Ved kontraktion bliver A-båndet i sarkomeret kortere.', r: false, x: 'A-båndet (myosinets længde) er uændret. Det er I-båndet og H-zonen, der bliver kortere.' },
+      { t: 'raek', q: 'Sæt trinnene fra nerveimpuls til krydsbrotræk i rækkefølge.', a: ['Nerven frigiver acetylcholin ved endepladen', 'Aktionspotentialet løber ind gennem T-tubuli', 'Sarkoplasmatisk reticulum frigiver Ca²⁺', 'Calcium binder til troponin, og tropomyosin flyttes', 'Myosinhovederne binder til actin og trækker'], x: 'ATP løsner derefter myosinhovedet, så det kan trække igen.' },
+      { t: 'par', q: 'Match delen af sarkomeret med dens rolle.', p: [['Actin', 'Tynde filamenter, der sidder fast i Z-linjerne'], ['Myosin', 'Tykke filamenter i midten af sarkomeret'], ['Troponin', 'Binder calcium og flytter tropomyosin'], ['Z-linjen', 'Afgrænser sarkomeret i hver ende']], x: 'Ved kontraktion glider de tynde og tykke filamenter forbi hinanden.' },
+      { q: 'Hvilken af disse sker IKKE, når en muskel trækker sig sammen?', a: ['Z-linjerne nærmer sig hinanden', 'H-zonen bliver kortere', 'I-båndet bliver kortere', 'A-båndet bliver kortere'], r: 3, x: 'A-båndet svarer til myosinets længde og ændrer sig ikke.' },
+      { q: 'Hvorfor er gastrocnemius svag, når knæet er bøjet?', a: ['Musklen er for forkortet, så filamenterne støder sammen', 'Musklen er for strakt, så filamenterne overlapper for lidt', 'Der er ikke acetylcholin nok i knæet', 'Musklen er type I og kan ikke yde kraft'], r: 0, x: 'En muskel er stærkest ved en mellemlængde, hvor flest myosinhoveder kan nå actin.' }
     ]
   },
   {
@@ -40,8 +46,14 @@ OB.LEKTIONER.fysiologi = [
     quiz: [
       { q: 'Hvilken fibertype er mest udholdende?', a: ['Type I', 'Type IIa', 'Type IIx', 'De er lige udholdende'], r: 0, x: 'Type I-fibre er langsomme, aerobe og trættes langsomt.' },
       { q: 'Hvad kaldes muskelarbejde, hvor musklen forlænges under spænding?', a: ['Koncentrisk', 'Excentrisk', 'Isometrisk', 'Isokinetisk'], r: 1, x: 'Excentrisk arbejde, fx når du sænker en vægt kontrolleret.' },
-      { q: 'Hvilke motoriske enheder aktiveres først ved lille kraft?', a: ['De største', 'De små med type I-fibre', 'Type IIx', 'Tilfældige'], r: 1, x: 'Hennemans størrelsesprincip: små enheder først.' },
-      { q: 'Hvad giver den første fremgang i styrketræning?', a: ['At fibrene bliver tykkere', 'At nervesystemet aktiverer musklen bedre', 'Flere muskelfibre', 'Flere kapillærer'], r: 1, x: 'De første uger er fremgangen mest neural.' }
+      { q: 'Hvilke motoriske enheder aktiveres først ved lille kraft?', a: ['De største enheder med type IIx-fibre', 'De små enheder med type I-fibre', 'Enheder med type IIa-fibre først', 'Tilfældige enheder i musklen'], r: 1, x: 'Hennemans størrelsesprincip: små enheder først.' },
+      { q: 'Hvad giver den første fremgang i styrketræning?', a: ['At de enkelte fibre bliver tykkere', 'At nervesystemet aktiverer musklen bedre', 'At der dannes flere nye muskelfibre', 'At der kommer flere kapillærer i musklen'], r: 1, x: 'De første uger er fremgangen mest neural.' },
+      { t: 'sf', q: 'Type I-fibre er langsomme og udtrættes langsomt.', r: true, x: 'De er aerobe og typiske i soleus og rygmusklerne.' },
+      { t: 'sf', q: 'Excentrisk arbejde giver sjældent muskelømhed dagen efter.', r: false, x: 'Her kan du yde mest kraft, og det giver oftest muskelømhed dagen efter.' },
+      { t: 'par', q: 'Match fibertypen med dens kendetegn.', p: [['Type I', 'Langsom, aerob og udtrættes langsomt'], ['Type IIa', 'Hurtig, både aerob og anaerob, middel udtrætning'], ['Type IIx', 'Meget hurtig, mest anaerob, udtrættes hurtigt']], x: 'Sprintere og vægtløftere har mange type IIx-fibre.' },
+      { t: 'par', q: 'Match muskelarbejdet med eksemplet.', p: [['Koncentrisk', 'Du løfter en vægt, og musklen forkortes'], ['Excentrisk', 'Du sænker vægten langsomt, og musklen forlænges'], ['Isometrisk', 'Du holder en planke uden at ændre længde']], x: 'Excentrisk arbejde bruges meget i genoptræning, fx ved senesmerter i achillessenen og knæet.' },
+      { t: 'raek', q: 'Sæt rekrutteringen i rækkefølge, når kraftbehovet stiger.', a: ['Små enheder med type I-fibre', 'Flere og større enheder kobles på', 'De største enheder med type IIx-fibre'], x: 'Det kaldes Hennemans størrelsesprincip.' },
+      { q: 'En patient har senesmerter i achillessenen. Hvilken træningsform bruges meget?', a: ['Excentrisk træning', 'Kun hvile i gips', 'Kun koncentrisk sprint', 'Statisk hold med maksimal kraft'], r: 0, x: 'Excentrisk træning bruges meget i genoptræning ved senesmerter i achillessenen og knæet.' }
     ]
   },
   {
@@ -58,8 +70,13 @@ OB.LEKTIONER.fysiologi = [
     quiz: [
       { q: 'Hvilket system dominerer de første ca. 10 sekunder af maksimalt arbejde?', a: ['Aerob forbrænding', 'Anaerob glykolyse', 'ATP-CP', 'Fedtforbrænding'], r: 2, x: 'Kreatinfosfat gendanner ATP meget hurtigt, men lageret er lille.' },
       { q: 'Hvor foregår den aerobe forbrænding?', a: ['I cytoplasmaet', 'I mitokondrierne', 'I sarkoplasmatisk reticulum', 'I blodet'], r: 1, x: 'Mitokondrierne bruger ilt til at forbrænde kulhydrat og fedt.' },
-      { q: 'Hvad sker der med laktat?', a: ['Det er et rent affaldsstof', 'Det bruges som brændstof og omdannes til glukose i leveren', 'Det giver ømhed dagen efter', 'Det lagres i musklen'], r: 1, x: 'Laktat genbruges, bl.a. i hjertet og leveren.' },
-      { q: 'Hvad kaldes det ekstra iltforbrug efter hårdt arbejde?', a: ['VO₂max', 'EPOC', 'Respiratorisk kvotient', 'Laktattærskel'], r: 1, x: 'Excess post-exercise oxygen consumption.' }
+      { q: 'Hvad sker der med laktat?', a: ['Det er et rent affaldsstof uden nytte', 'Det bruges som brændstof og omdannes til glukose i leveren', 'Det giver ømhed dagen efter hårdt arbejde', 'Det lagres i musklen til næste gang'], r: 1, x: 'Laktat genbruges, bl.a. i hjertet og leveren.' },
+      { q: 'Hvad kaldes det ekstra iltforbrug efter hårdt arbejde?', a: ['VO₂max', 'EPOC', 'Respiratorisk kvotient', 'Laktattærskel'], r: 1, x: 'Excess post-exercise oxygen consumption.' },
+      { t: 'sf', q: 'Laktat er et rent affaldsstof, som kroppen ikke kan bruge.', r: false, x: 'Det bruges som brændstof i hjertet og andre muskler og omdannes til glukose i leveren.' },
+      { t: 'par', q: 'Match energisystemet med, hvornår det dominerer.', p: [['ATP-CP', 'Op til ca. 10 sekunder'], ['Anaerob glykolyse', 'Ca. 30 sekunder til 2 minutter'], ['Aerob forbrænding', 'Fra et par minutter og frem']], x: 'Systemerne overlapper, og de tre arbejder altid sammen i et vist omfang.' },
+      { t: 'par', q: 'Match energisystemet med et eksempel.', p: [['ATP-CP', 'Et spring eller et 60 m-løb'], ['Anaerob glykolyse', 'Et 400 m-løb'], ['Aerob forbrænding', 'Et 5 km-løb eller en lang gåtur']], x: 'Jo længere arbejdet varer, jo mere afhænger kroppen af ilt.' },
+      { q: 'Hvad bruges den ekstra ilt til efter hårdt arbejde (EPOC)?', a: ['At genopbygge kreatinfosfat og fjerne laktat', 'At danne nyt myosin i musklerne', 'At sænke hjerterytmen ved at hæmme SA-knuden', 'At danne laktat i musklen'], r: 0, x: 'EPOC bruges også til at nedkøle kroppen.' },
+      { q: 'Hvilket brændstof bruger anaerob glykolyse?', a: ['Glukose og glykogen, uden ilt', 'Fedt, med ilt i mitokondrierne', 'Kreatinfosfat i musklen', 'Proteiner fra blodet'], r: 0, x: 'Det giver laktat og hydrogenioner som biprodukter.' }
     ]
   },
   {
@@ -78,7 +95,12 @@ OB.LEKTIONER.fysiologi = [
       { q: 'Hvad er minutvolumen ca. ved maksimalt arbejde hos en utrænet?', a: ['5 l/min', '10 l/min', '20 l/min', '50 l/min'], r: 2, x: 'Omkring fire gange hvileværdien.' },
       { q: 'Hvad sker der med hvilepulsen ved udholdenhedstræning?', a: ['Den stiger', 'Den falder', 'Den er uændret', 'Den bliver uregelmæssig'], r: 1, x: 'Slagvolumen stiger, så hjertet behøver færre slag for at pumpe det samme.' },
       { q: 'Hvordan slipper kroppen af med det meste af varmen under hårdt arbejde?', a: ['Ved at trække vejret hurtigere', 'Ved svedfordampning', 'Gennem urinen', 'Ved at sænke stofskiftet'], r: 1, x: 'Sved, der fordamper fra huden, fjerner meget varme.' },
-      { q: 'Hvorfor er pulsen en dårlig rettesnor hos patienter i betablokkere?', a: ['Medicinen hæver pulsen', 'Medicinen holder pulsen nede', 'Medicinen giver uregelmæssig puls', 'Pulsen kan ikke måles'], r: 1, x: 'Brug i stedet fx Borgskalaen til at styre intensiteten.' }
+      { q: 'Hvorfor er pulsen en dårlig rettesnor hos patienter i betablokkere?', a: ['Medicinen hæver pulsen', 'Medicinen holder pulsen nede', 'Medicinen giver uregelmæssig puls', 'Pulsen kan ikke måles'], r: 1, x: 'Brug i stedet fx Borgskalaen til at styre intensiteten.' },
+      { t: 'sf', q: 'Kun omkring en fjerdedel af energien i musklerne bliver til arbejde.', r: true, x: 'Resten bliver til varme, som kroppen slipper af med via huden og sved.' },
+      { t: 'sf', q: 'Med udholdenhedstræning stiger hvilepulsen.', r: false, x: 'Hjertet bliver større og stærkere, slagvolumen stiger, og hvilepulsen falder.' },
+      { t: 'par', q: 'Match størrelsen med værdien i hvile eller ved maksimalt arbejde (utrænet).', p: [['Minutvolumen i hvile', 'Ca. 5 l/min'], ['Minutvolumen ved maksimalt arbejde', 'Ca. 20 l/min'], ['Slagvolumen i hvile', 'Ca. 70 ml'], ['Andel af blodet til musklerne ved maksimalt arbejde', 'Ca. 80 %']], x: 'Typiske, afrundede værdier. Veltrænede atleter kan nå meget højere minutvolumen.' },
+      { q: 'Hvad begrænser VO₂max mest?', a: ['Hvor meget blod hjertet kan pumpe', 'Hvor meget laktat musklen kan lagre', 'Hvor mange sarkomerer der er i en fiber', 'Hvor meget ilt der er opløst i plasma'], r: 0, x: 'VO₂max angives tit pr. kg kropsvægt og er et godt mål for kondition.' },
+      { q: 'Hvorfor er pulsen en dårlig rettesnor for en patient i betablokkere?', a: ['Medicinen holder pulsen nede', 'Medicinen hæver pulsen kraftigt', 'Medicinen fjerner blodtrykket helt', 'Medicinen gør musklerne type I'], r: 0, x: 'Brug i stedet fx Borgskalaen (oplevet anstrengelse) til at styre intensiteten.' }
     ]
   }
 ];
@@ -106,8 +128,13 @@ OB.LEKTIONER.fysiologi.push({
   strukturer: [],
   klinik: '<p>Til en patient med forhøjet blodtryk er et løft med Valsalva en dårlig idé. Vælg dynamisk træning med lav belastning og mange gentagelser, og mål blodtrykket før start.</p>',
   quiz: [
-    { q: 'Hvad sker der med blodtrykket under kraftigt statisk arbejde?', a: ['Kun det systoliske stiger', 'Både systolisk og diastolisk stiger', 'Begge falder', 'Det er uændret'], r: 1, x: 'Karrene i musklen presses sammen, så modstanden stiger, og begge tryk stiger.' },
-    { q: 'Hvorfor bliver man hurtigt træt af statisk arbejde ved høj kraft?', a: ['Musklen får for meget ilt', 'Gennemstrømningen i musklen falder, så affaldsstoffer ophobes', 'Nervesystemet er hvilende', 'Musklen mister alt ATP med det samme'], r: 1, x: 'Musklens egne spændinger klemmer karrene sammen.' },
-    { q: 'Hvad er Valsalva-manøvren?', a: ['At trække vejret meget langsomt', 'At presse mod lukket stemmespalte, fx ved et tungt løft', 'At hoste kraftigt', 'At hyperventilere'], r: 1, x: 'Det øger trykket i brystkassen og belaster kredsløbet.' }
+    { q: 'Hvad sker der med blodtrykket under kraftigt statisk arbejde?', a: ['Kun det systoliske tryk stiger', 'Både systolisk og diastolisk tryk stiger', 'Begge tryk falder en smule', 'Trykket er næsten uændret'], r: 1, x: 'Karrene i musklen presses sammen, så modstanden stiger, og begge tryk stiger.' },
+    { q: 'Hvorfor bliver man hurtigt træt af statisk arbejde ved høj kraft?', a: ['Musklen får for meget ilt tilført', 'Blodgennemstrømningen falder, så affaldsstoffer ophobes', 'Nervesystemet er i hvile under holdet', 'Musklen mister alt ATP med det samme'], r: 1, x: 'Musklens egne spændinger klemmer karrene sammen.' },
+    { q: 'Hvad er Valsalva-manøvren?', a: ['At trække vejret meget langsomt og dybt', 'At presse mod lukket stemmespalte ved et tungt løft', 'At hoste kraftigt under belastning', 'At hyperventilere før løftet'], r: 1, x: 'Det øger trykket i brystkassen og belaster kredsløbet.' },
+      { t: 'sf', q: 'Ved statisk arbejde er det ydre arbejde nul, fordi musklen ikke flytter noget.', r: true, x: 'Arbejde er kraft × vej. Muskelcellerne bruger dog meget energi til at holde spændingen.' },
+      { t: 'sf', q: 'Ved dynamisk arbejde stiger både det systoliske og det diastoliske tryk kraftigt.', r: false, x: 'Ved dynamisk arbejde stiger kun det systoliske tryk, og den samlede modstand falder. Det er ved statisk arbejde, at begge stiger.' },
+      { t: 'raek', q: 'Sæt trætheden ved statisk arbejde i rækkefølge.', a: ['Musklen spænder kraftigt', 'Musklen trykker på karrene i sig selv', 'Blodgennemstrømningen falder', 'Affaldsstoffer ophobes', 'Trætheden kommer hurtigt'], x: 'Jo højere kraft, jo kortere tid kan man holde den.' },
+      { t: 'par', q: 'Match brugen af isometrisk træning med begrundelsen.', p: [['Tidligt efter skader eller operationer', 'Leddet belastes mindre end ved bevægelse'], ['Test af generel muskelstyrke', 'Maksimal isometrisk kraft kan måles, fx grebsstyrke'], ['Patienter med forhøjet blodtryk', 'Undgå lange, tunge statiske spændinger']], x: 'Brug lav til moderat kraft, korte hold og jævn vejrtrækning til hjertepatienter.' },
+      { q: 'Hvad stiger fra 20–30 % af maksimal kraft i en muskel under statisk arbejde?', a: ['Trykket på karrene, så gennemstrømningen falder', 'Blodgennemstrømningen, så musklen får mere ilt', 'Mængden af ilt i musklen', 'Evnen til at komme af med affaldsstoffer'], r: 0, x: 'Ved høj kraft er gennemstrømningen næsten stoppet.' }
   ]
 });
