@@ -86,7 +86,13 @@ OB.LEKTIONER.ryg = [
       { q: 'Hvor mange lændehvirvler har et menneske normalt?', a: ['4', '5', '7', '12'], r: 1, x: '7 cervikale, 12 thorakale og 5 lumbale.' },
       { q: 'Hvad hedder discus’ geléagtige kerne?', a: ['Anulus fibrosus', 'Nucleus pulposus', 'Lig. flavum', 'Corpus vertebrae'], r: 1, x: 'Nucleus pulposus omgives af anulus fibrosus.' },
       { q: 'Hvilken hvirvel har ikke noget corpus?', a: ['Axis (C2)', 'Atlas (C1)', 'C7', 'L5'], r: 1, x: 'Atlas er en ring, der hviler på dens axis.' },
-      { q: 'Hvilken rod rammes oftest ved et prolaps mellem L4 og L5?', a: ['L3', 'L4', 'L5', 'S1'], r: 2, x: 'Et posterolateralt prolaps rammer den rod, der går ud et segment længere nede.' }
+      { q: 'Hvilken rod rammes oftest ved et prolaps mellem L4 og L5?', a: ['L3', 'L4', 'L5', 'S1'], r: 2, x: 'Et posterolateralt prolaps rammer den rod, der går ud et segment længere nede.' },
+      { t: 'sf', q: 'Set fra siden har columna lordose i nakke og lænd og kyfose i brystryg og sacrum.', r: true, x: 'Krumningerne virker som en fjeder.' },
+      { t: 'sf', q: 'Atlas (C1) har et corpus, men axis (C2) har ikke.', r: false, x: 'Atlas har intet corpus, og axis har dens.' },
+      { t: 'sf', q: 'I halsen kommer spinalnerven ud over hvirvlen med samme nummer.', r: true, x: 'C8 kommer ud under C7, og fra brystryggen og ned kommer nerven ud under sin hvirvel.' },
+      { t: 'par', q: 'Match ledbåndet med placeringen.', p: [['Lig. longitudinale anterius og posterius', 'Foran og bag corpora'], ['Lig. flavum', 'Mellem buerne'], ['Lig. interspinale og supraspinale', 'Mellem processus spinosi']], x: 'Ledbånd binder hvirvlerne sammen.' },
+      { q: 'Hvad er nucleus pulposus?', a: ['Discens geléagtige kerne', 'Ringene af fibrøs brusk', 'Ledbåndet foran corpora', 'Hullet, hvor rygmarven løber'], r: 0, x: 'Ringene omkring kernen hedder anulus fibrosus.' },
+      { q: 'Hvilken nerverod rammer et prolaps mellem L4 og L5 oftest?', a: ['L5', 'L4', 'S1', 'L3'], r: 0, x: 'Kernen trykker typisk bagud og lateralt og rammer den nerverod, der går ud et segment længere nede.' }
     ]
   },
   {
@@ -106,7 +112,12 @@ OB.LEKTIONER.ryg = [
       { q: 'Hvad innerverer de dybe rygmuskler?', a: ['Rami ventrales', 'Rami dorsales', 'N. accessorius', 'Plexus lumbalis'], r: 1, x: 'De ægte rygmuskler innerveres af spinalnervernes bageste grene.' },
       { q: 'Hvilken søjle i erector spinae ligger lateralt?', a: ['Spinalis', 'Longissimus', 'Iliocostalis', 'Multifidus'], r: 2, x: 'Fra lateralt mod medialt: iliocostalis, longissimus, spinalis.' },
       { q: 'Hvilke muskler stabiliserer især det enkelte segment i lænden?', a: ['Mm. multifidi', 'M. latissimus dorsi', 'M. trapezius', 'M. rectus abdominis'], r: 0, x: 'Multifidi går få segmenter op og styrer bevægelsen mellem hvirvlerne.' },
-      { q: 'Hvilken muskel løfter bækkenet til samme side?', a: ['M. rectus abdominis', 'M. quadratus lumborum', 'M. multifidus', 'M. splenius'], r: 1, x: 'Quadratus lumborum trækker mellem crista iliaca og costa 12.' }
+      { q: 'Hvilken muskel løfter bækkenet til samme side?', a: ['M. rectus abdominis', 'M. quadratus lumborum', 'M. multifidus', 'M. splenius'], r: 1, x: 'Quadratus lumborum trækker mellem crista iliaca og costa 12.' },
+      { t: 'sf', q: 'Trapezius og latissimus dorsi er ægte rygmuskler, der innerveres af rami dorsales.', r: false, x: 'De hører egentlig til armen og innerveres af andre nerver. De ægte rygmuskler ligger dybt.' },
+      { t: 'sf', q: 'Sengeleje gør de fleste uspecifikke lændesmerter værre.', r: true, x: 'Her hjælper aktivitet og træning.' },
+      { t: 'par', q: 'Match muskelen med dens funktion.', p: [['Erector spinae', 'Ekstenderer ryggen og arbejder hele tiden'], ['Multifidi og rotatores', 'Styrer bevægelsen mellem de enkelte hvirvler'], ['Quadratus lumborum', 'Lateralflekterer lænden og løfter bækkenet']], x: 'Hos mange med længerevarende lændesmerter er multifidus svagere.' },
+      { t: 'raek', q: 'Sæt erector spinae-søjlerne i rækkefølge fra lateralt til medialt.', a: ['Iliocostalis', 'Longissimus', 'Spinalis'], x: 'De er tre lange søjler på hver side af columna.' },
+      { q: 'Hvilket af disse er et rødt flag ved lændesmerter?', a: ['Føleforstyrrelser i skridtet', 'Stivhed om morgenen i få minutter', 'Træthed efter en lang dag', 'Ømhed efter nyt træningspas'], r: 0, x: 'Andre røde flag er vandladningsbesvær, feber, vægttab og tidligere kræft.' }
     ]
   },
   {
@@ -125,7 +136,13 @@ OB.LEKTIONER.ryg = [
       { q: 'Hvilken bugmuskel er inderst?', a: ['Obliquus externus', 'Obliquus internus', 'Transversus abdominis', 'Rectus abdominis'], r: 2, x: 'Fra yderst: externus, internus, transversus.' },
       { q: 'Hvilken retning har fibrene i obliquus externus?', a: ['Vandret', 'Lodret', 'Fremad og nedad', 'Fremad og opad'], r: 2, x: 'Som hænderne i lommerne: fremad og nedad.' },
       { q: 'Du drejer overkroppen til højre. Hvilken obliquus externus arbejder?', a: ['Den højre', 'Den venstre', 'Begge', 'Ingen'], r: 1, x: 'Obliquus externus roterer til modsat side.' },
-      { q: 'Hvad lukker bughulen nedadtil?', a: ['Diaphragma', 'Bækkenbunden', 'Transversus abdominis', 'Quadratus lumborum'], r: 1, x: 'Bækkenbunden med m. levator ani er bughulens bund.' }
+      { q: 'Hvad lukker bughulen nedadtil?', a: ['Diaphragma', 'Bækkenbunden', 'Transversus abdominis', 'Quadratus lumborum'], r: 1, x: 'Bækkenbunden med m. levator ani er bughulens bund.' },
+      { t: 'sf', q: 'Obliquus externus har fibre, der løber fremad og nedad, som hænderne i lommerne.', r: true, x: 'Obliquus internus har fibre vinkelret på externus.' },
+      { t: 'sf', q: 'Transversus abdominis ligger yderst og har lodrette fibre.', r: false, x: 'Den ligger inderst med vandrette fibre som et korset.' },
+      { t: 'raek', q: 'Sæt de flade bugmuskler i rækkefølge fra yderst til inderst.', a: ['Obliquus externus', 'Obliquus internus', 'Transversus abdominis'], x: 'Aponeuroserne danner rectusskeden og mødes i linea alba.' },
+      { t: 'par', q: 'Match bugmuskelen med fibrenes retning.', p: [['Obliquus externus', 'Fremad og nedad, som hænderne i lommerne'], ['Obliquus internus', 'Vinkelret på externus'], ['Transversus abdominis', 'Vandrette, som et korset'], ['Rectus abdominis', 'Lodret på hver side af linea alba']], x: 'Rectus er delt af sene-tværbånd: sixpacket.' },
+      { q: 'Hvilke muskler arbejder sammen, når du drejer overkroppen til højre?', a: ['Venstre obliquus externus og højre obliquus internus', 'Højre obliquus externus og venstre obliquus internus', 'Begge obliquus externus', 'Begge obliquus internus'], r: 0, x: 'Externus roterer til modsat side, internus til samme side.' },
+      { q: 'Hvad afgrænser den trykbeholder, der stiver lænden af?', a: ['Diaphragma, bækkenbunden, transversus og multifidi', 'Rectus abdominis, latissimus og trapezius', 'Kun de to skrå bugmuskler', 'Quadratus lumborum og psoas alene'], r: 0, x: 'Når de spændes samtidig, stiger trykket i bughulen.' }
     ]
   },
   {
@@ -145,7 +162,13 @@ OB.LEKTIONER.ryg = [
       { q: 'Hvor sker omkring halvdelen af nakkens rotation?', a: ['Mellem kraniet og atlas', 'Mellem atlas og axis', 'Mellem C5 og C6', 'Mellem C7 og T1'], r: 1, x: 'Atlas drejer om dens axis.' },
       { q: 'Du drejer hovedet til venstre. Hvilken sternocleidomastoideus arbejder?', a: ['Den venstre', 'Den højre', 'Begge', 'Ingen'], r: 1, x: 'Sternocleidomastoideus roterer hovedet til modsat side.' },
       { q: 'Hvilke rødder danner n. phrenicus?', a: ['C1–C3', 'C3–C5', 'C5–C7', 'C7–T1'], r: 1, x: '“C3, 4 og 5 holder diaphragma i live.”' },
-      { q: 'Hvad går ud mellem scalenus anterior og medius?', a: ['N. phrenicus', 'Plexus brachialis og a. subclavia', 'V. jugularis interna', 'N. accessorius'], r: 1, x: 'Det såkaldte scalenushul. Trange forhold her kan give thoracic outlet-syndrom.' }
+      { q: 'Hvad går ud mellem scalenus anterior og medius?', a: ['N. phrenicus', 'Plexus brachialis og a. subclavia', 'V. jugularis interna', 'N. accessorius'], r: 1, x: 'Det såkaldte scalenushul. Trange forhold her kan give thoracic outlet-syndrom.' },
+      { t: 'sf', q: 'Mellem atlas og axis sker omkring halvdelen af nakkens rotation.', r: true, x: 'Atlas drejer om dens, som holdes på plads af lig. transversum atlantis.' },
+      { t: 'sf', q: 'N. phrenicus kommer fra rødderne C6–C8.', r: false, x: 'N. phrenicus kommer fra C3–C5 og forsyner diaphragma.' },
+      { t: 'par', q: 'Match halsmuskelen med dens funktion.', p: [['Sternocleidomastoideus', 'Lateralfleksion til samme side og rotation til modsat side'], ['Scaleni', 'Løfter de to øverste ribben og lateralflekterer'], ['Longus colli og capitis', 'Dybe nakkefleksorer, der stabiliserer halscolumna']], x: 'Træning af de dybe nakkefleksorer indgår ofte i genoptræning efter whiplash.' },
+      { q: 'Hvad holder dens på plads?', a: ['Lig. transversum atlantis', 'Lig. flavum', 'Lig. supraspinale', 'Lig. longitudinale anterius'], r: 0, x: 'Atlas drejer om dens.' },
+      { q: 'Smerter udstråler til armen ved cervikal radikulopati. Hvilken test kan provokere smerten?', a: ['Spurlings test', 'Lasègues test', 'Thomas’ test', 'Thompsons test'], r: 0, x: 'Spurlings test er ekstension, lateralfleksion og tryk ned mod den symptomgivende side.' },
+      { q: 'Hvad går ud mellem scalenus anterior og medius?', a: ['Plexus brachialis og a. subclavia', 'N. phrenicus og a. carotis', 'Rygmarven og a. vertebralis', 'Plexus cervicalis og v. jugularis'], r: 0, x: 'Rødderne C1–C4 danner plexus cervicalis, som ligger andetsteds.' }
     ]
   }
 ];

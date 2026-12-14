@@ -99,7 +99,12 @@ OB.LEKTIONER = {
         { q: 'Hvilket led er armens eneste knoglede forbindelse til resten af skelettet?', a: ['Art. glenohumeralis', 'Art. acromioclavicularis', 'Art. sternoclavicularis', 'Den scapulothorakale glideflade'], r: 2, x: 'Clavicula forbinder armen til sternum i SC-leddet. Alt andet hænger i muskler.' },
         { q: 'Omtrent hvor stor del af 180° abduktion står scapula for?', a: ['Ca. 30°', 'Ca. 60°', 'Ca. 90°', 'Ca. 120°'], r: 1, x: 'Den scapulohumerale rytme er cirka 2:1, altså 120° i skulderleddet og 60° fra scapula.' },
         { q: 'Hvilken nerve er i fare ved fraktur af collum chirurgicum humeri?', a: ['N. radialis', 'N. axillaris', 'N. suprascapularis', 'N. musculocutaneus'], r: 1, x: 'N. axillaris slynger sig bag om collum chirurgicum sammen med a. circumflexa humeri posterior.' },
-        { q: 'Hvad gør labrum glenoidale?', a: ['Fæster bicepssenen til tuberculum majus', 'Gør ledskålen dybere', 'Forbinder acromion og clavicula', 'Dækker caput humeri med hyalin brusk'], r: 1, x: 'Labrum er en ring af fibrøs brusk på kanten af cavitas glenoidalis, der gør den flade skål lidt dybere.' }
+        { q: 'Hvad gør labrum glenoidale?', a: ['Fæster bicepssenen til tuberculum majus', 'Gør ledskålen dybere', 'Forbinder acromion og clavicula', 'Dækker caput humeri med hyalin brusk'], r: 1, x: 'Labrum er en ring af fibrøs brusk på kanten af cavitas glenoidalis, der gør den flade skål lidt dybere.' },
+      { t: 'sf', q: 'Art. sternoclavicularis er armens eneste knoglede forbindelse til resten af skelettet.', r: true, x: 'Clavicula forbinder armen til sternum. Alt andet hænger i muskler.' },
+      { t: 'sf', q: 'Cavitas glenoidalis er dyb og omtrent lige så stor som caput humeri.', r: false, x: 'Den er flad og kun omkring en tredjedel så stor som caput humeri. Labrum glenoidale gør skålen lidt dybere.' },
+      { t: 'par', q: 'Match leddet eller fladen med det, den forbinder.', p: [['Art. glenohumeralis', 'Caput humeri og cavitas glenoidalis'], ['Art. acromioclavicularis', 'Acromion og clavicula'], ['Art. sternoclavicularis', 'Clavicula og sternum'], ['Den scapulothorakale glideflade', 'Scapula, der glider på thorax']], x: 'Den scapulothorakale glideflade er ikke et rigtigt led med kapsel, men den bevæger sig som et.' },
+      { q: 'Hvad er den scapulohumerale rytme ved fuld abduktion?', a: ['Cirka 2:1, mest i skulderleddet', 'Cirka 1:1, lige meget i begge', 'Cirka 1:2, mest på scapula', 'Cirka 3:1, næsten kun i skulderleddet'], r: 0, x: 'Omkring 120° kommer fra art. glenohumeralis og omkring 60° fra scapulas opadrotation.' },
+      { q: 'En ældre patient med osteoporose har brækket collum chirurgicum. Hvilken nerve ligger tæt på?', a: ['N. axillaris', 'N. radialis', 'N. ulnaris', 'N. medianus'], r: 0, x: 'Undersøg derfor deltoideus’ funktion og føleevnen over muskelen.' }
       ]
     },
     {
@@ -118,7 +123,13 @@ OB.LEKTIONER = {
         { q: 'Hvilken nerve innerverer m. teres minor?', a: ['N. suprascapularis', 'N. axillaris', 'N. subscapularis', 'N. radialis'], r: 1, x: 'Teres minor er den eneste cuff-muskel, der innerveres af n. axillaris, ligesom deltoideus.' },
         { q: 'Hvor hæfter m. subscapularis?', a: ['Tuberculum majus, øverste facet', 'Tuberculum majus, nederste facet', 'Tuberculum minus', 'Crista tuberculi minoris'], r: 2, x: 'Subscapularis er den eneste cuff-muskel på forsiden og den eneste, der hæfter på tuberculum minus.' },
         { q: 'Hvilken cuff-muskel starter abduktionen?', a: ['M. supraspinatus', 'M. infraspinatus', 'M. teres minor', 'M. subscapularis'], r: 0, x: 'Supraspinatus starter abduktionen og centrerer samtidig caput humeri.' },
-        { q: 'Hvilke to muskler roterer skulderen udad?', a: ['Subscapularis og teres major', 'Infraspinatus og teres minor', 'Supraspinatus og deltoideus', 'Latissimus dorsi og teres major'], r: 1, x: 'Infraspinatus og teres minor ligger bag på scapula og trækker tuberculum majus bagud.' }
+        { q: 'Hvilke to muskler roterer skulderen udad?', a: ['Subscapularis og teres major', 'Infraspinatus og teres minor', 'Supraspinatus og deltoideus', 'Latissimus dorsi og teres major'], r: 1, x: 'Infraspinatus og teres minor ligger bag på scapula og trækker tuberculum majus bagud.' },
+      { t: 'sf', q: 'Subscapularis ligger alene på forsiden og hæfter på tuberculum minus.', r: true, x: 'De tre andre cuff-muskler hæfter på tuberculum majus.' },
+      { t: 'sf', q: 'M. supraspinatus og m. infraspinatus innerveres af n. axillaris.', r: false, x: 'De innerveres af n. suprascapularis. N. axillaris innerverer m. teres minor og deltoideus.' },
+      { t: 'raek', q: 'Sæt cuff-musklernes hæfter på tuberculum majus i rækkefølge oppefra og ned.', a: ['M. supraspinatus', 'M. infraspinatus', 'M. teres minor'], x: 'SITS: Supraspinatus, Infraspinatus, Teres minor og Subscapularis. Den sidste hæfter på tuberculum minus.' },
+      { t: 'par', q: 'Match testen med den muskel, den undersøger.', p: [['Jobes test (empty can)', 'M. supraspinatus'], ['Udadrotation mod modstand', 'M. infraspinatus og m. teres minor'], ['Lift-off-testen', 'M. subscapularis']], x: 'Ingen test står alene.' },
+      { q: 'Hvad er kraftparret mellem deltoideus og rotatorcuffen?', a: ['Deltoideus løfter armen, og cuffen holder omdrejningspunktet', 'Deltoideus og cuffen trækker begge caput humeri opad', 'Cuffen løfter armen, og deltoideus holder skålen', 'Cuffen og deltoideus udadroterer armen sammen'], r: 0, x: 'Derfor giver en svag cuff smerter og nedsat kraft, selv om deltoideus er stærk.' },
+      { q: 'Patienten har en smertefuld bue omkring 60–120° abduktion. Hvad tænker du på?', a: ['Klemning af supraspinatussenen (impingement)', 'En frossen skulder med kapsulært mønster', 'Skade på ledbånd i AC-leddet efter et fald', 'Lammelse af serratus anterior'], r: 0, x: 'Senen løber under acromion og lig. coracoacromiale og kan klemmes dér.' }
       ]
     },
     {
@@ -138,7 +149,14 @@ OB.LEKTIONER = {
         { q: 'Hvilken del af deltoideus abducerer?', a: ['Pars clavicularis', 'Pars acromialis', 'Pars spinalis', 'Alle tre lige meget'], r: 1, x: 'Pars acromialis i midten er den egentlige abduktor. De to andre dele flytter armen frem og tilbage.' },
         { q: 'Skade på hvilken nerve giver scapula alata?', a: ['N. dorsalis scapulae', 'N. accessorius', 'N. thoracicus longus', 'N. thoracodorsalis'], r: 2, x: 'N. thoracicus longus innerverer serratus anterior, der holder scapula ind mod thorax.' },
         { q: 'Hvilke muskler roterer scapula opad?', a: ['Rhomboidei og levator scapulae', 'Trapezius og serratus anterior', 'Pectoralis minor og subclavius', 'Latissimus dorsi og teres major'], r: 1, x: 'Trapezius’ øvre og nedre del og serratus anterior trækker i hver sin ende af scapula, så den drejer opad.' },
-        { q: 'Hvor hæfter m. latissimus dorsi?', a: ['Crista tuberculi majoris', 'Bunden af sulcus intertubercularis', 'Tuberositas deltoidea', 'Tuberculum minus'], r: 1, x: 'Latissimus hæfter i bunden af sulcus intertubercularis, mellem pectoralis major og teres major.' }
+        { q: 'Hvor hæfter m. latissimus dorsi?', a: ['Crista tuberculi majoris', 'Bunden af sulcus intertubercularis', 'Tuberositas deltoidea', 'Tuberculum minus'], r: 1, x: 'Latissimus hæfter i bunden af sulcus intertubercularis, mellem pectoralis major og teres major.' },
+      { t: 'sf', q: 'Pars spinalis af deltoideus ekstenderer og udadroterer.', r: true, x: 'Pars clavicularis flekterer og indadroterer, pars acromialis abducerer.' },
+      { t: 'sf', q: 'M. latissimus dorsi hæfter på tuberculum majus.', r: false, x: 'Latissimus hæfter i bunden af sulcus intertubercularis.' },
+      { t: 'par', q: 'Match delen af deltoideus med dens funktion.', p: [['Pars clavicularis', 'Flekterer og indadroterer'], ['Pars acromialis', 'Abducerer'], ['Pars spinalis', 'Ekstenderer og udadroterer']], x: 'Hele muskelen hæfter på tuberositas deltoidea og innerveres af n. axillaris.' },
+      { t: 'par', q: 'Match delen af trapezius med dens funktion.', p: [['Pars descendens', 'Eleverer'], ['Pars transversa', 'Retraherer'], ['Pars ascendens', 'Deprimerer']], x: 'Trapezius’ øvre og nedre del hjælper desuden serratus anterior med opadrotationen af scapula.' },
+      { t: 'raek', q: 'Sæt musklerne i rækkefølge ved sulcus intertubercularis, fra lateralt til medialt.', a: ['M. pectoralis major', 'M. latissimus dorsi', 'M. teres major'], x: 'Latissimus hæfter i bunden af sulcus, mellem pectoralis major på den laterale kant og teres major på den mediale.' },
+      { q: 'Hvilken muskel tipper scapula fremad og nedad?', a: ['M. pectoralis minor', 'M. serratus anterior', 'M. levator scapulae', 'M. trapezius'], r: 0, x: 'Serratus anterior protraherer og holder scapula ind mod thorax.' },
+      { q: 'Efter en operation på halsen hænger patientens skulder, og armen kan ikke løftes helt. Hvilken nerve er mistænkt?', a: ['N. accessorius', 'N. thoracicus longus', 'N. axillaris', 'N. suprascapularis'], r: 0, x: 'Skade på n. accessorius svækker trapezius.' }
       ]
     },
     {
@@ -159,7 +177,13 @@ OB.LEKTIONER = {
         { q: 'Hvilke rødder danner plexus brachialis?', a: ['C3–C7', 'C4–C8', 'C5–T1', 'C6–T2'], r: 2, x: 'Plexus brachialis dannes af rødderne C5, C6, C7, C8 og T1.' },
         { q: 'Fra hvilken fasciculus udgår n. axillaris?', a: ['Fasciculus lateralis', 'Fasciculus posterior', 'Fasciculus medialis', 'Den udgår direkte fra rødderne'], r: 1, x: 'Fasciculus posterior afgiver n. axillaris og n. radialis.' },
         { q: 'Hvilken muskel deler a. axillaris i tre dele?', a: ['M. pectoralis major', 'M. pectoralis minor', 'M. subclavius', 'M. teres major'], r: 1, x: 'Del 1 ligger før pectoralis minor, del 2 bagved og del 3 efter.' },
-        { q: 'Hvilke muskler innerverer n. suprascapularis?', a: ['Supraspinatus og infraspinatus', 'Supraspinatus og teres minor', 'Deltoideus og teres minor', 'Subscapularis og teres major'], r: 0, x: 'N. suprascapularis løber gennem incisura scapulae til supraspinatus og videre til infraspinatus.' }
+        { q: 'Hvilke muskler innerverer n. suprascapularis?', a: ['Supraspinatus og infraspinatus', 'Supraspinatus og teres minor', 'Deltoideus og teres minor', 'Subscapularis og teres major'], r: 0, x: 'N. suprascapularis løber gennem incisura scapulae til supraspinatus og videre til infraspinatus.' },
+      { t: 'sf', q: 'Plexus brachialis dannes af rødderne C5–T1.', r: true, x: 'De samles til tre trunci: superior, medius og inferior.' },
+      { t: 'sf', q: 'N. thoracicus longus innerverer rhomboidei.', r: false, x: 'Den innerverer serratus anterior. Rhomboidei og levator scapulae innerveres af n. dorsalis scapulae.' },
+      { t: 'raek', q: 'Sæt plexus brachialis i rækkefølge, fra rødder til grene.', a: ['Rødder', 'Trunci', 'Divisiones', 'Fasciculi', 'Grene'], x: 'Huskeregel: R, T, D, F og G. De fem store armnerver er n. musculocutaneus, axillaris, radialis, medianus og ulnaris.' },
+      { t: 'par', q: 'Match nerven med de muskler, den forsyner.', p: [['N. suprascapularis', 'M. supraspinatus og m. infraspinatus'], ['N. axillaris', 'M. deltoideus og m. teres minor'], ['N. thoracicus longus', 'M. serratus anterior'], ['N. dorsalis scapulae', 'Mm. rhomboidei og m. levator scapulae'], ['N. thoracodorsalis', 'M. latissimus dorsi']], x: 'Det er skulderens egne nerver.' },
+      { q: 'Hvad kendetegner Erbs parese?', a: ['Skade på øvre plexus (C5–C6), armen hænger indadroteret', 'Skade på nedre plexus (C8–T1), hånden er lammet', 'Skade på n. radialis ved brud på humerusskaftet', 'Skade på n. axillaris alene efter luksation'], r: 0, x: 'Armen hænger indadroteret med ekstenderet albue, fx efter en fødsel eller et fald.' },
+      { q: 'Efter en skulderluksation: hvad tjekker du, fordi n. axillaris kan være skadet?', a: ['Abduktionskraften og føleevnen over deltoideus', 'Kun bevægeudslaget i albuen', 'Kun grebsstyrken i hånden', 'Pulsen i a. femoralis'], r: 0, x: 'N. axillaris forsyner deltoideus og teres minor samt huden over den nederste del af deltoideus.' }
       ]
     },
     {
@@ -178,7 +202,13 @@ OB.LEKTIONER = {
         { q: 'Hvilken bevægelse er mest begrænset ved frossen skulder?', a: ['Fleksion', 'Indadrotation', 'Udadrotation', 'Ekstension'], r: 2, x: 'Det kapsulære mønster er udadrotation mest, så abduktion, så indadrotation.' },
         { q: 'Hvad tester lift-off-testen?', a: ['M. supraspinatus', 'M. subscapularis', 'M. infraspinatus', 'M. biceps brachii'], r: 1, x: 'Patienten skal løfte hånden fra lænden, og det kræver indadrotation fra subscapularis.' },
         { q: 'Hvor er den smertefulde bue typisk?', a: ['0–30° abduktion', '30–60° abduktion', '60–120° abduktion', '150–180° abduktion'], r: 2, x: 'Mellem ca. 60 og 120° er afstanden mellem tuberculum majus og acromion mindst.' },
-        { q: 'I hvilken retning går de fleste skulderluksationer?', a: ['Fortil', 'Bagtil', 'Nedad', 'Opad'], r: 0, x: 'Langt de fleste skulderluksationer går fortil, typisk når armen er abduceret og udadroteret.' }
+        { q: 'I hvilken retning går de fleste skulderluksationer?', a: ['Fortil', 'Bagtil', 'Nedad', 'Opad'], r: 0, x: 'Langt de fleste skulderluksationer går fortil, typisk når armen er abduceret og udadroteret.' },
+      { t: 'sf', q: 'Ved frossen skulder er udadrotation mest begrænset.', r: true, x: 'Kapsulært mønster: udadrotation mest begrænset, så abduktion, så indadrotation.' },
+      { t: 'sf', q: 'De fleste skulderluksationer går bagtil.', r: false, x: 'Langt de fleste går fortil. Bagefter kan skulderen være ustabil.' },
+      { t: 'par', q: 'Match testen med det, den undersøger.', p: [['Jobes test (empty can)', 'Supraspinatus'], ['Lift-off (Gerbers test)', 'Subscapularis'], ['Hawkins-Kennedy', 'Impingement'], ['Apprehension', 'Forreste instabilitet'], ['Drop arm', 'Cuff-ruptur']], x: 'Ingen test står alene. Kombinér historie, inspektion, bevægeudslag, kraft og flere test.' },
+      { t: 'raek', q: 'Sæt bevægelserne i rækkefølge ved frossen skulder, fra mest til mindst begrænset.', a: ['Udadrotation', 'Abduktion', 'Indadrotation'], x: 'Det kaldes et kapsulært mønster.' },
+      { q: 'Hvad er positivt ved Lift-off-testen (Gerbers test)?', a: ['Patienten kan ikke løfte hånden fra lænden', 'Smerter ved indadrotation i 90° fleksion', 'Utryghed ved udadrotation i 90° abduktion', 'Armen falder ukontrolleret ned'], r: 0, x: 'Lift-off tester subscapularis.' },
+      { q: 'En ung patient har mistanke om akut cuff-ruptur. Hvad gør du?', a: ['Henviser videre', 'Træner som planlagt', 'Giver kraftig modstandstræning', 'Venter tre uger og ser'], r: 0, x: 'Henvis videre ved mistanke om fraktur, nerveskade, akut ruptur hos en ung patient eller røde flag.' }
       ]
     }
   ]

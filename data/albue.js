@@ -91,7 +91,13 @@ OB.LEKTIONER.albue = [
       { q: 'I hvilket led sker pronation og supination ved albuen?', a: ['Art. humeroulnaris', 'Art. humeroradialis', 'Art. radioulnaris proximalis', 'Art. radiocarpea'], r: 2, x: 'Caput radii roterer i incisura radialis på ulna og holdes på plads af lig. anulare radii.' },
       { q: 'Hvad holder caput radii ind mod ulna?', a: ['Lig. collaterale ulnare', 'Lig. anulare radii', 'Membrana interossea', 'Retinaculum flexorum'], r: 1, x: 'Lig. anulare radii er en ring omkring caput radii, der fæster på ulna.' },
       { q: 'Hvilket ledbånd beskytter mod valgusbelastning af albuen?', a: ['Lig. collaterale radiale', 'Lig. anulare radii', 'Lig. collaterale ulnare', 'Lig. quadratum'], r: 2, x: 'Lig. collaterale ulnare sidder medialt og spændes, når underarmen presses udad.' },
-      { q: 'Hvilken knogle roterer om den anden ved pronation?', a: ['Ulna om radius', 'Radius om ulna', 'Begge roterer lige meget', 'Humerus om ulna'], r: 1, x: 'Ulna står næsten stille, og radius drejer hen over den.' }
+      { q: 'Hvilken knogle roterer om den anden ved pronation?', a: ['Ulna om radius', 'Radius om ulna', 'Begge roterer lige meget', 'Humerus om ulna'], r: 1, x: 'Ulna står næsten stille, og radius drejer hen over den.' },
+      { t: 'sf', q: 'Art. humeroulnaris er et rent hængselled med fleksion og ekstension.', r: true, x: 'Pronation og supination sker i art. radioulnaris proximalis.' },
+      { t: 'sf', q: 'Ved pronation og supination bevæger ulna sig mest.', r: false, x: 'Ulna står næsten stille, og radius roterer om den.' },
+      { t: 'par', q: 'Match leddet med det, der sker.', p: [['Art. humeroulnaris', 'Fleksion og ekstension'], ['Art. humeroradialis', 'Følger med i fleksion og lader radius rotere'], ['Art. radioulnaris proximalis', 'Pronation og supination']], x: 'Alle tre led ligger i én fælles ledkapsel.' },
+      { q: 'Hvilket ledbånd beskytter mod valgus, altså mod at underarmen presses udad?', a: ['Lig. collaterale ulnare', 'Lig. collaterale radiale', 'Lig. anulare radii', 'Membrana interossea'], r: 0, x: 'Det sidder på medialsiden. Lig. anulare holder caput radii ind mod ulna.' },
+      { q: 'Et lille barn er blevet trukket hårdt i armen og vil ikke bruge den. Hvad kan det være?', a: ['Subluksation af caput radii (pulled elbow)', 'Fraktur af os scaphoideum', 'Lateral epikondylalgi', 'Brud på midten af clavicula'], r: 0, x: 'Caput radii glider delvist ud af lig. anulare.' },
+      { q: 'Et barn har en suprakondylær humerusfraktur efter fald på strakt arm. Hvad tjekker du?', a: ['Puls og føleevne i hånden', 'Kun bevægeudslaget i skulderen', 'Kun grebsstyrken i hånden', 'Blodtrykket i det andet ben'], r: 0, x: 'Frakturen kan skade a. brachialis og n. medianus.' }
     ]
   },
   {
@@ -111,7 +117,13 @@ OB.LEKTIONER.albue = [
       { q: 'Hvilken muskel flekterer albuen lige godt, uanset hvordan underarmen er drejet?', a: ['M. biceps brachii', 'M. brachialis', 'M. brachioradialis', 'M. pronator teres'], r: 1, x: 'Brachialis hæfter på ulna, der ikke roterer, så dens trækretning ændrer sig ikke.' },
       { q: 'Hvad ligger midt i fossa cubitalis mellem bicepssenen og n. medianus?', a: ['N. radialis', 'A. brachialis', 'V. cephalica', 'N. ulnaris'], r: 1, x: 'TAN fra lateralt mod medialt: bicepssenen, a. brachialis, n. medianus.' },
       { q: 'Hvilken muskel er den stærkeste supinator?', a: ['M. supinator', 'M. brachioradialis', 'M. biceps brachii', 'M. anconeus'], r: 2, x: 'Biceps er den stærkeste supinator, særligt med albuen bøjet.' },
-      { q: 'Hvilken nerve innerverer m. triceps brachii?', a: ['N. musculocutaneus', 'N. axillaris', 'N. radialis', 'N. ulnaris'], r: 2, x: 'N. radialis innerverer alle ekstensorer på over- og underarmen.' }
+      { q: 'Hvilken nerve innerverer m. triceps brachii?', a: ['N. musculocutaneus', 'N. axillaris', 'N. radialis', 'N. ulnaris'], r: 2, x: 'N. radialis innerverer alle ekstensorer på over- og underarmen.' },
+      { t: 'sf', q: 'M. brachialis flekterer albuen lige godt, uanset hvordan underarmen er drejet.', r: true, x: 'Den kaldes albuens arbejdshest.' },
+      { t: 'sf', q: 'M. biceps brachii er stærkest som fleksor med pronereret underarm.', r: false, x: 'Den er stærkest med supineret underarm, fordi den hæfter på tuberositas radii og samtidig supinerer.' },
+      { t: 'par', q: 'Match fleksoren med dens kendetegn.', p: [['M. biceps brachii', 'Stærkest med supineret underarm'], ['M. brachialis', 'Flekterer lige godt uanset drejning'], ['M. brachioradialis', 'Stærkest med underarmen i midtstilling']], x: 'Brachioradialis arbejder fx, når du løfter en kop.' },
+      { t: 'raek', q: 'Sæt indholdet i fossa cubitalis i rækkefølge fra lateralt mod medialt.', a: ['Bicepssenen', 'A. brachialis', 'N. medianus'], x: 'Huskeord: TAN, altså Tendon, Artery og Nerve.' },
+      { q: 'Hvilken muskel er den vigtigste pronator?', a: ['M. pronator quadratus', 'M. pronator teres', 'M. supinator', 'M. brachialis'], r: 0, x: 'M. pronator teres er den anden pronator.' },
+      { q: 'En patient har en bule på overarmen, men kun lidt tab af kraft. Hvad tænker du på?', a: ['Ruptur af bicepsseneens caput longum', 'Distal bicepsruptur ved albuen', 'Ruptur af m. triceps brachii', 'Subluksation af caput radii'], r: 0, x: 'En distal bicepsruptur giver derimod mærkbart tab af supinationskraft og bør vurderes hurtigt.' }
     ]
   },
   {
@@ -131,7 +143,13 @@ OB.LEKTIONER.albue = [
       { q: 'Hvilken muskel på underarmens forside innerveres af n. ulnaris?', a: ['M. flexor carpi radialis', 'M. flexor carpi ulnaris', 'M. palmaris longus', 'M. pronator teres'], r: 1, x: 'Flexor carpi ulnaris og den ulnare halvdel af flexor digitorum profundus er de eneste fleksorer, n. ulnaris innerverer.' },
       { q: 'Hvilken muskel er den eneste, der kan flektere fingrenes DIP-led?', a: ['M. flexor digitorum superficialis', 'Mm. lumbricales', 'M. flexor digitorum profundus', 'Mm. interossei'], r: 2, x: 'Profundus hæfter på den yderste phalanx. Superficialis stopper på mellemphalanx.' },
       { q: 'Hvor udspringer ekstensorerne på underarmen?', a: ['Epicondylus medialis', 'Epicondylus lateralis', 'Olecranon', 'Processus coronoideus'], r: 1, x: 'Ekstensorerne har fælles udspring på epicondylus lateralis. Derfor gør tennisalbue ondt her.' },
-      { q: 'Hvilken knogle mærker du i bunden af tabatièren?', a: ['Os lunatum', 'Os trapezium', 'Os scaphoideum', 'Os capitatum'], r: 2, x: 'Os scaphoideum ligger i bunden. Ømhed her efter et fald kan betyde en scaphoideumfraktur.' }
+      { q: 'Hvilken knogle mærker du i bunden af tabatièren?', a: ['Os lunatum', 'Os trapezium', 'Os scaphoideum', 'Os capitatum'], r: 2, x: 'Os scaphoideum ligger i bunden. Ømhed her efter et fald kan betyde en scaphoideumfraktur.' },
+      { t: 'sf', q: 'Næsten alle fleksorer på underarmen innerveres af n. medianus.', r: true, x: 'Undtagelsen er flexor carpi ulnaris og den ulnare halvdel af flexor digitorum profundus, som innerveres af n. ulnaris.' },
+      { t: 'sf', q: 'Ekstensorerne på underarmen starter på epicondylus medialis.', r: false, x: 'Fleksorerne starter på epicondylus medialis, ekstensorerne på epicondylus lateralis.' },
+      { t: 'par', q: 'Match nerven med de underarmsmuskler, den forsyner.', p: [['N. medianus', 'De fleste fleksorer'], ['N. ulnaris', 'Flexor carpi ulnaris og den ulnare halvdel af profundus'], ['N. radialis', 'Alle ekstensorer']], x: 'Ekstensorerne innerveres oftest via den dybe gren, n. interosseus posterior.' },
+      { t: 'par', q: 'Match tilstanden med dens kendetegn.', p: [['Lateral epikondylalgi', 'Smerte ved dorsalfleksion mod modstand (Cozens test)'], ['Medial epikondylalgi', 'Smerte ved palmarfleksion og pronation mod modstand'], ['De Quervains tenosynovitis', 'Seneskeden for abductor pollicis longus og extensor pollicis brevis']], x: 'Finkelsteins test provokerer smerten ved De Quervain.' },
+      { t: 'raek', q: 'Sæt de overfladiske fleksorer i rækkefølge fra radialt mod ulnart.', a: ['M. pronator teres', 'M. flexor carpi radialis', 'M. palmaris longus', 'M. flexor carpi ulnaris'], x: 'Læg din modsatte hånd på underarmen med tommelen på epicondylus medialis: fingrene peger i samme retning som de fire muskler.' },
+      { q: 'Hvilken knogle mærker du i bunden af den anatomiske tabatière?', a: ['Os scaphoideum', 'Os pisiforme', 'Os hamatum', 'Caput ulnae'], r: 0, x: 'A. radialis løber også gennem tabatièren.' }
     ]
   },
   {
@@ -151,7 +169,14 @@ OB.LEKTIONER.albue = [
       { q: 'Hvilken carpalknogle sidder tommelen på?', a: ['Os scaphoideum', 'Os trapezium', 'Os trapezoideum', 'Os capitatum'], r: 1, x: 'Tommelens CMC-led er et sadelled mellem os trapezium og os metacarpale I.' },
       { q: 'Hvilken nerve løber gennem karpaltunnelen?', a: ['N. ulnaris', 'N. radialis', 'N. medianus', 'N. musculocutaneus'], r: 2, x: 'N. medianus og ni sener. N. ulnaris går uden om gennem Guyons kanal.' },
       { q: 'Hvad gør de dorsale mm. interossei?', a: ['Adducerer fingrene', 'Abducerer fingrene', 'Flekterer DIP-leddene', 'Opponerer tommelen'], r: 1, x: 'DAB: Dorsale ABducerer. PAD: Palmare ADducerer.' },
-      { q: 'Hvilken nerve innerverer m. adductor pollicis?', a: ['N. medianus', 'N. ulnaris', 'N. radialis', 'N. interosseus anterior'], r: 1, x: 'Adductor pollicis innerveres af n. ulnaris’ dybe gren, selv om den ligger ved tommelen.' }
+      { q: 'Hvilken nerve innerverer m. adductor pollicis?', a: ['N. medianus', 'N. ulnaris', 'N. radialis', 'N. interosseus anterior'], r: 1, x: 'Adductor pollicis innerveres af n. ulnaris’ dybe gren, selv om den ligger ved tommelen.' },
+      { t: 'sf', q: 'Ulna rører ikke carpus direkte, men er adskilt af en ledskive.', r: true, x: 'Håndleddet, art. radiocarpea, ligger mellem radius og den proksimale række.' },
+      { t: 'sf', q: 'N. ulnaris løber gennem karpaltunnelen sammen med n. medianus.', r: false, x: 'N. ulnaris og a. ulnaris går uden om karpaltunnelen gennem Guyons kanal.' },
+      { t: 'par', q: 'Match håndens muskelgruppe med dens funktion.', p: [['Thenar', 'Abducerer, flekterer og opponerer tommelen'], ['Adductor pollicis', 'Adducerer tommelen'], ['Lumbricales', 'Flekterer MCP og ekstenderer PIP og DIP'], ['Dorsale interossei', 'Abducerer fingrene (DAB)'], ['Palmare interossei', 'Adducerer fingrene (PAD)']], x: 'Thenar innerveres af n. medianus, de fleste andre af n. ulnaris.' },
+      { t: 'raek', q: 'Sæt knoglerne i den proksimale række i rækkefølge fra radialt mod ulnart.', a: ['Scaphoideum', 'Lunatum', 'Triquetrum', 'Pisiforme'], x: 'Den distale række er trapezium, trapezoideum, capitatum og hamatum.' },
+      { q: 'Hvad løber gennem karpaltunnelen?', a: ['N. medianus og ni sener', 'N. ulnaris og a. ulnaris', 'Kun n. medianus', 'A. radialis og n. radialis'], r: 0, x: 'Det er fire sener fra flexor digitorum superficialis, fire fra profundus og flexor pollicis longus. Retinaculum flexorum lægger låg på.' },
+      { q: 'Efter et fald på strakt hånd er der ømhed i tabatièren, men røntgen ser normalt ud. Hvad gør du?', a: ['Mistænker stadig en scaphoideumfraktur', 'Afviser, at der er en fraktur', 'Træner håndleddet med fuld belastning', 'Ser bort fra ømheden'], r: 0, x: 'Overses frakturen, kan den proksimale del dø (avaskulær nekrose), fordi blodforsyningen kommer distalt fra.' },
+      { q: 'Hvad viser Froments tegn?', a: ['Svag adductor pollicis (n. ulnaris)', 'Svag opponens pollicis (n. medianus)', 'Svag extensor pollicis longus (n. radialis)', 'Svag abductor digiti minimi (n. medianus)'], r: 0, x: 'Patienten flekterer tommelens IP-led med flexor pollicis longus for at holde et stykke papir.' }
     ]
   },
   {
@@ -172,7 +197,12 @@ OB.LEKTIONER.albue = [
       { q: 'Hvilken nerve giver drophånd, når den skades?', a: ['N. medianus', 'N. ulnaris', 'N. radialis', 'N. musculocutaneus'], r: 2, x: 'N. radialis innerverer alle ekstensorer, så patienten kan ikke løfte hånden.' },
       { q: 'Hvad står LOAF for?', a: ['Håndens ulnarismuskler', 'Håndens medianusmuskler', 'Underarmens dybe ekstensorer', 'Fossa cubitalis’ indhold'], r: 1, x: 'Lumbricales 1–2, Opponens pollicis, Abductor pollicis brevis og Flexor pollicis brevis: håndens muskler fra n. medianus.' },
       { q: 'Hvilken arterie danner hovedsageligt arcus palmaris superficialis?', a: ['A. radialis', 'A. ulnaris', 'A. interossea', 'A. brachialis'], r: 1, x: 'Den overfladiske bue kommer mest fra a. ulnaris, den dybe mest fra a. radialis.' },
-      { q: 'Hvilken test bruges ved mistanke om karpaltunnelsyndrom?', a: ['Finkelsteins test', 'Phalens test', 'Cozens test', 'Jobes test'], r: 1, x: 'Phalens test presser n. medianus i tunnelen ved at holde håndleddet palmarflekteret.' }
+      { q: 'Hvilken test bruges ved mistanke om karpaltunnelsyndrom?', a: ['Finkelsteins test', 'Phalens test', 'Cozens test', 'Jobes test'], r: 1, x: 'Phalens test presser n. medianus i tunnelen ved at holde håndleddet palmarflekteret.' },
+      { t: 'sf', q: 'N. radialis forsyner alle ekstensorer på underarmen.', r: true, x: 'Den løber i sulcus nervi radialis på humerus’ bagside.' },
+      { t: 'sf', q: 'N. ulnaris løber bag epicondylus lateralis.', r: false, x: 'N. ulnaris løber bag epicondylus medialis.' },
+      { t: 'par', q: 'Match nerven med følesansen i hånden.', p: [['N. medianus', 'De 3½ radiale fingre på håndfladen'], ['N. ulnaris', 'De 1½ ulnare fingre på håndfladen'], ['N. radialis', 'Håndryggens radiale side']], x: 'Brug dem til at genkende, hvilken nerve der er skadet.' },
+      { q: 'LOAF: Hvilken af disse hører IKKE til håndens medianusmuskler?', a: ['Lumbricales 1–2', 'Opponens pollicis', 'Flexor pollicis brevis', 'Adductor pollicis'], r: 3, x: 'Adductor pollicis innerveres af n. ulnaris.' },
+      { q: 'Hvilken armnerve har ingen grene på overarmen?', a: ['N. medianus', 'N. ulnaris', 'N. radialis', 'N. musculocutaneus'], r: 0, x: 'N. medianus går gennem karpaltunnelen og forsyner thenar og lumbricales 1–2.' }
     ]
   }
 ];

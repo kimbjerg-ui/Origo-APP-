@@ -91,7 +91,13 @@ OB.LEKTIONER.hofte = [
       { q: 'Hvilke tre knogler vokser sammen i acetabulum?', a: ['Ilium, ischium og pubis', 'Ilium, sacrum og pubis', 'Ischium, femur og pubis', 'Ilium, ischium og sacrum'], r: 0, x: 'Os coxae er ilium, ischium og pubis, der mødes i acetabulum.' },
       { q: 'Hvilket ledbånd er kroppens stærkeste?', a: ['Lig. pubofemorale', 'Lig. ischiofemorale', 'Lig. iliofemorale', 'Lig. capitis femoris'], r: 2, x: 'Det Y-formede lig. iliofemorale foran hofteleddet.' },
       { q: 'Hvor hæfter m. iliopsoas?', a: ['Trochanter major', 'Trochanter minor', 'Linea aspera', 'Tuberositas glutea'], r: 1, x: 'Iliopsoas hæfter på trochanter minor på femurs medialside.' },
-      { q: 'Hvilken bevægelse forsvinder typisk først ved hofteartrose?', a: ['Ekstension', 'Adduktion', 'Indadrotation', 'Udadrotation'], r: 2, x: 'Indadrotation begrænses tidligt ved hofteartrose.' }
+      { q: 'Hvilken bevægelse forsvinder typisk først ved hofteartrose?', a: ['Ekstension', 'Adduktion', 'Indadrotation', 'Udadrotation'], r: 2, x: 'Indadrotation begrænses tidligt ved hofteartrose.' },
+      { t: 'sf', q: 'Lig. iliofemorale er kroppens stærkeste ledbånd.', r: true, x: 'Det er Y-formet og snor sig sammen med lig. pubofemorale og lig. ischiofemorale om collum.' },
+      { t: 'sf', q: 'Hoftens ledbånd er slappest i ekstension.', r: false, x: 'De strammes alle i ekstension, så du kan stå oprejst uden at bruge ret meget muskelkraft.' },
+      { t: 'par', q: 'Match knoglen i os coxae med dens placering.', p: [['Ilium', 'Foroven'], ['Ischium', 'Bagtil og nedad'], ['Pubis', 'Fortil']], x: 'De tre knogler er vokset sammen i acetabulum.' },
+      { q: 'Hvad ses typisk ved en collum femoris-fraktur hos ældre?', a: ['Benet er forkortet og udadroteret', 'Benet er forlænget og indadroteret', 'Benet er normalt og uden smerte', 'Kun knæet er hævet'], r: 0, x: 'Brud på collum ses især hos ældre efter fald.' },
+      { q: 'Hvorfor kan caput femoris dø efter et brud på collum?', a: ['Blodforsyningen kommer mest gennem collum', 'Der er ingen kar i acetabulum', 'Labrum acetabuli klemmer karrene', 'Ledvæsken stopper efter bruddet'], r: 0, x: 'Brydes collum, kan caput miste sin blodforsyning.' },
+      { q: 'Hvilken bevægelse mister patienten først ved hofteartrose?', a: ['Indadrotation', 'Udadrotation', 'Ekstension', 'Adduktion'], r: 0, x: 'Dernæst mister patienten fleksion og abduktion.' }
     ]
   },
   {
@@ -110,7 +116,13 @@ OB.LEKTIONER.hofte = [
       { q: 'Hvilken muskel er den kraftigste hoftefleksor?', a: ['M. rectus femoris', 'M. sartorius', 'M. iliopsoas', 'M. tensor fasciae latae'], r: 2, x: 'Iliopsoas er den kraftigste fleksor af hoften.' },
       { q: 'Patienten står på højre ben, og venstre side af bækkenet falder ned. Hvad er svagt?', a: ['Venstre gluteus medius', 'Højre gluteus medius', 'Højre iliopsoas', 'Venstre adduktorer'], r: 1, x: 'Abduktorerne på standbenets side holder bækkenet vandret.' },
       { q: 'Hvilken nerve innerverer m. gluteus maximus?', a: ['N. gluteus superior', 'N. gluteus inferior', 'N. ischiadicus', 'N. femoralis'], r: 1, x: 'Gluteus maximus: n. gluteus inferior. Medius og minimus: n. gluteus superior.' },
-      { q: 'Hvilken muskel løber n. ischiadicus typisk ud under?', a: ['M. gluteus medius', 'M. quadratus femoris', 'M. piriformis', 'M. obturatorius externus'], r: 2, x: 'N. ischiadicus forlader bækkenet lige under piriformis.' }
+      { q: 'Hvilken muskel løber n. ischiadicus typisk ud under?', a: ['M. gluteus medius', 'M. quadratus femoris', 'M. piriformis', 'M. obturatorius externus'], r: 2, x: 'N. ischiadicus forlader bækkenet lige under piriformis.' },
+      { t: 'sf', q: 'Trendelenburgs tegn: Bækkenet falder ned på den side, hvor benet er løftet.', r: true, x: 'Det skyldes svage abduktorer (gluteus medius og minimus) på standbenets side.' },
+      { t: 'sf', q: 'De dybe udadrotatorer ligger oven på gluteus maximus.', r: false, x: 'De ligger under gluteus maximus.' },
+      { t: 'par', q: 'Match bevægelsen med en af de vigtigste muskler.', p: [['Fleksion', 'Iliopsoas'], ['Ekstension', 'Gluteus maximus'], ['Abduktion', 'Gluteus medius og minimus'], ['Adduktion', 'Adductor longus, brevis og magnus'], ['Udadrotation', 'Piriformis']], x: 'Flere muskler deltager i hver bevægelse.' },
+      { t: 'raek', q: 'Sæt de seks dybe udadrotatorer i rækkefølge fra øverst til nederst.', a: ['Piriformis', 'Gemellus superior', 'Obturatorius internus', 'Gemellus inferior', 'Quadratus femoris', 'Obturatorius externus'], x: 'De udadroterer og holder caput femoris inde i acetabulum, ligesom rotatorcuffen i skulderen.' },
+      { q: 'Patienten står på ét ben, og bækkenet falder til den modsatte side. Hvad er svagt?', a: ['Abduktorerne på standbenets side', 'Abduktorerne på det løftede bens side', 'Adduktorerne på standbenets side', 'Iliopsoas på det løftede ben'], r: 0, x: 'Det er Trendelenburgs test.' },
+      { q: 'Thomas’ test viser forkortelse af hvilken muskel?', a: ['Iliopsoas', 'Piriformis', 'Gluteus medius', 'Gracilis'], r: 0, x: 'Med det ene knæ trukket op mod brystet løfter det andet lår sig fra briksen.' }
     ]
   },
   {
@@ -130,7 +142,14 @@ OB.LEKTIONER.hofte = [
       { q: 'Hvilken del af quadriceps krydser også hofteleddet?', a: ['Vastus lateralis', 'Vastus medialis', 'Vastus intermedius', 'Rectus femoris'], r: 3, x: 'Rectus femoris udspringer fra SIAI og flekterer derfor også hoften.' },
       { q: 'Hvilken nerve innerverer adduktorerne?', a: ['N. femoralis', 'N. obturatorius', 'N. ischiadicus', 'N. gluteus superior'], r: 1, x: 'Medialsiden af låret innerveres af n. obturatorius.' },
       { q: 'Hvilke tre muskler hæfter i pes anserinus?', a: ['Sartorius, gracilis og semitendinosus', 'Sartorius, gracilis og semimembranosus', 'Gracilis, semitendinosus og biceps femoris', 'Sartorius, rectus femoris og gracilis'], r: 0, x: 'SGT: Sartorius, Gracilis, semiTendinosus.' },
-      { q: 'Hvor udspringer hamstrings (bortset fra biceps femoris’ korte hoved)?', a: ['Crista iliaca', 'Tuber ischiadicum', 'Os pubis', 'Linea aspera'], r: 1, x: 'Hamstrings udspringer fra tuber ischiadicum, sædeknuden.' }
+      { q: 'Hvor udspringer hamstrings (bortset fra biceps femoris’ korte hoved)?', a: ['Crista iliaca', 'Tuber ischiadicum', 'Os pubis', 'Linea aspera'], r: 1, x: 'Hamstrings udspringer fra tuber ischiadicum, sædeknuden.' },
+      { t: 'sf', q: 'Af quadriceps’ fire hoveder krydser kun rectus femoris også hofteleddet.', r: true, x: 'Quadriceps femoris er rectus femoris og vastus lateralis, medialis og intermedius.' },
+      { t: 'sf', q: 'Adduktorerne innerveres af n. femoralis.', r: false, x: 'De innerveres af n. obturatorius. N. femoralis forsyner forsiden af låret.' },
+      { t: 'par', q: 'Match lårets rum med nerven.', p: [['Forsiden', 'N. femoralis'], ['Medialsiden', 'N. obturatorius'], ['Bagsiden', 'N. ischiadicus']], x: 'Hvert rum har sin egen nerve.' },
+      { t: 'par', q: 'Match bogstavet i SGT med muskelen i pes anserinus.', p: [['S', 'Sartorius'], ['G', 'Gracilis'], ['T', 'Semitendinosus']], x: 'De hæfter sammen på tibias medialside lige under knæet.' },
+      { t: 'raek', q: 'Sæt kraftens vej fra quadriceps til tibia i rækkefølge.', a: ['Quadriceps femoris', 'Quadricepssenen om patella', 'Lig. patellae', 'Tuberositas tibiae'], x: 'Patella ligger i quadricepssenen.' },
+      { q: 'Hvilken muskel er kroppens længste?', a: ['Sartorius', 'Rectus femoris', 'Gracilis', 'Semimembranosus'], r: 0, x: 'Den løber skråt fra SIAS til knæets medialside.' },
+      { q: 'En fodboldspiller har en lyskeskade. Hvilken muskel er ofte ramt?', a: ['Adductor longus', 'Rectus femoris', 'Biceps femoris', 'Sartorius'], r: 0, x: 'Adduktorerne stabiliserer bækkenet, når du løber og sparker.' }
     ]
   },
   {
@@ -151,7 +170,13 @@ OB.LEKTIONER.hofte = [
       { q: 'Hvilken menisk skades oftest, og hvorfor?', a: ['Den laterale, fordi den er mindst', 'Den mediale, fordi den er vokset fast til MCL', 'Den laterale, fordi den bærer mest vægt', 'Begge lige ofte'], r: 1, x: 'Den mediale menisk er fæstnet til MCL og kan ikke flytte sig væk fra belastningen.' },
       { q: 'Hvad forhindrer det forreste korsbånd?', a: ['At tibia glider bagud', 'At tibia glider fremad', 'Valgus', 'Varus'], r: 1, x: 'ACL forhindrer tibia i at glide fremad i forhold til femur. Det testes med Lachmans test.' },
       { q: 'Hvilken muskel låser det strakte knæ op?', a: ['M. gastrocnemius', 'M. popliteus', 'M. biceps femoris', 'M. vastus medialis'], r: 1, x: 'Popliteus indadroterer tibia og ophæver screw home-låsningen.' },
-      { q: 'Hvilket ledbånd ligger uden for ledkapslen?', a: ['Det mediale kollateralligament', 'Det forreste korsbånd', 'Det laterale kollateralligament', 'Det bageste korsbånd'], r: 2, x: 'LCL er en fri streng mellem femur og caput fibulae uden for kapslen.' }
+      { q: 'Hvilket ledbånd ligger uden for ledkapslen?', a: ['Det mediale kollateralligament', 'Det forreste korsbånd', 'Det laterale kollateralligament', 'Det bageste korsbånd'], r: 2, x: 'LCL er en fri streng mellem femur og caput fibulae uden for kapslen.' },
+      { t: 'sf', q: 'Den mediale menisk er C-formet og skades oftere end den laterale.', r: true, x: 'Den er vokset fast til det mediale kollateralligament og kan ikke flytte sig så meget.' },
+      { t: 'sf', q: 'Det laterale kollateralligament er vokset sammen med kapslen og den mediale menisk.', r: false, x: 'Det er MCL. LCL ligger frit uden for kapslen.' },
+      { t: 'par', q: 'Match ledbåndet med det, det forhindrer.', p: [['ACL', 'At tibia glider fremad i forhold til femur'], ['PCL', 'At tibia glider bagud'], ['MCL', 'Valgus, altså at knæet presses indad'], ['LCL', 'Varus']], x: 'Korsbåndene krydser hinanden inde i leddet.' },
+      { t: 'par', q: 'Match testen med det, den undersøger.', p: [['Lachmans test', 'ACL'], ['McMurrays test', 'Meniskskade'], ['Valgus- og varusstresstest', 'Kollateralligamenterne']], x: 'Den forreste skuffetest undersøger også ACL.' },
+      { q: 'Hvad gør m. popliteus, når knæet skal bøjes igen?', a: ['Låser knæet op ved at indadrotere tibia', 'Låser knæet ved at udadrotere tibia', 'Strækker knæet kraftigt', 'Bøjer hoften'], r: 0, x: 'I de sidste grader af ekstension roterer tibia lidt udad (screw home), og knæet låses.' },
+      { q: 'Et kraftigt valgustraume mod knæet. Hvilke strukturer kan skades samtidig?', a: ['MCL, den mediale menisk og ACL', 'LCL, den laterale menisk og PCL', 'Kun patella og quadricepssenen', 'Kun lig. patellae'], r: 0, x: 'ACL-ruptur sker ofte ved et vrid eller en landing med knæet i valgus.' }
     ]
   },
   {
@@ -171,7 +196,13 @@ OB.LEKTIONER.hofte = [
       { q: 'Hvilken nerve innerverer quadriceps?', a: ['N. obturatorius', 'N. femoralis', 'N. ischiadicus', 'N. gluteus superior'], r: 1, x: 'N. femoralis (L2–L4) innerverer lårets forside.' },
       { q: 'Hvor deler n. ischiadicus sig typisk?', a: ['I bækkenet', 'Under piriformis', 'Over knæhasen', 'Ved ankelen'], r: 2, x: 'Den deler sig over fossa poplitea i n. tibialis og n. peroneus communis.' },
       { q: 'Hvad er rækkefølgen i lysken fra lateralt mod medialt?', a: ['Arterie, vene, nerve', 'Nerve, arterie, vene', 'Vene, arterie, nerve', 'Nerve, vene, arterie'], r: 1, x: 'NAV: n. femoralis, a. femoralis, v. femoralis.' },
-      { q: 'Hvor gives en injektion i balden sikrest?', a: ['Nedre mediale kvadrant', 'Nedre laterale kvadrant', 'Øvre mediale kvadrant', 'Øvre laterale kvadrant'], r: 3, x: 'Den øvre laterale kvadrant ligger væk fra n. ischiadicus.' }
+      { q: 'Hvor gives en injektion i balden sikrest?', a: ['Nedre mediale kvadrant', 'Nedre laterale kvadrant', 'Øvre mediale kvadrant', 'Øvre laterale kvadrant'], r: 3, x: 'Den øvre laterale kvadrant ligger væk fra n. ischiadicus.' },
+      { t: 'sf', q: 'N. ischiadicus er kroppens tykkeste nerve.', r: true, x: 'Den går ud under piriformis og deler sig over knæhasen i n. tibialis og n. peroneus communis.' },
+      { t: 'sf', q: 'Injektioner i balden gives i den nedre mediale kvadrant.', r: false, x: 'De gives i den øvre laterale kvadrant for at undgå n. ischiadicus.' },
+      { t: 'par', q: 'Match nerven med det, den forsyner.', p: [['N. femoralis', 'Quadriceps, sartorius og huden på lårets forside'], ['N. obturatorius', 'Adduktorerne'], ['N. gluteus superior', 'Gluteus medius, minimus og tensor fasciae latae'], ['N. gluteus inferior', 'Gluteus maximus'], ['N. cutaneus femoris lateralis', 'Huden på lårets lateralside']], x: 'De to første kommer fra plexus lumbalis og de to næste fra plexus sacralis.' },
+      { t: 'raek', q: 'Sæt strukturerne i lysken i rækkefølge fra lateralt mod medialt.', a: ['Nerve', 'Arterie', 'Vene'], x: 'Huskeord: NAV.' },
+      { q: 'Hvilken nerve afklemmes ved meralgia paraesthetica?', a: ['N. cutaneus femoris lateralis', 'N. femoralis', 'N. ischiadicus', 'N. obturatorius'], r: 0, x: 'Det giver brændende smerter på lårets lateralside.' },
+      { q: 'En patient har smerter fra lænden ned langs benet, og Lasègues test provokerer dem. Hvad mistænker du?', a: ['En klemt nerverod (iskias)', 'En meniskskade', 'En scaphoideumfraktur', 'En svag gluteus medius'], r: 0, x: 'Typisk er det L5 eller S1, klemt af et diskusprolaps eller en forsnævring i lænden.' }
     ]
   }
 ];
