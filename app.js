@@ -264,6 +264,34 @@ function konto(mode) {
 }
 $('#chips').addEventListener('click', e => { if (e.target.closest('.cloud')) konto('op'); });
 
+// ---------- Installér som app ----------
+let INST = null; window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INST = e; });
+const erApp = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+const platform = () => { const u = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(u) ? 'android' : 'pc'; };
+const ikDel = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+const ikPlus = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
+const ikMenu = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
+const ikHjem = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>';
+function installer() {
+  const p = platform(), trin = (ik, t, d) => `<li class="instr"><span class="insti">${ik}</span><div><b>${t}</b><p class="mut small" style="margin:2px 0 0">${d}</p></div></li>`;
+  const ios = [trin(ikDel, 'Tryk på Del-knappen', 'Den ligger nederst midt på skærmen i Safari. På iPad ligger den øverst.'), trin(ikPlus, 'Vælg Føj til hjemmeskærm', 'Rul lidt ned i listen, hvis du ikke kan se den.'), trin(ikHjem, 'Tryk på Tilføj', 'Origo ligger nu som et ikon på din hjemmeskærm og åbner i fuld skærm.')];
+  const and = [trin(ikMenu, 'Tryk på menuen i Chrome', 'De tre prikker øverst til højre.'), trin(ikPlus, 'Vælg Installér app eller Føj til startskærm', 'Hvis knappen Installér nu ovenfor er der, kan du også bare bruge den.'), trin(ikHjem, 'Bekræft', 'Origo ligger nu som et ikon blandt dine apps.')];
+  const pc = [trin(ikPlus, 'Klik på installér-ikonet i adresselinjen', 'Det ligger yderst til højre i Chrome og Edge. I Safari på Mac vælger du Del og Føj til Dock.'), trin(ikHjem, 'Bekræft', 'Origo åbner nu i sit eget vindue, ligesom en almindelig app.')];
+  const liste = { ios, android: and, pc }[p], navn = { ios: 'iPhone og iPad', android: 'Android', pc: 'computer' }[p];
+  const fane = (k, t) => `<button type="button" class="chip semc${p === k ? ' on' : ''}" data-pf="${k}" aria-pressed="${p === k}">${t}</button>`;
+  app.innerHTML = `<article class="doc"><a href="#" class="back">‹ Tilbage</a><div class="kick">Få Origo som app</div><h1>Installér Origo</h1>
+    <p class="lead">${erApp() ? 'Du bruger allerede Origo som app. Fedt.' : 'Så ligger Origo på din hjemmeskærm, åbner i fuld skærm og virker også uden net. Det tager under et minut og koster ingenting.'}</p>
+    ${INST && !erApp() ? '<p><button class="btn acc" id="instNu">Installér nu</button></p>' : ''}
+    <div class="sembar" role="group" aria-label="Enhed">${fane('ios', 'iPhone og iPad')}${fane('android', 'Android')}${fane('pc', 'Computer')}</div>
+    <ol class="instl" id="instL" style="list-style:none;padding:0;margin:16px 0;display:grid;gap:12px">${liste.join('')}</ol>
+    ${p === 'ios' ? '<p class="mut small">Brug Safari. Åbner du Origo i en anden app (fx via et link i en besked), så vælg først Åbn i Safari.</p>' : ''}
+    <h2>Hvad får du?</h2><ul><li>Et ikon på hjemmeskærmen</li><li>Fuld skærm uden adresselinje</li><li>Adgang uden net til det, du har åbnet</li><li>Opdateringer automatisk</li></ul>
+    <p class="mut small">Du finder altid denne vejledning under Installér Origo nederst på forsiden.</p></article>`;
+  const sæt = k => { const L = { ios, android: and, pc }[k]; $('#instL').innerHTML = L.join(''); $$('[data-pf]').forEach(b => { const on = b.dataset.pf === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+  $$('[data-pf]').forEach(b => b.onclick = () => sæt(b.dataset.pf));
+  $('#instNu') && ($('#instNu').onclick = async () => { try { INST.prompt(); await INST.userChoice; } catch (e) { } INST = null; installer(); });
+}
+const installKort = () => erApp() || S.instLuk ? '' : `<section class="card studiek" aria-labelledby="ik"><h2 id="ik">Få Origo som app</h2><p class="mut">Læg Origo på din hjemmeskærm, så åbner den i fuld skærm og virker også uden net.</p><div class="row"><a class="btn acc" href="#installer">Sådan gør du</a><button type="button" class="btn ghost" id="instLuk">Ikke nu</button></div></section>`;
 function kreditering() {
   const L = OB.CREDITS.filter(c => c.brugt), kat = [...new Set(L.map(c => c.kat))];
   const lnk = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
@@ -611,6 +639,7 @@ function home() {
     <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>Hvad vil du lære i <i style="font-weight:500">${tid}</i>?</h1></div>
   </div>
   ${S.udd ? '' : studieKort()}
+  ${installKort()}
   <div class="duo">
     ${TOM ? `<a class="cont" href="#noter"><span class="eyebrow">Kom i gang</span><span class="t">Læg dit eget stof ind</span><p>Upload dine noter, slides og PDF'er under Mit stof, og få kort og spørgsmål ud fra dem.</p><span style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;position:relative"><span class="btn acc">Åbn Mit stof</span></span></a>` : `<a class="cont" href="#${last}">
       <img src="${src(les.plancher[0])}" alt="">
@@ -657,6 +686,7 @@ ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><
   $$('[data-vu]').forEach(b => b.onclick = () => vaelgStudie(b.dataset.vu));
   sprogWire(app);
   $('#skiftStudie') && ($('#skiftStudie').onclick = () => studieDialog(false));
+  $('#instLuk') && ($('#instLuk').onclick = () => { S.instLuk = 1; save(); home(); });
   $('#visAlle') && ($('#visAlle').onclick = () => { VISALLE = !VISALLE; home(); });
   $$('[data-nv]').forEach(b => b.onclick = () => saetNavne(b.dataset.nv));
   $('#setEx').onclick = () => { const b = $('#exBox'); b.hidden = !b.hidden; if (!b.hidden) $('#exD').focus(); };
@@ -1486,6 +1516,7 @@ function route() {
   else if (h === 'filer' || h.startsWith('filer/')) { flushNote = null; filer({ app, S, save, route, dialog, noteBox, noteWire, swipe, touch, newId, toast, tabs: stofTabs, findBegreb, has3d, planteFor, src, sky: () => CLOUD.user ? CLOUD.sb : null, login: () => konto('ind') }, h.slice(6)); }
   else if (h === 'privatliv') privatliv();
   else if (h === 'kreditering') kreditering();
+  else if (h === 'installer') installer();
   else if (h === 'vilkaar') vilkaar();
   else if (h === 'synopsis') synopsis({ app, S, save, toast });
   else if (h === 'overblik') overblik();
