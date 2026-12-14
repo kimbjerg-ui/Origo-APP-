@@ -403,7 +403,9 @@ function dueList(sc = S.scope) {
   const t = dayStr(), pool = CARDS.concat(myCards(), fejlKort()).filter(c => inScope(c, sc));
   const due = pool.filter(c => S.cards[c.id] && S.cards[c.id].due <= t);
   const fresh = pool.filter(c => !S.cards[c.id]);
-  return shuf(due).concat(shuf(fresh).slice(0, 8)).slice(0, 15);
+  // Svage steder først: kort, du ofte svarer forkert på, og dine fejl fra lektioner, kommer øverst.
+  const svag = c => { const st = S.stats[c.id] || { r: 0, w: 0 }; return (c.fejl ? 1 : 0) + (st.w + 1) / (st.r + st.w + 2) - (S.cards[c.id]?.box || 0) * .05; };
+  return shuf(due).sort((a, b) => svag(b) - svag(a)).concat(shuf(fresh).slice(0, 8)).slice(0, 15);
 }
 // Spørgsmål, du har svaret forkert på i en lektion eller hos tutoren, kommer ind i repetitionen.
 const fejlKort = () => Object.entries(S.fejl).map(([id, f]) => ({ id, kaps: KAP[f.k] ? [f.k] : ['egne'], q: esc(f.q), a: f.a, d: f.d, x: f.x || '', fejl: true }));
@@ -925,17 +927,56 @@ function quiz(kap, i) {
 // ---------- øv ----------
 let pmode = 'kort';
 function practice() {
-  const scopes = pmode === 'kort' ? [['alt', 'Alle kapitler'], ...(S.mine.length ? [['egne', 'Egne kort']] : []), ...KAPS.filter(kapSyn).map(k => [k.id, k.titel])] : pmode === '3d' || pmode === 'anat' ? [...(pmode === 'anat' ? [['alle', 'Alle kapitler']] : []), ...KAPS.filter(k => k.r3d && kapSyn3(k)).map(k => [k.id, k.titel])] : [];
+  const scopes = pmode === 'eks' ? KAPS.filter(kapSyn).map(k => [k.id, k.titel]) : pmode === 'kort' ? [['alt', 'Alle kapitler'], ...(S.mine.length ? [['egne', 'Egne kort']] : []), ...KAPS.filter(kapSyn).map(k => [k.id, k.titel])] : pmode === '3d' || pmode === 'anat' ? [...(pmode === 'anat' ? [['alle', 'Alle kapitler']] : []), ...KAPS.filter(k => k.r3d && kapSyn3(k)).map(k => [k.id, k.titel])] : [];
   if ((pmode === '3d' || pmode === 'anat') && scopes.length && !scopes.some(([id]) => id === S.scope3d)) S.scope3d = scopes[0][0];
-  const cur = pmode === 'kort' ? S.scope : S.scope3d;
+  if (pmode === 'eks' && scopes.length && !scopes.some(([id]) => id === S.scopeEks)) S.scopeEks = scopes[0][0];
+  const cur = pmode === 'kort' ? S.scope : pmode === 'eks' ? S.scopeEks : S.scope3d;
   app.innerHTML = `<div class="prac"><div class="kick">Øvelser</div><h1>Øv dig</h1>
     <p class="lead">Repetitionen husker, hvad du kan, og spørger oftere om det, du glemmer. 3D-runden tester, om du kan genkende musklerne på modellen.</p>
-    <div class="modes" role="group" aria-label="Vælg øvelse"><button class="mode" data-m="kort" aria-pressed="${pmode === 'kort'}">Dagens repetition</button><button class="mode" data-m="3d" aria-pressed="${pmode === '3d'}">Find i 3D</button><button class="mode" data-m="anat" aria-pressed="${pmode === 'anat'}">Anatomi-quiz</button><button class="mode" data-m="egne" aria-pressed="${pmode === 'egne'}">Egne kort</button></div>
+    <div class="modes" role="group" aria-label="Vælg øvelse"><button class="mode" data-m="kort" aria-pressed="${pmode === 'kort'}">Dagens repetition</button><button class="mode" data-m="3d" aria-pressed="${pmode === '3d'}">Find i 3D</button><button class="mode" data-m="anat" aria-pressed="${pmode === 'anat'}">Anatomi-quiz</button><button class="mode" data-m="eks" aria-pressed="${pmode === 'eks'}">Eksamenstilstand</button><button class="mode" data-m="egne" aria-pressed="${pmode === 'egne'}">Egne kort</button></div>
     <div class="scopew" style="margin:-8px 0 20px"${scopes.length ? '' : ' hidden'}><label class="mut small" for="scopeSel">Kapitel</label><select id="scopeSel" class="scopesel" aria-label="Vælg kapitel">${scopes.map(([id, t]) => `<option value="${id}"${id === cur ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
     <div id="pBody"></div></div>`;
   $('.modes').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { pmode = b.dataset.m; practice(); } };
-  $('#scopeSel').onchange = e => { const v = e.target.value; if (pmode === 'kort') S.scope = v; else S.scope3d = v; save(); practice(); };
-  pmode === 'kort' ? cardRound() : pmode === 'egne' ? mine() : pmode === 'anat' ? anatQuiz(S.scope3d) : find3d(S.scope3d);
+  $('#scopeSel').onchange = e => { const v = e.target.value; if (pmode === 'kort') S.scope = v; else if (pmode === 'eks') S.scopeEks = v; else S.scope3d = v; save(); practice(); };
+  pmode === 'kort' ? cardRound() : pmode === 'eks' ? eksTilstand(S.scopeEks) : pmode === 'egne' ? mine() : pmode === 'anat' ? anatQuiz(S.scope3d) : find3d(S.scope3d);
+}
+// Eksamenstilstand: en blanding af spørgsmål fra ét kapitel, med tid. Svarene vises først til sidst, sammen med de lektioner, du bør læse igen.
+let EKS = null;
+function eksTilstand(kap) {
+  const body = $('#pBody'); if (EKS && EKS.t) clearInterval(EKS.t); EKS = null;
+  const pool = []; (LES(kap) || []).forEach((l, li) => l.quiz.forEach((q, qi) => { if (q.t !== 'raek' && q.t !== 'par' && q.a && q.a.length > 1) pool.push({ li, qi, q }); }));
+  const N = Math.min(20, pool.length), tid = N * 75;
+  if (N < 5) { body.innerHTML = `<div class="card"><h2 style="font-size:22px">For få spørgsmål</h2><p class="mut">Dette kapitel har ikke nok spørgsmål til en eksamen endnu.</p></div>`; return; }
+  const mmss = x => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
+  body.innerHTML = `<div class="card quiz"><h2 style="font-size:22px">Eksamenstilstand</h2><p style="margin:0 0 6px;color:var(--ink2)">${N} spørgsmål fra ${esc(KAP[kap].titel)} på ${mmss(tid)} minutter. Du ser først svarene til sidst, og bagefter får du en liste over de lektioner, du bør læse igen.</p><div class="done"><button class="btn acc" id="eksGo">Start eksamen</button></div></div>`;
+  $('#eksGo').onclick = () => {
+    const sæt = shuf(pool).slice(0, N).map(p => { const m = p.q.a.map((a, j) => ({ a, r: j === p.q.r })); return { ...p, o: p.q.fast ? m : shuf(m), v: null }; });
+    const E = EKS = { i: 0, left: tid, t: null }, ud = () => { clearInterval(E.t); slut(); };
+    const draw = () => {
+      if (!document.body.contains(body) || EKS !== E) return clearInterval(E.t);
+      const p = sæt[E.i];
+      body.innerHTML = `<div class="card quiz"><div class="qhead"><span class="eyebrow">Eksamen</span><span class="mut small"><b id="eksT">${mmss(E.left)}</b> · ${E.i + 1} af ${N}</span></div><div class="bar"><i style="width:${E.i / N * 100}%"></i></div>
+        <p class="qq">${esc(p.q.q)}</p><div class="opts" role="group">${p.o.map((o, j) => `<button class="opt${p.v === j ? ' sel' : ''}" aria-pressed="${p.v === j}" data-j="${j}">${String.fromCharCode(97 + j)}) ${esc(o.a)}</button>`).join('')}</div>
+        <div class="done">${E.i > 0 ? '<button class="btn ghost" id="eksP">Forrige</button>' : ''}${E.i + 1 < N ? '<button class="btn acc" id="eksN">Næste</button>' : '<button class="btn acc" id="eksF">Aflever</button>'}</div></div>`;
+      body.querySelector('.opts').onclick = e => { const b = e.target.closest('[data-j]'); if (!b) return; p.v = +b.dataset.j; draw(); };
+      $('#eksP') && ($('#eksP').onclick = () => { E.i--; draw(); });
+      $('#eksN') && ($('#eksN').onclick = () => { E.i++; draw(); });
+      $('#eksF') && ($('#eksF').onclick = () => { ud(); });
+    };
+    function slut() {
+      EKS = null; const ok = sæt.filter(p => p.v !== null && p.o[p.v].r), forkert = sæt.filter(p => !(p.v !== null && p.o[p.v].r)), pct = Math.round(ok.length / N * 100);
+      forkert.forEach(p => noteFejl(`q:${kap}-${p.li + 1}:${p.qi}`, { k: kap, q: p.q.q, a: p.q.a[p.q.r], d: p.q.a.filter((_, j) => j !== p.q.r), x: p.q.x }));
+      touch(ok.length * 10); S.eksRes = S.eksRes || {}; S.eksRes[kap] = { pct, d: dayStr() }; save();
+      const lekt = [...new Set(forkert.map(p => p.li))].sort((a, b) => a - b);
+      body.innerHTML = `<div class="card quiz"><h2>Eksamen færdig: ${ok.length} af ${N} rigtige (${pct} %)</h2>
+        ${lekt.length ? `<h3>Læs disse lektioner igen</h3><div class="done">${lekt.map(li => `<a class="btn ghost" href="#${kap}-${li + 1}">${esc(LES(kap)[li].titel)}</a>`).join('')}</div>` : '<p style="color:var(--ink2)">Alt rigtigt. Flot.</p>'}
+        ${forkert.length ? `<h3>Det gik galt</h3>${forkert.map(p => `<div class="expl bad" style="margin:8px 0"><b>${esc(p.q.q)}</b><br>Dit svar: ${p.v === null ? 'intet' : esc(p.o[p.v].a)}<br>Rigtigt: ${esc(p.q.a[p.q.r])}<br><span class="mut">${esc(p.q.x)}</span></div>`).join('')}<p class="mut small">Spørgsmålene kommer igen i Dagens repetition.</p>` : ''}
+        <div class="done"><button class="btn acc" id="eksAgain">Ny eksamen</button></div></div>`;
+      $('#eksAgain').onclick = () => eksTilstand(kap);
+    }
+    E.t = setInterval(() => { E.left--; const el = $('#eksT'); if (el) el.textContent = mmss(Math.max(E.left, 0)); if (E.left <= 0) ud(); }, 1000);
+    draw();
+  };
 }
 function cardRound() {
   const body = $('#pBody'), list = dueList(); const st = { i: 0, ok: 0, picked: null, opts: null };
