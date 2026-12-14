@@ -22,7 +22,11 @@ OB.LEKTIONER_EN.kredslob = [
       { t: 'raek', q: `Put the path of deoxygenated blood in order, from the body to the lungs.`, a: [`Superior and inferior vena cava`, `Right atrium`, `Tricuspid valve`, `Right ventricle`, `Pulmonary valve`, `Pulmonary trunk`], x: `The blood runs through the right side of the heart and out to the lungs, and the valves make sure it only goes one way.` },
       { t: 'par', q: `Match each valve with where it is located.`, p: [[`Tricuspid valve`, `Right atrium and right ventricle`], [`Pulmonary valve`, `Right ventricle and pulmonary trunk`], [`Mitral valve`, `Left atrium and left ventricle`], [`Aortic valve`, `Left ventricle and aorta`]], x: `The valves between atrium and ventricle are held by chordae tendineae. The other two sit at the outlet of the ventricles.` },
       { q: `Which of these is NOT one of the four heart valves?`, a: [`Tricuspid valve`, `Pulmonary valve`, `Pericardium`, `Mitral valve`], r: 2, x: `The pericardium is the heart sac, not a valve.` },
-      { q: `Which coronary artery runs around to the right and backward?`, a: [`Right coronary artery`, `Left coronary artery`, `Pulmonary trunk`, `Aorta`], r: 0, x: `The left coronary artery divides into an anterior branch and a branch around to the left. The right one runs to the right and backward.` }
+      { q: `Which coronary artery runs around to the right and backward?`, a: [`Right coronary artery`, `Left coronary artery`, `Pulmonary trunk`, `Aorta`], r: 0, x: `The left coronary artery divides into an anterior branch and a branch around to the left. The right one runs to the right and backward.` },
+      { q: `Which heart chamber is marked D?`, fig: 'hjerte', a: [`Left ventricle`, `Right ventricle`, `Left atrium`, `Right atrium`], r: 0, x: `The left ventricle has the thickest wall, because it pumps the blood out into the systemic circulation.` },
+      { q: `What is the chamber marked A called?`, fig: 'hjerte', a: [`Right atrium`, `Right ventricle`, `Left atrium`, `Left ventricle`], r: 0, x: `The right atrium receives deoxygenated blood from the superior and inferior vena cava. The drawing is seen from the front, so the patient's right side is on the left in the picture.` },
+      { q: `Which vessel is marked E?`, fig: 'hjerte', a: [`Superior vena cava`, `Aorta`, `Pulmonary trunk`, `Pulmonary vein`], r: 0, x: `The superior vena cava carries blood from the head, neck and arms to the right atrium.` },
+      { q: `Which vessel is marked F and leaves the left ventricle?`, fig: 'hjerte', a: [`Aorta`, `Pulmonary trunk`, `Inferior vena cava`, `Right coronary artery`], r: 0, x: `The aorta carries oxygenated blood out to the body.` }
     ]
   },
   {
@@ -45,7 +49,10 @@ OB.LEKTIONER_EN.kredslob = [
       { t: 'raek', q: `Put the path of the impulse through the heart in order.`, a: [`SA node`, `Atria`, `AV node`, `Bundle of His`, `Bundle branches`, `Purkinje fibres`], x: `The AV node delays the impulse slightly, so the atria have time to empty before the ventricles contract.` },
       { t: 'par', q: `Match the ECG segment with what it shows.`, p: [[`P wave`, `Depolarisation of the atria`], [`QRS complex`, `Depolarisation of the ventricles`], [`T wave`, `Repolarisation of the ventricles`]], x: `The P wave comes first, then QRS, then T.` },
       { q: `What happens in diastole?`, a: [`The ventricles fill`, `The ventricles contract`, `The aortic valve opens`, `The AV valves close`], r: 0, x: `Diastole is the relaxation phase in which the ventricles fill. The contraction is called systole.` },
-      { q: `A patient has an irregular pulse. What is the best way to feel it?`, a: [`For a full minute`, `For ten seconds and multiply by six`, `Only by measuring the blood pressure`, `By listening for the first heart sound`], r: 0, x: `If the pulse is irregular, a short measurement can be misleading. So feel it for a full minute.` }
+      { q: `A patient has an irregular pulse. What is the best way to feel it?`, a: [`For a full minute`, `For ten seconds and multiply by six`, `Only by measuring the blood pressure`, `By listening for the first heart sound`], r: 0, x: `If the pulse is irregular, a short measurement can be misleading. So feel it for a full minute.` },
+      { q: `What does the deflection B on the ECG show?`, fig: 'ekg', a: [`Depolarisation of the ventricles`, `Depolarisation of the atria`, `Repolarisation of the ventricles`, `The impulse in the AV node`], r: 0, x: `The QRS complex shows the ventricles depolarising just before the contraction.` },
+      { q: `What does the P wave, marked A, show?`, fig: 'ekg', a: [`Depolarisation of the atria`, `Depolarisation of the ventricles`, `Repolarisation of the ventricles`, `The impulse in the bundle of His`], r: 0, x: `The P wave comes first, then QRS, then T.` },
+      { q: `What does the T wave, marked C, show?`, fig: 'ekg', a: [`Repolarisation of the ventricles`, `Depolarisation of the atria`, `Depolarisation of the ventricles`, `The impulse in the AV node`], r: 0, x: `After the T wave the heart is ready for the next beat.` }
     ]
   },
   {
@@ -88,7 +95,10 @@ OB.LEKTIONER_EN.kredslob = [
       { t: 'raek', q: `Put the path of the air down to the alveoli in order.`, a: [`Nose and mouth`, `Pharynx`, `Larynx`, `Trachea`, `Main bronchus`, `Bronchioles`, `Alveoli`], x: `The bronchi divide again and again and end in about 300 million alveoli.` },
       { t: 'par', q: `Match the lung volume with its size in an adult.`, p: [[`Tidal volume (an ordinary breath)`, `About 0.5 l`], [`Vital capacity`, `4–5 l`], [`Residual volume`, `1–1.5 l`]], x: `The values depend on height, sex and age.` },
       { q: `Which of these is NOT an accessory muscle in deep inspiration?`, a: [`Sternocleidomastoid`, `Scalene muscles`, `Pectoralis minor`, `Rectus abdominis`], r: 3, x: `The abdominal muscles are used in forced expiration, not in inspiration.` },
-      { q: `Which technique do physiotherapists use, for example, for patients with COPD?`, a: [`Pursed-lip breathing`, `Fast shallow breathing`, `Holding the breath as long as possible`, `Strong hyperventilation`], r: 0, x: `In COPD, expiration is difficult. Pursed-lip breathing and pulmonary rehabilitation with exercise help.` }
+      { q: `Which technique do physiotherapists use, for example, for patients with COPD?`, a: [`Pursed-lip breathing`, `Fast shallow breathing`, `Holding the breath as long as possible`, `Strong hyperventilation`], r: 0, x: `In COPD, expiration is difficult. Pursed-lip breathing and pulmonary rehabilitation with exercise help.` },
+      { q: `How many lobes does the lung marked A, the patient's right lung, have?`, fig: 'lunger', a: [`Three`, `Two`, `Four`, `Five`], r: 0, x: `The right lung has three lobes. The left has two, because the heart takes up space.` },
+      { q: `What is the tube marked C called?`, fig: 'lunger', a: [`Trachea`, `Oesophagus`, `Larynx`, `Pharynx`], r: 0, x: `The trachea divides into two main bronchi, one to each lung.` },
+      { q: `How many lobes does the lung marked B have?`, fig: 'lunger', a: [`Two`, `Three`, `Four`, `One`], r: 0, x: `The left lung has two lobes and a notch where the heart lies.` }
     ]
   },
   {

@@ -2,10 +2,10 @@ import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
 import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=69';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
-import { grupper, gruppeSync } from './grupper.js?v=71';
+import { grupper, gruppeSync } from './grupper.js?v=72';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=69';
 import { synopsis } from './synopsis.js?v=69';
-import { tutor } from './tutor.js?v=71';
+import { tutor } from './tutor.js?v=72';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
 startSprog();
@@ -402,7 +402,7 @@ for (const [k, n] of Object.entries(OB.NERVER)) {
   const all = Object.values(OB.NERVER).map(x => x.til).filter(v => v !== n.til);
   if (use.length) CARDS.push({ id: `n:${k}`, kaps: use, q: `Hvad innerverer <i class="la">${esc(n.n)}</i>?`, a: n.til, d: all, x: `${n.n} (${n.rod}) fra ${n.fra.toLowerCase()}. ${n.note}` });
 }
-for (const k of KAPS) LES(k.id).forEach((l, n) => l.quiz.forEach((q, j) => CARDS.push(q.t === 'raek' ? { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.a.map((t, i) => `${i + 1}. ${t}`).join('  ·  '), x: q.x, self: true } : q.t === 'par' ? { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.p.map(p => `${p[0]} → ${p[1]}`).join('  ·  '), x: q.x, self: true } : { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.a[q.r], d: q.a.filter((_, x) => x !== q.r), x: q.x })));
+for (const k of KAPS) LES(k.id).forEach((l, n) => l.quiz.forEach((q, j) => q.fig || CARDS.push(q.t === 'raek' ? { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.a.map((t, i) => `${i + 1}. ${t}`).join('  ·  '), x: q.x, self: true } : q.t === 'par' ? { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.p.map(p => `${p[0]} → ${p[1]}`).join('  ·  '), x: q.x, self: true } : { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.a[q.r], d: q.a.filter((_, x) => x !== q.r), x: q.x })));
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const INT = [0, 1, 2, 4, 8, 16];
 const inScope = (c, sc) => sc === 'alt' ? c.kaps.includes('egne') || c.kaps.some(id => kapSyn(KAP[id])) : c.kaps.includes(sc);
@@ -898,6 +898,7 @@ function ncard(k) {
   <dl class="facts"><dt>Rødder</dt><dd><span class="rod">${esc(n.rod)}</span></dd><dt>Forsyner</dt><dd>${esc(n.til)}</dd>${n.note ? `<dt>Husk</dt><dd>${esc(n.note)}</dd>` : ''}</dl></div>`;
 }
 
+const figHtml = q => q && q.fig && OB.FIG && OB.FIG[q.fig] ? `<figure class="qfig">${OB.FIG[q.fig]}</figure>` : '';
 function quiz(kap, i) {
   const L = LES(kap), l = L[i], id = `${kap}-${i + 1}`;
   const box = $('#quiz'); const st = { i: 0, ok: 0, picked: null };
@@ -938,7 +939,7 @@ function quiz(kap, i) {
     const q = order[st.i], done = st.picked !== null;
     if (q.t === 'raek' || q.t === 'par') { special(q); $('#qNext') && ($('#qNext').onclick = () => { st.i++; st.picked = null; draw(); }); return; }
     box.innerHTML = `<div class="qhead"><h2>Tjek dig selv <span style="font:600 14px var(--sans);color:var(--acc-ink)">+10 XP pr. rigtigt svar</span></h2><span class="mut small">${st.i + 1} af ${order.length}</span></div>
-      <p class="qq">${esc(q.q)}</p>
+      <p class="qq">${esc(q.q)}</p>${figHtml(q)}
       <div class="opts" role="group">${q.o.map((o, j) => `<button class="opt${done ? (o.r ? ' right' : j === st.picked ? ' wrongo' : '') : ''}" data-j="${j}"${done ? ' aria-disabled="true"' : ''}>${String.fromCharCode(97 + j)}) ${esc(o.a)}${done && o.r ? ' ✓' : ''}</button>`).join('')}</div>
       ${done ? `<div class="expl${q.o[st.picked].r ? '' : ' bad'}"><b>${q.o[st.picked].r ? 'Rigtigt.' : 'Ikke helt.'}</b> ${esc(q.x)}</div><div><button class="btn acc" id="qNext">${st.i + 1 < order.length ? 'Næste spørgsmål' : 'Se resultat'}</button></div>` : ''}`;
     box.querySelector('.opts').onclick = e => {
@@ -986,7 +987,7 @@ function eksTilstand(kap) {
       if (!document.body.contains(body) || EKS !== E) return clearInterval(E.t);
       const p = sæt[E.i];
       body.innerHTML = `<div class="card quiz"><div class="qhead"><span class="eyebrow">Eksamen</span><span class="mut small"><b id="eksT">${mmss(E.left)}</b> · ${E.i + 1} af ${N}</span></div><div class="bar"><i style="width:${E.i / N * 100}%"></i></div>
-        <p class="qq">${esc(p.q.q)}</p><div class="opts" role="group">${p.o.map((o, j) => `<button class="opt${p.v === j ? ' sel' : ''}" aria-pressed="${p.v === j}" data-j="${j}">${String.fromCharCode(97 + j)}) ${esc(o.a)}</button>`).join('')}</div>
+        <p class="qq">${esc(p.q.q)}</p>${figHtml(p.q)}<div class="opts" role="group">${p.o.map((o, j) => `<button class="opt${p.v === j ? ' sel' : ''}" aria-pressed="${p.v === j}" data-j="${j}">${String.fromCharCode(97 + j)}) ${esc(o.a)}</button>`).join('')}</div>
         <div class="done">${E.i > 0 ? '<button class="btn ghost" id="eksP">Forrige</button>' : ''}${E.i + 1 < N ? '<button class="btn acc" id="eksN">Næste</button>' : '<button class="btn acc" id="eksF">Aflever</button>'}</div></div>`;
       body.querySelector('.opts').onclick = e => { const b = e.target.closest('[data-j]'); if (!b) return; p.v = +b.dataset.j; draw(); };
       $('#eksP') && ($('#eksP').onclick = () => { E.i--; draw(); });

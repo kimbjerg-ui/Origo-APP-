@@ -176,7 +176,11 @@ OB.LEKTIONER.hofte = [
       { t: 'par', q: 'Match ledbåndet med det, det forhindrer.', p: [['ACL', 'At tibia glider fremad i forhold til femur'], ['PCL', 'At tibia glider bagud'], ['MCL', 'Valgus, altså at knæet presses indad'], ['LCL', 'Varus']], x: 'Korsbåndene krydser hinanden inde i leddet.' },
       { t: 'par', q: 'Match testen med det, den undersøger.', p: [['Lachmans test', 'ACL'], ['McMurrays test', 'Meniskskade'], ['Valgus- og varusstresstest', 'Kollateralligamenterne']], x: 'Den forreste skuffetest undersøger også ACL.' },
       { q: 'Hvad gør m. popliteus, når knæet skal bøjes igen?', a: ['Låser knæet op ved at indadrotere tibia', 'Låser knæet ved at udadrotere tibia', 'Strækker knæet kraftigt', 'Bøjer hoften'], r: 0, x: 'I de sidste grader af ekstension roterer tibia lidt udad (screw home), og knæet låses.' },
-      { q: 'Et kraftigt valgustraume mod knæet. Hvilke strukturer kan skades samtidig?', a: ['MCL, den mediale menisk og ACL', 'LCL, den laterale menisk og PCL', 'Kun patella og quadricepssenen', 'Kun lig. patellae'], r: 0, x: 'ACL-ruptur sker ofte ved et vrid eller en landing med knæet i valgus.' }
+      { q: 'Et kraftigt valgustraume mod knæet. Hvilke strukturer kan skades samtidig?', a: ['MCL, den mediale menisk og ACL', 'LCL, den laterale menisk og PCL', 'Kun patella og quadricepssenen', 'Kun lig. patellae'], r: 0, x: 'ACL-ruptur sker ofte ved et vrid eller en landing med knæet i valgus.' },
+      { q: 'Hvad hedder ledbåndet C på knæets inderside?', fig: 'knae', a: ['Lig. collaterale mediale (MCL)', 'Lig. collaterale laterale (LCL)', 'Forreste korsbånd (ACL)', 'Bageste korsbånd (PCL)'], r: 0, x: 'MCL beskytter mod valgus og er vokset sammen med kapslen og den mediale menisk.' },
+      { q: 'Hvad er ledbåndet A?', fig: 'knae', a: ['Forreste korsbånd (ACL)', 'Bageste korsbånd (PCL)', 'Lig. collaterale mediale (MCL)', 'Lig. patellae'], r: 0, x: 'ACL forhindrer, at tibia glider fremad i forhold til femur.' },
+      { q: 'Hvad forhindrer ledbåndet B?', fig: 'knae', a: ['At tibia glider bagud', 'At tibia glider fremad', 'Valgus, altså at knæet presses indad', 'Varus, altså at knæet presses udad'], r: 0, x: 'B er det bageste korsbånd (PCL).' },
+      { q: 'Hvilken struktur er markeret med E?', fig: 'knae', a: ['Den mediale menisk', 'Den laterale menisk', 'Forreste korsbånd', 'Lig. patellae'], r: 0, x: 'Den mediale menisk er vokset fast til MCL og skades derfor oftere end den laterale.' }
     ]
   },
   {

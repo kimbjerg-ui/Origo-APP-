@@ -40,7 +40,11 @@ OB.LEKTIONER.kredslob = [
       { t: 'raek', q: 'Sæt vejen for iltfattigt blod i rækkefølge, fra kroppen til lungerne.', a: ['V. cava superior og inferior', 'Højre atrium', 'Trikuspidalklappen', 'Højre ventrikel', 'Pulmonalklappen', 'Truncus pulmonalis'], x: 'Blodet løber gennem hjertets højre side og ud til lungerne, og klapperne sørger for, at det kun går én vej.' },
       { t: 'par', q: 'Match hver klap med det sted, den sidder.', p: [['Trikuspidalklappen', 'Højre atrium og højre ventrikel'], ['Pulmonalklappen', 'Højre ventrikel og truncus pulmonalis'], ['Mitralklappen', 'Venstre atrium og venstre ventrikel'], ['Aortaklappen', 'Venstre ventrikel og aorta']], x: 'Klapperne mellem atrie og ventrikel holdes af chordae tendineae. De to andre sidder ved udløbet fra ventriklerne.' },
       { q: 'Hvilken af disse er IKKE en af hjertets fire klapper?', a: ['Trikuspidalklappen', 'Pulmonalklappen', 'Pericardium', 'Mitralklappen'], r: 2, x: 'Pericardium er hjertesækken, ikke en klap.' },
-      { q: 'Hvilken kranspulsåre løber rundt om til højre og bagud?', a: ['A. coronaria dextra', 'A. coronaria sinistra', 'Truncus pulmonalis', 'Aorta'], r: 0, x: 'A. coronaria sinistra deler sig i en forreste gren og en gren rundt til venstre. Dextra går mod højre og bagud.' }
+      { q: 'Hvilken kranspulsåre løber rundt om til højre og bagud?', a: ['A. coronaria dextra', 'A. coronaria sinistra', 'Truncus pulmonalis', 'Aorta'], r: 0, x: 'A. coronaria sinistra deler sig i en forreste gren og en gren rundt til venstre. Dextra går mod højre og bagud.' },
+      { q: 'Hvilket hjertekammer er markeret med D?', fig: 'hjerte', a: ['Venstre ventrikel', 'Højre ventrikel', 'Venstre atrium', 'Højre atrium'], r: 0, x: 'Venstre ventrikel har den tykkeste væg, fordi den pumper blodet ud i det store kredsløb.' },
+      { q: 'Hvad hedder kammeret markeret med A?', fig: 'hjerte', a: ['Højre atrium', 'Højre ventrikel', 'Venstre atrium', 'Venstre ventrikel'], r: 0, x: 'Højre atrium modtager iltfattigt blod fra v. cava superior og inferior. Tegningen er set forfra, så patientens højre side ligger til venstre i billedet.' },
+      { q: 'Hvilket kar er markeret med E?', fig: 'hjerte', a: ['V. cava superior', 'Aorta', 'Truncus pulmonalis', 'V. pulmonalis'], r: 0, x: 'V. cava superior fører blod fra hoved, hals og arme til højre atrium.' },
+      { q: 'Hvilket kar er markeret med F og udgår fra venstre ventrikel?', fig: 'hjerte', a: ['Aorta', 'Truncus pulmonalis', 'V. cava inferior', 'A. coronaria dextra'], r: 0, x: 'Aorta fører iltet blod ud til kroppen.' }
     ]
   },
   {
@@ -66,7 +70,10 @@ OB.LEKTIONER.kredslob = [
       { t: 'raek', q: 'Sæt impulsens vej gennem hjertet i rækkefølge.', a: ['SA-knuden', 'Atrierne', 'AV-knuden', 'His’ bundt', 'Grenbundterne', 'Purkinjefibrene'], x: 'AV-knuden forsinker impulsen lidt, så atrierne når at tømme sig, før ventriklerne trækker sig sammen.' },
       { t: 'par', q: 'Match EKG-udsnittet med det, det viser.', p: [['P-takken', 'Atriernes depolarisering'], ['QRS-komplekset', 'Ventriklernes depolarisering'], ['T-takken', 'Ventriklernes repolarisering']], x: 'P-takken kommer først, så QRS, så T.' },
       { q: 'Hvad sker der i diastolen?', a: ['Ventriklerne fyldes', 'Ventriklerne trækker sig sammen', 'Aortaklappen åbner', 'AV-klapperne lukker'], r: 0, x: 'Diastole er afslapningen, hvor ventriklerne fyldes. Sammentrækningen kaldes systole.' },
-      { q: 'En patient har en uregelmæssig puls. Hvordan mærker du den bedst?', a: ['I et helt minut', 'I ti sekunder og ganger med seks', 'Kun ved at måle blodtrykket', 'Ved at lytte efter første hjertelyd'], r: 0, x: 'Er pulsen uregelmæssig, kan en kort måling snyde. Mærk den derfor et helt minut.' }
+      { q: 'En patient har en uregelmæssig puls. Hvordan mærker du den bedst?', a: ['I et helt minut', 'I ti sekunder og ganger med seks', 'Kun ved at måle blodtrykket', 'Ved at lytte efter første hjertelyd'], r: 0, x: 'Er pulsen uregelmæssig, kan en kort måling snyde. Mærk den derfor et helt minut.' },
+      { q: 'Hvad viser udsvinget B på EKG\'et?', fig: 'ekg', a: ['Ventriklernes depolarisering', 'Atriernes depolarisering', 'Ventriklernes repolarisering', 'Impulsen i AV-knuden'], r: 0, x: 'QRS-komplekset viser, at ventriklerne depolariseres lige før sammentrækningen.' },
+      { q: 'Hvad viser P-takken, markeret med A?', fig: 'ekg', a: ['Atriernes depolarisering', 'Ventriklernes depolarisering', 'Ventriklernes repolarisering', 'Impulsen i His\' bundt'], r: 0, x: 'P-takken kommer først, så QRS, så T.' },
+      { q: 'Hvad viser T-takken, markeret med C?', fig: 'ekg', a: ['Ventriklernes repolarisering', 'Atriernes depolarisering', 'Ventriklernes depolarisering', 'Impulsen i AV-knuden'], r: 0, x: 'Efter T-takken er hjertet klar til næste slag.' }
     ]
   },
   {
@@ -114,7 +121,10 @@ OB.LEKTIONER.kredslob = [
       { t: 'raek', q: 'Sæt luftens vej ned til alveolerne i rækkefølge.', a: ['Næse og mund', 'Pharynx', 'Larynx', 'Trachea', 'Hovedbronchus', 'Bronchioler', 'Alveoler'], x: 'Bronchierne deler sig igen og igen og ender i omkring 300 millioner alveoler.' },
       { t: 'par', q: 'Match lungevolumen med størrelsen hos en voksen.', p: [['Tidalvolumen (et almindeligt åndedrag)', 'Ca. 0,5 l'], ['Vitalkapacitet', '4–5 l'], ['Residualvolumen', '1–1,5 l']], x: 'Værdierne afhænger af højde, køn og alder.' },
       { q: 'Hvilken af disse er IKKE en hjælpemuskel ved dyb indånding?', a: ['M. sternocleidomastoideus', 'Mm. scaleni', 'M. pectoralis minor', 'M. rectus abdominis'], r: 3, x: 'Bugmusklerne bruges ved forceret udånding, ikke ved indånding.' },
-      { q: 'Hvilken teknik bruger fysioterapeuter fx til patienter med KOL?', a: ['Læbepust', 'Hurtig overfladisk vejrtrækning', 'At holde vejret længst muligt', 'Kraftig hyperventilation'], r: 0, x: 'Ved KOL er udåndingen besværet. Læbepust og lungerehabilitering med træning hjælper.' }
+      { q: 'Hvilken teknik bruger fysioterapeuter fx til patienter med KOL?', a: ['Læbepust', 'Hurtig overfladisk vejrtrækning', 'At holde vejret længst muligt', 'Kraftig hyperventilation'], r: 0, x: 'Ved KOL er udåndingen besværet. Læbepust og lungerehabilitering med træning hjælper.' },
+      { q: 'Hvor mange lapper har lungen markeret med A, patientens højre lunge?', fig: 'lunger', a: ['Tre', 'To', 'Fire', 'Fem'], r: 0, x: 'Højre lunge har tre lapper. Venstre har to, fordi hjertet tager plads.' },
+      { q: 'Hvad hedder røret markeret med C?', fig: 'lunger', a: ['Trachea', 'Oesophagus', 'Larynx', 'Pharynx'], r: 0, x: 'Trachea deler sig i to hovedbronkier, én til hver lunge.' },
+      { q: 'Hvor mange lapper har lungen markeret med B?', fig: 'lunger', a: ['To', 'Tre', 'Fire', 'En'], r: 0, x: 'Venstre lunge har to lapper og et indhak, hvor hjertet ligger.' }
     ]
   }
 ];

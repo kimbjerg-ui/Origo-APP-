@@ -169,7 +169,7 @@ async function udf({ G, M, ejer, me, id, sb, body }) {
   body.querySelector('#uNy').onclick = () => {
     const kaps = X.KAPS.filter(k => X.kapSyn(k) && (X.OB.LEKTIONER[k.id] || []).some(l => (l.quiz || []).length));
     form('Ny udfordring', [], 'Lav udfordringen', async v => {
-      const valgt = v.kap === 'alt' ? kaps : kaps.filter(k => k.id === v.kap), pool = valgt.flatMap(k => X.OB.LEKTIONER[k.id].flatMap(l => (l.quiz || []).filter(z => Array.isArray(z.a) && z.r !== undefined).map(z => ({ q: z.q, a: z.a, r: z.r, x: z.x || '' }))));
+      const valgt = v.kap === 'alt' ? kaps : kaps.filter(k => k.id === v.kap), pool = valgt.flatMap(k => X.OB.LEKTIONER[k.id].flatMap(l => (l.quiz || []).filter(z => Array.isArray(z.a) && z.r !== undefined && !z.fig).map(z => ({ q: z.q, a: z.a, r: z.r, x: z.x || '' }))));
       const sp = blan(pool).slice(0, +v.n); if (!sp.length) throw egen('Der er ingen quizspørgsmål i det emne.');
       const titel = (v.kap === 'alt' ? 'Blandet' : valgt[0].titel) + ' · ' + sp.length + ' spørgsmål';
       const { error } = await sb.from('gruppe_udfordringer').insert({ gruppe_id: id, titel, spm: sp.map(z => ({ q: String(z.q).slice(0, 300), a: z.a.map(t => String(t).slice(0, 200)), r: z.r, x: String(z.x).slice(0, 300) })) }); if (error) throw error; X.route();

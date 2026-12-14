@@ -92,7 +92,11 @@ OB.LEKTIONER.ryg = [
       { t: 'sf', q: 'I halsen kommer spinalnerven ud over hvirvlen med samme nummer.', r: true, x: 'C8 kommer ud under C7, og fra brystryggen og ned kommer nerven ud under sin hvirvel.' },
       { t: 'par', q: 'Match ledbåndet med placeringen.', p: [['Lig. longitudinale anterius og posterius', 'Foran og bag corpora'], ['Lig. flavum', 'Mellem buerne'], ['Lig. interspinale og supraspinale', 'Mellem processus spinosi']], x: 'Ledbånd binder hvirvlerne sammen.' },
       { q: 'Hvad er nucleus pulposus?', a: ['Discens geléagtige kerne', 'Ringene af fibrøs brusk', 'Ledbåndet foran corpora', 'Hullet, hvor rygmarven løber'], r: 0, x: 'Ringene omkring kernen hedder anulus fibrosus.' },
-      { q: 'Hvilken nerverod rammer et prolaps mellem L4 og L5 oftest?', a: ['L5', 'L4', 'S1', 'L3'], r: 0, x: 'Kernen trykker typisk bagud og lateralt og rammer den nerverod, der går ud et segment længere nede.' }
+      { q: 'Hvilken nerverod rammer et prolaps mellem L4 og L5 oftest?', a: ['L5', 'L4', 'S1', 'L3'], r: 0, x: 'Kernen trykker typisk bagud og lateralt og rammer den nerverod, der går ud et segment længere nede.' },
+      { q: 'Hvad er strukturen B mellem de to hvirvellegemer?', fig: 'ryg', a: ['Discus intervertebralis', 'Lig. flavum', 'Processus transversus', 'Facetled'], r: 0, x: 'Discen virker som en stødpude mellem hvirvlerne og har en geléagtig kerne, nucleus pulposus.' },
+      { q: 'Hvad hedder den bagudrettede knoglespids C, som du kan mærke på ryggen?', fig: 'ryg', a: ['Processus spinosus', 'Processus transversus', 'Corpus vertebrae', 'Arcus vertebrae'], r: 0, x: 'Processus spinosus er det, man tæller hvirvlerne ud fra, når man mærker på ryggen.' },
+      { q: 'Hvad ligger i den kanal, der er markeret med D?', fig: 'ryg', a: ['Rygmarven og nerverødder', 'Nucleus pulposus', 'Lig. longitudinale anterius', 'Discus intervertebralis'], r: 0, x: 'Rygmarven og nerverødderne ligger beskyttet i hvirvelkanalen.' },
+      { q: 'Hvad hedder den store runde del A foran i hvirvlen?', fig: 'ryg', a: ['Corpus vertebrae', 'Processus spinosus', 'Arcus vertebrae', 'Foramen vertebrale'], r: 0, x: 'Hvirvellegemet bærer kroppens vægt.' }
     ]
   },
   {

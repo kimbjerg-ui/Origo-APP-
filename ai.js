@@ -25,7 +25,7 @@ export function byggIndeks({ OB, S, visKap = () => true, medForel = false, noteH
   for (const k of OB.KAPITLER || []) {
     const L = OB.LEKTIONER?.[k.id]; if (!L || !k.klar || !visKap(k)) continue;
     L.forEach((l, i) => {
-      const href = `#${k.id}-${i + 1}`, quiz = (l.quiz || []).filter(z => Array.isArray(z.a) && z.r !== undefined).map(z => nyQuiz(z.q, z.a[z.r], z.a.filter((_, j) => j !== z.r), z.x));
+      const href = `#${k.id}-${i + 1}`, quiz = (l.quiz || []).filter(z => Array.isArray(z.a) && z.r !== undefined && !z.fig).map(z => nyQuiz(z.q, z.a[z.r], z.a.filter((_, j) => j !== z.r), z.x));
       const base = { kilde: 'lek', kap: k.id, sted: `${k.titel} · ${l.titel}`, href, quiz };
       add({ ...base, titel: l.titel, tekst: l.intro || '' });
       (l.afsnit || []).forEach(a => add({ ...base, titel: `${l.titel} · ${a.h}`, tekst: a.p }));
