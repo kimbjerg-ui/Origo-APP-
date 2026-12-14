@@ -16,7 +16,13 @@ OB.LEKTIONER_EN.fysiologi = [
       { q: `Which transmitter is released at the motor end plate?`, a: [`Noradrenaline`, `Acetylcholine`, `Dopamine`, `Serotonin`], r: 1, x: `Acetylcholine binds to receptors on the muscle fibre.` },
       { q: `What does calcium bind to in order to start the contraction?`, a: [`Actin`, `Myosin`, `Troponin`, `Tropomyosin`], r: 2, x: `Calcium binds to troponin, which moves tropomyosin away from the binding sites on actin.` },
       { q: `What does not get shorter when the sarcomere contracts?`, a: [`The I-band`, `The H-zone`, `The A-band`, `The distance between the Z-lines`], r: 2, x: `The A-band corresponds to the length of the myosin and does not change.` },
-      { q: `What is ATP used for in the cross-bridge cycle?`, a: [`Only for pulling`, `To release the myosin head from actin`, `To release acetylcholine`, `To form calcium`], r: 1, x: `ATP releases the myosin head so it can get ready for a new pull.` }
+      { q: `What is ATP used for in the cross-bridge cycle?`, a: [`Only for pulling`, `To release the myosin head from actin`, `To release acetylcholine`, `To form calcium`], r: 1, x: `ATP releases the myosin head so it can get ready for a new pull.` },
+      { t: 'sf', q: `In the eye muscles, one nerve cell controls few fibres, so the movement is precise.`, r: true, x: `In the thigh muscles, one nerve cell controls hundreds of fibres, so force is produced.` },
+      { t: 'sf', q: `During contraction the A band in the sarcomere becomes shorter.`, r: false, x: `The A band (the length of myosin) is unchanged. It is the I band and the H zone that become shorter.` },
+      { t: 'raek', q: `Put the steps from nerve impulse to cross-bridge pull in order.`, a: [`The nerve releases acetylcholine at the end plate`, `The action potential runs in through the T tubules`, `The sarcoplasmic reticulum releases Ca²⁺`, `Calcium binds to troponin, and tropomyosin is moved`, `The myosin heads bind to actin and pull`], x: `ATP then releases the myosin head, so it can pull again.` },
+      { t: 'par', q: `Match the part of the sarcomere with its role.`, p: [[`Actin`, `Thin filaments attached to the Z lines`], [`Myosin`, `Thick filaments in the middle of the sarcomere`], [`Troponin`, `Binds calcium and moves tropomyosin`], [`Z line`, `Marks the boundary of the sarcomere at each end`]], x: `During contraction the thin and thick filaments slide past each other.` },
+      { q: `Which of these does NOT happen when a muscle contracts?`, a: [`The Z lines move closer together`, `The H zone becomes shorter`, `The I band becomes shorter`, `The A band becomes shorter`], r: 3, x: `The A band corresponds to the length of myosin and does not change.` },
+      { q: `Why is gastrocnemius weak when the knee is bent?`, a: [`The muscle is too shortened, so the filaments collide`, `The muscle is too stretched, so the filaments overlap too little`, `There is not enough acetylcholine in the knee`, `The muscle is type I and cannot produce force`], r: 0, x: `A muscle is strongest at an intermediate length, where the most myosin heads can reach actin.` }
     ]
   },
   {
@@ -33,7 +39,13 @@ OB.LEKTIONER_EN.fysiologi = [
       { q: `Which fibre type has the most endurance?`, a: [`Type I`, `Type IIa`, `Type IIx`, `They are equally enduring`], r: 0, x: `Type I fibres are slow, aerobic and tire slowly.` },
       { q: `What is muscle work called where the muscle lengthens under tension?`, a: [`Concentric`, `Eccentric`, `Isometric`, `Isokinetic`], r: 1, x: `Eccentric work, for example when you lower a weight in a controlled way.` },
       { q: `Which motor units are activated first at low force?`, a: [`The largest`, `The small ones with type I fibres`, `Type IIx`, `Random ones`], r: 1, x: `Henneman's size principle: small units first.` },
-      { q: `What gives the first progress in strength training?`, a: [`The fibres getting thicker`, `The nervous system activating the muscle better`, `More muscle fibres`, `More capillaries`], r: 1, x: `In the first weeks the progress is mostly neural.` }
+      { q: `What gives the first progress in strength training?`, a: [`The fibres getting thicker`, `The nervous system activating the muscle better`, `More muscle fibres`, `More capillaries`], r: 1, x: `In the first weeks the progress is mostly neural.` },
+      { t: 'sf', q: `Type I fibres are slow and fatigue slowly.`, r: true, x: `They are aerobic and typical in soleus and the back muscles.` },
+      { t: 'sf', q: `Eccentric work rarely causes muscle soreness the next day.`, r: false, x: `Here you can produce the most force, and it most often causes muscle soreness the next day.` },
+      { t: 'par', q: `Match the fibre type with its features.`, p: [[`Type I`, `Slow, aerobic and fatigues slowly`], [`Type IIa`, `Fast, both aerobic and anaerobic, moderate fatigue`], [`Type IIx`, `Very fast, mostly anaerobic, fatigues quickly`]], x: `Sprinters and weightlifters have many type IIx fibres.` },
+      { t: 'par', q: `Match the type of muscle work with the example.`, p: [[`Concentric`, `You lift a weight and the muscle shortens`], [`Eccentric`, `You lower the weight slowly and the muscle lengthens`], [`Isometric`, `You hold a plank without changing length`]], x: `Eccentric work is used a lot in rehabilitation, for example for tendon pain in the Achilles tendon and the knee.` },
+      { t: 'raek', q: `Put the recruitment in order as the need for force increases.`, a: [`Small units with type I fibres`, `More and larger units are recruited`, `The largest units with type IIx fibres`], x: `This is called Henneman's size principle.` },
+      { q: `A patient has pain in the Achilles tendon. Which form of training is often used?`, a: [`Eccentric training`, `Only rest in a cast`, `Only concentric sprinting`, `Static hold with maximal force`], r: 0, x: `Eccentric training is often used in rehabilitation for tendon pain in the Achilles tendon and the knee.` }
     ]
   },
   {
@@ -49,7 +61,12 @@ OB.LEKTIONER_EN.fysiologi = [
       { q: `Which system dominates the first approx. 10 seconds of maximal work?`, a: [`Aerobic metabolism`, `Anaerobic glycolysis`, `ATP-CP`, `Fat oxidation`], r: 2, x: `Creatine phosphate regenerates ATP very quickly, but the store is small.` },
       { q: `Where does aerobic metabolism take place?`, a: [`In the cytoplasm`, `In the mitochondria`, `In the sarcoplasmic reticulum`, `In the blood`], r: 1, x: `The mitochondria use oxygen to burn carbohydrate and fat.` },
       { q: `What happens to lactate?`, a: [`It is a pure waste product`, `It is used as fuel and converted into glucose in the liver`, `It causes soreness the next day`, `It is stored in the muscle`], r: 1, x: `Lactate is recycled, for example in the heart and the liver.` },
-      { q: `What is the extra oxygen consumption after hard work called?`, a: [`VO₂max`, `EPOC`, `Respiratory quotient`, `Lactate threshold`], r: 1, x: `Excess post-exercise oxygen consumption.` }
+      { q: `What is the extra oxygen consumption after hard work called?`, a: [`VO₂max`, `EPOC`, `Respiratory quotient`, `Lactate threshold`], r: 1, x: `Excess post-exercise oxygen consumption.` },
+      { t: 'sf', q: `Lactate is a pure waste product that the body cannot use.`, r: false, x: `It is used as fuel in the heart and other muscles and is converted to glucose in the liver.` },
+      { t: 'par', q: `Match the energy system with when it dominates.`, p: [[`ATP-CP`, `Up to about 10 seconds`], [`Anaerobic glycolysis`, `About 30 seconds to 2 minutes`], [`Aerobic metabolism`, `From a couple of minutes onward`]], x: `The systems overlap, and all three always work together to some extent.` },
+      { t: 'par', q: `Match the energy system with an example.`, p: [[`ATP-CP`, `A jump or a 60 m sprint`], [`Anaerobic glycolysis`, `A 400 m run`], [`Aerobic metabolism`, `A 5 km run or a long walk`]], x: `The longer the work lasts, the more the body depends on oxygen.` },
+      { q: `What is the extra oxygen used for after hard work (EPOC)?`, a: [`To rebuild creatine phosphate and remove lactate`, `To make new myosin in the muscles`, `To lower the heart rate by inhibiting the SA node`, `To make lactate in the muscle`], r: 0, x: `EPOC is also used to cool the body down.` },
+      { q: `Which fuel does anaerobic glycolysis use?`, a: [`Glucose and glycogen, without oxygen`, `Fat, with oxygen in the mitochondria`, `Creatine phosphate in the muscle`, `Proteins from the blood`], r: 0, x: `It produces lactate and hydrogen ions as by-products.` }
     ]
   },
   {
@@ -66,7 +83,12 @@ OB.LEKTIONER_EN.fysiologi = [
       { q: `What is cardiac output approx. at maximal work in an untrained person?`, a: [`5 l/min`, `10 l/min`, `20 l/min`, `50 l/min`], r: 2, x: `About four times the resting value.` },
       { q: `What happens to the resting heart rate with endurance training?`, a: [`It rises`, `It falls`, `It is unchanged`, `It becomes irregular`], r: 1, x: `Stroke volume rises, so the heart needs fewer beats to pump the same amount.` },
       { q: `How does the body get rid of most of the heat during hard work?`, a: [`By breathing faster`, `By sweat evaporation`, `Through the urine`, `By lowering the metabolism`], r: 1, x: `Sweat evaporating from the skin removes a lot of heat.` },
-      { q: `Why is heart rate a poor guide in patients on beta blockers?`, a: [`The medicine raises the heart rate`, `The medicine keeps the heart rate down`, `The medicine causes an irregular heart rate`, `The heart rate cannot be measured`], r: 1, x: `Use, for example, the Borg scale instead to guide intensity.` }
+      { q: `Why is heart rate a poor guide in patients on beta blockers?`, a: [`The medicine raises the heart rate`, `The medicine keeps the heart rate down`, `The medicine causes an irregular heart rate`, `The heart rate cannot be measured`], r: 1, x: `Use, for example, the Borg scale instead to guide intensity.` },
+      { t: 'sf', q: `Only about a quarter of the energy in the muscles becomes work.`, r: true, x: `The rest becomes heat, which the body gets rid of through the skin and sweat.` },
+      { t: 'sf', q: `With endurance training the resting heart rate rises.`, r: false, x: `The heart becomes larger and stronger, stroke volume rises, and the resting heart rate falls.` },
+      { t: 'par', q: `Match the quantity with the value at rest or at maximal work (untrained).`, p: [[`Cardiac output at rest`, `About 5 l/min`], [`Cardiac output at maximal work`, `About 20 l/min`], [`Stroke volume at rest`, `About 70 ml`], [`Share of the blood going to the muscles at maximal work`, `About 80 %`]], x: `Typical, rounded values. Well-trained athletes can reach a much higher cardiac output.` },
+      { q: `What limits VO₂max the most?`, a: [`How much blood the heart can pump`, `How much lactate the muscle can store`, `How many sarcomeres there are in a fibre`, `How much oxygen is dissolved in plasma`], r: 0, x: `VO₂max is often given per kg of body weight and is a good measure of fitness.` },
+      { q: `Why is the heart rate a poor guide for a patient on beta blockers?`, a: [`The medicine keeps the heart rate down`, `The medicine raises the heart rate markedly`, `The medicine removes the blood pressure completely`, `The medicine makes the muscles type I`], r: 0, x: `Use, for example, the Borg scale (perceived exertion) to control the intensity instead.` }
     ]
   },
   {
@@ -83,7 +105,12 @@ OB.LEKTIONER_EN.fysiologi = [
     quiz: [
       { q: `What happens to blood pressure during hard static work?`, a: [`Only the systolic rises`, `Both systolic and diastolic rise`, `Both fall`, `It is unchanged`], r: 1, x: `The vessels in the muscle are compressed, so resistance rises, and both pressures rise.` },
       { q: `Why do you tire quickly from static work at high force?`, a: [`The muscle gets too much oxygen`, `Blood flow in the muscle falls, so waste products build up`, `The nervous system is resting`, `The muscle loses all ATP at once`], r: 1, x: `The muscle's own tension squeezes the vessels shut.` },
-      { q: `What is the Valsalva manoeuvre?`, a: [`Breathing very slowly`, `Pressing against a closed glottis, for example in a heavy lift`, `Coughing hard`, `Hyperventilating`], r: 1, x: `It increases the pressure in the chest and strains the circulation.` }
+      { q: `What is the Valsalva manoeuvre?`, a: [`Breathing very slowly`, `Pressing against a closed glottis, for example in a heavy lift`, `Coughing hard`, `Hyperventilating`], r: 1, x: `It increases the pressure in the chest and strains the circulation.` },
+      { t: 'sf', q: `In static work the external work is zero, because the muscle does not move anything.`, r: true, x: `Work is force × distance. The muscle cells do, however, use a lot of energy to hold the tension.` },
+      { t: 'sf', q: `In dynamic work both the systolic and the diastolic pressure rise markedly.`, r: false, x: `In dynamic work only the systolic pressure rises, and the total resistance falls. It is in static work that both rise.` },
+      { t: 'raek', q: `Put the fatigue in static work in order.`, a: [`The muscle tenses strongly`, `The muscle compresses its own vessels`, `Blood flow falls`, `Waste products accumulate`, `Fatigue comes quickly`], x: `The higher the force, the shorter the time you can hold it.` },
+      { t: 'par', q: `Match the use of isometric training with the reason.`, p: [[`Early after injuries or operations`, `The joint is loaded less than in movement`], [`Testing general muscle strength`, `Maximal isometric force can be measured, for example grip strength`], [`Patients with high blood pressure`, `Avoid long, heavy static tension`]], x: `Use low to moderate force, short holds and steady breathing for heart patients.` },
+      { q: `What rises from 20–30 % of maximal force in a muscle during static work?`, a: [`The pressure on the vessels, so the flow falls`, `The blood flow, so the muscle gets more oxygen`, `The amount of oxygen in the muscle`, `The ability to get rid of waste products`], r: 0, x: `At high force the flow has almost stopped.` }
     ]
   }
 ];

@@ -144,8 +144,8 @@ OB.LEKTIONER.fod = [
     klinik: '<p>Mærk altid <b>dorsalis pedis- og tibialis posterior-pulsen</b> ved mistanke om dårligt kredsløb i benet. Tryk på n. peroneus communis ved fibulahovedet, fx fra en stram gips eller lang tid med korslagte ben, kan give en forbigående dropfod.</p>',
     quiz: [
       { q: 'Hvor er n. peroneus communis mest udsat?', a: ['I knæhasen', 'Om collum fibulae', 'Bag malleolus medialis', 'I tarsaltunnelen'], r: 1, x: 'Den ligger lige under huden, hvor den slynger sig om fibulas hals.' },
-      { q: 'Hvad er dropfod tegn på?', a: ['Skade på n. tibialis', 'Skade på n. peroneus (communis eller profundus)', 'Achillesseneruptur', 'Ankelfraktur'], r: 1, x: 'Musklerne i forreste rum er lammede, så foden kan ikke dorsalflekteres.' },
-      { q: 'Hvor mærker du a. dorsalis pedis?', a: ['Bag malleolus medialis', 'I knæhasen', 'På fodryggen lateralt for extensor hallucis longus’ sene', 'Under hælen'], r: 2, x: 'A. dorsalis pedis ligger på fodryggen lige lateralt for storetåens ekstensorsene.' },
+      { q: 'Hvad er dropfod tegn på?', a: ['Skade på n. tibialis ved tarsaltunnelen', 'Skade på n. peroneus (communis eller profundus)', 'Achillesseneruptur med manglende plantarfleksion', 'Fraktur af malleolerne med hævelse'], r: 1, x: 'Musklerne i forreste rum er lammede, så foden kan ikke dorsalflekteres.' },
+      { q: 'Hvor mærker du a. dorsalis pedis?', a: ['Bag malleolus medialis, mellem sener og hælen', 'I knæhasen midt bag knæleddet', 'På fodryggen lateralt for extensor hallucis longus’ sene', 'Under hælen på midten af calcaneus'], r: 2, x: 'A. dorsalis pedis ligger på fodryggen lige lateralt for storetåens ekstensorsene.' },
       { q: 'Hvilken nerve løber gennem tarsaltunnelen?', a: ['N. tibialis', 'N. peroneus profundus', 'N. suralis', 'N. saphenus'], r: 0, x: 'N. tibialis går bag malleolus medialis gennem tarsaltunnelen.' },
       { t: 'sf', q: 'N. peroneus communis slynger sig om collum fibulae lige under huden.', r: true, x: 'Derfor kan tryk dér give dropfod.' },
       { t: 'sf', q: 'Pulsen fra a. tibialis posterior mærkes bag malleolus lateralis.', r: false, x: 'Den mærkes bag malleolus medialis.' },
