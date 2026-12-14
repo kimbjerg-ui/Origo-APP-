@@ -34,7 +34,13 @@ OB.LEKTIONER.kredslob = [
       { q: 'Hvilken klap sidder mellem venstre atrium og venstre ventrikel?', a: ['Trikuspidalklappen', 'Mitralklappen', 'Aortaklappen', 'Pulmonalklappen'], r: 1, x: 'Mitralklappen (bicuspidalklappen) har to flige.' },
       { q: 'Hvorfor er væggen i venstre ventrikel tykkest?', a: ['Den modtager mest blod', 'Den pumper mod det høje tryk i det store kredsløb', 'Den pumper til lungerne', 'Den indeholder SA-knuden'], r: 1, x: 'Det store kredsløb har et meget højere tryk end lungekredsløbet.' },
       { q: 'Hvor modtager højre atrium blodet fra?', a: ['Lungevenerne', 'Aorta', 'V. cava superior og inferior', 'Truncus pulmonalis'], r: 2, x: 'Det iltfattige blod fra kroppen kommer gennem de to hulvener.' },
-      { q: 'Hvad forhindrer AV-klapperne i at slå tilbage?', a: ['Pericardium', 'Chordae tendineae og papillærmusklerne', 'Kranspulsårerne', 'His’ bundt'], r: 1, x: 'Papillærmusklerne trækker sig sammen og holder fligene via chordae tendineae.' }
+      { q: 'Hvad forhindrer AV-klapperne i at slå tilbage?', a: ['Pericardium', 'Chordae tendineae og papillærmusklerne', 'Kranspulsårerne', 'His’ bundt'], r: 1, x: 'Papillærmusklerne trækker sig sammen og holder fligene via chordae tendineae.' },
+      { t: 'sf', q: 'Hjertets spids (apex) peger nedad, fremad og mod venstre.', r: true, x: 'Omkring to tredjedele af hjertet ligger til venstre for midtlinjen, og spidsen ligger cirka ud for 5. interkostalrum.' },
+      { t: 'sf', q: 'Trikuspidalklappen sidder mellem venstre atrium og venstre ventrikel.', r: false, x: 'Det er mitralklappen. Trikuspidalklappen sidder på højre side, mellem højre atrium og højre ventrikel.' },
+      { t: 'raek', q: 'Sæt vejen for iltfattigt blod i rækkefølge, fra kroppen til lungerne.', a: ['V. cava superior og inferior', 'Højre atrium', 'Trikuspidalklappen', 'Højre ventrikel', 'Pulmonalklappen', 'Truncus pulmonalis'], x: 'Blodet løber gennem hjertets højre side og ud til lungerne, og klapperne sørger for, at det kun går én vej.' },
+      { t: 'par', q: 'Match hver klap med det sted, den sidder.', p: [['Trikuspidalklappen', 'Højre atrium og højre ventrikel'], ['Pulmonalklappen', 'Højre ventrikel og truncus pulmonalis'], ['Mitralklappen', 'Venstre atrium og venstre ventrikel'], ['Aortaklappen', 'Venstre ventrikel og aorta']], x: 'Klapperne mellem atrie og ventrikel holdes af chordae tendineae. De to andre sidder ved udløbet fra ventriklerne.' },
+      { q: 'Hvilken af disse er IKKE en af hjertets fire klapper?', a: ['Trikuspidalklappen', 'Pulmonalklappen', 'Pericardium', 'Mitralklappen'], r: 2, x: 'Pericardium er hjertesækken, ikke en klap.' },
+      { q: 'Hvilken kranspulsåre løber rundt om til højre og bagud?', a: ['A. coronaria dextra', 'A. coronaria sinistra', 'Truncus pulmonalis', 'Aorta'], r: 0, x: 'A. coronaria sinistra deler sig i en forreste gren og en gren rundt til venstre. Dextra går mod højre og bagud.' }
     ]
   },
   {
@@ -54,7 +60,13 @@ OB.LEKTIONER.kredslob = [
       { q: 'Hvor sidder hjertets pacemaker?', a: ['AV-knuden', 'SA-knuden i højre atrium', 'His’ bundt', 'Venstre ventrikel'], r: 1, x: 'SA-knuden i højre atrium sætter normalt rytmen.' },
       { q: 'Hvad viser QRS-komplekset?', a: ['Atriernes depolarisering', 'Ventriklernes depolarisering', 'Ventriklernes repolarisering', 'At klapperne lukker'], r: 1, x: 'QRS er den elektriske impuls gennem ventriklerne.' },
       { q: 'Slagvolumen er 70 ml og pulsen 70. Hvad er minutvolumen ca.?', a: ['0,5 l/min', '2 l/min', '5 l/min', '10 l/min'], r: 2, x: '70 ml × 70 = 4.900 ml, altså cirka 5 liter i minuttet.' },
-      { q: 'Hvad skaber den anden hjertelyd?', a: ['AV-klapperne, der lukker', 'Aorta- og pulmonalklappen, der lukker', 'Atrierne, der trækker sig sammen', 'Blodet i kranspulsårerne'], r: 1, x: 'Den anden hjertelyd markerer starten af diastolen.' }
+      { q: 'Hvad skaber den anden hjertelyd?', a: ['AV-klapperne, der lukker', 'Aorta- og pulmonalklappen, der lukker', 'Atrierne, der trækker sig sammen', 'Blodet i kranspulsårerne'], r: 1, x: 'Den anden hjertelyd markerer starten af diastolen.' },
+      { t: 'sf', q: 'SA-knuden sender impulser af sig selv, normalt 60–100 gange i minuttet i hvile.', r: true, x: 'Derfor kaldes den hjertets pacemaker.' },
+      { t: 'sf', q: 'T-takken på et EKG viser atriernes depolarisering.', r: false, x: 'Atrierne er P-takken. T-takken er ventriklernes repolarisering.' },
+      { t: 'raek', q: 'Sæt impulsens vej gennem hjertet i rækkefølge.', a: ['SA-knuden', 'Atrierne', 'AV-knuden', 'His’ bundt', 'Grenbundterne', 'Purkinjefibrene'], x: 'AV-knuden forsinker impulsen lidt, så atrierne når at tømme sig, før ventriklerne trækker sig sammen.' },
+      { t: 'par', q: 'Match EKG-udsnittet med det, det viser.', p: [['P-takken', 'Atriernes depolarisering'], ['QRS-komplekset', 'Ventriklernes depolarisering'], ['T-takken', 'Ventriklernes repolarisering']], x: 'P-takken kommer først, så QRS, så T.' },
+      { q: 'Hvad sker der i diastolen?', a: ['Ventriklerne fyldes', 'Ventriklerne trækker sig sammen', 'Aortaklappen åbner', 'AV-klapperne lukker'], r: 0, x: 'Diastole er afslapningen, hvor ventriklerne fyldes. Sammentrækningen kaldes systole.' },
+      { q: 'En patient har en uregelmæssig puls. Hvordan mærker du den bedst?', a: ['I et helt minut', 'I ti sekunder og ganger med seks', 'Kun ved at måle blodtrykket', 'Ved at lytte efter første hjertelyd'], r: 0, x: 'Er pulsen uregelmæssig, kan en kort måling snyde. Mærk den derfor et helt minut.' }
     ]
   },
   {
@@ -72,7 +84,12 @@ OB.LEKTIONER.kredslob = [
       { q: 'Hvor sker udvekslingen af ilt og næring med vævet?', a: ['I arteriolerne', 'I kapillærerne', 'I venerne', 'I lymfeknuderne'], r: 1, x: 'Kapillærernes tynde vægge tillader udveksling.' },
       { q: 'Hvilke kar styrer især modstanden og blodtrykket?', a: ['Aorta', 'Arteriolerne', 'Kapillærerne', 'Venerne'], r: 1, x: 'Arteriolernes glatte muskulatur kan trække sig sammen eller slappe af.' },
       { q: 'Hvor løber ductus thoracicus ud?', a: ['I højre atrium', 'I venevinklen på venstre side', 'I v. cava inferior', 'I venevinklen på højre side'], r: 1, x: 'Ductus thoracicus munder ud i venstre venevinkel.' },
-      { q: 'Hvad hjælper blodet tilbage op fra benene?', a: ['Arteriolerne', 'Muskelpumpen og veneklapperne', 'Lymfeknuderne', 'Tyngdekraften'], r: 1, x: 'Læggens muskler presser venerne, og klapperne styrer retningen.' }
+      { q: 'Hvad hjælper blodet tilbage op fra benene?', a: ['Arteriolerne', 'Muskelpumpen og veneklapperne', 'Lymfeknuderne', 'Tyngdekraften'], r: 1, x: 'Læggens muskler presser venerne, og klapperne styrer retningen.' },
+      { t: 'sf', q: 'Venerne rummer omkring to tredjedele af blodet.', r: true, x: 'Venerne har tynde vægge og rummer det meste af blodet.' },
+      { t: 'sf', q: 'Lymfen fra højre arm løber ud i venstre venevinkel.', r: false, x: 'Højre arm og højre side af hoved, hals og bryst drænes til højre venevinkel. Resten af kroppen løber via ductus thoracicus til venstre.' },
+      { t: 'par', q: 'Match karret med dets opgave.', p: [['Store arterier', 'Udjævner trykket fra hvert hjerteslag'], ['Arterioler', 'Styrer modstanden og blodtrykket'], ['Kapillærer', 'Udveksler ilt, næring og affald'], ['Vener', 'Fører blodet tilbage, hjulpet af muskler og klapper']], x: 'Hver karttype har sit eget byggeprincip: elastisk, muskuløs, tynd og klapforsynet.' },
+      { t: 'raek', q: 'Sæt muskelpumpen i benet i rækkefølge.', a: ['Læggens muskler trækker sig sammen', 'De dybe vener presses', 'Klapperne lader blodet løbe mod hjertet'], x: 'Derfor kan aktive ankelbevægelser forebygge hævelse og blodpropper efter operationer.' },
+      { q: 'En patient har et hævet, varmt og ømt ben efter en operation. Hvad skal ske, før du træner?', a: ['Lægen skal vurdere benet', 'Du masserer læggen kraftigt', 'Du træner, men holder benet højt', 'Du lægger en varm pakning på'], r: 0, x: 'Det kan være dyb venetrombose, og det kræver lægevurdering, før du træner patienten.' }
     ]
   },
   {

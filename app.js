@@ -32,6 +32,8 @@ if (LANG === 'en') {
 for (const L of [OB.LEKTIONER, OB.LEKTIONER_EN || {}]) for (const arr of Object.values(L)) for (const l of arr) if (l && Array.isArray(l.plancher)) l.plancher = l.plancher.filter(x => OB.PLANCHER[x]);
 const KAPS = OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && (!k.skjult || k.kun3d)); // kun3d: skjult kapitel, men 3D og anatomi-quiz må bruge dets strukturer (rene varianten)
 const KAP = Object.fromEntries(KAPS.map(k => [k.id, k]));
+// Spørgsmålstyper ud over de fire svarmuligheder: t:'sf' (sandt/falsk, r: true/false), t:'raek' (a: trin i rigtig rækkefølge), t:'par' (p: [[venstre, højre], …]). Nye spørgsmål lægges altid sidst i listen, så gemt fremgang passer.
+for (const ls of Object.values(OB.LEKTIONER)) if (Array.isArray(ls)) ls.forEach(l => { if (l && l.quiz) l.quiz = l.quiz.map(q => q.t === 'sf' ? { q: q.q, a: ['Sandt', 'Falsk'], r: q.r ? 0 : 1, x: q.x, fast: true } : q); });
 const LES = id => OB.LEKTIONER[id];
 // Semestre: hvilke semestre hvert kapitel hører til. Man kan slå semestre til og fra (S.sem; ingen værdi = alle er slået til).
 // Fravalgte kapitler skjules, men er stadig i appen, og fremgangen bevares.
@@ -343,7 +345,7 @@ for (const [k, n] of Object.entries(OB.NERVER)) {
   const all = Object.values(OB.NERVER).map(x => x.til).filter(v => v !== n.til);
   if (use.length) CARDS.push({ id: `n:${k}`, kaps: use, q: `Hvad innerverer <i class="la">${esc(n.n)}</i>?`, a: n.til, d: all, x: `${n.n} (${n.rod}) fra ${n.fra.toLowerCase()}. ${n.note}` });
 }
-for (const k of KAPS) LES(k.id).forEach((l, n) => l.quiz.forEach((q, j) => CARDS.push({ id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.a[q.r], d: q.a.filter((_, x) => x !== q.r), x: q.x })));
+for (const k of KAPS) LES(k.id).forEach((l, n) => l.quiz.forEach((q, j) => CARDS.push(q.t === 'raek' ? { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.a.map((t, i) => `${i + 1}. ${t}`).join('  ·  '), x: q.x, self: true } : q.t === 'par' ? { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.p.map(p => `${p[0]} → ${p[1]}`).join('  ·  '), x: q.x, self: true } : { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.a[q.r], d: q.a.filter((_, x) => x !== q.r), x: q.x })));
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const INT = [0, 1, 2, 4, 8, 16];
 const inScope = (c, sc) => sc === 'alt' ? c.kaps.includes('egne') || c.kaps.some(id => kapSyn(KAP[id])) : c.kaps.includes(sc);
@@ -838,7 +840,26 @@ function ncard(k) {
 function quiz(kap, i) {
   const L = LES(kap), l = L[i], id = `${kap}-${i + 1}`;
   const box = $('#quiz'); const st = { i: 0, ok: 0, picked: null };
-  const order = l.quiz.map(q => { const o = shuf(q.a.map((a, j) => ({ a, r: j === q.r }))); return { ...q, o }; });
+  const order = l.quiz.map(q => { if (q.t === 'raek' || q.t === 'par') return { ...q }; const m = q.a.map((a, j) => ({ a, r: j === q.r })); return { ...q, o: q.fast ? m : shuf(m) }; });
+  const head = q => `<div class="qhead"><h2>Tjek dig selv <span style="font:600 14px var(--sans);color:var(--acc-ink)">+10 XP pr. rigtigt svar</span></h2><span class="mut small">${st.i + 1} af ${order.length}</span></div><p class="qq">${esc(q.q)}</p>`;
+  const fin = (q, ok) => { q.ok = ok; st.picked = ok ? 1 : 0; if (ok) st.ok++; touch(ok ? 10 : 0); draw(); $('#qNext')?.focus(); };
+  const efter = q => `<div class="expl${q.ok ? '' : ' bad'}"><b>${q.ok ? 'Rigtigt.' : 'Ikke helt.'}</b> ${esc(q.x)}</div><div><button class="btn acc" id="qNext">${st.i + 1 < order.length ? 'Næste spørgsmål' : 'Se resultat'}</button></div>`;
+  function special(q) {
+    const done = st.picked !== null, n = (q.t === 'raek' ? q.a : q.p).length;
+    if (q.t === 'raek') {
+      q.o ||= shuf(q.a.map((t, i) => ({ t, i }))); q.seq ||= [];
+      box.innerHTML = head(q) + (done ? `<ol class="seqv" style="margin:0 0 12px;padding-left:22px">${q.a.map((t, i) => `<li class="${q.seq[i] === i ? 'ok' : ''}">${esc(t)}</li>`).join('')}</ol>${efter(q)}`
+        : `<p class="mut small" style="margin:0 0 6px">Tryk på trinnene i rigtig rækkefølge, første trin først.</p><ol style="margin:0 0 10px;padding-left:22px">${q.seq.map(i => `<li>${esc(q.a[i])}</li>`).join('')}</ol><div class="opts" role="group">${q.o.filter(o => !q.seq.includes(o.i)).map(o => `<button class="opt" data-j="${o.i}">${esc(o.t)}</button>`).join('')}</div>${q.seq.length ? '<div><button class="btn ghost" id="qUndo">Fortryd sidste</button></div>' : ''}`);
+      box.querySelector('.opts') && (box.querySelector('.opts').onclick = e => { const b = e.target.closest('[data-j]'); if (!b) return; q.seq.push(+b.dataset.j); if (q.seq.length === n) fin(q, q.seq.every((x, k) => x === k)); else special(q); });
+      $('#qUndo') && ($('#qUndo').onclick = () => { q.seq.pop(); special(q); });
+    } else {
+      q.ro ||= shuf(q.p.map(p => p[1])); q.sel ||= [];
+      box.innerHTML = head(q) + (done ? `<div style="margin:0 0 12px">${q.p.map((p, k) => `<div class="expl${q.sel[k] === p[1] ? '' : ' bad'}" style="margin:4px 0"><b>${esc(p[0])}</b> → ${esc(p[1])}${q.sel[k] === p[1] ? ' ✓' : ` <span class="mut">(du valgte: ${esc(q.sel[k] || 'intet')})</span>`}</div>`).join('')}</div>${efter(q)}`
+        : `<p class="mut small" style="margin:0 0 6px">Vælg det, der hører til.</p>${q.p.map((p, k) => `<label style="display:flex;flex-direction:column;gap:4px;margin:10px 0"><b style="font-weight:600">${esc(p[0])}</b><select data-k="${k}" style="min-height:44px;font:inherit;width:100%;border-radius:10px;padding:0 10px"><option value="">Vælg …</option>${q.ro.map(r => `<option${q.sel[k] === r ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select></label>`).join('')}<div style="margin-top:10px"><button class="btn acc" id="qCheck">Tjek</button></div>`);
+      box.querySelectorAll('select').forEach(el => el.onchange = () => { q.sel[+el.dataset.k] = el.value; });
+      $('#qCheck') && ($('#qCheck').onclick = () => { if (q.p.some((_, k) => !q.sel[k])) { toast('Vælg et svar til hver linje.'); return; } fin(q, q.p.every((p, k) => q.sel[k] === p[1])); });
+    }
+  }
   function draw() {
     if (st.i >= order.length) {
       const best = Math.max(st.ok, S.quiz[id]?.best || 0); S.quiz[id] = { best, of: order.length };
@@ -849,11 +870,12 @@ function quiz(kap, i) {
       box.innerHTML = `<div class="qhead"><h2>Lektionen er gennemført</h2><span class="chip acc">${st.ok} af ${order.length} rigtige${first ? ' · +40 XP' : ''}</span></div>
         <p style="margin:0;color:var(--ink2)">${st.ok === order.length ? 'Alt rigtigt. Kortene fra lektionen kommer med i din repetition.' : 'Det, du svarede forkert på, kommer igen i repetitionen.'}</p>
         <div class="done">${next}<button class="btn ghost" id="qAgain">Tag testen igen</button></div>`;
-      $('#qAgain').onclick = () => { st.i = 0; st.ok = 0; st.picked = null; draw(); };
+      $('#qAgain').onclick = () => { st.i = 0; st.ok = 0; st.picked = null; order.forEach(o => { if (o.t === 'raek' || o.t === 'par') { o.seq = null; o.sel = null; o.o = null; o.ro = null; } }); draw(); };
       $('#qOev') && ($('#qOev').onclick = () => { S.scope = kap; S.scope3d = kap; pmode = 'kort'; save(); });
       return;
     }
     const q = order[st.i], done = st.picked !== null;
+    if (q.t === 'raek' || q.t === 'par') { special(q); $('#qNext') && ($('#qNext').onclick = () => { st.i++; st.picked = null; draw(); }); return; }
     box.innerHTML = `<div class="qhead"><h2>Tjek dig selv <span style="font:600 14px var(--sans);color:var(--acc-ink)">+10 XP pr. rigtigt svar</span></h2><span class="mut small">${st.i + 1} af ${order.length}</span></div>
       <p class="qq">${esc(q.q)}</p>
       <div class="opts" role="group">${q.o.map((o, j) => `<button class="opt${done ? (o.r ? ' right' : j === st.picked ? ' wrongo' : '') : ''}" data-j="${j}"${done ? ' aria-disabled="true"' : ''}>${String.fromCharCode(97 + j)}) ${esc(o.a)}${done && o.r ? ' ✓' : ''}</button>`).join('')}</div>
