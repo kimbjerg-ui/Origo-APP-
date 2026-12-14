@@ -15,7 +15,11 @@ OB.LEKTIONER_EN.bevaegelser = [
       { q: `Which way do the palms face in the anatomical position?`, a: [`Towards the thigh`, `Backwards`, `Forwards`, `Upwards`], r: 2, x: `The palms face forward. That is why the radius lies laterally.` },
       { q: `What does distal mean?`, a: [`Close to the midline`, `Further out on a limb`, `Behind`, `Towards the head`], r: 1, x: `Distal means further away from the body, for example the hand is distal to the elbow.` },
       { q: `The thumb lies … in relation to the little finger.`, a: [`Medially`, `Laterally`, `Proximally`, `Posteriorly`], r: 1, x: `In the anatomical position with the palms forward, the thumb is lateral.` },
-      { q: `What does contralateral mean?`, a: [`Same side`, `Opposite side`, `In front`, `In the midline`], r: 1, x: `Contralateral = opposite side. Ipsilateral = same side.` }
+      { q: `What does contralateral mean?`, a: [`Same side`, `Opposite side`, `In front`, `In the midline`], r: 1, x: `Contralateral = opposite side. Ipsilateral = same side.` },
+      { t: 'sf', q: `All directions are described from the anatomical position with the palms facing forward.`, r: true, x: `So the radius lies laterally and the ulna medially.` },
+      { t: 'sf', q: `Proximal means farther out on a limb.`, r: false, x: `That is distal. Proximal means close to the body.` },
+      { t: 'par', q: `Match the word with its meaning.`, p: [[`Cranial`, `Toward the head`], [`Anterior`, `Toward the front`], [`Medial`, `Toward the midline`], [`Superficial`, `Close to the surface`]], x: `Caudal is toward the tail, i.e. the feet.` },
+      { q: `Is the sternum anterior or posterior to the heart?`, a: [`Anterior`, `Posterior`, `Lateral`, `Distal`], r: 0, x: `The vertebral column lies posterior to the heart.` }
     ]
   },
   {
@@ -31,7 +35,11 @@ OB.LEKTIONER_EN.bevaegelser = [
       { q: `In which plane do flexion and extension take place?`, a: [`The frontal plane`, `The sagittal plane`, `The transverse plane`, `In all three`], r: 1, x: `Flexion and extension take place in the sagittal plane about a frontal axis.` },
       { q: `About which axis does abduction take place?`, a: [`Frontal axis`, `Sagittal axis`, `Longitudinal axis`, `Transverse axis`], r: 1, x: `Abduction takes place in the frontal plane about a sagittal axis.` },
       { q: `What is the movement called where the sole of the foot turns inwards?`, a: [`Eversion`, `Inversion`, `Pronation`, `Dorsiflexion`], r: 1, x: `Inversion: the sole faces inwards.` },
-      { q: `How many degrees of freedom does the hip joint have?`, a: [`1`, `2`, `3`, `6`], r: 2, x: `A ball-and-socket joint can move about three axes.` }
+      { q: `How many degrees of freedom does the hip joint have?`, a: [`1`, `2`, `3`, `6`], r: 2, x: `A ball-and-socket joint can move about three axes.` },
+      { t: 'sf', q: `Flexion and extension occur in the sagittal plane.`, r: true, x: `The movement is about a frontal axis.` },
+      { t: 'sf', q: `The wrist has three degrees of freedom and the hip has two.`, r: false, x: `The wrist has two, and the shoulder and hip have three.` },
+      { t: 'par', q: `Match the plane with the movement.`, p: [[`Sagittal plane`, `Flexion and extension`], [`Frontal plane`, `Abduction and adduction`], [`Transverse plane`, `Rotation, pronation and supination`]], x: `Each movement belongs to a plane and an axis.` },
+      { t: 'par', q: `Match the movement with its description.`, p: [[`Pronation`, `Palm downward`], [`Supination`, `Palm upward`], [`Dorsiflexion`, `Foot up`], [`Inversion`, `Sole inward`]], x: `Plantarflexion is the foot down, eversion is the sole outward.` }
     ]
   },
   {
@@ -48,7 +56,11 @@ OB.LEKTIONER_EN.bevaegelser = [
       { q: `What role does triceps have when biceps flexes the elbow?`, a: [`Agonist`, `Antagonist`, `Synergist`, `Stabiliser`], r: 1, x: `Triceps opposes elbow flexion and is the antagonist.` },
       { q: `What is it called when the muscle lengthens during work?`, a: [`Concentric`, `Eccentric`, `Isometric`, `Closed chain`], r: 1, x: `Eccentric work, for example when you sit down slowly.` },
       { q: `What kind of lever is biceps in elbow flexion?`, a: [`First class`, `Second class`, `Third class`, `None of them`], r: 2, x: `The muscle force acts between the joint and the load in the hand.` },
-      { q: `What is the moment of force?`, a: [`Force + moment arm`, `Force × moment arm`, `Force ÷ moment arm`, `Only the force`], r: 1, x: `Moment of force = force × the perpendicular distance to the joint.` }
+      { q: `What is the moment of force?`, a: [`Force + moment arm`, `Force × moment arm`, `Force ÷ moment arm`, `Only the force`], r: 1, x: `Moment of force = force × the perpendicular distance to the joint.` },
+      { t: 'sf', q: `The triceps is the antagonist when the biceps flexes the elbow.`, r: true, x: `The brachialis is a synergist.` },
+      { t: 'sf', q: `In eccentric work the muscle shortens.`, r: false, x: `The muscle lengthens while it works, e.g. when you sit down slowly on a chair.` },
+      { t: 'par', q: `Match the role with an example.`, p: [[`Agonist`, `Biceps in elbow flexion`], [`Antagonist`, `Triceps in elbow flexion`], [`Synergist`, `Brachialis`], [`Stabiliser`, `The shoulder muscles when you bend the elbow`]], x: `The stabiliser holds another joint still.` },
+      { t: 'par', q: `Match the type of muscle work with its feature.`, p: [[`Concentric`, `The muscle shortens`], [`Eccentric`, `The muscle lengthens`], [`Isometric`, `The muscle does not change length`], [`Closed chain`, `The outer part is fixed, e.g. a squat`]], x: `Closed chain activates more muscles around more joints.` }
     ]
   }
 ];
@@ -72,7 +84,11 @@ OB.LEKTIONER_EN.knogler = [
       { q: `Which cells break down bone tissue?`, a: [`Osteoblasts`, `Osteocytes`, `Osteoclasts`, `Chondrocytes`], r: 2, x: `Osteoclasts break down, osteoblasts build up.` },
       { q: `Where does a long bone grow in length in children?`, a: [`In the diaphysis`, `In the epiphyseal plate`, `In the periosteum`, `In the medullary cavity`], r: 1, x: `The epiphyseal plate is the growth zone, which closes after puberty.` },
       { q: `What kind of bone is the patella?`, a: [`Long bone`, `Short bone`, `Sesamoid bone`, `Flat bone`], r: 2, x: `The patella lies in the quadriceps tendon and is the largest sesamoid bone of the body.` },
-      { q: `What does Wolff's law say?`, a: [`Bones grow throughout life`, `Bones adapt to the load they receive`, `Bones heal in six weeks`, `Bones cannot change shape`], r: 1, x: `Bone becomes stronger where it is loaded.` }
+      { q: `What does Wolff's law say?`, a: [`Bones grow throughout life`, `Bones adapt to the load they receive`, `Bones heal in six weeks`, `Bones cannot change shape`], r: 1, x: `Bone becomes stronger where it is loaded.` },
+      { t: 'sf', q: `Osteoclasts break down bone and osteoblasts build new bone.`, r: true, x: `Osteocytes are osteoblasts walled in within the bone.` },
+      { t: 'sf', q: `In children a long bone grows in length in the diaphysis.`, r: false, x: `It grows in length in the growth plate.` },
+      { t: 'par', q: `Match the bone type with an example.`, p: [[`Long bones`, `Femur and humerus`], [`Short bones`, `The carpal bones`], [`Flat bones`, `Sternum and scapula`], [`Sesamoid bones`, `Patella, in a tendon`]], x: `The vertebrae are irregular bones.` },
+      { t: 'par', q: `Match the part of the long bone with its description.`, p: [[`Diaphysis`, `The shaft, thick compact bone`], [`Epiphysis`, `The end, spongy bone`], [`Metaphysis`, `The transition between shaft and end`], [`Periosteum`, `The bone membrane with vessels and nerves`]], x: `Wolff law: bone adapts to its loading.` }
     ]
   },
   {
@@ -88,7 +104,11 @@ OB.LEKTIONER_EN.knogler = [
       { q: `What kind of joint is the pubic symphysis?`, a: [`Fibrous`, `Cartilaginous`, `Synovial ball-and-socket`, `Synovial plane`], r: 1, x: `The two pubic bones are connected by a fibrocartilage disc.` },
       { q: `How many axes does a saddle joint have?`, a: [`1`, `2`, `3`, `None, it glides`], r: 1, x: `The saddle joint, for example the CMC joint of the thumb, has two axes.` },
       { q: `What produces the synovial fluid?`, a: [`The articular cartilage`, `The synovial layer of the joint capsule`, `The ligaments`, `The bone marrow`], r: 1, x: `The synovial membrane produces the synovial fluid.` },
-      { q: `Which of these is a pivot joint?`, a: [`The hip joint`, `The joint between atlas and the dens of axis`, `The wrist`, `The knee joint`], r: 1, x: `Atlas rotates around the dens like around a pivot.` }
+      { q: `Which of these is a pivot joint?`, a: [`The hip joint`, `The joint between atlas and the dens of axis`, `The wrist`, `The knee joint`], r: 1, x: `Atlas rotates around the dens like around a pivot.` },
+      { t: 'sf', q: `Synovial joints have a joint capsule with synovial fluid.`, r: true, x: `The synovial fluid lubricates and nourishes the cartilage.` },
+      { t: 'sf', q: `The pubic symphysis is a synovial joint.`, r: false, x: `It is a cartilaginous joint, connected by cartilage.` },
+      { t: 'par', q: `Match the joint type with an example.`, p: [[`Ball-and-socket`, `Shoulder and hip`], [`Hinge`, `The elbow and finger IP joints`], [`Ellipsoid`, `The wrist`], [`Saddle`, `The CMC joint of the thumb`]], x: `A plane joint glides, and a pivot joint has one axis.` },
+      { t: 'par', q: `Match the joint type with the number of axes.`, p: [[`Ball-and-socket`, `Three axes`], [`Ellipsoid`, `Two axes (ellipsoid)`], [`Hinge`, `One axis (hinge)`]], x: `A saddle joint also has two axes.` }
     ]
   },
   {
@@ -104,7 +124,11 @@ OB.LEKTIONER_EN.knogler = [
       { q: `What does a ligament connect?`, a: [`Muscle to bone`, `Bone to bone`, `Muscle to muscle`, `Tendon to bone`], r: 1, x: `Ligaments: bone to bone. Tendon: muscle to bone.` },
       { q: `What kind of cartilage is found in the menisci?`, a: [`Hyaline`, `Fibrous`, `Elastic`, `Spongy`], r: 1, x: `Menisci, discs and symphyses are fibrocartilage.` },
       { q: `How is the articular cartilage nourished?`, a: [`Through its own blood vessels`, `Through the synovial fluid`, `Through the bone marrow`, `Through the tendons`], r: 1, x: `Cartilage has no blood vessels and gets nourishment from the synovial fluid.` },
-      { q: `In which phase is the new collagen organised according to the load?`, a: [`Inflammation`, `Proliferation`, `Remodelling`, `None of them`], r: 2, x: `Remodelling lasts months and is guided by the load.` }
+      { q: `In which phase is the new collagen organised according to the load?`, a: [`Inflammation`, `Proliferation`, `Remodelling`, `None of them`], r: 2, x: `Remodelling lasts months and is guided by the load.` },
+      { t: 'sf', q: `Cartilage has no blood vessels and is nourished through the synovial fluid.`, r: true, x: `Movement and changing load are therefore important.` },
+      { t: 'sf', q: `Ligaments connect muscle to bone.`, r: false, x: `Tendons connect muscle to bone. Ligaments connect bone to bone.` },
+      { t: 'par', q: `Match the cartilage type with its location.`, p: [[`Hyaline cartilage`, `Joint surfaces, costal cartilage and the trachea`], [`Fibrocartilage`, `Menisci, discs and the pubic symphysis`], [`Elastic cartilage`, `The ear and the epiglottis`]], x: `Fibrocartilage is found in the menisci.` },
+      { t: 'raek', q: `Put the healing phases of the tissue in order.`, a: [`Inflammation: swelling, redness, warmth and pain`, `Proliferation: new, disordered collagen is formed`, `Remodelling: collagen is arranged according to load`], x: `Remodelling takes months to over a year.` }
     ]
   }
 ];

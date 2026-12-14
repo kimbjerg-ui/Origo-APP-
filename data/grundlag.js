@@ -31,7 +31,11 @@ OB.LEKTIONER.bevaegelser = [
       { q: 'Hvordan vender håndfladerne i anatomisk grundstilling?', a: ['Ind mod låret', 'Bagud', 'Fremad', 'Opad'], r: 2, x: 'Håndfladerne vender fremad. Derfor ligger radius lateralt.' },
       { q: 'Hvad betyder distal?', a: ['Tæt på midtlinjen', 'Længere ude på en ekstremitet', 'Bagtil', 'Mod hovedet'], r: 1, x: 'Distal betyder længere væk fra kroppen, fx er hånden distal for albuen.' },
       { q: 'Tommelen ligger … i forhold til lillefingeren.', a: ['Medialt', 'Lateralt', 'Proksimalt', 'Posteriort'], r: 1, x: 'I grundstillingen med håndfladerne fremad sidder tommelen lateralt.' },
-      { q: 'Hvad betyder kontralateral?', a: ['Samme side', 'Modsatte side', 'Fortil', 'I midtlinjen'], r: 1, x: 'Kontralateral = modsatte side. Ipsilateral = samme side.' }
+      { q: 'Hvad betyder kontralateral?', a: ['Samme side', 'Modsatte side', 'Fortil', 'I midtlinjen'], r: 1, x: 'Kontralateral = modsatte side. Ipsilateral = samme side.' },
+      { t: 'sf', q: 'Alle retninger beskrives ud fra anatomisk grundstilling med håndfladerne vendt fremad.', r: true, x: 'Derfor ligger radius lateralt og ulna medialt.' },
+      { t: 'sf', q: 'Proksimal betyder længere ude på en ekstremitet.', r: false, x: 'Det er distal. Proksimal betyder tæt på kroppen.' },
+      { t: 'par', q: 'Match ord og betydning.', p: [['Kranial', 'Mod hovedet'], ['Anterior', 'Fortil'], ['Medial', 'Mod midtlinjen'], ['Superficiel', 'Tæt på overfladen']], x: 'Kaudal er mod halen, altså fødderne.' },
+      { q: 'Er brystbenet (sternum) anteriort eller posteriort for hjertet?', a: ['Anteriort', 'Posteriort', 'Lateralt', 'Distalt'], r: 0, x: 'Columna ligger posteriort for hjertet.' }
     ]
   },
   {
@@ -50,7 +54,11 @@ OB.LEKTIONER.bevaegelser = [
       { q: 'I hvilket plan sker fleksion og ekstension?', a: ['Frontalplanet', 'Sagittalplanet', 'Transversalplanet', 'I alle tre'], r: 1, x: 'Fleksion og ekstension sker i sagittalplanet om en frontal akse.' },
       { q: 'Om hvilken akse sker abduktion?', a: ['Frontal akse', 'Sagittal akse', 'Longitudinal akse', 'Transversal akse'], r: 1, x: 'Abduktion sker i frontalplanet om en sagittal akse.' },
       { q: 'Hvad hedder bevægelsen, hvor fodsålen drejes indad?', a: ['Eversion', 'Inversion', 'Pronation', 'Dorsalfleksion'], r: 1, x: 'Inversion: fodsålen vender indad.' },
-      { q: 'Hvor mange frihedsgrader har hofteleddet?', a: ['1', '2', '3', '6'], r: 2, x: 'Et kugleled kan bevæge sig om tre akser.' }
+      { q: 'Hvor mange frihedsgrader har hofteleddet?', a: ['1', '2', '3', '6'], r: 2, x: 'Et kugleled kan bevæge sig om tre akser.' },
+      { t: 'sf', q: 'Fleksion og ekstension sker i sagittalplanet.', r: true, x: 'Bevægelsen sker om en frontal akse.' },
+      { t: 'sf', q: 'Håndleddet har tre frihedsgrader, og hofteleddet har to.', r: false, x: 'Håndleddet har to, og skulder og hofte har tre.' },
+      { t: 'par', q: 'Match plan og bevægelse.', p: [['Sagittalplanet', 'Fleksion og ekstension'], ['Frontalplanet', 'Abduktion og adduktion'], ['Transversalplanet', 'Rotation, pronation og supination']], x: 'Hver bevægelse hører til et plan og en akse.' },
+      { t: 'par', q: 'Match bevægelse og beskrivelse.', p: [['Pronation', 'Håndfladen nedad'], ['Supination', 'Håndfladen opad'], ['Dorsalfleksion', 'Foden op'], ['Inversion', 'Fodsålen indad']], x: 'Plantarfleksion er foden ned, eversion er fodsålen udad.' }
     ]
   },
   {
@@ -70,7 +78,11 @@ OB.LEKTIONER.bevaegelser = [
       { q: 'Hvilken rolle har triceps, når biceps bøjer albuen?', a: ['Agonist', 'Antagonist', 'Synergist', 'Stabilisator'], r: 1, x: 'Triceps modvirker albuefleksion og er antagonist.' },
       { q: 'Hvad kaldes det, når musklen forlænges under arbejde?', a: ['Koncentrisk', 'Excentrisk', 'Isometrisk', 'Lukket kæde'], r: 1, x: 'Excentrisk arbejde, fx når du sætter dig langsomt.' },
       { q: 'Hvilken slags løftestang er biceps ved albuefleksion?', a: ['1. klasse', '2. klasse', '3. klasse', 'Ingen af dem'], r: 2, x: 'Muskelkraften sidder mellem leddet og belastningen i hånden.' },
-      { q: 'Hvad er kraftmomentet?', a: ['Kraft + momentarm', 'Kraft × momentarm', 'Kraft ÷ momentarm', 'Kun kraften'], r: 1, x: 'Kraftmoment = kraft × den vinkelrette afstand til leddet.' }
+      { q: 'Hvad er kraftmomentet?', a: ['Kraft + momentarm', 'Kraft × momentarm', 'Kraft ÷ momentarm', 'Kun kraften'], r: 1, x: 'Kraftmoment = kraft × den vinkelrette afstand til leddet.' },
+      { t: 'sf', q: 'Triceps er antagonist, når biceps bøjer albuen.', r: true, x: 'Brachialis er synergist.' },
+      { t: 'sf', q: 'Ved excentrisk arbejde forkortes musklen.', r: false, x: 'Musklen forlænges, mens den arbejder, fx når du sætter dig langsomt ned på en stol.' },
+      { t: 'par', q: 'Match rolle og eksempel.', p: [['Agonist', 'Biceps ved albuefleksion'], ['Antagonist', 'Triceps ved albuefleksion'], ['Synergist', 'Brachialis'], ['Stabilisator', 'Skulderens muskler, når du bøjer albuen']], x: 'Stabilisatoren holder et andet led i ro.' },
+      { t: 'par', q: 'Match muskelarbejde og kendetegn.', p: [['Koncentrisk', 'Musklen forkortes'], ['Excentrisk', 'Musklen forlænges'], ['Isometrisk', 'Musklen ændrer ikke længde'], ['Lukket kæde', 'Den yderste del står fast, fx squat']], x: 'Lukket kæde aktiverer flere muskler omkring flere led.' }
     ]
   }
 ];
@@ -93,7 +105,11 @@ OB.LEKTIONER.knogler = [
       { q: 'Hvilke celler nedbryder knoglevæv?', a: ['Osteoblaster', 'Osteocytter', 'Osteoklaster', 'Kondrocytter'], r: 2, x: 'Osteoklaster nedbryder, osteoblaster bygger op.' },
       { q: 'Hvor vokser en lang knogle i længden hos børn?', a: ['I diafysen', 'I epifyseskiven', 'I periost', 'I marvhulen'], r: 1, x: 'Epifyseskiven er vækstzonen, der lukker efter puberteten.' },
       { q: 'Hvilken slags knogle er patella?', a: ['Lang knogle', 'Kort knogle', 'Sesamknogle', 'Flad knogle'], r: 2, x: 'Patella ligger i quadricepssenen og er kroppens største sesamknogle.' },
-      { q: 'Hvad siger Wolffs lov?', a: ['Knogler vokser hele livet', 'Knogler tilpasser sig den belastning, de får', 'Knogler heler på seks uger', 'Knogler kan ikke ændre form'], r: 1, x: 'Knoglen bliver stærkere, hvor den belastes.' }
+      { q: 'Hvad siger Wolffs lov?', a: ['Knogler vokser hele livet', 'Knogler tilpasser sig den belastning, de får', 'Knogler heler på seks uger', 'Knogler kan ikke ændre form'], r: 1, x: 'Knoglen bliver stærkere, hvor den belastes.' },
+      { t: 'sf', q: 'Osteoklaster nedbryder knogle, og osteoblaster bygger ny knogle.', r: true, x: 'Osteocytter er osteoblaster, der er muret inde i knoglen.' },
+      { t: 'sf', q: 'Hos børn vokser en lang knogle i længden i diafysen.', r: false, x: 'Den vokser i længden i epifyseskiven.' },
+      { t: 'par', q: 'Match knogletype og eksempel.', p: [['Lange knogler', 'Femur og humerus'], ['Korte knogler', 'Carpalknoglerne'], ['Flade knogler', 'Sternum og scapula'], ['Sesamknogler', 'Patella, i en sene']], x: 'Hvirvlerne er uregelmæssige knogler.' },
+      { t: 'par', q: 'Match del af den lange knogle og beskrivelse.', p: [['Diafyse', 'Skaftet, tyk kompakt knogle'], ['Epifyse', 'Enden, spongiøs knogle'], ['Metafyse', 'Overgangen mellem skaft og ende'], ['Periost', 'Benhinden med blodkar og nerver']], x: 'Wolffs lov: knoglen tilpasser sig sin belastning.' }
     ]
   },
   {
@@ -112,7 +128,11 @@ OB.LEKTIONER.knogler = [
       { q: 'Hvilken slags led er symphysis pubica?', a: ['Fibrøst', 'Kartilaginøst', 'Synovialt kugleled', 'Synovialt planled'], r: 1, x: 'De to pubisknogler er forbundet af en fibrobruskskive.' },
       { q: 'Hvor mange akser har et sadelled?', a: ['1', '2', '3', 'Ingen, det glider'], r: 1, x: 'Sadelleddet, fx tommelens CMC-led, har to akser.' },
       { q: 'Hvad danner ledvæsken?', a: ['Ledbrusken', 'Ledkapslens synoviale lag', 'Ledbåndene', 'Knoglemarven'], r: 1, x: 'Synovialmembranen danner ledvæsken.' },
-      { q: 'Hvilket af disse er et tapled?', a: ['Hofteleddet', 'Leddet mellem atlas og dens axis', 'Håndleddet', 'Knæleddet'], r: 1, x: 'Atlas drejer om dens som om en tap.' }
+      { q: 'Hvilket af disse er et tapled?', a: ['Hofteleddet', 'Leddet mellem atlas og dens axis', 'Håndleddet', 'Knæleddet'], r: 1, x: 'Atlas drejer om dens som om en tap.' },
+      { t: 'sf', q: 'Synoviale led har en ledkapsel med ledvæske.', r: true, x: 'Ledvæsken smører og ernærer brusken.' },
+      { t: 'sf', q: 'Symphysis pubica er et synovialt led.', r: false, x: 'Det er et kartilaginøst led, forbundet af brusk.' },
+      { t: 'par', q: 'Match ledtype og eksempel.', p: [['Kugleled', 'Skulder og hofte'], ['Hængselled', 'Albuen og fingrenes IP-led'], ['Ellipseled', 'Håndleddet'], ['Sadelled', 'Tommelens CMC-led']], x: 'Planled glider, og tapled (drejeled) har én akse.' },
+      { t: 'par', q: 'Match ledtype og antal akser.', p: [['Kugleled', 'Tre akser'], ['Ellipseled', 'To akser (ellipse)'], ['Hængselled', 'Én akse (hængsel)']], x: 'Sadelled har også to akser.' }
     ]
   },
   {
@@ -131,7 +151,11 @@ OB.LEKTIONER.knogler = [
       { q: 'Hvad forbinder et ledbånd?', a: ['Muskel med knogle', 'Knogle med knogle', 'Muskel med muskel', 'Sene med knogle'], r: 1, x: 'Ledbånd: knogle til knogle. Sene: muskel til knogle.' },
       { q: 'Hvilken slags brusk findes i meniskerne?', a: ['Hyalin', 'Fibrøs', 'Elastisk', 'Spongiøs'], r: 1, x: 'Menisker, disci og symfyser er fibrøs brusk.' },
       { q: 'Hvordan ernæres ledbrusken?', a: ['Gennem egne blodkar', 'Gennem ledvæsken', 'Gennem knoglemarven', 'Gennem senerne'], r: 1, x: 'Brusken har ingen blodkar og får næring fra ledvæsken.' },
-      { q: 'I hvilken fase ordnes det nye kollagen efter belastningen?', a: ['Inflammation', 'Proliferation', 'Remodellering', 'Ingen af dem'], r: 2, x: 'Remodelleringen varer måneder og styres af belastningen.' }
+      { q: 'I hvilken fase ordnes det nye kollagen efter belastningen?', a: ['Inflammation', 'Proliferation', 'Remodellering', 'Ingen af dem'], r: 2, x: 'Remodelleringen varer måneder og styres af belastningen.' },
+      { t: 'sf', q: 'Brusk har ingen blodkar og ernæres gennem ledvæsken.', r: true, x: 'Bevægelse og skiftende belastning er derfor vigtig.' },
+      { t: 'sf', q: 'Ledbånd forbinder muskel med knogle.', r: false, x: 'Sener forbinder muskel med knogle. Ledbånd forbinder knogle med knogle.' },
+      { t: 'par', q: 'Match bruskype og sted.', p: [['Hyalin brusk', 'Ledfladerne, costalbrusken og luftrøret'], ['Fibrøs brusk', 'Menisker, disci og symphysis pubica'], ['Elastisk brusk', 'Øret og epiglottis']], x: 'Fibrøs brusk findes i meniskerne.' },
+      { t: 'raek', q: 'Sæt vævets helingsfaser i rækkefølge.', a: ['Inflammation: hævelse, rødme, varme og smerter', 'Proliferation: nyt, uordnet kollagen dannes', 'Remodellering: kollagenet ordnes efter belastningen'], x: 'Remodellering tager måneder til over et år.' }
     ]
   }
 ];

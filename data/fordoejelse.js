@@ -27,7 +27,11 @@ OB.LEKTIONER.fordoejelse = [
       { q: 'Hvad hedder den tykke grød, der forlader mavesækken?', a: ['Galde', 'Chymus', 'Lymfe', 'Spyt'], r: 1, x: 'Maden blandet med mavesaft kaldes chymus.' },
       { q: 'Hvilket organ danner galde?', a: ['Galdeblæren', 'Bugspytkirtlen', 'Leveren', 'Milten'], r: 2, x: 'Leveren danner galde. Galdeblæren gemmer og koncentrerer den.' },
       { q: 'Hvad er hovedformålet med tyndtarmens villi?', a: ['At danne mavesyre', 'At øge overfladen til optagelse', 'At lagre fedt', 'At gære fibre'], r: 1, x: 'Villi gør overfladen stor, så flere næringsstoffer kan optages.' },
-      { q: 'Hvad sker der hovedsagelig i tyktarmen?', a: ['Proteiner nedbrydes til aminosyrer', 'Vand og salte optages, og afføringen formes', 'Galde dannes', 'Stivelse nedbrydes af spyt'], r: 1, x: 'Tyktarmen optager vand og salte og former afføringen.' }
+      { q: 'Hvad sker der hovedsagelig i tyktarmen?', a: ['Proteiner nedbrydes til aminosyrer', 'Vand og salte optages, og afføringen formes', 'Galde dannes', 'Stivelse nedbrydes af spyt'], r: 1, x: 'Tyktarmen optager vand og salte og former afføringen.' },
+      { t: 'sf', q: 'Peristaltik er bølger af sammentrækninger i kanalens glatte muskulatur.', r: true, x: 'Det styres af det autonome nervesystem og kanalens egne nerver.' },
+      { t: 'sf', q: 'Bikarbonat fra bugspytkirtlen neutraliserer mavesyren i tyndtarmen.', r: true, x: 'Galde kommer fra leveren og gemmes i galdeblæren.' },
+      { t: 'raek', q: 'Sæt maden station for station i rækkefølge.', a: ['Mundhulen', 'Spiserøret', 'Mavesækken', 'Tyndtarmen', 'Tyktarmen'], x: 'Tyndtarmen fordøjer og optager det meste, tyktarmen optager vand og salte.' },
+      { t: 'par', q: 'Match station og opgave.', p: [['Mundhulen', 'Tygger og blander med spyt'], ['Mavesækken', 'Blander og starter proteinfordøjelsen'], ['Tyndtarmen', 'Fordøjer og optager det meste'], ['Tyktarmen', 'Optager vand og salte og former afføringen']], x: 'Hver station har sin opgave.' }
     ]
   },
   {
@@ -48,7 +52,11 @@ OB.LEKTIONER.fordoejelse = [
       { q: 'Hvad er slutprodukterne af proteinfordøjelsen?', a: ['Fedtsyrer', 'Aminosyrer og små peptider', 'Glukose', 'Kolesterol'], r: 1, x: 'Proteiner nedbrydes til aminosyrer og små peptider.' },
       { q: 'Hvilken vej tager glukose fra tarmen?', a: ['Via lymfen direkte til hjertet', 'Via portåren til leveren', 'Direkte til musklerne', 'Via galdegangen'], r: 1, x: 'Glukose optages i blodet og går med portåren til leveren.' },
       { q: 'Hvilke vitaminer optages sammen med fedt?', a: ['B og C', 'A, D, E og K', 'Kun C', 'Kun B12'], r: 1, x: 'A, D, E og K er fedtopløselige.' },
-      { q: 'Case: En patient får luft og løs mave af mælk. Hvilket enzym kan mangle?', a: ['Amylase', 'Pepsin', 'Laktase', 'Lipase'], r: 2, x: 'Laktase nedbryder mælkesukker (laktose).' }
+      { q: 'Case: En patient får luft og løs mave af mælk. Hvilket enzym kan mangle?', a: ['Amylase', 'Pepsin', 'Laktase', 'Lipase'], r: 2, x: 'Laktase nedbryder mælkesukker (laktose).' },
+      { t: 'sf', q: 'Galde indeholder fordøjelsesenzymer, der nedbryder fedt.', r: false, x: 'Galde indeholder ingen enzymer, men deler fedtet i små dråber (emulgering), så lipase kan virke.' },
+      { t: 'sf', q: 'Fedtsyrer og monoglycerider går via lymfen til blodet og ikke direkte til leveren.', r: true, x: 'Glukose og aminosyrer går med portåren til leveren.' },
+      { t: 'par', q: 'Match næringsstof og slutprodukt.', p: [['Kulhydrat', 'Glukose, fruktose og galaktose'], ['Protein', 'Aminosyrer og små peptider'], ['Fedt', 'Fedtsyrer og monoglycerider']], x: 'De fedtopløselige vitaminer A, D, E og K optages sammen med fedtet.' },
+      { q: 'Hvad gør kostfibre i tarmen?', a: ['De giver bulk til afføringen, og tarmbakterier gærer en del af dem', 'De nedbrydes af menneskets enzymer til glukose', 'De optages sammen med fedt', 'De danner galde'], r: 0, x: 'Menneskets enzymer kan ikke nedbryde dem.' }
     ]
   },
   {
@@ -68,7 +76,11 @@ OB.LEKTIONER.fordoejelse = [
       { q: 'Hvor mange kJ svarer 1 kcal omtrent til?', a: ['1', '2', '4,2', '10'], r: 2, x: '1 kcal er ca. 4,2 kJ.' },
       { q: 'Hvad udgør normalt den største del af energiforbruget?', a: ['Fysisk aktivitet', 'Hvilestofskiftet', 'Fordøjelsen', 'Rystetemperatur'], r: 1, x: 'Hvilestofskiftet er den største del hos de fleste.' },
       { q: 'Hvad betyder det, at energibalancen er positiv?', a: ['Man bruger mere end man spiser', 'Man spiser mere end man bruger', 'Man har ingen lagre', 'Man spiser kun fedt'], r: 1, x: 'Positiv energibalance betyder, at indtaget er større end forbruget.' },
-      { q: 'Hvad hedder energien til at fordøje og optage maden?', a: ['Hvilestofskifte', 'Aktivitetsfaktor', 'Kostens termiske effekt', 'Kalorietal'], r: 2, x: 'Fordøjelsen koster ca. 10 % af den energi, maden giver.' }
+      { q: 'Hvad hedder energien til at fordøje og optage maden?', a: ['Hvilestofskifte', 'Aktivitetsfaktor', 'Kostens termiske effekt', 'Kalorietal'], r: 2, x: 'Fordøjelsen koster ca. 10 % af den energi, maden giver.' },
+      { t: 'sf', q: 'Fedt giver næsten dobbelt så meget energi pr. gram som kulhydrat og protein.', r: true, x: 'Alkohol ligger imellem med ca. 7 kcal pr. gram.' },
+      { t: 'sf', q: 'Hvilestofskiftet er normalt den mindste del af energiforbruget.', r: false, x: 'Hvilestofskiftet er den største del hos de fleste.' },
+      { t: 'par', q: 'Match næringsstof og energi pr. gram.', p: [['Fedt', 'Ca. 9 kcal'], ['Alkohol', 'Ca. 7 kcal'], ['Kulhydrat', 'Ca. 4 kcal (kulhydrat)'], ['Protein', 'Ca. 4 kcal (protein)']], x: '1 kcal er omtrent 4,2 kJ.' },
+      { q: 'Hvad sker der, når man spiser mindre energi, end man bruger?', a: ['Kroppen bruger af sine lagre', 'Overskuddet lagres som fedt', 'Vægten er stabil', 'Hvilestofskiftet stiger kraftigt'], r: 0, x: 'Spiser man mere, lagres overskuddet især som fedt.' }
     ]
   },
   {
@@ -90,7 +102,11 @@ OB.LEKTIONER.fordoejelse = [
       { q: 'Hvor meget mættet fedt anbefales højst?', a: ['10 E%', '30 E%', '40 E%', '0 E%'], r: 0, x: 'Mættet fedt bør højst udgøre 10 E%.' },
       { q: 'Hvad er essentielle aminosyrer?', a: ['Aminosyrer kroppen selv kan danne', 'Aminosyrer, der skal komme fra kosten', 'Aminosyrer i fedt', 'Aminosyrer, der ikke bruges'], r: 1, x: 'Kroppen kan ikke selv danne de essentielle aminosyrer.' },
       { q: 'Hvad er mikronæringsstoffer?', a: ['Kulhydrat og fedt', 'Vitaminer og mineraler', 'Protein og vand', 'Fibre'], r: 1, x: 'Mikronæringsstoffer er vitaminer og mineraler.' },
-      { q: 'Case: En patient på 78 år har tabt sig og spiser lidt. Hvad er rimeligt at gøre?', a: ['Rose vægttabet', 'Tage det alvorligt og tale med læge eller diætist', 'Anbefale faste', 'Ignorere det'], r: 1, x: 'Utilsigtet vægttab hos ældre kan have mange årsager og skal følges op.' }
+      { q: 'Case: En patient på 78 år har tabt sig og spiser lidt. Hvad er rimeligt at gøre?', a: ['Rose vægttabet', 'Tage det alvorligt og tale med læge eller diætist', 'Anbefale faste', 'Ignorere det'], r: 1, x: 'Utilsigtet vægttab hos ældre kan have mange årsager og skal følges op.' },
+      { t: 'sf', q: 'De essentielle aminosyrer skal komme fra kosten.', r: true, x: 'Kroppen kan ikke selv danne dem.' },
+      { t: 'sf', q: 'Kroppen lagrer protein på samme måde som fedt og kulhydrat.', r: false, x: 'Kroppen kan ikke lagre protein som fedt og kulhydrat.' },
+      { t: 'par', q: 'Match begreb og beskrivelse.', p: [['Makronæringsstoffer', 'Kulhydrat, fedt og protein, som giver energi og byggesten'], ['Mikronæringsstoffer', 'Vitaminer og mineraler, som ikke giver energi'], ['E%', 'Andel af energiindtaget']], x: 'Vand og kostfibre hører også med til en sund kost.' },
+      { q: 'Hvad er en god rettesnor for væskebalancen hos de fleste?', a: ['Tørst og urinens farve', 'Kun vægten på badevægten', 'Kun hvor meget man har spist', 'Kun hvor længe man har sovet'], r: 0, x: 'Vand tabes via urin, sved, udånding og afføring.' }
     ]
   },
   {
@@ -110,7 +126,11 @@ OB.LEKTIONER.fordoejelse = [
       { q: 'Hvorfor er protein efter træning en fordel?', a: ['Det giver byggesten til reparation og opbygning', 'Det fylder glykogenlagrene', 'Det erstatter vand', 'Det sænker pulsen'], r: 0, x: 'Protein leverer aminosyrer til opbygning og reparation af væv.' },
       { q: 'Hvad er en simpel rettesnor for væskebalancen?', a: ['Pulsen', 'Urinens farve', 'Kropstemperaturen', 'Vægten om morgenen'], r: 1, x: 'Mørk urin tyder på for lidt væske.' },
       { q: 'Hvad kan det give at spise for lidt i forhold til forbruget over tid?', a: ['Bedre restitution', 'Træthed og dårligere restitution', 'Større muskler', 'Ingen forskel'], r: 1, x: 'For lav energitilgængelighed giver bl.a. træthed og dårligere restitution.' },
-      { q: 'Case: En patient vil have et kosttilskud anbefalet. Hvad er rimeligt?', a: ['Anbefale et vilkårligt produkt', 'Kort nævne grundprincipper og henvise til diætist for individuel rådgivning', 'Afvise at tale om kost', 'Lave en kostplan'], r: 1, x: 'Du kan give grundprincipper, men individuel rådgivning hører til diætisten.' }
+      { q: 'Case: En patient vil have et kosttilskud anbefalet. Hvad er rimeligt?', a: ['Anbefale et vilkårligt produkt', 'Kort nævne grundprincipper og henvise til diætist for individuel rådgivning', 'Afvise at tale om kost', 'Lave en kostplan'], r: 1, x: 'Du kan give grundprincipper, men individuel rådgivning hører til diætisten.' },
+      { t: 'sf', q: 'Muskler og lever lagrer kulhydrat som glykogen.', r: true, x: 'Lagrene er begrænsede og bruges især ved længere og hårdere arbejde.' },
+      { t: 'sf', q: 'At spise for lidt i forhold til, hvad man bruger, giver kun fordele for præstationen.', r: false, x: 'Det kan give træthed, dårlig restitution, hyppigere skader og hos nogle forstyrrelser i hormonbalancen.' },
+      { t: 'par', q: 'Match næringsstof og rolle i træning.', p: [['Kulhydrat', 'Fylder glykogenlagrene op'], ['Protein', 'Leverer byggesten til muskler og andet væv'], ['Væske', 'Erstatter tab ved sved'], ['Salt', 'Kan være nødvendigt ved lang eller varm træning']], x: 'Fordel proteinet over dagens måltider.' },
+      { q: 'Hvad er en fordel ved at fordele protein over dagens måltider?', a: ['Musklerne får byggesten jævnt, og man får noget efter træning', 'Man kan undvære kulhydrat', 'Proteinet lagres som glykogen', 'Man behøver ikke drikke'], r: 0, x: 'Aktive har ofte brug for mere protein end stillesiddende.' }
     ]
   }
 ];
@@ -142,6 +162,10 @@ OB.LEKTIONER.fordoejelse.push({
     { q: 'Hvilke celler danner insulin?', a: ['Alfa-celler', 'Beta-celler i Langerhans’ øer', 'Leverceller', 'Muskelceller'], r: 1, x: 'Beta-cellerne danner insulin, alfa-cellerne glukagon.' },
     { q: 'Hvad gør glukagon?', a: ['Sænker blodsukkeret', 'Får leveren til at frigive glukose og hæver blodsukkeret', 'Lagrer glukose i fedt', 'Nedbryder protein i tarmen'], r: 1, x: 'Glukagon øger glykogenolyse og glukoneogenese i leveren.' },
     { q: 'Hvorfor sænker træning blodsukkeret?', a: ['Musklerne kan optage glukose uden insulin ved sammentrækning', 'Insulin stiger kraftigt', 'Leveren danner mere glukose', 'Fedtvæv optager sukker'], r: 0, x: 'Sammentrækningen får glukosetransportørerne til cellemembranen.' },
-    { q: 'Hvad er den grundlæggende årsag til type 1-diabetes?', a: ['Insulinresistens', 'Immunsystemet ødelægger beta-cellerne, så insulin mangler', 'For lidt glukagon', 'For meget kost'], r: 1, x: 'Det er en autoimmun sygdom.' }
+    { q: 'Hvad er den grundlæggende årsag til type 1-diabetes?', a: ['Insulinresistens', 'Immunsystemet ødelægger beta-cellerne, så insulin mangler', 'For lidt glukagon', 'For meget kost'], r: 1, x: 'Det er en autoimmun sygdom.' },
+      { t: 'sf', q: 'Insulin får muskel- og fedtceller til at optage glukose.', r: true, x: 'Det sker via glukosetransportøren GLUT4.' },
+      { t: 'sf', q: 'Under træning stiger insulin, mens glukagon og adrenalin falder.', r: false, x: 'Det er omvendt: insulin falder, mens glukagon og adrenalin stiger.' },
+      { t: 'par', q: 'Match celle eller hormon og virkning.', p: [['Beta-celler', 'Danner insulin, når blodsukkeret stiger'], ['Alfa-celler', 'Frigiver glukagon, når blodsukkeret falder'], ['Glykogenolyse', 'Glykogen nedbrydes til glukose'], ['Glukoneogenese', 'Ny glukose dannes af aminosyrer og andre stoffer']], x: 'Adrenalin, kortisol og væksthormon virker i samme retning som glukagon.' },
+      { t: 'par', q: 'Match type af diabetes og kendetegn.', p: [['Type 1', 'Immunsystemet ødelægger beta-cellerne, så insulin mangler'], ['Type 2', 'Insulin virker dårligere (insulinresistens)'], ['Hypoglykæmi', 'Rysten, sved, sult og koncentrationsbesvær']], x: 'Første hjælp ved hypoglykæmi er hurtige kulhydrater, fx druesukker.' }
   ]
 });

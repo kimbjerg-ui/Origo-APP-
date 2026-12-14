@@ -33,7 +33,7 @@ for (const L of [OB.LEKTIONER, OB.LEKTIONER_EN || {}]) for (const arr of Object.
 const KAPS = OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && (!k.skjult || k.kun3d)); // kun3d: skjult kapitel, men 3D og anatomi-quiz må bruge dets strukturer (rene varianten)
 const KAP = Object.fromEntries(KAPS.map(k => [k.id, k]));
 // Spørgsmålstyper ud over de fire svarmuligheder: t:'sf' (sandt/falsk, r: true/false), t:'raek' (a: trin i rigtig rækkefølge), t:'par' (p: [[venstre, højre], …]). Nye spørgsmål lægges altid sidst i listen, så gemt fremgang passer.
-for (const ls of Object.values(OB.LEKTIONER)) if (Array.isArray(ls)) ls.forEach(l => { if (l && l.quiz) l.quiz = l.quiz.map(q => q.t === 'sf' ? { q: q.q, a: ['Sandt', 'Falsk'], r: q.r ? 0 : 1, x: q.x, fast: true } : q); });
+for (const ls of Object.values(OB.LEKTIONER)) if (Array.isArray(ls)) ls.forEach(l => { if (l && l.quiz) l.quiz = l.quiz.map(q => q.t === 'sf' ? { q: q.q, a: LANG === 'en' ? ['True', 'False'] : ['Sandt', 'Falsk'], r: q.r ? 0 : 1, x: q.x, fast: true } : q); });
 const LES = id => OB.LEKTIONER[id];
 // Semestre: hvilke semestre hvert kapitel hører til. Man kan slå semestre til og fra (S.sem; ingen værdi = alle er slået til).
 // Fravalgte kapitler skjules, men er stadig i appen, og fremgangen bevares.
