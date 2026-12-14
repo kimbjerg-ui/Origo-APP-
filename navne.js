@@ -118,36 +118,36 @@ N. peroneus superficialis||Superficial fibular nerve
 N. phrenicus||Phrenic nerve
 Rami dorsales||Dorsal rami
 Nn. intercostales||Intercostal nerves
-Scapula|Skulderblad|Scapula (shoulder blade)
-Clavicula|Kraveben|Clavicle (collarbone)
-Humerus|Overarmsknogle|Humerus
-Radius|Spoleben|Radius
-Ulna|Albueben|Ulna
-Ossa carpi|Håndrodsknogler|Carpal bones
-Ossa metacarpi|Mellemhåndsknogler|Metacarpal bones
-Phalanges (hånd)|Fingerknogler|Phalanges (hand)
-Os coxae|Hofteben|Hip bone
-Femur|Lårben|Femur (thigh bone)
-Patella|Knæskal|Patella (kneecap)
-Tibia|Skinneben|Tibia (shin bone)
-Fibula|Lægben|Fibula
-Talus|Springben|Talus
-Calcaneus|Hælben|Calcaneus (heel bone)
-Ossa tarsi|Fodrodsknogler|Tarsal bones
-Ossa metatarsi|Mellemfodsknogler|Metatarsal bones
-Phalanges (fod)|Tåknogler|Phalanges (foot)
-Vertebrae cervicales|Halshvirvler|Cervical vertebrae
-Vertebrae thoracicae|Brysthvirvler|Thoracic vertebrae
-Vertebrae lumbales|Lændehvirvler|Lumbar vertebrae
-Os sacrum|Korsben|Sacrum
-Sternum|Brystben|Sternum (breastbone)
-Costae|Ribben|Ribs
-Cartilago costalis|Ribbensbrusk|Costal cartilage
-Cranium|Kraniet|Skull
-Os hyoideum|Tungeben|Hyoid bone
-Processus coracoideus|Ravnenæbsudspring|Coracoid process
-Spina scapulae|Skulderbladsrygraden|Spine of the scapula
-Cavitas glenoidalis|Ledskålen|Glenoid cavity
+Scapula||Scapula (shoulder blade)
+Clavicula||Clavicle (collarbone)
+Humerus||Humerus
+Radius||Radius
+Ulna||Ulna
+Ossa carpi||Carpal bones
+Ossa metacarpi||Metacarpal bones
+Phalanges (hånd)||Phalanges (hand)
+Os coxae||Hip bone
+Femur||Femur (thigh bone)
+Patella||Patella (kneecap)
+Tibia||Tibia (shin bone)
+Fibula||Fibula
+Talus||Talus
+Calcaneus||Calcaneus (heel bone)
+Ossa tarsi||Tarsal bones
+Ossa metatarsi||Metatarsal bones
+Phalanges (fod)||Phalanges (foot)
+Vertebrae cervicales||Cervical vertebrae
+Vertebrae thoracicae||Thoracic vertebrae
+Vertebrae lumbales||Lumbar vertebrae
+Os sacrum||Sacrum
+Sternum||Sternum (breastbone)
+Costae||Ribs
+Cartilago costalis||Costal cartilage
+Cranium||Skull
+Os hyoideum||Hyoid bone
+Processus coracoideus||Coracoid process
+Spina scapulae||Spine of the scapula
+Cavitas glenoidalis||Glenoid cavity
 Fossa supraspinata||Supraspinous fossa
 Fossa infraspinata||Infraspinous fossa
 Fossa subscapularis||Subscapular fossa
