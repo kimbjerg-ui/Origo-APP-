@@ -346,7 +346,7 @@ async function viser(id, nr) {
   let i = Math.min(Math.max(nr, 1), n) - 1;
   const bil = {}; for (const [k, b] of Object.entries(f.media)) bil[k] = url(b);
   X.app.innerHTML = `<div class="ehead"><a class="eback" href="#filer">← Dine filer</a><div class="kick">${f.bil ? 'Billeder' : pdf ? 'PDF' : f.typ === 'docx' ? 'Word' : 'PowerPoint'} · ${n} ${pdf ? 'sider' : f.typ === 'docx' ? 'afsnit' : 'slides'}</div>
-    <h1>${esc(f.navn)}</h1><div class="frename"><button class="btn acc sm" id="uAI"><span aria-hidden="true">✦</span> Lav kort med AI</button><button class="pill" id="uRen">Omdøb</button><button class="pill" id="uDel">Slet</button><span class="mut small">${esc(f.fil)}</span></div>${f.kunTekst ? `<p class="mut small" style="margin:6px 0 0">${f.fra ? 'Hentet fra din studiegruppe som tekst. Billeder følger ikke med.' : 'Hentet fra din profil. Billederne ligger kun på den enhed, hvor filen blev lagt ind.'}</p>` : ''}</div>
+    <h1>${esc(f.navn)}</h1><div class="frename"><button class="btn acc sm" id="uAlle">Lav kort af hele filen</button><button class="btn sm" id="uAI"><span aria-hidden="true">✦</span> Lav kort med AI</button><button class="pill" id="uRen">Omdøb</button><button class="pill" id="uDel">Slet</button><span class="mut small">${esc(f.fil)}</span></div>${f.kunTekst ? `<p class="mut small" style="margin:6px 0 0">${f.fra ? 'Hentet fra din studiegruppe som tekst. Billeder følger ikke med.' : 'Hentet fra din profil. Billederne ligger kun på den enhed, hvor filen blev lagt ind.'}</p>` : ''}</div>
     <div class="esearch"><input type="search" id="uQ" placeholder="Søg i filen" aria-label="Søg i filen"><span class="note" id="uQn"></span></div>
     <div class="uhits" id="uHits" hidden></div>
     <div class="ustage card"><div class="uvis" id="uVis"></div>
@@ -362,6 +362,7 @@ async function viser(id, nr) {
         ${s.b.length ? `<div class="ubil">${s.b.map(b => `<button data-b="${b}"><img src="${bil[b]}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div></article>`;
     vis.insertAdjacentHTML('beforeend', `${s.n ? `<details class="enote" open><summary>Underviserens noter</summary><p style="white-space:pre-line">${esc(s.n)}</p></details>` : ''}
       <div class="uact"><button class="pill" id="uKort">Lav et kort ud fra ${pdf ? 'siden' : 'sliden'}</button></div>`);
+    { const r = X.relLek?.([s.t, ...s.l.slice(0, 3)].join(' ')) || []; if (r.length) vis.insertAdjacentHTML('beforeend', `<p class="urel"><b>I Origo:</b> ${r.map(x => `<a href="${x.href}" data-rel="lek">${esc(x.titel)}</a>`).join(' · ')}</p>`); $$('[data-rel]', vis).forEach(a => a.addEventListener('click', () => X.track?.('slides_link', 'lek'))); }
     $('#uN').textContent = `${ord} ${s.nr} af ${n}`;
     $('#uP').disabled = i === 0; $('#uF').disabled = i === n - 1;
     $$('#uTh button').forEach((b, j) => b.setAttribute('aria-current', j === i));
@@ -387,6 +388,7 @@ async function viser(id, nr) {
   };
   $('#uHits').onclick = e => { const b = e.target.closest('[data-nr]'); if (b) { i = +b.dataset.nr - 1; tegn(); $('.ustage').scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
   $('#uAI').onclick = () => aiKort(f);
+  $('#uAlle').onclick = () => alleKort(f);
   $('#uRen').onclick = async () => {
     const nyt = (prompt('Dit eget navn til filen:', f.navn) || '').trim().slice(0, 120); if (!nyt || nyt === f.navn) return;
     f.navn = nyt; await gem(f); if (f.sky) await op(f); await filIndlaes(); $('h1').textContent = nyt;
@@ -426,8 +428,34 @@ function kort(f, s) {
   F.onsubmit = e => {
     e.preventDefault(); const D = new FormData(F), q = String(D.get('q')).trim(), a = String(D.get('a')).trim();
     if (!q || !a) { d.querySelector('.accm').textContent = 'Skriv både et spørgsmål og et svar.'; return; }
-    X.S.mine.push({ id: X.newId(), q, a, x: `${f.navn}, ${f.typ === 'pdf' ? 'side' : f.typ === 'docx' ? 'afsnit' : 'slide'} ${s.nr}`, e: f.navn.slice(0, 60) }); X.save(); close();
+    X.S.mine.push({ id: X.newId(), q, a, x: `${f.navn}, ${f.typ === 'pdf' ? 'side' : f.typ === 'docx' ? 'afsnit' : 'slide'} ${s.nr}`, e: f.navn.slice(0, 60) }); (X.S.filKort ||= {})[f.id] = Date.now(); X.save(); close();
     X.toast?.('Kortet er gemt under Egne kort.');
+  };
+}
+
+// ---------- Kort af hele filen (uden AI) ----------
+// Hvert slide med en overskrift og mindst én linje bliver til et forslag: overskriften som spørgsmål, linjerne som svar.
+// Brugeren ser og vælger, før noget gemmes.
+const SPRING = /^(indhold|indholdsfortegnelse|dagsorden|agenda|oversigt|velkommen|tak|tak for ordet|spørgsmål\??|litteratur|referencer|kilder|program|pause|kaffepause|frokost|frokostpause|opsamling|læringsmål|forside)\b/i;
+function alleKort(f) {
+  const ord = f.typ === 'pdf' ? 'side' : f.typ === 'docx' ? 'afsnit' : 'slide', have = new Set(X.S.mine.map(m => m.q));
+  const kand = f.slides.filter(s => s.t && s.t.trim().length >= 3 && s.l && s.l.length && !SPRING.test(s.t.trim())).map(s => {
+    const t = s.t.trim().replace(/[.:]+$/, ''), q = t.endsWith('?') ? t : `Hvad er vigtigt at vide om «${t}»?`;
+    return { q: q.slice(0, 500), a: s.l.slice(0, 6).map(x => x.replace(/ \| /g, ' – ')).join('\n').slice(0, 490), x: `${f.navn}, ${ord} ${s.nr}` };
+  }).filter(k => !have.has(k.q)).slice(0, 80);
+  if (!kand.length) { const { d } = X.dialog(`<h2>Ingen nye kort at foreslå</h2><p class="mut">Der var ingen ${ord}s med både overskrift og tekst, eller kortene findes allerede. Du kan stadig lave et kort ad gangen eller bruge AI-kort.</p><div class="accr"><button class="btn" type="button" data-x>Luk</button></div>`); return; }
+  const { d, close } = X.dialog(`<form class="mform"><div class="eyebrow">${esc(f.navn)}</div><h2>Lav kort af hele filen</h2>
+    <p class="mut">Origo foreslår ${kand.length} kort ud fra overskrifter og tekst. Fjern flueben ved dem, du ikke vil have. Du kan rette kortene bagefter under Egne kort.</p>
+    <div class="alle" style="max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px">${kand.map((k, i) => `<label class="akort"><input type="checkbox" data-i="${i}" checked><span><b>${esc(k.q)}</b><br><span class="mut small">${esc(k.a.split('\n')[0].slice(0, 110))}</span></span></label>`).join('')}</div>
+    <div class="accr"><button class="btn acc" id="aGem">Gem kort</button><button class="btn" type="button" data-x>Annullér</button></div><p class="accm" role="status"></p></form>`);
+  const F = d.querySelector('form'), knap = d.querySelector('#aGem');
+  const opd = () => { const n = [...F.querySelectorAll('[data-i]')].filter(c => c.checked).length; knap.textContent = `Gem ${n} ${n === 1 ? 'kort' : 'kort'}`; knap.disabled = !n; };
+  F.onchange = opd; opd();
+  F.onsubmit = e => {
+    e.preventDefault(); let n = 0;
+    F.querySelectorAll('[data-i]').forEach(c => { if (!c.checked) return; const k = kand[+c.dataset.i]; X.S.mine.push({ id: X.newId(), q: k.q, a: k.a, x: k.x, e: f.navn.slice(0, 60) }); n++; });
+    (X.S.filKort ||= {})[f.id] = Date.now(); X.save(); X.track?.('slides_kort', 'alle'); close();
+    X.toast?.(`${n} kort er gemt under Egne kort og kommer med i din repetition.`);
   };
 }
 

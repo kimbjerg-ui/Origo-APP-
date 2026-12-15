@@ -3,7 +3,8 @@ import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=69';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
-import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=69';
+import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
+import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=69';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
@@ -655,6 +656,28 @@ function studieDialog(velkomst) {
 }
 // Forsiden viser kun det kapitel, man er i gang med, og de næste tre. Resten ligger under "Se alle kapitler".
 function kapVis() { const l = kapListe(); if (VISALLE || l.length <= 4) return l; const [k] = parseLesson(S.sidst) || ['']; const i = Math.max(0, l.findIndex(x => x.id === k)); return l.slice(i, i + 4).concat(l.slice(0, Math.max(0, i + 4 - l.length))).slice(0, 4); }
+// Slides og lektioner: finder lektioner, der handler om det samme som et slide, og omvendt (søgning på ord, uden AI).
+let RIX = null, RNOEGLE = '';
+function relIx() {
+  const fm = filMeta(), n = fm.map(f => f.id + ':' + f.antal).join(',') + '|' + KAPS.filter(kapSyn).length;
+  if (!RIX || n !== RNOEGLE) { RIX = byggIndeks({ OB, S, visKap: kapSyn, noteHref: () => '#noter', filer: fm }); RNOEGLE = n; }
+  return RIX;
+}
+function relLek(tekst) {
+  if (!tekst || !tekst.trim()) return [];
+  const res = soeg(relIx(), tekst, { max: 10 }), lek = res.hits.filter(h => h.p.kilde === 'lek' && !h.p.qz);
+  if (!lek.length || sikkerhed({ q: res.q, hits: lek, mangler: res.mangler }) === 'ingen') return [];
+  const set = new Set(); return lek.filter((h, i) => (i === 0 || h.idfDæk >= .5) && !set.has(h.p.href) && set.add(h.p.href)).slice(0, 2).map(h => { const pl = parseLesson((/^#?([a-z]+-\d+)/.exec(h.p.href) || [])[1]); return { titel: pl ? LES(pl[0])[pl[1]].titel : h.p.titel, href: h.p.href }; });
+}
+function relSlides(l) {
+  if (!filMeta().length) return [];
+  for (const q of [l.titel, l.titel + ' ' + l.intro]) {
+    const res = soeg(relIx(), q, { kap: 'filer', max: 3 });
+    if (res.hits.length && sikkerhed({ q: res.q, hits: res.hits, mangler: res.mangler }) !== 'ingen') return res.hits.filter((h, i) => i === 0 || h.idfDæk >= .5).slice(0, 3).map(h => ({ titel: h.p.sted || h.p.titel, href: h.p.href }));
+  }
+  return [];
+}
+const filNy = () => filMeta().find(f => !f.bil && f.antal > 1 && !(S.filKort && S.filKort[f.id]) && Date.now() - f.u < 14 * 864e5);
 // Dagens plan: op til tre skridt (repetition, næste lektion, dit svageste kapitel), som kan krydses af i dag.
 function planKort(kap, li, due, days) {
   const t = dayStr(), L = LES(kap);
@@ -667,6 +690,7 @@ function planKort(kap, li, due, days) {
   const svag = Object.entries(sv).filter(([, a]) => a.r + a.w >= 4 && a.w / (a.r + a.w) >= .3).sort((a, b) => b[1].w / (b[1].r + b[1].w) - a[1].w / (a[1].r + a[1].w))[0];
   const skridt = [];
   if (due) skridt.push({ pt: 'plan_rep', ikon: '↻', titel: dueNu ? 'Repetition' : 'Første kort', tekst: dueNu ? `Klar til gentagelse: ${dueNu}` : `${due} nye kort at prøve`, min: Math.max(1, Math.round(due * 0.4)), href: '#oev', id: 'goRep', ok: dueNu === 0 && svar.length > 0 });
+  const nyF = filNy(); if (nyF) skridt.push({ pt: 'plan_slides', ikon: '⧉', titel: 'Dine slides', tekst: `${nyF.navn}: lav kort`, min: 3, href: `#filer/${nyF.id}`, ok: false });
   if (les) skridt.push({ pt: 'plan_lektion', ikon: '▤', titel: 'Næste lektion', tekst: `${les.nr}. ${les.titel}`, min: Math.round(4 + (les.quiz || []).length * .5), href: `#${kap}-${nl + 1}`, ok: !!S.done[`${kap}-${nl + 1}`] });
   if (svag) skridt.push({ pt: 'plan_svag', ikon: '◎', titel: 'Det der driller', tekst: `${KAP[svag[0]].titel}: ${Math.round(svag[1].w / (svag[1].r + svag[1].w) * 100)} % forkerte`, min: 5, href: '#oev', scope: svag[0], ok: svar.some(([id]) => CARD[id].kaps[0] === svag[0] && S.stats[id].w === 0) && svar.filter(([id]) => CARD[id].kaps[0] === svag[0]).length >= 5 });
   const klar = skridt.filter(x => x.ok).length, min = skridt.filter(x => !x.ok).reduce((a, x) => a + x.min, 0);
@@ -708,7 +732,7 @@ function home() {
     ${TOM ? `<div class="card rep slim">
       <div><span class="eyebrow">Dagens repetition</span><span class="n">${due} <span style="font-size:18px;font-weight:500">kort</span> <span class="mut" style="font-size:14px;font-weight:400">· ca. ${Math.max(1, Math.round(due * 0.4))} min</span></span></div>
       <a class="btn line" href="#oev" id="goRep">Start</a>
-    </div>` : started ? planKort(kap, li, due, days) : ''}
+    </div>` : started || filNy() || S.mine.length ? planKort(kap, li, due, days) : ''}
   </div>
   ${installKort()}
   <section aria-labelledby="kh" class="dk"><h2 id="kh">Dine kapitler</h2><div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<button type="button" class="btn line" id="visAlle" style="margin-top:14px">${VISALLE ? 'Vis færre kapitler' : `Se alle kapitler (${kapListe().length})`}</button>` : ''}
@@ -867,7 +891,7 @@ function lesson(kap, i) {
     <ol>${L.map((x, j) => `<li><a href="#${kap}-${j + 1}"${j === i ? ' aria-current="page"' : ''}><span class="nr">${x.nr}</span>${esc(x.titel)}${S.done[`${kap}-${j + 1}`] ? '<span class="ok">✓</span>' : ''}</a></li>`).join('')}</ol>
   </aside>
   <article class="lart">
-    <div><div class="kick">Lektion ${l.nr} · ca. ${l.min} minutter · +40 XP</div><h1 style="margin-top:6px">${esc(l.titel)}</h1><p class="lead">${esc(l.intro)}</p>${tjekLinje(id)}</div>
+    <div><div class="kick">Lektion ${l.nr} · ca. ${l.min} minutter · +40 XP</div><h1 style="margin-top:6px">${esc(l.titel)}</h1><p class="lead">${esc(l.intro)}</p>${tjekLinje(id)}${(() => { const r = relSlides(l); return r.length ? `<p class="urel"><b>Dine slides om dette:</b> ${r.map(x => `<a href="${x.href}" data-rel="slides">${esc(x.titel)}</a>`).join(' · ')}</p>` : ''; })()}</div>
     <figure class="fig" style="margin:0">
       <div class="ftabs" role="tablist">${l.anim ? '<button role="tab" aria-selected="true" data-t="an">Animation</button>' : ''}<button role="tab" aria-selected="${!l.anim}" data-t="pl">Plancher</button>${t3 ? '<button role="tab" aria-selected="false" data-t="3d">3D-model</button>' : ''}<span class="sp note" id="fHint">Tryk på planchen for at zoome</span></div>
       <div id="fBody"></div>
@@ -1599,7 +1623,7 @@ function route() {
   else if (h === 'opslag') lookup(null);
   else if (h.startsWith('opslag/')) lookup(decodeURIComponent(h.slice(7)));
   else if (h === 'noter') notes();
-  else if (h === 'filer' || h.startsWith('filer/')) { flushNote = null; filer({ app, S, save, route, dialog, noteBox, noteWire, swipe, touch, newId, toast, tabs: stofTabs, findBegreb, has3d, planteFor, src, sky: () => CLOUD.user ? CLOUD.sb : null, login: () => konto('ind') }, h.slice(6)); }
+  else if (h === 'filer' || h.startsWith('filer/')) { flushNote = null; filer({ relLek, track: TRACK, app, S, save, route, dialog, noteBox, noteWire, swipe, touch, newId, toast, tabs: stofTabs, findBegreb, has3d, planteFor, src, sky: () => CLOUD.user ? CLOUD.sb : null, login: () => konto('ind') }, h.slice(6)); }
   else if (h === 'privatliv') privatliv();
   else if (h === 'kreditering') kreditering();
   else if (h === 'installer') installer();
@@ -1628,6 +1652,6 @@ $('footer .wrap')?.insertAdjacentHTML('afterbegin', `<label class="sprogv"><span
 $('#sprogV').onchange = e => saetSprog(e.target.value);
 chips(); route(); velkomst();
 TRACK('app_start'); if (erApp()) TRACK('installeret');
-filIndlaes();
+filIndlaes().then(() => { if (['', '#', '#hjem'].includes(location.hash)) home(); });
 }
 
