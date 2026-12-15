@@ -265,3 +265,9 @@ Ikke gjort: gennemgang af en radiograf eller onkolog før betalt brug.
 ## Kapitelcovers (13. dec. 2026)
 
 `img/cover/<kapitel-id>.svg` (37 filer) er tegnet med kode (`gen/cover.py`, Python) af Claude som Origos egne enkle ikoner: cirkler, linjer og kurver. Ingen eksterne billeder, fonte eller forlæg. Farven følger fag (Anatomi, Fysiologi osv.). Kan bruges kommercielt uden kilde.
+
+## Knæfigur fra SPL Knee Atlas (15. dec. 2026)
+
+`img/knae-3d.webp` er gengivet af Claude som billede ud fra 3D-modellerne i SPL Knee Atlas (Brigham and Women's Hospital, Harvard; Open Anatomy Project), udgivet under 3D Slicer License Part B (tillader kommerciel brug og indlejring i proprietære produkter, hvis licensteksten og oprindelsen følger med, ophavsretsnotitser bevares, og ændringer markeres). Licenstekst: `licenser/3d-slicer-license.txt`. Oprindelse og ændringer: `licenser/knae-atlas.txt`. Krediteres i selve figuren. Brigham, Harvard og bidragydere må ikke bruges til at reklamere for Origo. Materialet er til forskning og undervisning, ikke klinisk brug.
+
+Ikke gjort: juridisk gennemgang, og bekræftelse fra info@openanatomy.org om brug i en betalt app.

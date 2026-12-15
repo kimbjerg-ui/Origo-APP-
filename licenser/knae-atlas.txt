@@ -1,0 +1,9 @@
+Figuren img/knae-3d.webp er et billede lavet af Origo ud fra 3D-modeller i SPL Knee Atlas
+(Richolt J, Jakab M, Kikinis R. MRI-based Atlas of the Knee, 2015),
+Surgical Planning Laboratory, Brigham and Women's Hospital, Harvard Medical School, via Open Anatomy Project
+(https://www.openanatomy.org/atlas-pages/atlas-spl-knee.html).
+
+Atlasset er udgivet under 3D Slicer License (Part B). Hele licensteksten ligger i 3d-slicer-license.txt.
+Ændret af Origo: modellerne er gengivet som billede (knogler gjort halvgennemsigtige, så ledbånd kan ses) og påført bogstaver.
+Dette er en ændret version, ikke den originale. Billedet er kun til undervisning og er ikke til klinisk brug.
+Brigham and Women's Hospital, Harvard og atlassets bidragydere støtter eller anbefaler ikke Origo.

@@ -50,15 +50,9 @@ window.OB = window.OB || {};
       `<rect x="160" y="32" width="18" height="14" fill="#e8d8b0" stroke="${L}" stroke-width="2"/><rect x="160" y="128" width="18" height="14" fill="#e8d8b0" stroke="${L}" stroke-width="2"/>` +
       `<path d="M194 36 L266 60 L262 72 L194 56Z" fill="url(#ogK)" stroke="${L}" stroke-width="2" ${sh}/><path d="M194 132 L266 156 L262 168 L194 152Z" fill="url(#ogK)" stroke="${L}" stroke-width="2" ${sh}/>` +
       M(115, 51, 'A') + M(115, 99, 'B') + M(236, 62, 'C') + M(186, 105, 'D')),
-    knae: S(280, 270,
-      bone('M104 6 H166 Q172 6 172 12 V70 Q172 86 166 86 H104 Q98 86 98 70 V12 Q98 6 104 6Z') +
-      bone('M70 100 Q70 72 104 74 Q138 76 138 100 Q138 128 104 128 Q70 128 70 100Z') + bone('M132 100 Q132 76 166 74 Q200 72 200 100 Q200 128 166 128 Q132 128 132 100Z') +
-      bone('M62 142 H208 Q214 142 214 148 V152 Q214 158 208 158 H62 Q56 158 56 152 V148 Q56 142 62 142Z') +
-      bone('M100 158 H170 Q176 158 176 164 V254 Q176 262 168 262 H102 Q94 262 94 254 V164 Q94 158 100 158Z') +
-      bone('M58 164 Q58 160 66 160 H80 Q86 160 86 166 V250 Q86 262 72 262 Q58 262 58 250Z') +
-      `<path d="M66 134 Q98 122 128 134 Q122 148 98 150 Q74 148 66 134Z" fill="url(#ogD)" stroke="${L}" stroke-width="2" ${sh}/><path d="M142 134 Q172 122 204 134 Q198 148 172 150 Q148 148 142 134Z" fill="url(#ogD)" stroke="${L}" stroke-width="2" ${sh}/>` +
-      `<line x1="128" y1="116" x2="146" y2="140" stroke="#8f2f2d" stroke-width="7" stroke-linecap="round"/><line x1="128" y1="116" x2="146" y2="140" stroke="#d9706c" stroke-width="4"/><line x1="148" y1="116" x2="130" y2="140" stroke="#a8631f" stroke-width="7" stroke-linecap="round"/><line x1="148" y1="116" x2="130" y2="140" stroke="#e8a85c" stroke-width="4"/>` +
-      `<line x1="206" y1="104" x2="204" y2="168" stroke="#2f6a2f" stroke-width="9" stroke-linecap="round"/><line x1="206" y1="104" x2="204" y2="168" stroke="#6fba6f" stroke-width="5"/><line x1="72" y1="104" x2="66" y2="166" stroke="#6a2f6a" stroke-width="9" stroke-linecap="round"/><line x1="72" y1="104" x2="66" y2="166" stroke="#b46fb4" stroke-width="5"/>` +
-      `<line x1="46" y1="68" x2="127" y2="113" stroke="${L}" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="234" y1="68" x2="149" y2="113" stroke="${L}" stroke-width="1.5" stroke-dasharray="3 3"/>` + M(36, 62, 'A') + M(244, 62, 'B') + M(245, 128, 'C') + M(26, 128, 'D') + M(186, 137, 'E')),
+    knae: S(320, 384,
+      `<image href="img/knae-3d.webp" x="0" y="0" width="320" height="360" preserveAspectRatio="xMidYMid meet"/>` +
+      `<text x="160" y="368" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#777">Billede: Origo, ud fra SPL Knee Atlas (Brigham and Women's Hospital)</text><text x="160" y="379" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#777">3D Slicer License. Ændret: knogler gjort gennemsigtige.</text>` +
+      M(166, 140, 'A') + M(134, 170, 'B') + M(40, 168, 'C') + M(286, 200, 'D') + M(92, 208, 'E')),
   };
 })();
