@@ -286,8 +286,12 @@ function installer() {
     <ol class="instl" id="instL" style="list-style:none;padding:0;margin:16px 0;display:grid;gap:12px">${liste.join('')}</ol>
     ${p === 'ios' ? '<p class="mut small">Brug Safari. Åbner du Origo i en anden app (fx via et link i en besked), så vælg først Åbn i Safari.</p>' : ''}
     <h2>Hvad får du?</h2><ul><li>Et ikon på hjemmeskærmen</li><li>Fuld skærm uden adresselinje</li><li>Adgang uden net til det, du har åbnet</li><li>Opdateringer automatisk</li></ul>
+    <h2>Gem dine fremskridt</h2><p>Dine svar og din fremgang gemmes på den enhed og i den browser, du bruger. Log ind, så følger de med, hvis du skifter telefon eller rydder browserdata. Den installerede app og browseren deler ikke altid data, så log ind, før du flytter.</p>
+    <h2>Sådan fjerner du den igen</h2><ul id="instF"></ul>
     <p class="mut small">Du finder altid denne vejledning under Installér Origo nederst på forsiden.</p></article>`;
-  const sæt = k => { const L = { ios, android: and, pc }[k]; $('#instL').innerHTML = L.join(''); $$('[data-pf]').forEach(b => { const on = b.dataset.pf === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+  const fjern = { ios: ['Hold fingeren på Origo-ikonet på hjemmeskærmen.', 'Vælg Fjern app og derefter Slet app.'], android: ['Hold fingeren på Origo-ikonet.', 'Vælg Afinstaller eller Fjern.'], pc: ['Åbn Origo som app.', 'Åbn menuen med de tre prikker i vinduets øverste kant og vælg Afinstaller Origo.'] };
+  const visFjern = k => { $('#instF').innerHTML = fjern[k].map(t => `<li>${t}</li>`).join(''); }; visFjern(p);
+  const sæt = k => { const L = { ios, android: and, pc }[k]; $('#instL').innerHTML = L.join(''); visFjern(k); $$('[data-pf]').forEach(b => { const on = b.dataset.pf === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
   $$('[data-pf]').forEach(b => b.onclick = () => sæt(b.dataset.pf));
   $('#instNu') && ($('#instNu').onclick = async () => { try { INST.prompt(); await INST.userChoice; } catch (e) { } INST = null; installer(); });
 }
@@ -975,13 +979,19 @@ function practice() {
 let EKS = null;
 function eksTilstand(kap) {
   const body = $('#pBody'); if (EKS && EKS.t) clearInterval(EKS.t); EKS = null;
-  const pool = []; (LES(kap) || []).forEach((l, li) => l.quiz.forEach((q, qi) => { if (q.t !== 'raek' && q.t !== 'par' && q.a && q.a.length > 1) pool.push({ li, qi, q }); }));
+  // Rækkefølge- og parspørgsmål gøres til flervalg, så de kan indgå: et par bliver "hvad hører sammen med …", en række "hvad kommer lige efter …".
+  const eksQ = q => {
+    if (q.t === 'par' && q.p && q.p.length >= 3) { const i = Math.floor(Math.random() * q.p.length), [l, r] = q.p[i], d = shuf(q.p.filter((_, j) => j !== i).map(x => x[1])).slice(0, 3); return { q: `${q.q}: ${l}`, a: [r, ...d], r: 0, x: q.x || '' }; }
+    if (q.t === 'raek' && q.a && q.a.length >= 4) { const i = Math.floor(Math.random() * (q.a.length - 1)), d = shuf(q.a.filter((_, j) => j !== i && j !== i + 1)).slice(0, 3); return { q: `${q.q} Hvad kommer lige efter: ${q.a[i]}?`, a: [q.a[i + 1], ...d], r: 0, x: q.x || '' }; }
+    return null;
+  };
+  const pool = []; (LES(kap) || []).forEach((l, li) => l.quiz.forEach((q, qi) => { if (q.t === 'raek' || q.t === 'par') { if ((q.t === 'par' ? q.p && q.p.length >= 3 : q.a && q.a.length >= 4)) pool.push({ li, qi, q, conv: true }); } else if (q.a && q.a.length > 1) pool.push({ li, qi, q }); }));
   const N = Math.min(20, pool.length), tid = N * 75;
   if (N < 5) { body.innerHTML = `<div class="card"><h2 style="font-size:22px">For få spørgsmål</h2><p class="mut">Dette kapitel har ikke nok spørgsmål til en eksamen endnu.</p></div>`; return; }
   const mmss = x => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
   body.innerHTML = `<div class="card quiz"><h2 style="font-size:22px">Eksamenstilstand</h2><p style="margin:0 0 6px;color:var(--ink2)">${N} spørgsmål fra ${esc(KAP[kap].titel)} på ${mmss(tid)} minutter. Du ser først svarene til sidst, og bagefter får du en liste over de lektioner, du bør læse igen.</p><div class="done"><button class="btn acc" id="eksGo">Start eksamen</button></div></div>`;
   $('#eksGo').onclick = () => {
-    const sæt = shuf(pool).slice(0, N).map(p => { const m = p.q.a.map((a, j) => ({ a, r: j === p.q.r })); return { ...p, o: p.q.fast ? m : shuf(m), v: null }; });
+    const sæt = shuf(pool).slice(0, N).map(p0 => { const p = p0.conv ? { ...p0, q: eksQ(p0.q) } : p0, m = p.q.a.map((a, j) => ({ a, r: j === p.q.r })); return { ...p, o: p.q.fast ? m : shuf(m), v: null }; });
     const E = EKS = { i: 0, left: tid, t: null }, ud = () => { clearInterval(E.t); slut(); };
     const draw = () => {
       if (!document.body.contains(body) || EKS !== E) return clearInterval(E.t);
