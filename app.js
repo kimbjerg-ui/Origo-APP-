@@ -1297,6 +1297,7 @@ function lookup(arg) {
       d.onclick = e => { const b = e.target.closest('[data-pl]'); if (b) openPlate(b.dataset.pl); };
       return;
     }
+    if (k.startsWith('n:') ? !OB.NERVER[k.slice(2)] : !OB.MUSKLER[k] && !OB.KNOGLER[k]) { lsel = null; d.innerHTML = '<p class="mut lhint">Vælg en muskel, nerve eller knogle, eller søg øverst.</p>'; return; }
     if (k.startsWith('n:')) { d.innerHTML = bar + ncard(k.slice(2)); return; }
     const pl = Object.entries(OB.PL_M).filter(([id, ms]) => ms.includes(k) && OB.PLANCHER[id]).map(([id]) => id);
     if (OB.MUSKLER[k]) d.innerHTML = bar + mcard(k) + `<div class="fig"><div class="v3" id="lv" style="height:min(56vh,460px)"></div></div>` + (pl.length ? `<h3>Ses på plancherne</h3>${gal(pl)}` : '');
