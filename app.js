@@ -5,7 +5,7 @@ import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=69';
 import { synopsis } from './synopsis.js?v=69';
-import { tutor } from './tutor.js?v=73';
+import { tutor } from './tutor.js?v=74';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
 startSprog();
@@ -925,9 +925,9 @@ function ncard(k) {
 
 const figHtml = q => q && q.fig && OB.FIG && OB.FIG[q.fig] ? `<figure class="qfig">${OB.FIG[q.fig]}</figure>` : '';
 // Efter et forkert svar: dit svar over for det rigtige, og genveje til lektionen og tutoren (tutoren er ikke AI, den finder kun i Origos egne tekster).
-function fejlHjaelp(kap, q, valgt, rigtigt, tilbage) {
-  const sp = encodeURIComponent(String(q).replace(/<[^>]+>/g, '').slice(0, 160));
-  return `<div class="fh"><div class="fha">${tilbage ? '<button type="button" class="btn line" data-fh="les">Læs lektionen igen</button>' : ''}<a class="btn line" href="#tutor/${esc(kap)}/${sp}/go">Spørg tutoren om det</a></div></div>`;
+function fejlHjaelp(kap, q, valgt, rigtigt, tilbage, les) {
+  const sp = encodeURIComponent(String(q).replace(/<[^>]+>/g, '').slice(0, 160)), ex = encodeURIComponent(String(rigtigt).replace(/<[^>]+>/g, '').slice(0, 140)), bo = les || kap + '-';
+  return `<div class="fh"><div class="fha">${tilbage ? '<button type="button" class="btn line" data-fh="les">Læs lektionen igen</button>' : ''}<a class="btn line" href="#tutor/alt/${sp}/go/${ex}/${encodeURIComponent(bo)}">Spørg tutoren om det</a></div></div>`;
 }
 function quiz(kap, i) {
   const L = LES(kap), l = L[i], id = `${kap}-${i + 1}`;
@@ -971,7 +971,7 @@ function quiz(kap, i) {
     box.innerHTML = `<div class="qhead"><h2>Tjek dig selv <span style="font:600 14px var(--sans);color:var(--acc-ink)">+10 XP pr. rigtigt svar</span></h2><span class="mut small">${st.i + 1} af ${order.length}</span></div>
       <p class="qq">${esc(q.q)}</p>${figHtml(q)}
       <div class="opts" role="group">${q.o.map((o, j) => `<button class="opt${done ? (o.r ? ' right' : j === st.picked ? ' wrongo' : '') : ''}" data-j="${j}"${done ? ' aria-disabled="true"' : ''}>${String.fromCharCode(97 + j)}) ${esc(o.a)}${done && o.r ? ' ✓' : ''}</button>`).join('')}</div>
-      ${done ? `<div class="expl${q.o[st.picked].r ? '' : ' bad'}"><b>${q.o[st.picked].r ? 'Rigtigt.' : 'Ikke helt.'}</b> ${esc(q.x)}</div>${q.o[st.picked].r ? '' : fejlHjaelp(kap, q.q, q.o[st.picked].a, q.o.find(o => o.r).a, true)}<div><button class="btn acc" id="qNext">${st.i + 1 < order.length ? 'Næste spørgsmål' : 'Se resultat'}</button></div>` : ''}`;
+      ${done ? `<div class="expl${q.o[st.picked].r ? '' : ' bad'}"><b>${q.o[st.picked].r ? 'Rigtigt.' : 'Ikke helt.'}</b> ${esc(q.x)}</div>${q.o[st.picked].r ? '' : fejlHjaelp(kap, q.q, q.o[st.picked].a, q.o.find(o => o.r).a, true, id)}<div><button class="btn acc" id="qNext">${st.i + 1 < order.length ? 'Næste spørgsmål' : 'Se resultat'}</button></div>` : ''}`;
     box.querySelector('.opts').onclick = e => {
       const b = e.target.closest('[data-j]'); if (!b || st.picked !== null) return;
       st.picked = +b.dataset.j; const ok = q.o[st.picked].r; if (ok) st.ok++; touch(ok ? 10 : 0);
@@ -1560,7 +1560,7 @@ function route() {
   else if (h === 'synopsis') synopsis({ app, S, save, toast });
   else if (h === 'overblik') overblik();
   else if (h === 'grupper' || h.startsWith('grupper/')) grupper(GCTX(), h.slice(8));
-  else if (h === 'tutor' || h.startsWith('tutor/')) eksLoad().then(() => location.hash.slice(1) === h && tutor({ start: (p => ({ kap: p[1] || '', q: decodeURIComponent(p[2] || ''), go: p[3] === 'go' }))(h.split('/')), filer: filMeta, eksFor: eksForLekt, app, S, OB, save, $, visKap: kapSyn, noteHref: k => k ? kHref(k) : '#noter', udd: S.udd, fejl: (kap, o) => noteFejl('t:' + o.q.slice(0, 80), { k: kap, q: o.q, a: o.valg.find(v => v.ok).t, d: o.valg.filter(v => !v.ok).map(v => v.t), x: o.x }) }));
+  else if (h === 'tutor' || h.startsWith('tutor/')) eksLoad().then(() => location.hash.slice(1) === h && tutor({ start: (p => ({ kap: p[1] || '', q: decodeURIComponent(p[2] || ''), go: p[3] === 'go', extra: decodeURIComponent(p[4] || ''), boost: decodeURIComponent(p[5] || '') }))(h.split('/')), filer: filMeta, eksFor: eksForLekt, app, S, OB, save, $, visKap: kapSyn, noteHref: k => k ? kHref(k) : '#noter', udd: S.udd, nytKort: (q, a, x, e) => { if (S.mine.some(m => m.q === q)) return false; S.mine.push({ id: newId(), q: q.slice(0, 500), a: a.slice(0, 500), x: (x || '').slice(0, 300), e: e || 'Fra tutoren' }); save(); return true; }, fejl: (kap, o) => noteFejl('t:' + o.q.slice(0, 80), { k: kap, q: o.q, a: o.valg.find(v => v.ok).t, d: o.valg.filter(v => !v.ok).map(v => v.t), x: o.x }) }));
   else if (h === 'eksamen' || h.startsWith('eks/')) { eksamen({ app, S, save, src, openPlate, route, noteBox, noteWire }, h.slice(4)); }
   else home();
   window.scrollTo(0, 0);

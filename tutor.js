@@ -1,12 +1,12 @@
 // Origo · Tutor. Svarer kun ud fra Origos eget indhold og brugerens noter, med henvisning til kilden.
-import { byggIndeks, spoerg, opfoelgning } from './ai.js?v=71';
+import { byggIndeks, spoerg, opfoelgning } from './ai.js?v=72';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NIV = [['kort', 'Kort'], ['grundigt', 'Grundigt'], ['eksamen', 'Eksamensniveau']];
 const EKS = [['Hvad er pacemakerceller, og hvordan styrer de hjerterytmen?', ''], ['Hvordan stiger blodtrykket under arbejde?', ''], ['Hvad er forskellen på type I- og type II-fibre?', ''], ['Hvilke energisystemer bruger musklen?', '']];
 
 const EKS_SYG = [['Hvordan reguleres blodsukkeret?', ''], ['Hvorfor falder blodtrykket kortvarigt, når man rejser sig?', ''], ['Hvordan optages næringsstoffer i tarmen?', ''], ['Hvordan transporteres ilt og kuldioxid i blodet?', '']];
-let log = [], niveau = 'grundigt', kap = 'alt', ix = null, ixNøgle = '', brugt = new Set();
+let mid = 0, log = [], niveau = 'grundigt', kap = 'alt', ix = null, ixNøgle = '', brugt = new Set();
 
 export function tutor(ctx) {
   const { app, S, OB, visKap, noteHref, $ } = ctx, filer = ctx.filer ? ctx.filer() : [];
@@ -36,17 +36,19 @@ export function tutor(ctx) {
     return r.length ? `<div class="tsrc"><span class="mut">Eksamen:</span> ${r.map(e => `<a class="chip" href="#eks/${esc(e.id)}">${esc(e.titel)}</a>`).join('')}</div>` : '';
   };
   const kilderHtml = k => `<div class="tsrc"><span class="mut">Kilder:</span> ${k.map((p, i) => `<a class="chip" href="${esc(p.href)}">${i + 1} · ${esc(p.sted)}</a>`).join('')}</div>${relateret(k)}`;
-  const svarHtml = r => {
+  const kort = {};
+  const svarHtml = (r, id) => {
     if (r.sik === 'ingen') return `<div class="tb t warn"><b>Det står ikke i dit materiale.</b><p>Jeg fandt ikke noget, der svarer på spørgsmålet, og jeg vil ikke gætte.${r.naerme.length ? ' Det nærmeste, jeg kan tilbyde, er:' : ''}</p>${r.naerme.length ? `<div class="tsrc">${r.naerme.map(p => `<a class="chip" href="${esc(p.href)}">${esc(p.sted)}</a>`).join('')}</div>` : ''}<p class="mut">Prøv at bruge andre ord, vælg Alt materiale, eller tilføj en note.</p></div>`;
     const dis = r.disposition ? `<div class="tdis"><b>Disposition til "${esc(r.disposition.titel)}"</b><ol>${r.disposition.punkter.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : '';
-    return `<div class="tb t">${r.sik === 'svag' ? '<p class="tvarn"><b>Jeg er usikker.</b> Kilderne handler måske ikke direkte om dit spørgsmål. Læs dem selv, før du stoler på svaret.</p>' : ''}${dis}${r.blokke.map(b => `<p>${esc(b.tekst)} <sup>[${b.n}]</sup></p>`).join('')}${kilderHtml(r.kilder)}<div class="tact"><button class="btn line" data-t="1">Test mig i det her</button></div></div>`;
+    return `<div class="tb t">${r.sik === 'svag' ? '<p class="tvarn"><b>Jeg er usikker.</b> Kilderne handler måske ikke direkte om dit spørgsmål. Læs dem selv, før du stoler på svaret.</p>' : ''}${dis}${r.blokke.map(b => `<p>${esc(b.tekst)} <sup>[${b.n}]</sup></p>`).join('')}${kilderHtml(r.kilder)}<div class="tact"><button class="btn line" data-t="1">Test mig i det her</button>${id && ctx.nytKort ? `<button class="btn line" data-fk="${id}">Lav flashcard</button>` : ''}</div></div>`;
   };
 
-  const send = async q => {
+  const send = async (q, ekstra = '', boost = '') => {
     q = q.trim(); if (!q) return;
     log.push({ r: 'u', t: q }); tegn();
-    const r = await spoerg({ ix, spm: q, kap, niveau });
-    const html = svarHtml(r); log.push({ r: 't', html, kilder: r.kilder || [] });
+    const r = await spoerg({ ix, spm: q, kap, niveau, extra: ekstra, href: boost ? '#' + boost : '' });
+    const id = ++mid; kort[id] = { q, a: (r.blokke && r.blokke[0] && r.blokke[0].tekst) || '', x: r.kilder && r.kilder[0] ? r.kilder[0].sted : '', e: r.kilder && r.kilder[0] ? (OB.KAPITLER.find(k => k.id === r.kilder[0].kap)?.titel || 'Fra tutoren') : 'Fra tutoren' };
+    const html = svarHtml(r, id); log.push({ r: 't', html, kilder: r.kilder || [] });
     if (log.length > 30) log = log.slice(-30);
     tegn();
   };
@@ -72,8 +74,8 @@ export function tutor(ctx) {
   $('#tF').onsubmit = e => { e.preventDefault(); const i = $('#tQ'), q = i.value; i.value = ''; send(q); };
   $('#tK').onchange = e => { kap = e.target.value; };
   $('#tN').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; niveau = b.dataset.n; $('#tN').querySelectorAll('.mode').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === niveau)); };
-  L.onclick = e => { const c = e.target.closest('[data-q]'); if (c) { send(c.dataset.q); return; } const t = e.target.closest('[data-t]'); if (t) quiz(t); };
+  L.onclick = e => { const fk = e.target.closest('[data-fk]'); if (fk) { const k = kort[fk.dataset.fk]; if (k && !fk.disabled) { const ok = ctx.nytKort(k.q, k.a, k.x, k.e); fk.textContent = ok ? 'Gemt som flashcard ✓' : 'Findes allerede ✓'; fk.disabled = true; } return; } const c = e.target.closest('[data-q]'); if (c) { send(c.dataset.q); return; } const t = e.target.closest('[data-t]'); if (t) quiz(t); };
   tegn();
-  if (ctx.start?.q && ctx.start.go) send(ctx.start.q);
+  if (ctx.start?.q && ctx.start.go) send(ctx.start.q, ctx.start.extra, ctx.start.boost);
   else if (ctx.start?.q) { const i = $('#tQ'); i.value = ctx.start.q; i.focus(); }
 }

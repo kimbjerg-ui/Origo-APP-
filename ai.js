@@ -4,9 +4,11 @@
 // Senere motorer (WebLLM i browseren, cloud via server) registreres i ENGINES med samme grænseflade.
 
 const STOP = new Set(('og i at er det en et til af på med for som den de der om hvad hvordan hvorfor hvilke hvilken hvilket forklar forklare fortæl kan du mig jeg ikke har fra ved skal vil så men eller sig man også når hvor være bliver blive redegør gennemgå beskriv mellem hos over under efter før mod lidt meget alle andre nogle denne dette disse hvis sin sit deres udspring udspringet hæfte hæfter hæftet funktion funktionen innervation innervationen betydning rolle formål definition forskel forskellen forskelle sammenhæng sammenhængen sammenlign eksempel eksempler nævn virker virke virkning bruges bruger betyder hedder ligger findes giver sker hænger vores dig os jer var blev været bliver the a an of to and is are what how why explain describe tell me about in on for with').split(' '));
-const SUF = ['ernes', 'erne', 'ende', 'ets', 'ens', 'ers', 'er', 'en', 'et', 'es', 'e', 's'];
-export const stam = w => { if (/^fibre(ne)?$/.test(w)) return 'fiber'; for (let n = 0; n < 2; n++) { const s = SUF.find(x => w.length - x.length >= 3 && w.endsWith(x)); if (!s) break; w = w.slice(0, -s.length); } return w; };
-export const ord = t => (String(t).toLowerCase().match(/[a-zæøåäöüé0-9]+/g) || []).filter(w => w.length > 1 && !STOP.has(w)).map(stam);
+const SUF = ['ernes', 'erne', 'este', 'ende', 'ets', 'ens', 'ers', 'est', 'ere', 'er', 'en', 'et', 'es', 'e', 's'];
+export const stam = w => { if (/^fibre(ne)?$/.test(w)) return 'fiber'; for (let n = 0; n < 2; n++) { const s = SUF.find(x => w.length - x.length >= 3 && w.endsWith(x) && !(x === 's' && /(us|is|os|as|ys)$/.test(w))); if (!s) break; w = w.slice(0, -s.length); } return w; };
+// "p-værdi" og "e-vitamin" bliver til ét ord, så det enkelte bogstav ikke forsvinder.
+const samle = t => String(t).toLowerCase().replace(/(^|[^a-zæøåäöüé0-9])([a-zæøå])-(?=[a-zæøå])/g, '$1$2');
+export const ord = t => (samle(t).match(/[a-zæøåäöüé0-9]+/g) || []).filter(w => w.length > 1 && !STOP.has(w)).map(stam);
 
 const div = typeof document !== 'undefined' ? document.createElement('div') : null;
 export const rens = h => {
@@ -21,7 +23,7 @@ export const saetninger = t => rens(t).split(/(?<=[.!?:])\s+(?=[A-ZÆØÅ0-9•(
 const nyQuiz = (q, rigtig, forkerte, x) => ({ q, rigtig, forkerte, x });
 export function byggIndeks({ OB, S, visKap = () => true, medForel = false, noteHref = k => '#noter', filer = [] }) {
   const P = [];
-  const add = p => { p.tekst = rens(p.tekst); if (p.tekst.length > 20) { p.id = P.length; p.ord = ord(p.titel + ' ' + p.tekst); p.tf = new Map(); p.ord.forEach(w => p.tf.set(w, (p.tf.get(w) || 0) + 1)); p.titelOrd = new Set(ord(p.titel)); P.push(p); } };
+  const add = p => { p.tekst = rens(p.tekst); if (p.tekst.length > 20) { p.id = P.length; p.ord = ord(p.titel + ' ' + (p.sog ? rens(p.sog) + ' ' : '') + p.tekst); p.tf = new Map(); p.ord.forEach(w => p.tf.set(w, (p.tf.get(w) || 0) + 1)); p.titelOrd = new Set(ord(p.titel)); P.push(p); } };
   for (const k of OB.KAPITLER || []) {
     const L = OB.LEKTIONER?.[k.id]; if (!L || !k.klar || !visKap(k)) continue;
     L.forEach((l, i) => {
@@ -30,6 +32,8 @@ export function byggIndeks({ OB, S, visKap = () => true, medForel = false, noteH
       add({ ...base, titel: l.titel, tekst: l.intro || '' });
       (l.afsnit || []).forEach(a => add({ ...base, titel: `${l.titel} · ${a.h}`, tekst: a.p }));
       if (l.klinik) add({ ...base, titel: `${l.titel} · Klinik`, tekst: l.klinik });
+      // Forklaringerne i Tjek dig selv er gode, korte svar. De indekseres, men tæller lidt mindre end lektionsteksten.
+      (l.quiz || []).forEach(z => { if (Array.isArray(z.a) && z.r !== undefined && !z.fig && z.x) add({ ...base, qz: true, titel: `${l.titel} · Tjek dig selv`, sog: z.q, tekst: `${z.a[z.r]}. ${z.x}` }); });
     });
   }
   for (const it of OB.EKS?.EX || []) {
@@ -48,31 +52,50 @@ export function byggIndeks({ OB, S, visKap = () => true, medForel = false, noteH
 }
 
 // BM25 med delvis match på sammensatte ord (fx "hjerte" i "hjertemuskulatur").
-export function soeg(ix, spm, { kap = 'alt', max = 5 } = {}) {
-  const q = [...new Set(ord(spm))]; if (!q.length) return { q, hits: [] };
+// Ukendte lange ord deles i kendte dele ("pacemakerceller" -> "pacemaker" + "celle"), og ekstra ord (fx det rigtige svar) tæller mindre.
+export function soeg(ix, spm, { kap = 'alt', max = 5, extra = '', href = '' } = {}) {
+  const main = [...new Set(ord(spm))]; if (!main.length) return { q: main, qs: main, hits: [], mangler: [] };
+  const ekstra = [...new Set(ord(extra))].filter(w => !main.includes(w)).slice(0, 12);
+  ix.vs ||= [...ix.vocab].sort((a, b) => b.length - a.length);
+  const dele = w => {
+    if (ix.df.has(w) || w.length < 8) return [w];
+    const ps = []; for (const t of ix.vs) { if (t.length < 4) break; if (w.includes(t) && !ps.some(x => x.includes(t))) { ps.push(t); if (ps.length >= 3) break; } }
+    return ps.length ? ps : [w];
+  };
+  const G = main.map(w => ({ w, ts: dele(w), wt: 1 })).concat(ekstra.map(w => ({ w, ts: [w], wt: .4, ex: true })));
   const k1 = 1.4, b = .75, hits = [];
   for (const p of ix.P) {
     if (kap !== 'alt' && p.kap !== kap) continue;
-    let s = 0, dækket = 0;
-    for (const w of q) {
-      let tf = p.tf.get(w) || 0, df = ix.df.get(w) || 0;
-      if (!tf && w.length >= 5) { for (const [t, c] of p.tf) if (t.includes(w) || (t.length >= 7 && w.includes(t))) tf += c * .5; df = df || 1; }
-      if (!tf) continue; dækket++;
-      const idf = Math.log(1 + (ix.N - df + .5) / (df + .5));
-      s += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * p.ord.length / ix.gns));
-      if (p.titelOrd.has(w)) s += idf * .8; else if (w.length >= 4 && [...p.titelOrd].some(t => t.includes(w))) s += idf * .5;
+    let s = 0, dækket = 0, dI = 0;
+    for (const g of G) {
+      let gs = 0, gi = 0;
+      for (const w of g.ts) {
+        let tf = p.tf.get(w) || 0, df = ix.df.get(w) || 0;
+        if (!tf && w.length >= 5) { for (const [t, c] of p.tf) if (t.includes(w) || (t.length >= 7 && w.includes(t))) tf += c * .5; df = df || 1; }
+        if (!tf) continue;
+        const idf = Math.log(1 + (ix.N - df + .5) / (df + .5));
+        let ts = idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * p.ord.length / ix.gns));
+        if (p.titelOrd.has(w)) ts += idf * .8; else if (w.length >= 4 && [...p.titelOrd].some(t => t.includes(w))) ts += idf * .5;
+        gs += g.ts.length > 1 ? ts * .8 : ts; gi = Math.max(gi, idf);
+      }
+      if (gs > 0) { s += gs * g.wt; if (!g.ex) { dækket++; dI += gi; } }
     }
-    if (s > 0) hits.push({ p, s: s * (.6 + .4 * dækket / q.length), dækket });
+    if (s > 0) hits.push({ p, s: s * (.6 + .4 * dækket / main.length) * (p.qz ? .9 : 1) * (href ? (p.href === href ? 1.35 : href.endsWith('-') && p.href.startsWith(href) ? 1.15 : 1) : 1), dækket, dI });
   }
+  const maxI = Math.log(1 + ix.N), totI = main.reduce((a, w) => a + (ix.df.has(w) ? Math.log(1 + (ix.N - ix.df.get(w) + .5) / (ix.df.get(w) + .5)) : maxI), 0) || 1;
+  hits.forEach(h => { h.idfDæk = Math.min(1, h.dI / totI); });
   hits.sort((a, b) => b.s - a.s);
-  const mangler = q.filter(w => !ix.df.has(w) && !(w.length >= 4 && ix.vocab.some(t => t.includes(w) || (t.length >= 7 && w.includes(t)))));
-  return { q, mangler, hits: hits.slice(0, max) };
+  const kendt = w => ix.df.has(w) || (w.length >= 4 && ix.vocab.some(t => t.includes(w) || (t.length >= 7 && w.includes(t))));
+  const mangler = G.filter(g => !g.ex && !g.ts.some(kendt)).map(g => g.w);
+  return { q: main, qs: [...new Set(G.flatMap(g => g.ts))], mangler, hits: hits.slice(0, max) };
 }
 
 // Hvor sikre er vi på, at kilderne handler om spørgsmålet? 'ingen' | 'svag' | 'god'
 export const sikkerhed = ({ q, hits, mangler = [] }) => {
-  if (!hits.length || mangler.some(w => w.length >= 6)) return 'ingen';
+  if (!hits.length || mangler.filter(w => w.length >= 6).length * 2 >= q.length) return 'ingen';
   const h = hits[0];
+  if (h.idfDæk < .4) return 'ingen';
+  if (h.idfDæk < .6) return 'svag';
   if (h.dækket / q.length < .5 || h.s < 2.2) return h.dækket >= 1 && h.s >= 1.2 ? 'svag' : 'ingen';
   return 'god';
 };
@@ -87,13 +110,13 @@ const kilde = {
   id: 'kilde', navn: 'Kilder (uden AI-model)', gratis: true,
   tilgaengelig: () => true,
   async svar({ res, niveau }) {
-    const { q, hits } = res, blokke = [], brugt = [];
+    const { q, hits } = res, qs = res.qs || q, blokke = [], brugt = [];
     const antalP = niveau === 'kort' ? 1 : niveau === 'grundigt' ? 3 : 4, perP = niveau === 'kort' ? 2 : 3;
     // undgå flere passager fra samme side
     const set = new Set();
     const top = hits[0]?.s || 0;
-    for (const h of hits) { if (brugt.length >= antalP || h.s < .6 * top) break; if (brugt.length && h.dækket < Math.ceil(q.length * .5)) continue; const k = h.p.href + h.p.kilde; if (niveau !== 'kort' && set.has(k) && brugt.length >= 2) continue; set.add(k); brugt.push(h.p); }
-    brugt.forEach((p, i) => { const s = bedste(p, q, perP); if (s.length) blokke.push({ n: i + 1, titel: p.titel, tekst: s.map(x => x.t).join(' ') }); });
+    for (const h of hits) { if (brugt.length >= antalP || h.s < .6 * top) break; if (brugt.length && h.dækket < Math.ceil(q.length * .5)) continue; const k = h.p.href + h.p.kilde; if ((niveau !== 'kort' && set.has(k) && brugt.length >= 2) || (h.p.qz && brugt.some(x => x.href === h.p.href))) continue; set.add(k); brugt.push(h.p); }
+    brugt.forEach((p, i) => { const s = bedste(p, qs, perP); if (s.length) blokke.push({ n: i + 1, titel: p.titel, tekst: s.map(x => x.t).join(' ') }); });
     let disposition = null;
     if (niveau === 'eksamen') { const e = brugt.find(p => p.spm); if (e) disposition = { titel: e.spm.titel, q: e.spm.q, punkter: e.spm.keys || [] }; }
     return { blokke, kilder: brugt, disposition };
@@ -117,8 +140,8 @@ export function byggPrompt({ spm, kilder, niveau, sprog = 'da' }) {
 // Tjekker, at et modelsvar kun citerer kilder, der findes.
 export const tjekCitater = (tekst, antal) => { const n = [...String(tekst).matchAll(/\[(\d+)\]/g)].map(m => +m[1]); return n.length > 0 && n.every(x => x >= 1 && x <= antal); };
 
-export async function spoerg({ ix, spm, kap, niveau, motor = 'kilde' }) {
-  const res = soeg(ix, spm, { kap, max: 6 }), sik = sikkerhed(res);
+export async function spoerg({ ix, spm, kap, niveau, motor = 'kilde', extra = '', href = '' }) {
+  const res = soeg(ix, spm, { kap, max: 6, extra, href }), sik = sikkerhed(res);
   if (sik === 'ingen') return { sik, naerme: res.hits.slice(0, 3).map(h => h.p), blokke: [], kilder: [] };
   const m = ENGINES[motor] || ENGINES.kilde;
   const svar = await m.svar({ res, niveau, spm });
