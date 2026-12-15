@@ -3,6 +3,7 @@
 // stay in Danish for now (step 2 of going international).
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
+  'Send spørgsmålet til Origo': 'Send the question to Origo', 'Sender …': 'Sending …', 'Tak, sendt til Origo ✓': 'Thanks, sent to Origo ✓', 'Kunne ikke sendes lige nu': 'Could not be sent right now', 'Lav kort af hele lektionen': 'Make cards from the whole lesson', 'Kortene findes allerede ✓': 'Cards already saved ✓',
   'Lav flashcard': 'Make flashcard', 'Gemt som flashcard ✓': 'Saved as flashcard ✓', 'Findes allerede ✓': 'Already saved ✓', 'Fra tutoren': 'From the tutor',
   'Du svarede': 'You answered', 'Rigtigt svar': 'Correct answer', 'Læs lektionen igen': 'Read the lesson again', 'Spørg tutoren om det': 'Ask the tutor about it', 'Repetition': 'Review', 'Første kort': 'First cards', 'Næste lektion': 'Next lesson', 'Det der driller': 'What is giving you trouble', 'Klaret': 'Done', 'Du er færdig for i dag': "You're done for today",
   'Skelet': 'Skeleton', 'Hjerte': 'Heart', 'Lunger': 'Lungs', 'Hjerne': 'Brain', 'Fordøjelse': 'Digestion', 'Nyrer': 'Kidneys', 'Øre': 'Ear', 'Organsystemer': 'Organ systems', 'Plancher og illustrationer': 'Plates and illustrations', 'Sygdomme (patologi)': 'Diseases (pathology)', 'Anatomiske illustrationer': 'Anatomical illustrations', 'Anatomiske billeder': 'Anatomical images',
@@ -284,11 +285,12 @@ export const EXACT = {
 
 // {#} = a number, {*} = any text
 export const PATTERNS = [
+  ['{#} kort gemt i Egne kort ✓', '{#} cards saved to My cards ✓'],
   ['Din plan i dag · {#} dage til eksamen', 'Your plan today · {#} days to the exam'], ['Din plan i dag · {#} dag til eksamen', 'Your plan today · {#} day to the exam'], ['Din plan i dag', 'Your plan today'], ['Til i dag · ca. {#} min', 'For today · about {#} min'], ['Klar til gentagelse: {#}', 'Ready for review: {#}'], ['{#} nye kort at prøve', '{#} new cards to try'], ['{*}: {#} % forkerte', '{*}: {#} % wrong'],
   ['{#} dag i træk', '{#}-day streak'], ['{#} dage i træk', '{#}-day streak'], ['{#} XP', '{#} XP'],
   ['{#} af {#} lektioner', '{#} of {#} lessons'], ['af {#} kort sidder', 'of {#} cards stick'], ['Kapitlet er {#} % færdigt', 'The chapter is {#} % done'],
   ['Det, du er ved at glemme, og nogle nye. Omkring {#} minutter.', 'What you are about to forget, plus a few new ones. About {#} minutes.'],
-  ['{#} tekststykker i indekset. Svar på dansk. Engelske spørgsmål finder kun latinske og engelske fagord, indtil indholdet er oversat.', '{#} text passages in the index. Answers are in Danish. English questions only find Latin and English technical terms until the content is translated.'], ['{#} dage til eksamen ·', '{#} days to the exam ·'], ['dage til eksamen ·', 'days to the exam ·'], ['{#} forkert, {#} rigtigt', '{#} wrong, {#} right'],
+  ['{#} tekststykker i indekset. Skriv, som du taler, eller brug fagord.', '{#} text passages in the index. Write the way you talk, or use technical terms.'], ['{#} dage til eksamen ·', '{#} days to the exam ·'], ['dage til eksamen ·', 'days to the exam ·'], ['{#} forkert, {#} rigtigt', '{#} wrong, {#} right'],
   ['Kapitel {*} · {*}', 'Chapter {*} · {*}'], ['Kapitel {*}', 'Chapter {*}'], ['Lektion {*} · ca. {#} min', 'Lesson {*} · about {#} min'], ['Lektion {*} · ca. {#} min · {*}', 'Lesson {*} · about {#} min · {*}'],
   ['Lektion {*} · ca. {#} minutter · +40 XP', 'Lesson {*} · about {#} minutes · +40 XP'], ['Lektioner i {*}', 'Lessons in {*}'],
   ['Lag {#} er skrællet af ({#} {*}). Drej modellen for at skrælle fra en anden side.', 'Layer {#} peeled off ({#} {*}). Rotate the model to peel from another side.'],

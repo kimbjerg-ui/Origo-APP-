@@ -5,7 +5,7 @@ import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=69';
 import { synopsis } from './synopsis.js?v=69';
-import { tutor } from './tutor.js?v=74';
+import { tutor } from './tutor.js?v=75';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
 startSprog();
@@ -1560,7 +1560,9 @@ function route() {
   else if (h === 'synopsis') synopsis({ app, S, save, toast });
   else if (h === 'overblik') overblik();
   else if (h === 'grupper' || h.startsWith('grupper/')) grupper(GCTX(), h.slice(8));
-  else if (h === 'tutor' || h.startsWith('tutor/')) eksLoad().then(() => location.hash.slice(1) === h && tutor({ start: (p => ({ kap: p[1] || '', q: decodeURIComponent(p[2] || ''), go: p[3] === 'go', extra: decodeURIComponent(p[4] || ''), boost: decodeURIComponent(p[5] || '') }))(h.split('/')), filer: filMeta, eksFor: eksForLekt, app, S, OB, save, $, visKap: kapSyn, noteHref: k => k ? kHref(k) : '#noter', udd: S.udd, nytKort: (q, a, x, e) => { if (S.mine.some(m => m.q === q)) return false; S.mine.push({ id: newId(), q: q.slice(0, 500), a: a.slice(0, 500), x: (x || '').slice(0, 300), e: e || 'Fra tutoren' }); save(); return true; }, fejl: (kap, o) => noteFejl('t:' + o.q.slice(0, 80), { k: kap, q: o.q, a: o.valg.find(v => v.ok).t, d: o.valg.filter(v => !v.ok).map(v => v.t), x: o.x }) }));
+  else if (h === 'tutor' || h.startsWith('tutor/')) eksLoad().then(() => location.hash.slice(1) === h && tutor({ start: (p => ({ kap: p[1] || '', q: decodeURIComponent(p[2] || ''), go: p[3] === 'go', extra: decodeURIComponent(p[4] || ''), boost: decodeURIComponent(p[5] || '') }))(h.split('/')), filer: filMeta, eksFor: eksForLekt, app, S, OB, save, $, visKap: kapSyn, noteHref: k => k ? kHref(k) : '#noter', udd: S.udd, lektionKort: (kap, n) => { const l = KAP[kap] && LES(kap)[n - 1]; if (!l) return -1; let c = 0; (l.quiz || []).forEach(z => { if (z.t || z.fig || !Array.isArray(z.a) || z.r === undefined || S.mine.some(m => m.q === z.q)) return; S.mine.push({ id: newId(), t: 'quiz', q: z.q, a: z.a[z.r], d: z.a.filter((_, j) => j !== z.r).slice(0, 3), x: z.x || '', e: KAP[kap].titel }); c++; }); if (c) save(); return c; },
+    mangler: async spm => { const cfg = window.OVB_CONFIG || {}; try { const r = await fetch(cfg.supabaseUrl + '/rest/v1/beta_besked', { method: 'POST', headers: { apikey: cfg.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ type: 'Idé', tekst: 'Tutor mangler: ' + String(spm).slice(0, 300), side: 'tutor', enhed: enhed(), email: null }) }); return r.ok; } catch (e) { return false; } },
+    nytKort: (q, a, x, e) => { if (S.mine.some(m => m.q === q)) return false; S.mine.push({ id: newId(), q: q.slice(0, 500), a: a.slice(0, 500), x: (x || '').slice(0, 300), e: e || 'Fra tutoren' }); save(); return true; }, fejl: (kap, o) => noteFejl('t:' + o.q.slice(0, 80), { k: kap, q: o.q, a: o.valg.find(v => v.ok).t, d: o.valg.filter(v => !v.ok).map(v => v.t), x: o.x }) }));
   else if (h === 'eksamen' || h.startsWith('eks/')) { eksamen({ app, S, save, src, openPlate, route, noteBox, noteWire }, h.slice(4)); }
   else home();
   window.scrollTo(0, 0);

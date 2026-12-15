@@ -51,16 +51,38 @@ export function byggIndeks({ OB, S, visKap = () => true, medForel = false, noteH
   return { P, N, df, gns, vocab: [...vocab] };
 }
 
+
+// Hverdagsord og stavemåder -> fagord i materialet. Ord, der ikke findes i indekset, bruges ikke.
+const SYN = {
+  'forkølelse': 'luftvej infektion virus', 'forkølet': 'luftvej infektion virus', 'influenza': 'virus infektion', 'feber': 'temperatur infektion', 'betændelse': 'inflammation infektion',
+  'hjerteanfald': 'infarkt iskæmi blodprop', 'blodprop': 'trombe koagulation', 'slagtilfælde': 'apopleksi blodprop hjerne', 'hjertestop': 'hlr genoplivning', 'genoplivning': 'hlr hjertestop',
+  'hjertebanken': 'puls arytmi', 'hjerteslag': 'puls slagvolumen', 'blodtryksfald': 'blodtryk hypotension', 'forhøjet': 'hypertension blodtryk', 'sukkersyge': 'diabetes insulin blodsukker', 'blodsukker': 'glukose insulin',
+  'væskemangel': 'dehydrering væske', 'tørst': 'væske dehydrering', 'urin': 'nyre væske', 'tisse': 'urin nyre', 'afføring': 'tarm fordøjelse', 'mave': 'fordøjelse mavesæk', 'tarm': 'fordøjelse',
+  'knogleskørhed': 'osteoporose knogle', 'knoglebrud': 'fraktur knogle', 'forstuvning': 'ledbånd led', 'muskelømhed': 'muskel træning', 'træthed': 'søvn energi stofskifte', 'søvn': 'stress restitution',
+  'vægttab': 'energi ernæring', 'overvægt': 'energi ernæring', 'kost': 'ernæring næringsstof', 'mad': 'ernæring næringsstof', 'vitamin': 'ernæring næringsstof', 'smerte': 'smertestillende nsaid', 'smertestillende': 'nsaid smerte',
+  'penicillin': 'antibiotika', 'bakterie': 'mikroorganisme infektion', 'virus': 'mikroorganisme infektion', 'smitte': 'smittekæde hygiejne', 'håndvask': 'håndhygiejne', 'vaccine': 'vaccination immunforsvar',
+  'allergi': 'immunforsvar', 'kræft': 'tumor celle', 'angst': 'stress psykologi', 'depression': 'psykologi', 'samtykke': 'patientrettigheder etik', 'tavshedspligt': 'patientrettigheder etik', 'journal': 'patientrettigheder dokumentation',
+  'røntgen': 'stråling billeddiagnostik', 'mr': 'billeddiagnostik scanning', 'scanning': 'billeddiagnostik', 'ultralyd': 'billeddiagnostik', 'ekg': 'hjerte elektrisk', 'iltmætning': 'saturation puls', 'saturation': 'iltmætning',
+  'vejrtrækning': 'respiration lunge', 'åndedræt': 'respiration lunge', 'åndenød': 'dyspnø lunge', 'mellemgulv': 'diafragma vejrtrækning', 'blodtryk': 'tryk kar', 'blodårer': 'kar arterie vene',
+  'løfte': 'forflytning løft', 'rygskade': 'forflytning løft', 'p-værdi': 'signifikans statistik', 'signifikans': 'pværdi statistik', 'plagiat': 'kildekritik', 'studie': 'evidens forsøg', 'forskning': 'evidens forsøg',
+};
+const synOrd = new Map(Object.entries(SYN).map(([k, v]) => [ord(k)[0] || k, ord(v)]));
+const lev1 = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, f = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++f > 1) return false; if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; } } return f + (a.length - i) + (b.length - j) <= 1; };
 // BM25 med delvis match på sammensatte ord (fx "hjerte" i "hjertemuskulatur").
 // Ukendte lange ord deles i kendte dele ("pacemakerceller" -> "pacemaker" + "celle"), og ekstra ord (fx det rigtige svar) tæller mindre.
 export function soeg(ix, spm, { kap = 'alt', max = 5, extra = '', href = '' } = {}) {
   const main = [...new Set(ord(spm))]; if (!main.length) return { q: main, qs: main, hits: [], mangler: [] };
-  const ekstra = [...new Set(ord(extra))].filter(w => !main.includes(w)).slice(0, 12);
+  const synT = main.filter(w => ix.df.has(w)).flatMap(w => synOrd.get(w) || []).filter(w => ix.df.has(w));
+  const ekstra = [...new Set([...ord(extra), ...synT])].filter(w => !main.includes(w)).slice(0, 14);
   ix.vs ||= [...ix.vocab].sort((a, b) => b.length - a.length);
   const dele = w => {
-    if (ix.df.has(w) || w.length < 8) return [w];
+    if (ix.df.has(w)) return [w];
+    const sy = (synOrd.get(w) || []).filter(t => ix.df.has(t)); if (sy.length) return sy;
+    if (w.length >= 6 && w.length < 8) { const n = ix.vs.find(t => lev1(w, t)); if (n) return [n]; }
+    if (w.length < 8) return [w];
     const ps = []; for (const t of ix.vs) { if (t.length < 4) break; if (w.includes(t) && !ps.some(x => x.includes(t))) { ps.push(t); if (ps.length >= 3) break; } }
-    return ps.length ? ps : [w];
+    if (ps.length) return ps;
+    const n = ix.vs.find(t => t.length >= 6 && lev1(w, t)); return [n || w];
   };
   const G = main.map(w => ({ w, ts: dele(w), wt: 1 })).concat(ekstra.map(w => ({ w, ts: [w], wt: .4, ex: true })));
   const k1 = 1.4, b = .75, hits = [];

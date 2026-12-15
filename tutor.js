@@ -1,5 +1,5 @@
 // Origo · Tutor. Svarer kun ud fra Origos eget indhold og brugerens noter, med henvisning til kilden.
-import { byggIndeks, spoerg, opfoelgning } from './ai.js?v=72';
+import { byggIndeks, spoerg, opfoelgning } from './ai.js?v=73';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NIV = [['kort', 'Kort'], ['grundigt', 'Grundigt'], ['eksamen', 'Eksamensniveau']];
@@ -22,7 +22,7 @@ export function tutor(ctx) {
       <div class="modes" role="group" aria-label="Niveau" id="tN">${NIV.map(([id, t]) => `<button class="mode" data-n="${id}" aria-pressed="${id === niveau}">${t}</button>`).join('')}</div></div>
     <div id="tLog" class="tlog" aria-live="polite"></div>
     <form id="tF" class="tform"><input id="tQ" type="text" autocomplete="off" placeholder="Skriv et spørgsmål, fx: Hvordan virker hjertets pacemakerceller?" aria-label="Dit spørgsmål"><button class="btn acc" type="submit">Spørg</button></form>
-    <p class="mut tnote">${ix.N} tekststykker i indekset. Svar på dansk. Engelske spørgsmål finder kun latinske og engelske fagord, indtil indholdet er oversat.</p></div>`;
+    <p class="mut tnote">${ix.N} tekststykker i indekset. Skriv, som du taler, eller brug fagord.</p></div>`;
 
   const L = $('#tLog');
   const tegn = () => {
@@ -38,9 +38,9 @@ export function tutor(ctx) {
   const kilderHtml = k => `<div class="tsrc"><span class="mut">Kilder:</span> ${k.map((p, i) => `<a class="chip" href="${esc(p.href)}">${i + 1} · ${esc(p.sted)}</a>`).join('')}</div>${relateret(k)}`;
   const kort = {};
   const svarHtml = (r, id) => {
-    if (r.sik === 'ingen') return `<div class="tb t warn"><b>Det står ikke i dit materiale.</b><p>Jeg fandt ikke noget, der svarer på spørgsmålet, og jeg vil ikke gætte.${r.naerme.length ? ' Det nærmeste, jeg kan tilbyde, er:' : ''}</p>${r.naerme.length ? `<div class="tsrc">${r.naerme.map(p => `<a class="chip" href="${esc(p.href)}">${esc(p.sted)}</a>`).join('')}</div>` : ''}<p class="mut">Prøv at bruge andre ord, vælg Alt materiale, eller tilføj en note.</p></div>`;
+    if (r.sik === 'ingen') return `<div class="tb t warn"><b>Det står ikke i dit materiale.</b><p>Jeg fandt ikke noget, der svarer på spørgsmålet, og jeg vil ikke gætte.${r.naerme.length ? ' Det nærmeste, jeg kan tilbyde, er:' : ''}</p>${r.naerme.length ? `<div class="tsrc">${r.naerme.map(p => `<a class="chip" href="${esc(p.href)}">${esc(p.sted)}</a>`).join('')}</div>` : ''}<p class="mut">Prøv at bruge andre ord, vælg Alt materiale, eller tilføj en note.</p>${id && ctx.mangler ? `<div class="tact"><button class="btn line" data-mg="${id}">Send spørgsmålet til Origo</button></div>` : ''}</div>`;
     const dis = r.disposition ? `<div class="tdis"><b>Disposition til "${esc(r.disposition.titel)}"</b><ol>${r.disposition.punkter.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : '';
-    return `<div class="tb t">${r.sik === 'svag' ? '<p class="tvarn"><b>Jeg er usikker.</b> Kilderne handler måske ikke direkte om dit spørgsmål. Læs dem selv, før du stoler på svaret.</p>' : ''}${dis}${r.blokke.map(b => `<p>${esc(b.tekst)} <sup>[${b.n}]</sup></p>`).join('')}${kilderHtml(r.kilder)}<div class="tact"><button class="btn line" data-t="1">Test mig i det her</button>${id && ctx.nytKort ? `<button class="btn line" data-fk="${id}">Lav flashcard</button>` : ''}</div></div>`;
+    return `<div class="tb t">${r.sik === 'svag' ? '<p class="tvarn"><b>Jeg er usikker.</b> Kilderne handler måske ikke direkte om dit spørgsmål. Læs dem selv, før du stoler på svaret.</p>' : ''}${dis}${r.blokke.map(b => `<p>${esc(b.tekst)} <sup>[${b.n}]</sup></p>`).join('')}${kilderHtml(r.kilder)}<div class="tact"><button class="btn line" data-t="1">Test mig i det her</button>${id && ctx.nytKort ? `<button class="btn line" data-fk="${id}">Lav flashcard</button>` : ''}${id && ctx.lektionKort && /^#[a-z0-9]+-\d+$/.test(r.kilder[0]?.href || '') ? `<button class="btn line" data-fl="${esc(r.kilder[0].href.slice(1))}">Lav kort af hele lektionen</button>` : ''}${r.sik === 'svag' && id && ctx.mangler ? `<button class="btn line" data-mg="${id}">Send spørgsmålet til Origo</button>` : ''}</div></div>`;
   };
 
   const send = async (q, ekstra = '', boost = '') => {
@@ -74,7 +74,10 @@ export function tutor(ctx) {
   $('#tF').onsubmit = e => { e.preventDefault(); const i = $('#tQ'), q = i.value; i.value = ''; send(q); };
   $('#tK').onchange = e => { kap = e.target.value; };
   $('#tN').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; niveau = b.dataset.n; $('#tN').querySelectorAll('.mode').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === niveau)); };
-  L.onclick = e => { const fk = e.target.closest('[data-fk]'); if (fk) { const k = kort[fk.dataset.fk]; if (k && !fk.disabled) { const ok = ctx.nytKort(k.q, k.a, k.x, k.e); fk.textContent = ok ? 'Gemt som flashcard ✓' : 'Findes allerede ✓'; fk.disabled = true; } return; } const c = e.target.closest('[data-q]'); if (c) { send(c.dataset.q); return; } const t = e.target.closest('[data-t]'); if (t) quiz(t); };
+  L.onclick = async e => {
+    const fl = e.target.closest('[data-fl]'); if (fl) { if (fl.disabled) return; const [k, n] = fl.dataset.fl.split('-'); const c = ctx.lektionKort(k, +n); fl.textContent = c > 0 ? `${c} kort gemt i Egne kort ✓` : 'Kortene findes allerede ✓'; fl.disabled = true; return; }
+    const mg = e.target.closest('[data-mg]'); if (mg) { if (mg.disabled) return; mg.disabled = true; mg.textContent = 'Sender …'; const ok = await ctx.mangler(kort[mg.dataset.mg]?.q || ''); mg.textContent = ok ? 'Tak, sendt til Origo ✓' : 'Kunne ikke sendes lige nu'; if (!ok) mg.disabled = false; return; }
+    const fk = e.target.closest('[data-fk]'); if (fk) { const k = kort[fk.dataset.fk]; if (k && !fk.disabled) { const ok = ctx.nytKort(k.q, k.a, k.x, k.e); fk.textContent = ok ? 'Gemt som flashcard ✓' : 'Findes allerede ✓'; fk.disabled = true; } return; } const c = e.target.closest('[data-q]'); if (c) { send(c.dataset.q); return; } const t = e.target.closest('[data-t]'); if (t) quiz(t); };
   tegn();
   if (ctx.start?.q && ctx.start.go) send(ctx.start.q, ctx.start.extra, ctx.start.boost);
   else if (ctx.start?.q) { const i = $('#tQ'); i.value = ctx.start.q; i.focus(); }
