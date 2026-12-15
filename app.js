@@ -361,9 +361,20 @@ function vilkaar() {
   <h2>Betaen og ændringer</h2><p>Origo er under udvikling og stilles til rådighed, som det er. Vi kan ændre appen og disse vilkår. Gør vi det på en måde, der betyder noget for dig, siger vi det i appen.</p>
   <h2>Din profil og dine data</h2><p>Du kan slette din profil og dine data, når du vil. Se <a href="#privatliv">privatlivssiden</a> for, hvordan dine data behandles.</p></article>`;
 }
+// Mestring: halvt lektioner gennemført, halvt kort der sidder (boks 3+). Niveauer ud fra XP.
+const NIV = [[0, 'Nybegynder'], [100, 'Opdager'], [250, 'Studerende'], [500, 'Øvet'], [900, 'Sikker'], [1400, 'Dygtig'], [2000, 'Ekspert'], [2800, 'Mester'], [3800, 'Professor'], [5000, 'Legende']];
+const niveau = xp => { let i = 0; while (i + 1 < NIV.length && xp >= NIV[i + 1][0]) i++; const nxt = NIV[i + 1]; return { n: i + 1, navn: NIV[i][1], pct: nxt ? Math.round((xp - NIV[i][0]) / (nxt[0] - NIV[i][0]) * 100) : 100 }; };
+function viden(kap) {
+  const L = LES(kap); if (!L.length) return 0;
+  const cs = CARDS.concat(myCards(), fejlKort()).filter(c => c.kaps && c.kaps.includes(kap));
+  const ls = lessonDone(kap) / L.length, ks = cs.length ? cs.filter(c => S.cards[c.id] && S.cards[c.id].box >= 3).length / cs.length : ls;
+  return Math.round((ls + ks) / 2 * 100);
+}
+const videnAlt = () => { const k = KAPS.filter(x => kapSyn(x) && x.klar && KAP[x.id]); if (!k.length) return 0; const t = k.reduce((a, x) => a + viden(x.id), 0); return t > 0 ? Math.max(1, Math.round(t / k.length)) : 0; };
 function touch(xp) {
   const t = dayStr(), ny = !S.days.includes(t); if (ny) S.days.push(t);
-  S.xp += xp || 0; save(); chips();
+  const nv0 = niveau(S.xp).n; S.xp += xp || 0; save(); chips();
+  { const nv = niveau(S.xp); if (nv.n > nv0) setTimeout(() => toast('Niveau ' + nv.n + ': ' + nv.navn + '!'), 900); }
   if (ny) { const n = streak(); if ([3, 7, 14, 30, 60, 100].includes(n)) setTimeout(() => toast(n + ' dage i træk. Flot!'), 600); }
 }
 function streak() {
@@ -573,7 +584,7 @@ document.addEventListener('keydown', e => {
 const kapCard = k => {
   if (!k.klar || !KAP[k.id]) return `<div class="kap off"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:0"></i></span><small>Bygges om til det nye format</small></div>`;
   const n = lessonDone(k.id), L = LES(k.id), pl = (L[0] && L[0].plancher || [])[0];
-  return `<a class="kap on" href="#${k.id}"><img class="th" src="img/cover/${k.id}.svg" alt="" loading="lazy" onerror="${pl ? `this.onerror=null;this.src='${src(pl)}'` : 'this.remove()'}"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:${Math.round(n / L.length * 100)}%"></i></span><small>${n} af ${L.length} lektioner</small></a>`;
+  return `<a class="kap on" href="#${k.id}"><img class="th" src="img/cover/${k.id}.svg" alt="" loading="lazy" onerror="${pl ? `this.onerror=null;this.src='${src(pl)}'` : 'this.remove()'}"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:${viden(k.id)}%"></i></span><small>${n} af ${L.length} lektioner</small><span class="mst"><b>${viden(k.id)} %</b> mestret</span></a>`;
 };
 function parseLesson(h) { const m = /^([a-z]+)-(\d+)$/.exec(h || ''); return m && kapSyn(KAP[m[1]]) && LES(m[1])[+m[2] - 1] ? [m[1], +m[2] - 1] : null; }
 
@@ -679,7 +690,8 @@ function home() {
     <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>Hvad vil du lære i <i style="font-weight:500">${tid}</i>?</h1></div>
   </div>
   ${S.udd ? '' : studieKort()}
-  ${started && !S.eksamen && !S.exLuk ? `<div class="exq card"><label for="exH">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exH" type="date"><button class="btn line" id="exHok">Gem</button><button class="btn ghost" id="exHno">Ikke nu</button></div></div>` : started ? `<div class="strip" role="group" aria-label="Din status"><span><b>${strk}</b> ${strk === 1 ? 'dag' : 'dage'} i træk</span><span><b class="acc">${known}</b> af ${SYNC.length} kort sidder</span>${days !== null && days >= 0 ? `<span><b>${days}</b> ${days === 1 ? 'dag' : 'dage'} til eksamen · <button id="setEx">ændr</button></span>` : `<span><button id="setEx">Sæt eksamensdato</button></span>`}</div>` : ''}
+  ${started ? `<div class="strip" role="group" aria-label="Din status"><span><b>${strk}</b> ${strk === 1 ? 'dag' : 'dage'} i træk</span><span><b class="acc">${videnAlt()} %</b> mestret</span><span class="lv" title="${niveau(S.xp).pct} % til næste niveau"><b>Niveau ${niveau(S.xp).n}</b> <em>${niveau(S.xp).navn}</em><i class="lvb"><i style="width:${niveau(S.xp).pct}%"></i></i></span>${days !== null && days >= 0 ? `<span><b>${days}</b> ${days === 1 ? 'dag' : 'dage'} til eksamen · <button id="setEx">ændr</button></span>` : `<span><button id="setEx">Sæt eksamensdato</button></span>`}</div>` : ''}
+  ${started && !S.eksamen && !S.exLuk ? `<div class="exq card"><label for="exH">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exH" type="date"><button class="btn line" id="exHok">Gem</button><button class="btn ghost" id="exHno">Ikke nu</button></div></div>` : ''}
   <div id="exBox" hidden class="card" style="margin:-6px 0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   <div class="duo">
     ${TOM ? `<a class="cont" href="#noter"><span class="eyebrow">Kom i gang</span><span class="t">Læg dit eget stof ind</span><p>Upload dine noter, slides og PDF'er under Mit stof, og få kort og spørgsmål ud fra dem.</p><span style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;position:relative"><span class="btn acc">Åbn Mit stof</span></span></a>` : started ? '' : `<a class="cont" href="#${last}">

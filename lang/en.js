@@ -3,6 +3,8 @@
 // stay in Danish for now (step 2 of going international).
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
+  'dag i træk': 'day in a row', 'dage i træk': 'days in a row',
+  'mestret': 'mastered', 'Nybegynder': 'Beginner', 'Opdager': 'Explorer', 'Studerende': 'Student', 'Øvet': 'Practised', 'Sikker': 'Confident', 'Dygtig': 'Skilled', 'Ekspert': 'Expert', 'Mester': 'Master', 'Professor': 'Professor', 'Legende': 'Legend',
   'dag til eksamen': 'day to the exam',
   'Hvornår er din eksamen? Så kan Origo tilpasse din plan.': 'When is your exam? Then Origo can tailor your plan.', 'Ikke nu': 'Not now', 'Eksamensdato gemt.': 'Exam date saved.', 'Kom tilbage i morgen, så holder du rækken.': 'Come back tomorrow to keep your streak.', 'Flot!': 'Nice!',
   'Origo tæller allerede anonymt, hvor ofte funktioner bruges, uden id og uden indhold. Slår du dette til, følger et tilfældigt enheds-id med, så vi kan tælle forskellige brugere og hvor mange der kommer igen.': 'Origo already counts anonymously how often features are used, with no ID and no content. If you turn this on, a random device ID is sent along, so we can count distinct users and how many come back.',
@@ -289,6 +291,7 @@ export const EXACT = {
 
 // {#} = a number, {*} = any text
 export const PATTERNS = [
+  ['Niveau {#}: {*}!', 'Level {#}: {*}!'], ['Niveau {#}', 'Level {#}'], ['{#} %', '{#}%'],
   ['{#} dage i træk. Flot!', '{#} days in a row. Nice!'],
   ['Del anonym brug: til', 'Share anonymous usage: on'], ['Del anonym brug: fra', 'Share anonymous usage: off'],
   ['{#} kort gemt i Egne kort ✓', '{#} cards saved to My cards ✓'],
