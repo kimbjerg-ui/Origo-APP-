@@ -271,3 +271,5 @@ Ikke gjort: gennemgang af en radiograf eller onkolog før betalt brug.
 `img/knae-3d.webp` er gengivet af Claude som billede ud fra 3D-modellerne i SPL Knee Atlas (Brigham and Women's Hospital, Harvard; Open Anatomy Project), udgivet under 3D Slicer License Part B (tillader kommerciel brug og indlejring i proprietære produkter, hvis licensteksten og oprindelsen følger med, ophavsretsnotitser bevares, og ændringer markeres). Licenstekst: `licenser/3d-slicer-license.txt`. Oprindelse og ændringer: `licenser/knae-atlas.txt`. Krediteres i selve figuren. Brigham, Harvard og bidragydere må ikke bruges til at reklamere for Origo. Materialet er til forskning og undervisning, ikke klinisk brug.
 
 Ikke gjort: juridisk gennemgang, og bekræftelse fra info@openanatomy.org om brug i en betalt app.
+
+**Sådan fjernes knæbilledet fra atlasset hurtigt:** i `data/figurer.js` sættes `BRUG_ATLAS = false`. Så bruges Origos egen tegning. Derefter kan `img/knae-3d.webp` og mappen `licenser/` slettes. Bump `?v=` for figurer.js i app.html og `CACHE` i sw.js.
