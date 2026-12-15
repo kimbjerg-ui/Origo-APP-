@@ -362,8 +362,9 @@ function vilkaar() {
   <h2>Din profil og dine data</h2><p>Du kan slette din profil og dine data, når du vil. Se <a href="#privatliv">privatlivssiden</a> for, hvordan dine data behandles.</p></article>`;
 }
 function touch(xp) {
-  const t = dayStr(); if (!S.days.includes(t)) S.days.push(t);
+  const t = dayStr(), ny = !S.days.includes(t); if (ny) S.days.push(t);
   S.xp += xp || 0; save(); chips();
+  if (ny) { const n = streak(); if ([3, 7, 14, 30, 60, 100].includes(n)) setTimeout(() => toast(n + ' dage i træk. Flot!'), 600); }
 }
 function streak() {
   const set = new Set(S.days); let d = dayStr(); if (!set.has(d)) d = addDays(d, -1);
@@ -678,6 +679,7 @@ function home() {
     <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>Hvad vil du lære i <i style="font-weight:500">${tid}</i>?</h1></div>
   </div>
   ${S.udd ? '' : studieKort()}
+  ${started && !S.eksamen && !S.exLuk ? `<div class="exq card"><label for="exH">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exH" type="date"><button class="btn line" id="exHok">Gem</button><button class="btn ghost" id="exHno">Ikke nu</button></div></div>` : days !== null && days >= 0 ? `<p class="exdays"><b>${days}</b> ${days === 1 ? 'dag' : 'dage'} til eksamen</p>` : ''}
   ${installKort()}
   <div class="duo">
     ${TOM ? `<a class="cont" href="#noter"><span class="eyebrow">Kom i gang</span><span class="t">Læg dit eget stof ind</span><p>Upload dine noter, slides og PDF'er under Mit stof, og få kort og spørgsmål ud fra dem.</p><span style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;position:relative"><span class="btn acc">Åbn Mit stof</span></span></a>` : `<a class="cont" href="#${last}">
@@ -733,6 +735,8 @@ ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><
   $('#setEx').onclick = () => { const b = $('#exBox'); b.hidden = !b.hidden; if (!b.hidden) $('#exD').focus(); };
   $('#turStart') && ($('#turStart').onclick = () => tur(0));
   app.querySelectorAll('.osys .os').forEach(b => b.onclick = () => openPlate(b.dataset.pl, [b.dataset.pl]));
+  $('#exHok') && ($('#exHok').onclick = () => { const v = $('#exH').value; if (v) { S.eksamen = v; save(); home(); } });
+  $('#exHno') && ($('#exHno').onclick = () => { S.exLuk = 1; save(); home(); });
   $('#exOk').onclick = () => { S.eksamen = $('#exD').value; save(); home(); };
   $('#goRep') && ($('#goRep').onclick = () => { S.scope = 'alt'; pmode = 'kort'; save(); });
   $$('.plan a[data-pt]').forEach(a => a.addEventListener('click', () => TRACK(a.dataset.pt)));
@@ -981,7 +985,11 @@ function quiz(kap, i) {
         : `<a class="btn acc" href="#oev" id="qOev">Øv hele kapitlet</a>${nxk ? `<a class="btn ghost" href="#${nxk.id}-1">Næste kapitel: ${esc(nxk.titel)}</a>` : ''}`;
       box.innerHTML = `<div class="qhead"><h2>Lektionen er gennemført</h2><span class="chip acc">${st.ok} af ${order.length} rigtige${first ? ' · +40 XP' : ''}</span></div>
         <p style="margin:0;color:var(--ink2)">${st.ok === order.length ? 'Alt rigtigt. Kortene fra lektionen kommer med i din repetition.' : 'Det, du svarede forkert på, kommer igen i repetitionen.'}</p>
+        <div class="sfin"><span class="sflam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg></span><b>${streak()} ${streak() === 1 ? 'dag' : 'dage'} i træk</b><span class="mut">Kom tilbage i morgen, så holder du rækken.</span></div>
+        ${S.eksamen || S.exLuk ? '' : `<div class="exq"><label for="exQ">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exQ" type="date"><button class="btn line" id="exQok">Gem</button><button class="btn ghost" id="exQno">Ikke nu</button></div></div>`}
         <div class="done">${next}<button class="btn ghost" id="qAgain">Tag testen igen</button></div>`;
+      $('#exQok') && ($('#exQok').onclick = () => { const v = $('#exQ').value; if (!v) return; S.eksamen = v; save(); $('.exq').remove(); toast('Eksamensdato gemt.'); });
+      $('#exQno') && ($('#exQno').onclick = () => { S.exLuk = 1; save(); $('.exq').remove(); });
       $('#qAgain').onclick = () => { st.i = 0; st.ok = 0; st.picked = null; order.forEach(o => { if (o.t === 'raek' || o.t === 'par') { o.seq = null; o.sel = null; o.o = null; o.ro = null; } }); draw(); };
       $('#qOev') && ($('#qOev').onclick = () => { S.scope = kap; S.scope3d = kap; pmode = 'kort'; save(); });
       return;

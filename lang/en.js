@@ -3,6 +3,8 @@
 // stay in Danish for now (step 2 of going international).
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
+  'dag til eksamen': 'day to the exam',
+  'Hvornår er din eksamen? Så kan Origo tilpasse din plan.': 'When is your exam? Then Origo can tailor your plan.', 'Ikke nu': 'Not now', 'Eksamensdato gemt.': 'Exam date saved.', 'Kom tilbage i morgen, så holder du rækken.': 'Come back tomorrow to keep your streak.', 'Flot!': 'Nice!',
   'Origo tæller allerede anonymt, hvor ofte funktioner bruges, uden id og uden indhold. Slår du dette til, følger et tilfældigt enheds-id med, så vi kan tælle forskellige brugere og hvor mange der kommer igen.': 'Origo already counts anonymously how often features are used, with no ID and no content. If you turn this on, a random device ID is sent along, so we can count distinct users and how many come back.',
   'Hjælp med at forbedre Origo': 'Help improve Origo', 'Tak! Du deler nu anonym brug.': 'Thanks! You are now sharing anonymous usage.', 'Du deler ikke længere anonym brug.': 'You are no longer sharing anonymous usage.', 'Anonym brugsstatistik': 'Anonymous usage statistics', 'Valgfrit enheds-id': 'Optional device ID',
   'Send spørgsmålet til Origo': 'Send the question to Origo', 'Sender …': 'Sending …', 'Tak, sendt til Origo ✓': 'Thanks, sent to Origo ✓', 'Kunne ikke sendes lige nu': 'Could not be sent right now', 'Lav kort af hele lektionen': 'Make cards from the whole lesson', 'Kortene findes allerede ✓': 'Cards already saved ✓',
@@ -287,6 +289,7 @@ export const EXACT = {
 
 // {#} = a number, {*} = any text
 export const PATTERNS = [
+  ['{#} dage i træk. Flot!', '{#} days in a row. Nice!'],
   ['Del anonym brug: til', 'Share anonymous usage: on'], ['Del anonym brug: fra', 'Share anonymous usage: off'],
   ['{#} kort gemt i Egne kort ✓', '{#} cards saved to My cards ✓'],
   ['Din plan i dag · {#} dage til eksamen', 'Your plan today · {#} days to the exam'], ['Din plan i dag · {#} dag til eksamen', 'Your plan today · {#} day to the exam'], ['Din plan i dag', 'Your plan today'], ['Til i dag · ca. {#} min', 'For today · about {#} min'], ['Klar til gentagelse: {#}', 'Ready for review: {#}'], ['{#} nye kort at prøve', '{#} new cards to try'], ['{*}: {#} % forkerte', '{*}: {#} % wrong'],
