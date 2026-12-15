@@ -3,6 +3,8 @@
 // stay in Danish for now (step 2 of going international).
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
+  'Origo tæller allerede anonymt, hvor ofte funktioner bruges, uden id og uden indhold. Slår du dette til, følger et tilfældigt enheds-id med, så vi kan tælle forskellige brugere og hvor mange der kommer igen.': 'Origo already counts anonymously how often features are used, with no ID and no content. If you turn this on, a random device ID is sent along, so we can count distinct users and how many come back.',
+  'Hjælp med at forbedre Origo': 'Help improve Origo', 'Tak! Du deler nu anonym brug.': 'Thanks! You are now sharing anonymous usage.', 'Du deler ikke længere anonym brug.': 'You are no longer sharing anonymous usage.', 'Anonym brugsstatistik': 'Anonymous usage statistics', 'Valgfrit enheds-id': 'Optional device ID',
   'Send spørgsmålet til Origo': 'Send the question to Origo', 'Sender …': 'Sending …', 'Tak, sendt til Origo ✓': 'Thanks, sent to Origo ✓', 'Kunne ikke sendes lige nu': 'Could not be sent right now', 'Lav kort af hele lektionen': 'Make cards from the whole lesson', 'Kortene findes allerede ✓': 'Cards already saved ✓',
   'Lav flashcard': 'Make flashcard', 'Gemt som flashcard ✓': 'Saved as flashcard ✓', 'Findes allerede ✓': 'Already saved ✓', 'Fra tutoren': 'From the tutor',
   'Du svarede': 'You answered', 'Rigtigt svar': 'Correct answer', 'Læs lektionen igen': 'Read the lesson again', 'Spørg tutoren om det': 'Ask the tutor about it', 'Repetition': 'Review', 'Første kort': 'First cards', 'Næste lektion': 'Next lesson', 'Det der driller': 'What is giving you trouble', 'Klaret': 'Done', 'Du er færdig for i dag': "You're done for today",
@@ -60,7 +62,7 @@ export const EXACT = {
   'Sådan behandler Origo dine data': 'How Origo handles your data',
   'Kort sagt: du kan bruge alt uden profil. Opretter du en profil, gemmer vi kun det, der skal til for at din fremgang følger dig.': 'In short: you can use everything without a profile. If you create one, we only store what it takes for your progress to follow you.',
   'Uden profil': 'Without a profile', 'Med profil': 'With a profile',
-  'Din fremgang (færdige lektioner, quizsvar, repetitionskort, dine egne kort, XP, eksamensdato og en evt. holdkode) gemmes kun i din egen browser. Intet sendes til os.': 'Your progress (finished lessons, quiz answers, review cards, your own cards, XP, exam date and any class code) is saved only in your own browser. Nothing is sent to us.',
+  'Din fremgang (færdige lektioner, quizsvar, repetitionskort, dine egne kort, XP, eksamensdato og en evt. holdkode) gemmes kun i din egen browser. Din fremgang sendes ikke til os. Se dog «Anonym brugsstatistik» nedenfor.': 'Your progress (finished lessons, quiz answers, review cards, your own cards, XP, exam date and any class code) is saved only in your own browser. Your progress is not sent to us. See "Anonymous usage statistics" below, though.',
   'Dine egne filer': 'Your own files', 'Cookies og sporing': 'Cookies and tracking',
   'Origo bruger ingen reklame- eller statistikcookies. Når du er logget ind, gemmer browseren en login-nøgle, så du ikke skal logge ind hver gang.': 'Origo uses no advertising or analytics cookies. When you are logged in, the browser keeps a login key so you do not have to log in every time.',
   'Dine rettigheder': 'Your rights',
@@ -285,6 +287,7 @@ export const EXACT = {
 
 // {#} = a number, {*} = any text
 export const PATTERNS = [
+  ['Del anonym brug: til', 'Share anonymous usage: on'], ['Del anonym brug: fra', 'Share anonymous usage: off'],
   ['{#} kort gemt i Egne kort ✓', '{#} cards saved to My cards ✓'],
   ['Din plan i dag · {#} dage til eksamen', 'Your plan today · {#} days to the exam'], ['Din plan i dag · {#} dag til eksamen', 'Your plan today · {#} day to the exam'], ['Din plan i dag', 'Your plan today'], ['Til i dag · ca. {#} min', 'For today · about {#} min'], ['Klar til gentagelse: {#}', 'Ready for review: {#}'], ['{#} nye kort at prøve', '{#} new cards to try'], ['{*}: {#} % forkerte', '{*}: {#} % wrong'],
   ['{#} dag i træk', '{#}-day streak'], ['{#} dage i træk', '{#}-day streak'], ['{#} XP', '{#} XP'],

@@ -5,7 +5,7 @@ import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=69';
 import { synopsis } from './synopsis.js?v=69';
-import { tutor } from './tutor.js?v=76';
+import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
 startSprog();
@@ -81,6 +81,7 @@ function tilDigKort() {
   <p class="mut small">Indholdet skrives af Origo og bygger på faglig litteratur. Der er ingen datoer, og intet her er lovet.</p></section>`;
 }
 // Min profil: uddannelse og mål. Gemmes i S og følger med brugerens data.
+const delKort = () => `<div class="sembar" role="group" aria-label="Anonym brug"><span class="mut">Hjælp med at forbedre Origo</span><button type="button" class="chip semc${deling() ? ' on' : ''}" id="delBtn" aria-pressed="${!!deling()}">Del anonym brug: ${deling() ? 'til' : 'fra'}</button></div><p class="mut small" style="margin:-4px 0 14px">Origo tæller allerede anonymt, hvor ofte funktioner bruges, uden id og uden indhold. Slår du dette til, følger et tilfældigt enheds-id med, så vi kan tælle forskellige brugere og hvor mange der kommer igen. <a href="#privatliv">Læs mere</a></p>`;
 const profilKort = () => `<section class="profil card" aria-labelledby="pf"><h2 id="pf">Min profil</h2>
   <p class="mut">Vælg din uddannelse. Anatomi og fysiologi i Origo gælder alle sundhedsuddannelser.</p>
   <div class="sembar" role="group" aria-label="Uddannelse">${UDD.map(([k, t]) => `<button type="button" class="chip semc${S.udd === k ? ' on' : ''}" data-udd="${k}" aria-pressed="${S.udd === k}">${t}</button>`).join('')}</div>
@@ -133,6 +134,17 @@ if (!S.fnavn || typeof S.fnavn !== 'object') S.fnavn = {};
 if (S.scope !== 'alt' && S.scope !== 'egne' && !KAP[S.scope]) S.scope = 'alt';
 // Fremgang: gemmes altid i browseren. Er man logget ind (valgfrit), gemmes den også på ens egen profil (Supabase, EU) og følger med på tværs af enheder.
 const CFG = window.OVB_CONFIG || {};
+// Anonym brugsstatistik: daglige tællere uden id og uden indhold (kun hændelsens navn og evt. kapitel). Kun hvis brugeren selv vælger "Del anonym brug", følger et tilfældigt enheds-id med, så vi kan tælle unikke enheder. Respekterer Do Not Track.
+const DELKEY = 'origo-deling';
+const deling = () => { try { return localStorage.getItem(DELKEY) || ''; } catch (e) { return ''; } };
+const setDeling = on => { try { if (on) localStorage.setItem(DELKEY, (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).slice(0, 36)); else localStorage.removeItem(DELKEY); } catch (e) {} };
+const TSEN = {};
+function TRACK(h, k = '') {
+  const cfg = window.OVB_CONFIG || {};
+  if (!cfg.supabaseUrl || navigator.doNotTrack === '1' || (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !localStorage.getItem('origo-track-test'))) return;
+  const nu = Date.now(), key = h + '|' + k; if (TSEN[key] && nu - TSEN[key] < 2500) return; TSEN[key] = nu;
+  try { fetch(cfg.supabaseUrl + '/rest/v1/rpc/track', { method: 'POST', keepalive: true, headers: { apikey: cfg.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ h, k: String(k || '').slice(0, 30), e: deling() || null }) }).catch(() => {}); } catch (e) {}
+}
 const CLOUD = { sb: null, user: null, timer: 0, state: CFG.supabaseUrl ? 'ude' : 'local' };
 const save = () => {
   S._t = Date.now();
@@ -169,7 +181,7 @@ const FRA_RESET = (() => { let flag = 0; try { flag = +localStorage.getItem('ori
     CLOUD.sb = createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, flowType: 'pkce' } });
     CLOUD.sb.auth.onAuthStateChange((ev, ses) => {
       if (ev === 'PASSWORD_RECOVERY' || (ev === 'SIGNED_IN' && FRA_RESET && ses)) { CLOUD.recovery = true; try { localStorage.removeItem('origo-reset'); } catch (e) {} CLOUD.user = ses && ses.user; setTimeout(() => konto('ny'), 0); return; }
-      if (ev === 'SIGNED_IN' && ses && (!CLOUD.user || CLOUD.user.id !== ses.user.id)) { CLOUD.user = ses.user; pull(); }
+      if (ev === 'SIGNED_IN' && ses && (!CLOUD.user || CLOUD.user.id !== ses.user.id)) { CLOUD.user = ses.user; TRACK('login'); pull(); }
       if (ev === 'SIGNED_OUT') { CLOUD.user = null; filSky(null); setCloud('ude'); }
     });
     const { data } = await CLOUD.sb.auth.getSession();
@@ -317,13 +329,15 @@ function privatliv() {
   <tr><td>AI-kort</td><td>Tekst fra den fil, du vælger (aldrig billeder)</td><td>At lave kortforslag, når du beder om det</td><td>Aftale</td><td>Anthropic (USA)</td><td>Teksten sendes via en funktion hos Supabase til Anthropic. Anthropic opbevarer efter deres egne vilkår og bruger den ikke til at træne modeller.</td></tr>
   <tr><td>Studiegrupper</td><td>Kaldenavn, de tal du vælger at dele, og det du selv deler (kort, noter, filtekst, quiz-point)</td><td>At læse sammen med dem, du selv inviterer</td><td>Aftale. Det, du deler, deler du af eget initiativ, og du kan altid vælge det fra eller forlade gruppen.</td><td>Supabase (EU) og de andre i gruppen</td><td>Din fremgang fjernes, når du forlader gruppen eller sletter profilen. Delt materiale bliver i gruppen, til ejeren sletter det.</td></tr>
   <tr><td>Feedback fra betabrugere</td><td>Dine svar og din e-mail, hvis du selv skriver den</td><td>At forbedre appen</td><td>Legitim interesse. Din e-mail er frivillig.</td><td>Supabase (EU)</td><td>Slettes, når betaen er afsluttet</td></tr>
+  <tr><td>Anonym brugsstatistik</td><td>Hvilken funktion der blev brugt (fx «åbnede tutoren» eller «svarede forkert»), evt. kapitel og dato. Intet id, ingen tekst og ingen navne</td><td>At se, hvad der bruges, og forbedre appen</td><td>Legitim interesse</td><td>Supabase (EU)</td><td>Som samlede dagstal, så længe appen drives</td></tr>
+  <tr><td>Valgfrit enheds-id</td><td>Et tilfældigt id på din enhed, kun hvis du selv slår «Del anonym brug» til</td><td>At kunne tælle, hvor mange forskellige enheder der bruger appen, og hvor mange der kommer igen</td><td>Samtykke (du kan slå det fra når som helst)</td><td>Supabase (EU)</td><td>Højst 12 måneder</td></tr>
   <tr><td>Levering af appen</td><td>IP-adresse og tekniske oplysninger, når din browser henter siden</td><td>At vise siden og holde den sikker</td><td>Legitim interesse</td><td>Cloudflare (USA, med servere verden over)</td><td>Efter Cloudflares vilkår</td></tr>
   </tbody></table></div>
   <h2>Modtagere og overførsel til lande uden for EU</h2><p>Vores leverandører er <b>Supabase</b> (database og login, servere i EU), <b>Anthropic</b> (AI-kort, USA) og <b>Cloudflare</b> (hosting af siden, USA). De behandler kun oplysningerne efter vores instruks og efter deres databehandlervilkår med os. Overførsel til USA sker på grundlag af leverandørens aftalevilkår om overførsel til tredjelande, for eksempel EU-Kommissionens standardkontraktbestemmelser. Oplysningerne sælges ikke og bruges ikke til reklame.</p>
-  <h2>Uden profil</h2><p>Din fremgang (færdige lektioner, quizsvar, repetitionskort, dine egne kort, XP, eksamensdato${CFG.kpMateriale === false ? '' : ' og en evt. holdkode'}) gemmes kun i din egen browser. Intet sendes til os.</p>
+  <h2>Uden profil</h2><p>Din fremgang (færdige lektioner, quizsvar, repetitionskort, dine egne kort, XP, eksamensdato${CFG.kpMateriale === false ? '' : ' og en evt. holdkode'}) gemmes kun i din egen browser. Din fremgang sendes ikke til os. Se dog «Anonym brugsstatistik» nedenfor.</p>
   <h2>Med profil</h2><p>Vi gemmer din e-mail, en krypteret version af din adgangskode og din fremgang. Data ligger hos Supabase på servere i EU. Vi bruger dem kun til at vise dig din egen fremgang: de sælges ikke, deles ikke og bruges ikke til reklame. Andre brugere kan ikke se dine data, bortset fra det, du selv deler i en studiegruppe (se nedenfor).</p>
   <h2>Dine egne filer</h2><p>PowerPoints, Word-filer, PDF'er og billeder, du lægger ind under Mit stof, læses i din browser og gemmes på den enhed, du bruger. Er du logget ind, gemmes teksten fra filerne (ikke billederne) også på din profil hos Supabase i EU, så du har den på alle dine enheder. Kun du kan se dine filer. De deles ikke med andre, medmindre du selv deler en fil i en studiegruppe, og du kan slette dem når som helst. Bruger du «Lav kort med AI», sendes teksten fra den valgte fil (aldrig billederne) til Claude fra Anthropic, som laver kortforslagene. Teksten bruges kun til det. Læg kun materiale ind, du selv har adgang til gennem din uddannelse, og del det ikke videre.</p><h2>Studiegrupper</h2><p>Opretter eller deltager du i en studiegruppe, kan de andre i gruppen se dit kaldenavn, som du selv vælger. Brug ikke din e-mail eller dit fulde navn, hvis du ikke vil have, at de ser det. Derudover kan de se de tal, du selv sætter kryds ved i gruppen: dage i træk, point, antal gennemførte lektioner, antal kort der sidder og lektioner pr. kapitel. Til at begynde med deler du ingen tal. Du kan til enhver tid ændre valget eller skjule al fremgang, og du kan forlade gruppen. De ser aldrig din e-mailadresse, dine fejl, svar eller noter. Ejeren af gruppen kan se medlemmernes kaldenavne, ligesom alle andre i gruppen. Det, du selv vælger at dele, ligger i gruppen og kan ses af alle medlemmer: kort, noter, filer (kun tekst, aldrig billeder) og dine point i en quiz-udfordring. Del kun materiale, du har lov til at dele. Underviserens slides og bøger er ofte beskyttet af ophavsret. Ingen uden for gruppen kan se noget af det. Man kommer kun med i en gruppe med dens kode, og ejeren kan fjerne medlemmer og lave en ny kode.</p><p>Forlader du en gruppe, fjernes din fremgang og dine udfordringssvar fra den. Kort, noter og filer, du har delt, bliver i gruppen, og kopier, andre har taget, bliver hos dem, men du kan bede ejeren om at slette det delte. Sletter du din profil, slettes alt, du har delt, også. Er du ejer, bør du forlade gruppen først, så ejerskabet går videre til et andet medlem. Ellers slettes hele gruppen sammen med din profil.</p><h2>Cookies og sporing</h2><p>Origo bruger ingen reklame- eller statistikcookies. Når du er logget ind, gemmer browseren en login-nøgle, så du ikke skal logge ind hver gang.</p>
-  <h2>Lagring i din browser (ingen cookies, ingen sporing)</h2><p>Origo bruger ingen cookies, ingen reklame og ingen analyse- eller sporingsværktøjer. Appen gemmer kun det, der skal til for at levere det, du selv har bedt om, og intet af det bruges til andet. Det drejer sig om:</p><ul><li><b>Din fremgang og dine indstillinger</b> (færdige lektioner, quizsvar, repetitionskort, dine egne kort, point, eksamensdato, valg af uddannelse og kaldenavn, og hvad du deler i grupper). Gemmes i browserens lokale lager på din enhed.</li><li><b>Dit valg af sprog</b> og om du har set velkomsten. Gemmes i browserens lokale lager.</li><li><b>Dine egne filer</b>, hvis du lægger dem ind. Gemmes i browserens database (IndexedDB) på din enhed.</li><li><b>Din login-session</b>, hvis du har en profil. Supabase, der leverer login, gemmer et adgangsbevis i browserens lokale lager, så du forbliver logget ind. Det slettes, når du logger ud.</li><li><b>Appens egne filer</b> (kode, billeder og tekster), så Origo kan åbne hurtigt og virke uden net. Gemmes i browserens cache.</li></ul><p>Alt dette ligger på din egen enhed og kan slettes, når du vil, ved at rydde webstedets data i din browser. Gør du det, mister du fremgangen på den enhed, hvis du ikke har en profil. Skrifttyper og tekstlæsning af billeder ligger på Origos egen side, så din browser henter ikke noget fra Google eller andre tredjeparter, når du bruger appen.</p>
+  <h2>Lagring i din browser (ingen cookies, ingen sporing af personer)</h2><p>Origo bruger ingen cookies, ingen reklame og ingen analyseværktøjer fra tredjepart. Appen tæller anonymt, hvor ofte funktioner bruges, uden id og uden indhold (se tabellen). Din browser sender ikke noget andet end det, den altid sender til en hjemmeside, fx IP-adresse, som leverandøren ikke bruger til at følge dig. Appen gemmer kun det, der skal til for at levere det, du selv har bedt om. Det drejer sig om:</p><ul><li><b>Dit valg om at dele anonym brug</b> og et tilfældigt enheds-id, hvis du slår det til. Slår du det fra, slettes id'et fra din enhed. Gemmes i browserens lokale lager.</li><li><b>Din fremgang og dine indstillinger</b> (færdige lektioner, quizsvar, repetitionskort, dine egne kort, point, eksamensdato, valg af uddannelse og kaldenavn, og hvad du deler i grupper). Gemmes i browserens lokale lager på din enhed.</li><li><b>Dit valg af sprog</b> og om du har set velkomsten. Gemmes i browserens lokale lager.</li><li><b>Dine egne filer</b>, hvis du lægger dem ind. Gemmes i browserens database (IndexedDB) på din enhed.</li><li><b>Din login-session</b>, hvis du har en profil. Supabase, der leverer login, gemmer et adgangsbevis i browserens lokale lager, så du forbliver logget ind. Det slettes, når du logger ud.</li><li><b>Appens egne filer</b> (kode, billeder og tekster), så Origo kan åbne hurtigt og virke uden net. Gemmes i browserens cache.</li></ul><p>Alt dette ligger på din egen enhed og kan slettes, når du vil, ved at rydde webstedets data i din browser. Gør du det, mister du fremgangen på den enhed, hvis du ikke har en profil. Skrifttyper og tekstlæsning af billeder ligger på Origos egen side, så din browser henter ikke noget fra Google eller andre tredjeparter, når du bruger appen.</p>
   <h2>Dine rettigheder</h2><p>Du har ret til at få indsigt i de oplysninger, vi har om dig, til at få dem rettet og slettet, til at få behandlingen begrænset, til at få dine oplysninger udleveret i et almindeligt format (dataportabilitet), og til at gøre indsigelse mod behandling, der sker på grundlag af legitim interesse. Har du givet et samtykke, kan du trække det tilbage når som helst. Du kan klage til Datatilsynet (datatilsynet.dk), hvis du mener, vi behandler dine oplysninger forkert, men skriv gerne til os først.</p>
   <p>Du kan til enhver tid slette din profil og al gemt fremgang: tryk på profilknappen øverst og vælg «Slet min profil». Er du ejer af en studiegruppe, går ejerskabet videre til det ældste medlem; er du alene i gruppen, slettes den. Det, du selv har delt i en gruppe (kort, filer og udfordringer), fjernes sammen med din profil. Spørgsmål kan sendes til Kim Bjerg, der står bag Origo.</p>
   <p class="mut">Plancher og 3D-modeller er under åbne licenser, se bunden af siden.${CFG.kpMateriale === false ? '' : ' Forelæsningsmateriale fra holdet er låst med en holdkode og kan kun åbnes af holdet.'}</p></article>`;
@@ -444,9 +458,10 @@ const fejlKort = () => Object.entries(S.fejl).map(([id, f]) => ({ id, kaps: KAP[
 function noteFejl(id, f) {
   const k = Object.keys(S.fejl); if (!S.fejl[id] && k.length >= 300) delete S.fejl[k[0]];
   S.fejl[id] = { k: f.k, q: String(f.q).slice(0, 300), a: String(f.a).slice(0, 200), d: f.d.slice(0, 3).map(x => String(x).slice(0, 200)), x: String(f.x || '').slice(0, 300) };
-  grade(id, false); save();
+  grade(id, false, 1); save();
 }
-function grade(id, ok) {
+function grade(id, ok, nt) {
+  if (!nt) TRACK(ok ? 'quiz_ok' : 'quiz_fejl', (CARD[id] && CARD[id].kaps && CARD[id].kaps[0]) || '');
   const t = dayStr(), c = S.cards[id] || { box: 0 };
   c.box = ok ? Math.min(c.box + 1, 5) : 1; c.due = ok ? addDays(t, INT[c.box]) : t; S.cards[id] = c;
   const st = S.stats[id] || { r: 0, w: 0 }; ok ? st.r++ : st.w++; st.t = t; S.stats[id] = st;
@@ -635,14 +650,14 @@ function planKort(kap, li, due, days) {
   Object.entries(S.stats).forEach(([id, x]) => { const k = CARD[id]?.kaps?.[0]; if (!k || !KAP[k] || !kapSyn(KAP[k])) return; const a = sv[k] ||= { r: 0, w: 0 }; a.r += x.r; a.w += x.w; });
   const svag = Object.entries(sv).filter(([, a]) => a.r + a.w >= 4 && a.w / (a.r + a.w) >= .3).sort((a, b) => b[1].w / (b[1].r + b[1].w) - a[1].w / (a[1].r + a[1].w))[0];
   const skridt = [];
-  if (due) skridt.push({ ikon: '↻', titel: dueNu ? 'Repetition' : 'Første kort', tekst: dueNu ? `Klar til gentagelse: ${dueNu}` : `${due} nye kort at prøve`, min: Math.max(1, Math.round(due * 0.4)), href: '#oev', id: 'goRep', ok: dueNu === 0 && svar.length > 0 });
-  if (les) skridt.push({ ikon: '▤', titel: 'Næste lektion', tekst: `${les.nr}. ${les.titel}`, min: Math.round(4 + (les.quiz || []).length * .5), href: `#${kap}-${nl + 1}`, ok: !!S.done[`${kap}-${nl + 1}`] });
-  if (svag) skridt.push({ ikon: '◎', titel: 'Det der driller', tekst: `${KAP[svag[0]].titel}: ${Math.round(svag[1].w / (svag[1].r + svag[1].w) * 100)} % forkerte`, min: 5, href: '#oev', scope: svag[0], ok: svar.some(([id]) => CARD[id].kaps[0] === svag[0] && S.stats[id].w === 0) && svar.filter(([id]) => CARD[id].kaps[0] === svag[0]).length >= 5 });
+  if (due) skridt.push({ pt: 'plan_rep', ikon: '↻', titel: dueNu ? 'Repetition' : 'Første kort', tekst: dueNu ? `Klar til gentagelse: ${dueNu}` : `${due} nye kort at prøve`, min: Math.max(1, Math.round(due * 0.4)), href: '#oev', id: 'goRep', ok: dueNu === 0 && svar.length > 0 });
+  if (les) skridt.push({ pt: 'plan_lektion', ikon: '▤', titel: 'Næste lektion', tekst: `${les.nr}. ${les.titel}`, min: Math.round(4 + (les.quiz || []).length * .5), href: `#${kap}-${nl + 1}`, ok: !!S.done[`${kap}-${nl + 1}`] });
+  if (svag) skridt.push({ pt: 'plan_svag', ikon: '◎', titel: 'Det der driller', tekst: `${KAP[svag[0]].titel}: ${Math.round(svag[1].w / (svag[1].r + svag[1].w) * 100)} % forkerte`, min: 5, href: '#oev', scope: svag[0], ok: svar.some(([id]) => CARD[id].kaps[0] === svag[0] && S.stats[id].w === 0) && svar.filter(([id]) => CARD[id].kaps[0] === svag[0]).length >= 5 });
   const klar = skridt.filter(x => x.ok).length, min = skridt.filter(x => !x.ok).reduce((a, x) => a + x.min, 0);
   const hoved = klar === skridt.length ? 'Du er færdig for i dag' : `Til i dag · ca. ${min} min`;
   const ex = days !== null && days >= 0 ? ` · ${days} ${days === 1 ? 'dag' : 'dage'} til eksamen` : '';
   return `<section class="card plan" aria-labelledby="plh"><div class="plk"><span class="eyebrow">Din plan i dag${ex}</span><h2 id="plh">${hoved}</h2></div>
-    <ol class="plsk">${skridt.map(x => `<li class="${x.ok ? 'ok' : ''}"><a href="${x.href}"${x.id ? ` id="${x.id}"` : ''}${x.scope ? ` data-scope="${x.scope}"` : ''}><span class="pli" aria-hidden="true">${x.ok ? '✓' : x.ikon}</span><span class="plt"><b>${x.titel}</b><span>${esc(x.tekst)}</span></span><span class="plm">${x.ok ? 'Klaret' : x.min + ' min'}</span></a></li>`).join('')}</ol></section>`;
+    <ol class="plsk">${skridt.map(x => `<li class="${x.ok ? 'ok' : ''}"><a href="${x.href}"${x.id ? ` id="${x.id}"` : ''}${x.scope ? ` data-scope="${x.scope}"` : ''} data-pt="${x.pt}"><span class="pli" aria-hidden="true">${x.ok ? '✓' : x.ikon}</span><span class="plt"><b>${x.titel}</b><span>${esc(x.tekst)}</span></span><span class="plm">${x.ok ? 'Klaret' : x.min + ' min'}</span></a></li>`).join('')}</ol></section>`;
 }
 function home() {
   const TOM = !KAPS.some(kapSyn);
@@ -690,6 +705,7 @@ function home() {
   <div class="sembar" role="group" aria-label="Anatomiske navne"><span class="mut">Anatomiske navne</span>${VALG.map(([k, t]) => `<button type="button" class="chip semc${NAVNSPROG === k ? ' on' : ''}" data-nv="${k}" aria-pressed="${NAVNSPROG === k}">${t}</button>`).join('')}</div>
   ${S.udd === 'fys' ? semBar() : ''}
   ${sprogChips()}
+  ${delKort()}
   ${S.udd ? profilKort() : ''}
   </details>
   <div id="exBox" hidden class="card" style="margin:-10px 0 24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
@@ -707,6 +723,7 @@ ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><
     ? `<ul class="plain weak">${weak.map(([id, s]) => `<li><span>${CARD[id].q}</span><span>${s.w} forkert, ${s.r} rigtigt</span></li>`).join('')}</ul>`
     : `<p class="mut" style="margin:0">Her samler Origo det, du svarer forkert på, så du ved, hvad du skal øve. Tag en lektion eller en repetitionsrunde for at komme i gang.</p>`}</section>` : ''}`;
   semWire(); profilWire();
+  $('#delBtn') && ($('#delBtn').onclick = () => { setDeling(!deling()); toast(deling() ? 'Tak! Du deler nu anonym brug.' : 'Du deler ikke længere anonym brug.'); home(); });
   $$('[data-vu]').forEach(b => b.onclick = () => vaelgStudie(b.dataset.vu));
   sprogWire(app);
   $('#skiftStudie') && ($('#skiftStudie').onclick = () => studieDialog(false));
@@ -718,6 +735,7 @@ ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><
   app.querySelectorAll('.osys .os').forEach(b => b.onclick = () => openPlate(b.dataset.pl, [b.dataset.pl]));
   $('#exOk').onclick = () => { S.eksamen = $('#exD').value; save(); home(); };
   $('#goRep') && ($('#goRep').onclick = () => { S.scope = 'alt'; pmode = 'kort'; save(); });
+  $$('.plan a[data-pt]').forEach(a => a.addEventListener('click', () => TRACK(a.dataset.pt)));
   $$('.plan [data-scope]').forEach(a => a.onclick = () => { S.scope = a.dataset.scope; pmode = 'kort'; save(); });
 }
 
@@ -765,6 +783,7 @@ const enhed = () => {
   return `${os}, ${br}${app}, ${innerWidth}×${innerHeight}`;
 };
 function feedback() {
+  TRACK('feedback_aabnet');
   const side = location.hash.slice(1) || 'hjem';
   const { d, close } = dialog(`<form class="fbf" novalidate><div class="eyebrow">Beta</div><h2>Hvad skal Origo vide?</h2>
     <p class="mut">Fejl, idéer og ros hjælper alle sammen. Siden, du står på, sendes med, så det er let at finde.</p>
@@ -819,6 +838,7 @@ function tjekLinje(id) {
   return `<p class="tjek ok"><span>✓ Fagligt gennemlæst af <b>${esc(t.af)}</b>${t.titel ? `, ${esc(t.titel)}` : ''} · ${+m[3]}. ${MND[+m[2] - 1]} ${m[1]}</span></p>`;
 }
 function lesson(kap, i) {
+  TRACK('lektion_start', kap);
   const K = KAP[kap], L = LES(kap), l = L[i], id = `${kap}-${i + 1}`; S.sidst = id; save();
   const t3 = l.tredje;
   app.innerHTML = `<div class="lesson">
@@ -927,7 +947,7 @@ const figHtml = q => q && q.fig && OB.FIG && OB.FIG[q.fig] ? `<figure class="qfi
 // Efter et forkert svar: dit svar over for det rigtige, og genveje til lektionen og tutoren (tutoren er ikke AI, den finder kun i Origos egne tekster).
 function fejlHjaelp(kap, q, valgt, rigtigt, tilbage, les) {
   const sp = encodeURIComponent(String(q).replace(/<[^>]+>/g, '').slice(0, 160)), ex = encodeURIComponent(String(rigtigt).replace(/<[^>]+>/g, '').slice(0, 140)), bo = les || kap + '-';
-  return `<div class="fh"><div class="fha">${tilbage ? '<button type="button" class="btn line" data-fh="les">Læs lektionen igen</button>' : ''}<a class="btn line" href="#tutor/alt/${sp}/go/${ex}/${encodeURIComponent(bo)}">Spørg tutoren om det</a></div></div>`;
+  return `<div class="fh"><div class="fha">${tilbage ? '<button type="button" class="btn line" data-fh="les">Læs lektionen igen</button>' : ''}<a class="btn line" data-fh="tut" href="#tutor/alt/${sp}/go/${ex}/${encodeURIComponent(bo)}">Spørg tutoren om det</a></div></div>`;
 }
 function quiz(kap, i) {
   const L = LES(kap), l = L[i], id = `${kap}-${i + 1}`;
@@ -955,7 +975,7 @@ function quiz(kap, i) {
   function draw() {
     if (st.i >= order.length) {
       const best = Math.max(st.ok, S.quiz[id]?.best || 0); S.quiz[id] = { best, of: order.length };
-      const first = !S.done[id]; S.done[id] = true; touch(first ? 40 : 0);
+      const first = !S.done[id]; S.done[id] = true; touch(first ? 40 : 0); if (first) TRACK('lektion_faerdig', kap);
       const nxk = KAPS[KAPS.findIndex(k => k.id === kap) + 1];
       const next = i + 1 < L.length ? `<a class="btn acc" href="#${kap}-${i + 2}">Næste lektion: ${esc(L[i + 1].titel)}</a>`
         : `<a class="btn acc" href="#oev" id="qOev">Øv hele kapitlet</a>${nxk ? `<a class="btn ghost" href="#${nxk.id}-1">Næste kapitel: ${esc(nxk.titel)}</a>` : ''}`;
@@ -974,14 +994,15 @@ function quiz(kap, i) {
       ${done ? `<div class="expl${q.o[st.picked].r ? '' : ' bad'}"><b>${q.o[st.picked].r ? 'Rigtigt.' : 'Ikke helt.'}</b> ${esc(q.x)}</div>${q.o[st.picked].r ? '' : fejlHjaelp(kap, q.q, q.o[st.picked].a, q.o.find(o => o.r).a, true, id)}<div><button class="btn acc" id="qNext">${st.i + 1 < order.length ? 'Næste spørgsmål' : 'Se resultat'}</button></div>` : ''}`;
     box.querySelector('.opts').onclick = e => {
       const b = e.target.closest('[data-j]'); if (!b || st.picked !== null) return;
-      st.picked = +b.dataset.j; const ok = q.o[st.picked].r; if (ok) st.ok++; touch(ok ? 10 : 0);
+      st.picked = +b.dataset.j; const ok = q.o[st.picked].r; if (ok) st.ok++; touch(ok ? 10 : 0); TRACK(ok ? 'quiz_ok' : 'quiz_fejl', kap);
       const fid = `q:${id}:${st.i}`, orig = l.quiz[st.i];
       if (!ok && orig) noteFejl(fid, { k: kap, q: orig.q, a: orig.a[orig.r], d: orig.a.filter((_, j) => j !== orig.r), x: orig.x });
-      else if (ok && S.fejl[fid]) { grade(fid, true); save(); }
+      else if (ok && S.fejl[fid]) { grade(fid, true, 1); save(); }
       draw(); $('#qNext')?.focus();
     };
     $('#qNext') && ($('#qNext').onclick = () => { st.i++; st.picked = null; draw(); });
-    box.querySelector('[data-fh=les]') && (box.querySelector('[data-fh=les]').onclick = () => { ($('#lesTop') || $('h1') || document.body).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    box.querySelector('[data-fh=tut]') && box.querySelector('[data-fh=tut]').addEventListener('click', () => TRACK('fejl_tutor', kap));
+    box.querySelector('[data-fh=les]') && (box.querySelector('[data-fh=les]').onclick = () => { TRACK('fejl_laes', kap); ($('#lesTop') || $('h1') || document.body).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
   draw();
 }
@@ -1124,7 +1145,7 @@ function mine() {
     mEmne = em;
     if (cur) { Object.assign(cur, { q, a, x, e: em }); mEdit = null; save(); mine(); msg('#mMsg', 'Kortet er rettet.'); return; }
     if (L.length >= MAX_MINE) return msg('#mMsg', `Du kan højst have ${MAX_MINE} egne kort.`);
-    L.push({ id: newId(), q, a, x, e: em }); save(); mine(); msg('#mMsg', 'Gemt. Skriv det næste.'); $('#mF textarea[name=q]').focus();
+    L.push({ id: newId(), q, a, x, e: em }); TRACK('egne_kort_nyt'); save(); mine(); msg('#mMsg', 'Gemt. Skriv det næste.'); $('#mF textarea[name=q]').focus();
   };
   $('#mCancel') && ($('#mCancel').onclick = () => { mEdit = null; mine(); });
   $('#mBulkGo').onclick = () => {
@@ -1498,6 +1519,7 @@ function snippet(b, ws) {
   return (s ? '… ' : '') + b.slice(s, e).trim() + (e < b.length ? ' …' : '');
 }
 function sog() {
+  TRACK('soeg');
   if (!REN && !OB.EKS && !sog.loading) { sog.loading = true; const sc = document.createElement('script'); sc.src = 'data/eksamen.js'; sc.onload = () => { EIDX = null; $('#sQ')?.dispatchEvent(new Event('input')); }; document.head.append(sc); }
   const { d, close } = dialog(`<div class="sogh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sQ" type="search" autocomplete="off" spellcheck="false" placeholder="Søg i alt, fx rotatormanchet eller n. ulnaris" aria-label="Søg i Origo" aria-controls="sRes" autofocus><button class="pill" type="button" data-x>Luk</button></div>
     <div id="sRes" class="sres" role="region" aria-live="polite"></div>`, 'sog');
@@ -1544,11 +1566,11 @@ function route() {
   const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) lesson(les[0], les[1]);
-  else if (kap) chapter(h);
+  else if (kap) { TRACK('kapitel_aabnet', h); chapter(h); }
   else if (REN && (h === 'eksamen' || h.startsWith('eks/') || h === 'synopsis')) location.hash = '#hjem';
   else if (h === 'laer') chapters();
   else if (h === 'fag') fagSide();
-  else if (h === 'oev') practice();
+  else if (h === 'oev') { TRACK('oev_start', S.scope); practice(); }
   else if (h === 'opslag') lookup(null);
   else if (h.startsWith('opslag/')) lookup(decodeURIComponent(h.slice(7)));
   else if (h === 'noter') notes();
@@ -1560,10 +1582,11 @@ function route() {
   else if (h === 'synopsis') synopsis({ app, S, save, toast });
   else if (h === 'overblik') overblik();
   else if (h === 'grupper' || h.startsWith('grupper/')) grupper(GCTX(), h.slice(8));
-  else if (h === 'tutor' || h.startsWith('tutor/')) eksLoad().then(() => location.hash.slice(1) === h && tutor({ start: (p => ({ kap: p[1] || '', q: decodeURIComponent(p[2] || ''), go: p[3] === 'go', extra: decodeURIComponent(p[4] || ''), boost: decodeURIComponent(p[5] || '') }))(h.split('/')), filer: filMeta, eksFor: eksForLekt, app, S, OB, save, $, visKap: kapSyn, noteHref: k => k ? kHref(k) : '#noter', udd: S.udd, lektionKort: (kap, n) => { const l = KAP[kap] && LES(kap)[n - 1]; if (!l) return -1; let c = 0; (l.quiz || []).forEach(z => { if (z.t || z.fig || !Array.isArray(z.a) || z.r === undefined || S.mine.some(m => m.q === z.q)) return; S.mine.push({ id: newId(), t: 'quiz', q: z.q, a: z.a[z.r], d: z.a.filter((_, j) => j !== z.r).slice(0, 3), x: z.x || '', e: KAP[kap].titel }); c++; }); if (c) save(); return c; },
+  else if (h === 'tutor' || h.startsWith('tutor/')) TRACK('tutor_aabnet'), eksLoad().then(() => location.hash.slice(1) === h && tutor({ start: (p => ({ kap: p[1] || '', q: decodeURIComponent(p[2] || ''), go: p[3] === 'go', extra: decodeURIComponent(p[4] || ''), boost: decodeURIComponent(p[5] || '') }))(h.split('/')), filer: filMeta, eksFor: eksForLekt, app, S, OB, save, $, visKap: kapSyn, noteHref: k => k ? kHref(k) : '#noter', udd: S.udd, lektionKort: (kap, n) => { const l = KAP[kap] && LES(kap)[n - 1]; if (!l) return -1; let c = 0; (l.quiz || []).forEach(z => { if (z.t || z.fig || !Array.isArray(z.a) || z.r === undefined || S.mine.some(m => m.q === z.q)) return; S.mine.push({ id: newId(), t: 'quiz', q: z.q, a: z.a[z.r], d: z.a.filter((_, j) => j !== z.r).slice(0, 3), x: z.x || '', e: KAP[kap].titel }); c++; }); if (c) save(); return c; },
     mangler: async spm => { const cfg = window.OVB_CONFIG || {}; try { const r = await fetch(cfg.supabaseUrl + '/rest/v1/beta_besked', { method: 'POST', headers: { apikey: cfg.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ type: 'Idé', tekst: 'Tutor mangler: ' + String(spm).slice(0, 300), side: 'tutor', enhed: enhed(), email: null }) }); return r.ok; } catch (e) { return false; } },
+    track: TRACK,
     nytKort: (q, a, x, e) => { if (S.mine.some(m => m.q === q)) return false; S.mine.push({ id: newId(), q: q.slice(0, 500), a: a.slice(0, 500), x: (x || '').slice(0, 300), e: e || 'Fra tutoren' }); save(); return true; }, fejl: (kap, o) => noteFejl('t:' + o.q.slice(0, 80), { k: kap, q: o.q, a: o.valg.find(v => v.ok).t, d: o.valg.filter(v => !v.ok).map(v => v.t), x: o.x }) }));
-  else if (h === 'eksamen' || h.startsWith('eks/')) { eksamen({ app, S, save, src, openPlate, route, noteBox, noteWire }, h.slice(4)); }
+  else if (h === 'eksamen' || h.startsWith('eks/')) { TRACK('eksamen_start'); eksamen({ app, S, save, src, openPlate, route, noteBox, noteWire }, h.slice(4)); }
   else home();
   window.scrollTo(0, 0);
 }
@@ -1579,6 +1602,7 @@ document.addEventListener('keydown', e => {
 $('footer .wrap')?.insertAdjacentHTML('afterbegin', `<label class="sprogv"><span>Sprog · Language</span><select id="sprogV" data-no-t>${SPROG.map(([k, n]) => `<option value="${k}"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`);
 $('#sprogV').onchange = e => saetSprog(e.target.value);
 chips(); route(); velkomst();
+TRACK('app_start'); if (erApp()) TRACK('installeret');
 filIndlaes();
 }
 

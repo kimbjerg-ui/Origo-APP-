@@ -48,6 +48,7 @@ export function tutor(ctx) {
     log.push({ r: 'u', t: q }); tegn();
     const r = await spoerg({ ix, spm: q, kap, niveau, extra: ekstra, href: boost ? '#' + boost : '' });
     const id = ++mid; kort[id] = { q, a: (r.blokke && r.blokke[0] && r.blokke[0].tekst) || '', x: r.kilder && r.kilder[0] ? r.kilder[0].sted : '', e: r.kilder && r.kilder[0] ? (OB.KAPITLER.find(k => k.id === r.kilder[0].kap)?.titel || 'Fra tutoren') : 'Fra tutoren' };
+    ctx.track?.('tutor_' + (r.sik === 'god' ? 'god' : r.sik === 'svag' ? 'svag' : 'ingen'), r.kilder && r.kilder[0] ? r.kilder[0].kap : '');
     const html = svarHtml(r, id); log.push({ r: 't', html, kilder: r.kilder || [] });
     if (log.length > 30) log = log.slice(-30);
     tegn();
@@ -75,9 +76,9 @@ export function tutor(ctx) {
   $('#tK').onchange = e => { kap = e.target.value; };
   $('#tN').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; niveau = b.dataset.n; $('#tN').querySelectorAll('.mode').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === niveau)); };
   L.onclick = async e => {
-    const fl = e.target.closest('[data-fl]'); if (fl) { if (fl.disabled) return; const [k, n] = fl.dataset.fl.split('-'); const c = ctx.lektionKort(k, +n); fl.textContent = c > 0 ? `${c} kort gemt i Egne kort ✓` : 'Kortene findes allerede ✓'; fl.disabled = true; return; }
-    const mg = e.target.closest('[data-mg]'); if (mg) { if (mg.disabled) return; mg.disabled = true; mg.textContent = 'Sender …'; const ok = await ctx.mangler(kort[mg.dataset.mg]?.q || ''); mg.textContent = ok ? 'Tak, sendt til Origo ✓' : 'Kunne ikke sendes lige nu'; if (!ok) mg.disabled = false; return; }
-    const fk = e.target.closest('[data-fk]'); if (fk) { const k = kort[fk.dataset.fk]; if (k && !fk.disabled) { const ok = ctx.nytKort(k.q, k.a, k.x, k.e); fk.textContent = ok ? 'Gemt som flashcard ✓' : 'Findes allerede ✓'; fk.disabled = true; } return; } const c = e.target.closest('[data-q]'); if (c) { send(c.dataset.q); return; } const t = e.target.closest('[data-t]'); if (t) quiz(t); };
+    const fl = e.target.closest('[data-fl]'); if (fl) { if (fl.disabled) return; const [k, n] = fl.dataset.fl.split('-'); const c = ctx.lektionKort(k, +n); ctx.track?.('tutor_lektionkort', k); fl.textContent = c > 0 ? `${c} kort gemt i Egne kort ✓` : 'Kortene findes allerede ✓'; fl.disabled = true; return; }
+    const mg = e.target.closest('[data-mg]'); if (mg) { if (mg.disabled) return; mg.disabled = true; mg.textContent = 'Sender …'; ctx.track?.('tutor_mangler'); const ok = await ctx.mangler(kort[mg.dataset.mg]?.q || ''); mg.textContent = ok ? 'Tak, sendt til Origo ✓' : 'Kunne ikke sendes lige nu'; if (!ok) mg.disabled = false; return; }
+    const fk = e.target.closest('[data-fk]'); if (fk) { const k = kort[fk.dataset.fk]; if (k && !fk.disabled) { const ok = ctx.nytKort(k.q, k.a, k.x, k.e); ctx.track?.('tutor_kort'); fk.textContent = ok ? 'Gemt som flashcard ✓' : 'Findes allerede ✓'; fk.disabled = true; } return; } const c = e.target.closest('[data-q]'); if (c) { send(c.dataset.q); return; } const t = e.target.closest('[data-t]'); if (t) quiz(t); };
   tegn();
   if (ctx.start?.q && ctx.start.go) send(ctx.start.q, ctx.start.extra, ctx.start.boost);
   else if (ctx.start?.q) { const i = $('#tQ'); i.value = ctx.start.q; i.focus(); }
