@@ -5,7 +5,7 @@ import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=69';
 import { synopsis } from './synopsis.js?v=69';
-import { tutor } from './tutor.js?v=72';
+import { tutor } from './tutor.js?v=73';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
 startSprog();
@@ -624,6 +624,26 @@ function studieDialog(velkomst) {
 }
 // Forsiden viser kun det kapitel, man er i gang med, og de næste tre. Resten ligger under "Se alle kapitler".
 function kapVis() { const l = kapListe(); if (VISALLE || l.length <= 4) return l; const [k] = parseLesson(S.sidst) || ['']; const i = Math.max(0, l.findIndex(x => x.id === k)); return l.slice(i, i + 4).concat(l.slice(0, Math.max(0, i + 4 - l.length))).slice(0, 4); }
+// Dagens plan: op til tre skridt (repetition, næste lektion, dit svageste kapitel), som kan krydses af i dag.
+function planKort(kap, li, due, days) {
+  const t = dayStr(), L = LES(kap);
+  const svar = Object.entries(S.stats).filter(([id, x]) => CARD[id] && x.t === t);
+  const dueNu = CARDS.concat(myCards(), fejlKort()).filter(c => inScope(c, 'alt') && S.cards[c.id] && S.cards[c.id].due <= t).length;
+  let nl = li; for (let i = li; i < L.length; i++) { if (!S.done[`${kap}-${i + 1}`]) { nl = i; break; } }
+  const les = L[nl] || L[li];
+  const sv = {};
+  Object.entries(S.stats).forEach(([id, x]) => { const k = CARD[id]?.kaps?.[0]; if (!k || !KAP[k] || !kapSyn(KAP[k])) return; const a = sv[k] ||= { r: 0, w: 0 }; a.r += x.r; a.w += x.w; });
+  const svag = Object.entries(sv).filter(([, a]) => a.r + a.w >= 4 && a.w / (a.r + a.w) >= .3).sort((a, b) => b[1].w / (b[1].r + b[1].w) - a[1].w / (a[1].r + a[1].w))[0];
+  const skridt = [];
+  if (due) skridt.push({ ikon: '↻', titel: dueNu ? 'Repetition' : 'Første kort', tekst: dueNu ? `Klar til gentagelse: ${dueNu}` : `${due} nye kort at prøve`, min: Math.max(1, Math.round(due * 0.4)), href: '#oev', id: 'goRep', ok: dueNu === 0 && svar.length > 0 });
+  if (les) skridt.push({ ikon: '▤', titel: 'Næste lektion', tekst: `${les.nr}. ${les.titel}`, min: Math.round(4 + (les.quiz || []).length * .5), href: `#${kap}-${nl + 1}`, ok: !!S.done[`${kap}-${nl + 1}`] });
+  if (svag) skridt.push({ ikon: '◎', titel: 'Det der driller', tekst: `${KAP[svag[0]].titel}: ${Math.round(svag[1].w / (svag[1].r + svag[1].w) * 100)} % forkerte`, min: 5, href: '#oev', scope: svag[0], ok: svar.some(([id]) => CARD[id].kaps[0] === svag[0] && S.stats[id].w === 0) && svar.filter(([id]) => CARD[id].kaps[0] === svag[0]).length >= 5 });
+  const klar = skridt.filter(x => x.ok).length, min = skridt.filter(x => !x.ok).reduce((a, x) => a + x.min, 0);
+  const hoved = klar === skridt.length ? 'Du er færdig for i dag' : `Til i dag · ca. ${min} min`;
+  const ex = days !== null && days >= 0 ? ` · ${days} ${days === 1 ? 'dag' : 'dage'} til eksamen` : '';
+  return `<section class="card plan" aria-labelledby="plh"><div class="plk"><span class="eyebrow">Din plan i dag${ex}</span><h2 id="plh">${hoved}</h2></div>
+    <ol class="plsk">${skridt.map(x => `<li class="${x.ok ? 'ok' : ''}"><a href="${x.href}"${x.id ? ` id="${x.id}"` : ''}${x.scope ? ` data-scope="${x.scope}"` : ''}><span class="pli" aria-hidden="true">${x.ok ? '✓' : x.ikon}</span><span class="plt"><b>${x.titel}</b><span>${esc(x.tekst)}</span></span><span class="plm">${x.ok ? 'Klaret' : x.min + ' min'}</span></a></li>`).join('')}</ol></section>`;
+}
 function home() {
   const TOM = !KAPS.some(kapSyn);
   let [kap, li] = TOM ? ['', 0] : parseLesson(S.sidst) || [(kapListe().find(k => KAP[k.id]) || KAPS[0]).id, 0];
@@ -652,10 +672,10 @@ function home() {
       <p>${esc(les.intro)}</p>
       <span style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;position:relative"><span class="btn acc">${S.done[last] ? 'Gennemgå igen' : started ? 'Fortsæt lektionen' : 'Start lektionen'}</span><span class="note">Kapitlet er ${pct} % færdigt</span></span>
     </a>`}
-    <div class="card rep slim">
+    ${TOM ? `<div class="card rep slim">
       <div><span class="eyebrow">Dagens repetition</span><span class="n">${due} <span style="font-size:18px;font-weight:500">kort</span> <span class="mut" style="font-size:14px;font-weight:400">· ca. ${Math.max(1, Math.round(due * 0.4))} min</span></span></div>
       <a class="btn line" href="#oev" id="goRep">Start</a>
-    </div>
+    </div>` : planKort(kap, li, due, days)}
   </div>
   <section aria-labelledby="kh" class="dk"><h2 id="kh">Dine kapitler</h2><div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<button type="button" class="btn line" id="visAlle" style="margin-top:14px">${VISALLE ? 'Vis færre kapitler' : `Se alle kapitler (${kapListe().length})`}</button>` : ''}
   ${kapTvaer().length ? `<details class="mere tv"><summary>Tværfagligt · ${kapTvaer().length} kapitler</summary><p class="mut small">Stof fra andre fag, som også er relevant for dit studie.</p><div class="kgrid">${kapTvaer().map(kapCard).join('')}</div></details>` : ''}
@@ -697,7 +717,8 @@ ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><
   $('#turStart') && ($('#turStart').onclick = () => tur(0));
   app.querySelectorAll('.osys .os').forEach(b => b.onclick = () => openPlate(b.dataset.pl, [b.dataset.pl]));
   $('#exOk').onclick = () => { S.eksamen = $('#exD').value; save(); home(); };
-  $('#goRep').onclick = () => { S.scope = 'alt'; pmode = 'kort'; save(); };
+  $('#goRep') && ($('#goRep').onclick = () => { S.scope = 'alt'; pmode = 'kort'; save(); });
+  $$('.plan [data-scope]').forEach(a => a.onclick = () => { S.scope = a.dataset.scope; pmode = 'kort'; save(); });
 }
 
 function chapters() {
@@ -903,6 +924,11 @@ function ncard(k) {
 }
 
 const figHtml = q => q && q.fig && OB.FIG && OB.FIG[q.fig] ? `<figure class="qfig">${OB.FIG[q.fig]}</figure>` : '';
+// Efter et forkert svar: dit svar over for det rigtige, og genveje til lektionen og tutoren (tutoren er ikke AI, den finder kun i Origos egne tekster).
+function fejlHjaelp(kap, q, valgt, rigtigt, tilbage) {
+  const sp = encodeURIComponent(String(q).replace(/<[^>]+>/g, '').slice(0, 160));
+  return `<div class="fh"><div class="fha">${tilbage ? '<button type="button" class="btn line" data-fh="les">Læs lektionen igen</button>' : ''}<a class="btn line" href="#tutor/${esc(kap)}/${sp}/go">Spørg tutoren om det</a></div></div>`;
+}
 function quiz(kap, i) {
   const L = LES(kap), l = L[i], id = `${kap}-${i + 1}`;
   const box = $('#quiz'); const st = { i: 0, ok: 0, picked: null };
@@ -945,7 +971,7 @@ function quiz(kap, i) {
     box.innerHTML = `<div class="qhead"><h2>Tjek dig selv <span style="font:600 14px var(--sans);color:var(--acc-ink)">+10 XP pr. rigtigt svar</span></h2><span class="mut small">${st.i + 1} af ${order.length}</span></div>
       <p class="qq">${esc(q.q)}</p>${figHtml(q)}
       <div class="opts" role="group">${q.o.map((o, j) => `<button class="opt${done ? (o.r ? ' right' : j === st.picked ? ' wrongo' : '') : ''}" data-j="${j}"${done ? ' aria-disabled="true"' : ''}>${String.fromCharCode(97 + j)}) ${esc(o.a)}${done && o.r ? ' ✓' : ''}</button>`).join('')}</div>
-      ${done ? `<div class="expl${q.o[st.picked].r ? '' : ' bad'}"><b>${q.o[st.picked].r ? 'Rigtigt.' : 'Ikke helt.'}</b> ${esc(q.x)}</div><div><button class="btn acc" id="qNext">${st.i + 1 < order.length ? 'Næste spørgsmål' : 'Se resultat'}</button></div>` : ''}`;
+      ${done ? `<div class="expl${q.o[st.picked].r ? '' : ' bad'}"><b>${q.o[st.picked].r ? 'Rigtigt.' : 'Ikke helt.'}</b> ${esc(q.x)}</div>${q.o[st.picked].r ? '' : fejlHjaelp(kap, q.q, q.o[st.picked].a, q.o.find(o => o.r).a, true)}<div><button class="btn acc" id="qNext">${st.i + 1 < order.length ? 'Næste spørgsmål' : 'Se resultat'}</button></div>` : ''}`;
     box.querySelector('.opts').onclick = e => {
       const b = e.target.closest('[data-j]'); if (!b || st.picked !== null) return;
       st.picked = +b.dataset.j; const ok = q.o[st.picked].r; if (ok) st.ok++; touch(ok ? 10 : 0);
@@ -955,6 +981,7 @@ function quiz(kap, i) {
       draw(); $('#qNext')?.focus();
     };
     $('#qNext') && ($('#qNext').onclick = () => { st.i++; st.picked = null; draw(); });
+    box.querySelector('[data-fh=les]') && (box.querySelector('[data-fh=les]').onclick = () => { ($('#lesTop') || $('h1') || document.body).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
   draw();
 }
@@ -1033,7 +1060,7 @@ function cardRound() {
       <div class="bar"><i style="width:${st.i / list.length * 100}%"></i></div>
       <p class="qq" style="font-size:22px;font-family:var(--serif)">${c.q}</p>
       <div class="opts">${st.opts.map((o, j) => `<button class="opt${done ? (o === c.a ? ' right' : j === st.picked ? ' wrongo' : '') : ''}" data-j="${j}"${done ? ' aria-disabled="true"' : ''}>${esc(o)}</button>`).join('')}</div>
-      ${done ? `<div class="expl${st.opts[st.picked] === c.a ? '' : ' bad'}"><b>${st.opts[st.picked] === c.a ? 'Rigtigt.' : 'Ikke helt.'}</b> ${esc(c.x)}</div>${kortBil(c)}<div><button class="btn acc" id="nx">Næste</button></div>` : ''}</div>`;
+      ${done ? `<div class="expl${st.opts[st.picked] === c.a ? '' : ' bad'}"><b>${st.opts[st.picked] === c.a ? 'Rigtigt.' : 'Ikke helt.'}</b> ${esc(c.x)}</div>${st.opts[st.picked] === c.a ? '' : fejlHjaelp((c.kaps || [])[0] && KAP[c.kaps[0]] ? c.kaps[0] : 'alt', c.q, st.opts[st.picked], c.a, false)}${kortBil(c)}<div><button class="btn acc" id="nx">Næste</button></div>` : ''}</div>`;
     body.querySelector('.kortbil')?.addEventListener('click', e => openPlate(e.currentTarget.dataset.pl, [e.currentTarget.dataset.pl]));
     body.querySelector('.opts').onclick = e => {
       const b = e.target.closest('[data-j]'); if (!b || st.picked !== null) return;
@@ -1533,7 +1560,7 @@ function route() {
   else if (h === 'synopsis') synopsis({ app, S, save, toast });
   else if (h === 'overblik') overblik();
   else if (h === 'grupper' || h.startsWith('grupper/')) grupper(GCTX(), h.slice(8));
-  else if (h === 'tutor' || h.startsWith('tutor/')) eksLoad().then(() => location.hash.slice(1) === h && tutor({ start: (p => ({ kap: p[1] || '', q: decodeURIComponent(p[2] || '') }))(h.split('/')), filer: filMeta, eksFor: eksForLekt, app, S, OB, save, $, visKap: kapSyn, noteHref: k => k ? kHref(k) : '#noter', udd: S.udd, fejl: (kap, o) => noteFejl('t:' + o.q.slice(0, 80), { k: kap, q: o.q, a: o.valg.find(v => v.ok).t, d: o.valg.filter(v => !v.ok).map(v => v.t), x: o.x }) }));
+  else if (h === 'tutor' || h.startsWith('tutor/')) eksLoad().then(() => location.hash.slice(1) === h && tutor({ start: (p => ({ kap: p[1] || '', q: decodeURIComponent(p[2] || ''), go: p[3] === 'go' }))(h.split('/')), filer: filMeta, eksFor: eksForLekt, app, S, OB, save, $, visKap: kapSyn, noteHref: k => k ? kHref(k) : '#noter', udd: S.udd, fejl: (kap, o) => noteFejl('t:' + o.q.slice(0, 80), { k: kap, q: o.q, a: o.valg.find(v => v.ok).t, d: o.valg.filter(v => !v.ok).map(v => v.t), x: o.x }) }));
   else if (h === 'eksamen' || h.startsWith('eks/')) { eksamen({ app, S, save, src, openPlate, route, noteBox, noteWire }, h.slice(4)); }
   else home();
   window.scrollTo(0, 0);

@@ -74,5 +74,6 @@ export function tutor(ctx) {
   $('#tN').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; niveau = b.dataset.n; $('#tN').querySelectorAll('.mode').forEach(x => x.setAttribute('aria-pressed', x.dataset.n === niveau)); };
   L.onclick = e => { const c = e.target.closest('[data-q]'); if (c) { send(c.dataset.q); return; } const t = e.target.closest('[data-t]'); if (t) quiz(t); };
   tegn();
-  if (ctx.start?.q) { const i = $('#tQ'); i.value = ctx.start.q; i.focus(); }
+  if (ctx.start?.q && ctx.start.go) send(ctx.start.q);
+  else if (ctx.start?.q) { const i = $('#tQ'); i.value = ctx.start.q; i.focus(); }
 }

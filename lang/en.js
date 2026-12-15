@@ -3,6 +3,7 @@
 // stay in Danish for now (step 2 of going international).
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
+  'Du svarede': 'You answered', 'Rigtigt svar': 'Correct answer', 'Læs lektionen igen': 'Read the lesson again', 'Spørg tutoren om det': 'Ask the tutor about it', 'Repetition': 'Review', 'Første kort': 'First cards', 'Næste lektion': 'Next lesson', 'Det der driller': 'What is giving you trouble', 'Klaret': 'Done', 'Du er færdig for i dag': "You're done for today",
   'Skelet': 'Skeleton', 'Hjerte': 'Heart', 'Lunger': 'Lungs', 'Hjerne': 'Brain', 'Fordøjelse': 'Digestion', 'Nyrer': 'Kidneys', 'Øre': 'Ear', 'Organsystemer': 'Organ systems', 'Plancher og illustrationer': 'Plates and illustrations', 'Sygdomme (patologi)': 'Diseases (pathology)', 'Anatomiske illustrationer': 'Anatomical illustrations', 'Anatomiske billeder': 'Anatomical images',
   '{#} billeder. Tryk på et billede for at se det i fuld størrelse.': '{#} images. Tap an image to see it full size.',
   '{#} illustrationer til skelet, hjerte, nerver og organer': '{#} illustrations of the skeleton, heart, nerves and organs',
@@ -282,6 +283,7 @@ export const EXACT = {
 
 // {#} = a number, {*} = any text
 export const PATTERNS = [
+  ['Din plan i dag · {#} dage til eksamen', 'Your plan today · {#} days to the exam'], ['Din plan i dag · {#} dag til eksamen', 'Your plan today · {#} day to the exam'], ['Din plan i dag', 'Your plan today'], ['Til i dag · ca. {#} min', 'For today · about {#} min'], ['Klar til gentagelse: {#}', 'Ready for review: {#}'], ['{#} nye kort at prøve', '{#} new cards to try'], ['{*}: {#} % forkerte', '{*}: {#} % wrong'],
   ['{#} dag i træk', '{#}-day streak'], ['{#} dage i træk', '{#}-day streak'], ['{#} XP', '{#} XP'],
   ['{#} af {#} lektioner', '{#} of {#} lessons'], ['af {#} kort sidder', 'of {#} cards stick'], ['Kapitlet er {#} % færdigt', 'The chapter is {#} % done'],
   ['Det, du er ved at glemme, og nogle nye. Omkring {#} minutter.', 'What you are about to forget, plus a few new ones. About {#} minutes.'],
