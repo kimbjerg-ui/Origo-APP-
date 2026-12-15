@@ -3,6 +3,7 @@
 // stay in Danish for now (step 2 of going international).
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
+  'Guld': 'Gold', 'Sølv': 'Silver', 'Bronze': 'Bronze', 'Ny medalje!': 'New medal!', 'Din bedste medalje i lektionen': 'Your best medal in this lesson', 'Alt rigtigt giver guld. Du kan tage testen igen.': 'All correct earns gold. You can retake the test.',
   'dag i træk': 'day in a row', 'dage i træk': 'days in a row',
   'mestret': 'mastered', 'Nybegynder': 'Beginner', 'Opdager': 'Explorer', 'Studerende': 'Student', 'Øvet': 'Practised', 'Sikker': 'Confident', 'Dygtig': 'Skilled', 'Ekspert': 'Expert', 'Mester': 'Master', 'Professor': 'Professor', 'Legende': 'Legend',
   'dag til eksamen': 'day to the exam',

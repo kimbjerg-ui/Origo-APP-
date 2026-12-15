@@ -363,6 +363,10 @@ function vilkaar() {
 }
 // Mestring: halvt lektioner gennemført, halvt kort der sidder (boks 3+). Niveauer ud fra XP.
 const NIV = [[0, 'Nybegynder'], [100, 'Opdager'], [250, 'Studerende'], [500, 'Øvet'], [900, 'Sikker'], [1400, 'Dygtig'], [2000, 'Ekspert'], [2800, 'Mester'], [3800, 'Professor'], [5000, 'Legende']];
+const MED = [['guld', 1, 'Guld'], ['solv', .8, 'Sølv'], ['bronze', .6, 'Bronze']];
+const medalje = id => { const q = S.quiz[id]; if (!q || !q.of) return null; const p = q.best / q.of; const m = MED.find(x => p >= x[1]); return m ? m[0] : null; };
+const medNavn = m => (MED.find(x => x[0] === m) || [])[2] || '';
+const medSvg = (m, sz = 20) => `<svg class="med ${m}" viewBox="0 0 24 24" width="${sz}" height="${sz}" role="img" aria-label="${medNavn(m)}"><path class="rb" d="M7 2h4l1 6-3 2zM17 2h-4l-1 6 3 2z"/><circle class="c" cx="12" cy="15" r="6.5"/><circle class="ci" cx="12" cy="15" r="4.2"/></svg>`;
 const niveau = xp => { let i = 0; while (i + 1 < NIV.length && xp >= NIV[i + 1][0]) i++; const nxt = NIV[i + 1]; return { n: i + 1, navn: NIV[i][1], pct: nxt ? Math.round((xp - NIV[i][0]) / (nxt[0] - NIV[i][0]) * 100) : 100 }; };
 function viden(kap) {
   const L = LES(kap); if (!L.length) return 0;
@@ -584,7 +588,7 @@ document.addEventListener('keydown', e => {
 const kapCard = k => {
   if (!k.klar || !KAP[k.id]) return `<div class="kap off"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:0"></i></span><small>Bygges om til det nye format</small></div>`;
   const n = lessonDone(k.id), L = LES(k.id), pl = (L[0] && L[0].plancher || [])[0];
-  return `<a class="kap on" href="#${k.id}"><img class="th" src="img/cover/${k.id}.svg" alt="" loading="lazy" onerror="${pl ? `this.onerror=null;this.src='${src(pl)}'` : 'this.remove()'}"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:${viden(k.id)}%"></i></span><small>${n} af ${L.length} lektioner</small><span class="mst"><b>${viden(k.id)} %</b> mestret</span></a>`;
+  return `<a class="kap on" href="#${k.id}"><img class="th" src="img/cover/${k.id}.svg" alt="" loading="lazy" onerror="${pl ? `this.onerror=null;this.src='${src(pl)}'` : 'this.remove()'}"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:${viden(k.id)}%"></i></span><small>${n} af ${L.length} lektioner</small><span class="mst"><b>${viden(k.id)} %</b> mestret${(() => { const g = L.filter((_, i) => medalje(`${k.id}-${i + 1}`) === 'guld').length; return g ? ` <span class="mg">${medSvg('guld', 14)}${g}</span>` : ''; })()}</span></a>`;
 };
 function parseLesson(h) { const m = /^([a-z]+)-(\d+)$/.exec(h || ''); return m && kapSyn(KAP[m[1]]) && LES(m[1])[+m[2] - 1] ? [m[1], +m[2] - 1] : null; }
 
@@ -775,7 +779,7 @@ function chapter(kap) {
   app.innerHTML = `<div class="kick">Kapitel ${k.nr}</div><h1>${esc(k.titel)}</h1><p class="lead" style="margin-bottom:28px">${esc(k.intro)}</p>
   <div class="mgrid">${L.map((l, i) => `<a class="card" href="#${kap}-${i + 1}" style="text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;padding:0;overflow:hidden">
     <span style="display:grid;place-items:center;height:170px;background:var(--paper)"><img src="${src(l.plancher[0])}" alt="" style="max-height:150px;max-width:90%;object-fit:contain"></span>
-    <span style="padding:4px 18px 18px;display:flex;flex-direction:column;gap:6px"><span class="kick">Lektion ${l.nr} · ca. ${l.min} min${S.done[`${kap}-${i + 1}`] ? ' · <b style="color:var(--acc-ink)">✓ gennemført</b>' : ''}</span><b style="font:600 22px var(--serif)">${esc(l.titel)}</b><span class="mut small">${esc(l.intro)}</span></span></a>`).join('')}</div>`;
+    <span style="padding:4px 18px 18px;display:flex;flex-direction:column;gap:6px"><span class="kick">Lektion ${l.nr} · ca. ${l.min} min${S.done[`${kap}-${i + 1}`] ? ' · <b style="color:var(--acc-ink)">✓ gennemført</b>' : ''}${medalje(`${kap}-${i + 1}`) ? ' ' + medSvg(medalje(`${kap}-${i + 1}`), 18) : ''}</span><b style="font:600 22px var(--serif)">${esc(l.titel)}</b><span class="mut small">${esc(l.intro)}</span></span></a>`).join('')}</div>`;
 }
 
 // ---------- dialog, feedback og velkomst ----------
@@ -989,13 +993,15 @@ function quiz(kap, i) {
   }
   function draw() {
     if (st.i >= order.length) {
-      const best = Math.max(st.ok, S.quiz[id]?.best || 0); S.quiz[id] = { best, of: order.length };
+      const medFoer = medalje(id), best = Math.max(st.ok, S.quiz[id]?.best || 0); S.quiz[id] = { best, of: order.length }; const medNu = medalje(id), medNy = medNu && medNu !== medFoer;
       const first = !S.done[id]; S.done[id] = true; touch(first ? 40 : 0); if (first) TRACK('lektion_faerdig', kap);
       const nxk = KAPS[KAPS.findIndex(k => k.id === kap) + 1];
       const next = i + 1 < L.length ? `<a class="btn acc" href="#${kap}-${i + 2}">Næste lektion: ${esc(L[i + 1].titel)}</a>`
         : `<a class="btn acc" href="#oev" id="qOev">Øv hele kapitlet</a>${nxk ? `<a class="btn ghost" href="#${nxk.id}-1">Næste kapitel: ${esc(nxk.titel)}</a>` : ''}`;
       box.innerHTML = `<div class="qhead"><h2>Lektionen er gennemført</h2><span class="chip acc">${st.ok} af ${order.length} rigtige${first ? ' · +40 XP' : ''}</span></div>
         <p style="margin:0;color:var(--ink2)">${st.ok === order.length ? 'Alt rigtigt. Kortene fra lektionen kommer med i din repetition.' : 'Det, du svarede forkert på, kommer igen i repetitionen.'}</p>
+        ${medNu ? `<div class="medr${medNy ? ' ny' : ''}">${medSvg(medNu, 40)}<b>${medNavn(medNu)}</b><span class="mut">${medNy ? 'Ny medalje!' : 'Din bedste medalje i lektionen'}</span></div>` : ''}
+        ${medNu === 'guld' ? '' : `<p class="mut small" style="margin:6px 0 0">Alt rigtigt giver guld. Du kan tage testen igen.</p>`}
         <div class="sfin"><span class="sflam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg></span><b>${streak()} ${streak() === 1 ? 'dag' : 'dage'} i træk</b><span class="mut">Kom tilbage i morgen, så holder du rækken.</span></div>
         ${S.eksamen || S.exLuk ? '' : `<div class="exq"><label for="exQ">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exQ" type="date"><button class="btn line" id="exQok">Gem</button><button class="btn ghost" id="exQno">Ikke nu</button></div></div>`}
         <div class="done">${next}<button class="btn ghost" id="qAgain">Tag testen igen</button></div>`;
