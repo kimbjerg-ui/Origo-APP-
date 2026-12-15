@@ -13,7 +13,7 @@ OB.LEKTIONER_EN.bevaegelser = [
     klinik: `<p>In the patient record you must be able to describe precisely where the patient has pain or an injury, for example "tenderness 2 cm proximal to the lateral malleolus on the posterior edge of the fibula". It makes it possible for colleagues to find the same spot.</p>`,
     quiz: [
       { q: `Which way do the palms face in the anatomical position?`, a: [`Towards the thigh`, `Backwards`, `Forwards`, `Upwards`], r: 2, x: `The palms face forward. That is why the radius lies laterally.` },
-      { q: `What does distal mean?`, a: [`Close to the midline`, `Further out on a limb`, `Behind`, `Towards the head`], r: 1, x: `Distal means further away from the body, for example the hand is distal to the elbow.` },
+      { q: `What does distal mean?`, a: [`Close to the midline of the body`, `Further out on a limb`, `Toward the back of the body`, `Toward the head`], r: 1, x: `Distal means further away from the body, for example the hand is distal to the elbow.` },
       { q: `The thumb lies … in relation to the little finger.`, a: [`Medially`, `Laterally`, `Proximally`, `Posteriorly`], r: 1, x: `In the anatomical position with the palms forward, the thumb is lateral.` },
       { q: `What does contralateral mean?`, a: [`Same side`, `Opposite side`, `In front`, `In the midline`], r: 1, x: `Contralateral = opposite side. Ipsilateral = same side.` },
       { t: 'sf', q: `All directions are described from the anatomical position with the palms facing forward.`, r: true, x: `So the radius lies laterally and the ulna medially.` },
@@ -84,7 +84,7 @@ OB.LEKTIONER_EN.knogler = [
       { q: `Which cells break down bone tissue?`, a: [`Osteoblasts`, `Osteocytes`, `Osteoclasts`, `Chondrocytes`], r: 2, x: `Osteoclasts break down, osteoblasts build up.` },
       { q: `Where does a long bone grow in length in children?`, a: [`In the diaphysis`, `In the epiphyseal plate`, `In the periosteum`, `In the medullary cavity`], r: 1, x: `The epiphyseal plate is the growth zone, which closes after puberty.` },
       { q: `What kind of bone is the patella?`, a: [`Long bone`, `Short bone`, `Sesamoid bone`, `Flat bone`], r: 2, x: `The patella lies in the quadriceps tendon and is the largest sesamoid bone of the body.` },
-      { q: `What does Wolff's law say?`, a: [`Bones grow throughout life`, `Bones adapt to the load they receive`, `Bones heal in six weeks`, `Bones cannot change shape`], r: 1, x: `Bone becomes stronger where it is loaded.` },
+      { q: `What does Wolff's law say?`, a: [`Bones keep growing all through life`, `Bones adapt to the load they receive`, `Bones always heal in exactly six weeks`, `Bones cannot change shape after adulthood`], r: 1, x: `Bone becomes stronger where it is loaded.` },
       { t: 'sf', q: `Osteoclasts break down bone and osteoblasts build new bone.`, r: true, x: `Osteocytes are osteoblasts walled in within the bone.` },
       { t: 'sf', q: `In children a long bone grows in length in the diaphysis.`, r: false, x: `It grows in length in the growth plate.` },
       { t: 'par', q: `Match the bone type with an example.`, p: [[`Long bones`, `Femur and humerus`], [`Short bones`, `The carpal bones`], [`Flat bones`, `Sternum and scapula`], [`Sesamoid bones`, `Patella, in a tendon`]], x: `The vertebrae are irregular bones.` },
@@ -103,8 +103,8 @@ OB.LEKTIONER_EN.knogler = [
     quiz: [
       { q: `What kind of joint is the pubic symphysis?`, a: [`Fibrous`, `Cartilaginous`, `Synovial ball-and-socket`, `Synovial plane`], r: 1, x: `The two pubic bones are connected by a fibrocartilage disc.` },
       { q: `How many axes does a saddle joint have?`, a: [`1`, `2`, `3`, `None, it glides`], r: 1, x: `The saddle joint, for example the CMC joint of the thumb, has two axes.` },
-      { q: `What produces the synovial fluid?`, a: [`The articular cartilage`, `The synovial layer of the joint capsule`, `The ligaments`, `The bone marrow`], r: 1, x: `The synovial membrane produces the synovial fluid.` },
-      { q: `Which of these is a pivot joint?`, a: [`The hip joint`, `The joint between atlas and the dens of axis`, `The wrist`, `The knee joint`], r: 1, x: `Atlas rotates around the dens like around a pivot.` },
+      { q: `What produces the synovial fluid?`, a: [`The cartilage on the bone ends`, `The synovial layer of the joint capsule`, `The ligaments that hold the joint`, `The bone marrow inside the bone`], r: 1, x: `The synovial membrane produces the synovial fluid.` },
+      { q: `Which of these is a pivot joint?`, a: [`The hip joint between thigh bone and pelvis`, `The joint between atlas and the dens of axis`, `The wrist between forearm and hand`, `The knee joint between thigh bone and shin`], r: 1, x: `Atlas rotates around the dens like around a pivot.` },
       { t: 'sf', q: `Synovial joints have a joint capsule with synovial fluid.`, r: true, x: `The synovial fluid lubricates and nourishes the cartilage.` },
       { t: 'sf', q: `The pubic symphysis is a synovial joint.`, r: false, x: `It is a cartilaginous joint, connected by cartilage.` },
       { t: 'par', q: `Match the joint type with an example.`, p: [[`Ball-and-socket`, `Shoulder and hip`], [`Hinge`, `The elbow and finger IP joints`], [`Ellipsoid`, `The wrist`], [`Saddle`, `The CMC joint of the thumb`]], x: `A plane joint glides, and a pivot joint has one axis.` },

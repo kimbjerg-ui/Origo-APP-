@@ -29,7 +29,7 @@ OB.LEKTIONER.bevaegelser = [
     klinik: '<p>I journalen skal du kunne beskrive præcist, hvor patienten har ondt eller en skade, fx “ømhed 2 cm proksimalt for malleolus lateralis på den posteriore kant af fibula”. Det gør det muligt for kolleger at finde det samme sted.</p>',
     quiz: [
       { q: 'Hvordan vender håndfladerne i anatomisk grundstilling?', a: ['Ind mod låret', 'Bagud', 'Fremad', 'Opad'], r: 2, x: 'Håndfladerne vender fremad. Derfor ligger radius lateralt.' },
-      { q: 'Hvad betyder distal?', a: ['Tæt på midtlinjen', 'Længere ude på en ekstremitet', 'Bagtil', 'Mod hovedet'], r: 1, x: 'Distal betyder længere væk fra kroppen, fx er hånden distal for albuen.' },
+      { q: 'Hvad betyder distal?', a: ['Tæt på kroppens midtlinje', 'Længere ude på en ekstremitet', 'Bagtil på kroppen', 'Mod hovedet på kroppen'], r: 1, x: 'Distal betyder længere væk fra kroppen, fx er hånden distal for albuen.' },
       { q: 'Tommelen ligger … i forhold til lillefingeren.', a: ['Medialt', 'Lateralt', 'Proksimalt', 'Posteriort'], r: 1, x: 'I grundstillingen med håndfladerne fremad sidder tommelen lateralt.' },
       { q: 'Hvad betyder kontralateral?', a: ['Samme side', 'Modsatte side', 'Fortil', 'I midtlinjen'], r: 1, x: 'Kontralateral = modsatte side. Ipsilateral = samme side.' },
       { t: 'sf', q: 'Alle retninger beskrives ud fra anatomisk grundstilling med håndfladerne vendt fremad.', r: true, x: 'Derfor ligger radius lateralt og ulna medialt.' },
@@ -105,7 +105,7 @@ OB.LEKTIONER.knogler = [
       { q: 'Hvilke celler nedbryder knoglevæv?', a: ['Osteoblaster', 'Osteocytter', 'Osteoklaster', 'Kondrocytter'], r: 2, x: 'Osteoklaster nedbryder, osteoblaster bygger op.' },
       { q: 'Hvor vokser en lang knogle i længden hos børn?', a: ['I diafysen', 'I epifyseskiven', 'I periost', 'I marvhulen'], r: 1, x: 'Epifyseskiven er vækstzonen, der lukker efter puberteten.' },
       { q: 'Hvilken slags knogle er patella?', a: ['Lang knogle', 'Kort knogle', 'Sesamknogle', 'Flad knogle'], r: 2, x: 'Patella ligger i quadricepssenen og er kroppens største sesamknogle.' },
-      { q: 'Hvad siger Wolffs lov?', a: ['Knogler vokser hele livet', 'Knogler tilpasser sig den belastning, de får', 'Knogler heler på seks uger', 'Knogler kan ikke ændre form'], r: 1, x: 'Knoglen bliver stærkere, hvor den belastes.' },
+      { q: 'Hvad siger Wolffs lov?', a: ['Knogler vokser hele livet uden at stoppe', 'Knogler tilpasser sig den belastning, de får', 'Knogler heler altid på præcis seks uger', 'Knogler kan ikke ændre form efter voksenalderen'], r: 1, x: 'Knoglen bliver stærkere, hvor den belastes.' },
       { t: 'sf', q: 'Osteoklaster nedbryder knogle, og osteoblaster bygger ny knogle.', r: true, x: 'Osteocytter er osteoblaster, der er muret inde i knoglen.' },
       { t: 'sf', q: 'Hos børn vokser en lang knogle i længden i diafysen.', r: false, x: 'Den vokser i længden i epifyseskiven.' },
       { t: 'par', q: 'Match knogletype og eksempel.', p: [['Lange knogler', 'Femur og humerus'], ['Korte knogler', 'Carpalknoglerne'], ['Flade knogler', 'Sternum og scapula'], ['Sesamknogler', 'Patella, i en sene']], x: 'Hvirvlerne er uregelmæssige knogler.' },
@@ -127,8 +127,8 @@ OB.LEKTIONER.knogler = [
     quiz: [
       { q: 'Hvilken slags led er symphysis pubica?', a: ['Fibrøst', 'Kartilaginøst', 'Synovialt kugleled', 'Synovialt planled'], r: 1, x: 'De to pubisknogler er forbundet af en fibrobruskskive.' },
       { q: 'Hvor mange akser har et sadelled?', a: ['1', '2', '3', 'Ingen, det glider'], r: 1, x: 'Sadelleddet, fx tommelens CMC-led, har to akser.' },
-      { q: 'Hvad danner ledvæsken?', a: ['Ledbrusken', 'Ledkapslens synoviale lag', 'Ledbåndene', 'Knoglemarven'], r: 1, x: 'Synovialmembranen danner ledvæsken.' },
-      { q: 'Hvilket af disse er et tapled?', a: ['Hofteleddet', 'Leddet mellem atlas og dens axis', 'Håndleddet', 'Knæleddet'], r: 1, x: 'Atlas drejer om dens som om en tap.' },
+      { q: 'Hvad danner ledvæsken?', a: ['Ledbrusken på knogleenderne', 'Ledkapslens synoviale lag', 'Ledbåndene, der holder leddet', 'Knoglemarven inde i knoglen'], r: 1, x: 'Synovialmembranen danner ledvæsken.' },
+      { q: 'Hvilket af disse er et tapled?', a: ['Hofteleddet mellem lårben og bækken', 'Leddet mellem atlas og dens axis', 'Håndleddet mellem underarm og hånd', 'Knæleddet mellem lårben og skinneben'], r: 1, x: 'Atlas drejer om dens som om en tap.' },
       { t: 'sf', q: 'Synoviale led har en ledkapsel med ledvæske.', r: true, x: 'Ledvæsken smører og ernærer brusken.' },
       { t: 'sf', q: 'Symphysis pubica er et synovialt led.', r: false, x: 'Det er et kartilaginøst led, forbundet af brusk.' },
       { t: 'par', q: 'Match ledtype og eksempel.', p: [['Kugleled', 'Skulder og hofte'], ['Hængselled', 'Albuen og fingrenes IP-led'], ['Ellipseled', 'Håndleddet'], ['Sadelled', 'Tommelens CMC-led']], x: 'Planled glider, og tapled (drejeled) har én akse.' },

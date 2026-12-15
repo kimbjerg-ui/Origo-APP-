@@ -96,7 +96,7 @@ OB.LEKTIONER.fod = [
       { q: 'Hvilken nerve innerverer underbenets forreste rum?', a: ['N. tibialis', 'N. peroneus superficialis', 'N. peroneus profundus', 'N. saphenus'], r: 2, x: 'N. peroneus profundus: tibialis anterior og de lange ekstensorer.' },
       { q: 'Hvilke muskler everterer foden?', a: ['Tibialis anterior og posterior', 'Peroneus longus og brevis', 'Gastrocnemius og soleus', 'De lange tåfleksorer'], r: 1, x: 'Det laterale rum, peronealmusklerne, everterer.' },
       { q: 'Hvorfor er gastrocnemius svagest med bøjet knæ?', a: ['Fordi den krydser knæet og bliver slap', 'Fordi soleus hæmmer den', 'Fordi n. tibialis strækkes', 'Den er ikke svagere'], r: 0, x: 'Gastrocnemius udspringer på femur. Med bøjet knæ er den forkortet og kan ikke yde så meget.' },
-      { q: 'Hvad viser en positiv Thompsons test?', a: ['ACL-ruptur', 'Achillesseneruptur', 'Ankelfraktur', 'Dropfod'], r: 1, x: 'Foden plantarflekterer ikke, når læggen klemmes, fordi senen er overrevet.' },
+      { q: 'Hvad viser en positiv Thompsons test?', a: ['Forreste korsbåndsruptur (ACL)', 'Achillesseneruptur', 'Brud på ankelleddet', 'Dropfod ved nerveskade'], r: 1, x: 'Foden plantarflekterer ikke, når læggen klemmes, fordi senen er overrevet.' },
       { t: 'sf', q: 'Soleus arbejder lige godt i alle knæstillinger.', r: true, x: 'Gastrocnemius krydser også knæet og er svagest som plantarfleksor med bøjet knæ.' },
       { t: 'sf', q: 'Gastrocnemius er stærkest som plantarfleksor med bøjet knæ.', r: false, x: 'Den krydser også knæet, så den er svagest med bøjet knæ.' },
       { t: 'par', q: 'Match underbenets rum med nerven.', p: [['Forreste rum', 'N. peroneus profundus'], ['Laterale rum', 'N. peroneus superficialis'], ['Bageste rum', 'N. tibialis']], x: 'Hvert rum har sin funktion og sin nerve.' },
@@ -120,7 +120,7 @@ OB.LEKTIONER.fod = [
       { q: 'Hvor stor en del af gangcyklus er standfase?', a: ['Ca. 40 %', 'Ca. 50 %', 'Ca. 60 %', 'Ca. 80 %'], r: 2, x: 'Standfasen er omkring 60 % og svingfasen omkring 40 %.' },
       { q: 'Hvad gør tibialis anterior ved hælisæt?', a: ['Plantarflekterer foden kraftigt', 'Sænker foden blødt mod underlaget', 'Everterer foden', 'Låser knæet'], r: 1, x: 'Den arbejder excentrisk og forhindrer, at forfoden smækker ned.' },
       { q: 'Hvilken nerve innerverer fodsålens muskler?', a: ['N. peroneus superficialis', 'N. peroneus profundus', 'N. tibialis via nn. plantares', 'N. saphenus'], r: 2, x: 'N. plantaris medialis og lateralis er grene af n. tibialis.' },
-      { q: 'Hvornår er smerterne typisk værst ved plantar fasciitis?', a: ['Om aftenen', 'Ved de første skridt om morgenen', 'Når man sidder ned', 'Kun under løb'], r: 1, x: 'Aponeurosen strammes ved de første skridt efter hvile.' },
+      { q: 'Hvornår er smerterne typisk værst ved plantar fasciitis?', a: ['Om aftenen efter en lang dag', 'Ved de første skridt om morgenen', 'Når man sidder ned og hviler', 'Kun under selve løbeturen'], r: 1, x: 'Aponeurosen strammes ved de første skridt efter hvile.' },
       { t: 'sf', q: 'En gangcyklus for ét ben er cirka 60 % standfase og 40 % svingfase.', r: true, x: 'Standfasen deles i hælisæt, fodfladekontakt, midtstand, hælløft og tåafsæt.' },
       { t: 'sf', q: 'Ved hælisæt hæver tibialis anterior foden koncentrisk.', r: false, x: 'Tibialis anterior sænker foden blødt, altså excentrisk.' },
       { t: 'raek', q: 'Sæt standfasens trin i rækkefølge.', a: ['Hælisæt', 'Fodfladekontakt', 'Midtstand', 'Hælløft', 'Tåafsæt'], x: 'Derefter følger svingfasen.' },
@@ -152,7 +152,7 @@ OB.LEKTIONER.fod = [
       { t: 'par', q: 'Match nerven med det, den forsyner.', p: [['N. tibialis', 'Alle muskler i det bageste rum'], ['N. peroneus profundus', 'Det forreste rum'], ['N. peroneus superficialis', 'Peronealmusklerne og huden på fodryggen']], x: 'N. ischiadicus deler sig over knæet i n. tibialis og n. peroneus communis.' },
       { t: 'raek', q: 'Sæt arteriens vej fra knæhasen til fodryggen i rækkefølge.', a: ['A. poplitea', 'A. tibialis anterior', 'A. dorsalis pedis'], x: 'Pulsen mærkes på fodryggen lateralt for extensor hallucis longus’ sene.' },
       { q: 'Efter lang tid med korslagte ben har en patient en forbigående dropfod. Hvilken nerve er trykket?', a: ['N. peroneus communis ved fibulahovedet', 'N. tibialis i tarsaltunnelen', 'N. ischiadicus i balden', 'N. femoralis i lysken'], r: 0, x: 'Patienten kan ikke dorsalflektere foden og løfter knæet højt for at få tæerne fri.' },
-      { q: 'Hvilke pulse mærker du ved mistanke om dårligt kredsløb i benet?', a: ['Dorsalis pedis og tibialis posterior', 'Kun a. radialis', 'Kun a. carotis', 'Kun a. brachialis'], r: 0, x: 'Mærk dem altid ved mistanke om dårligt kredsløb i benet.' }
+      { q: 'Hvilke pulse mærker du ved mistanke om dårligt kredsløb i benet?', a: ['Dorsalis pedis og tibialis posterior', 'Kun a. radialis ved håndleddet', 'Kun a. carotis på halsen', 'Kun a. brachialis i albuebøjningen'], r: 0, x: 'Mærk dem altid ved mistanke om dårligt kredsløb i benet.' }
     ]
   }
 ];

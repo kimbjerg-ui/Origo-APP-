@@ -96,7 +96,7 @@ OB.LEKTIONER.albue = [
       { t: 'sf', q: 'Ved pronation og supination bevæger ulna sig mest.', r: false, x: 'Ulna står næsten stille, og radius roterer om den.' },
       { t: 'par', q: 'Match leddet med det, der sker.', p: [['Art. humeroulnaris', 'Fleksion og ekstension'], ['Art. humeroradialis', 'Følger med i fleksion og lader radius rotere'], ['Art. radioulnaris proximalis', 'Pronation og supination']], x: 'Alle tre led ligger i én fælles ledkapsel.' },
       { q: 'Hvilket ledbånd beskytter mod valgus, altså mod at underarmen presses udad?', a: ['Lig. collaterale ulnare', 'Lig. collaterale radiale', 'Lig. anulare radii', 'Membrana interossea'], r: 0, x: 'Det sidder på medialsiden. Lig. anulare holder caput radii ind mod ulna.' },
-      { q: 'Et lille barn er blevet trukket hårdt i armen og vil ikke bruge den. Hvad kan det være?', a: ['Subluksation af caput radii (pulled elbow)', 'Fraktur af os scaphoideum', 'Lateral epikondylalgi', 'Brud på midten af clavicula'], r: 0, x: 'Caput radii glider delvist ud af lig. anulare.' },
+      { q: 'Et lille barn er blevet trukket hårdt i armen og vil ikke bruge den. Hvad kan det være?', a: ['Subluksation af caput radii (pulled elbow)', 'Fraktur af os scaphoideum efter fald på hånden', 'Lateral epikondylalgi (tennisalbue) ved gentagne bevægelser', 'Brud på midten af clavicula efter et fald'], r: 0, x: 'Caput radii glider delvist ud af lig. anulare.' },
       { q: 'Et barn har en suprakondylær humerusfraktur efter fald på strakt arm. Hvad tjekker du?', a: ['Puls og føleevne i hånden', 'Kun bevægeudslaget i skulderen', 'Kun grebsstyrken i hånden', 'Blodtrykket i det andet ben'], r: 0, x: 'Frakturen kan skade a. brachialis og n. medianus.' }
     ]
   },

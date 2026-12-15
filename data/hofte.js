@@ -205,7 +205,7 @@ OB.LEKTIONER.hofte = [
       { t: 'sf', q: 'Injektioner i balden gives i den nedre mediale kvadrant.', r: false, x: 'De gives i den øvre laterale kvadrant for at undgå n. ischiadicus.' },
       { t: 'par', q: 'Match nerven med det, den forsyner.', p: [['N. femoralis', 'Quadriceps, sartorius og huden på lårets forside'], ['N. obturatorius', 'Adduktorerne'], ['N. gluteus superior', 'Gluteus medius, minimus og tensor fasciae latae'], ['N. gluteus inferior', 'Gluteus maximus'], ['N. cutaneus femoris lateralis', 'Huden på lårets lateralside']], x: 'De to første kommer fra plexus lumbalis og de to næste fra plexus sacralis.' },
       { t: 'raek', q: 'Sæt strukturerne i lysken i rækkefølge fra lateralt mod medialt.', a: ['Nerve', 'Arterie', 'Vene'], x: 'Huskeord: NAV.' },
-      { q: 'Hvilken nerve afklemmes ved meralgia paraesthetica?', a: ['N. cutaneus femoris lateralis', 'N. femoralis', 'N. ischiadicus', 'N. obturatorius'], r: 0, x: 'Det giver brændende smerter på lårets lateralside.' },
+      { q: 'Hvilken nerve afklemmes ved meralgia paraesthetica?', a: ['N. cutaneus femoris lateralis', 'N. femoralis til quadriceps', 'N. ischiadicus til bagsiden af låret', 'N. obturatorius til adduktorerne'], r: 0, x: 'Det giver brændende smerter på lårets lateralside.' },
       { q: 'En patient har smerter fra lænden ned langs benet, og Lasègues test provokerer dem. Hvad mistænker du?', a: ['En klemt nerverod (iskias)', 'En meniskskade', 'En scaphoideumfraktur', 'En svag gluteus medius'], r: 0, x: 'Typisk er det L5 eller S1, klemt af et diskusprolaps eller en forsnævring i lænden.' }
     ]
   }
