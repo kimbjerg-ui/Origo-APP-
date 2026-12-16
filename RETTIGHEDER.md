@@ -323,3 +323,7 @@ Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurderin
 ### XLIV Hoved, hals og stamme (`data/stamme.js`)
 - Egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale (de skjulte skolekapitler er ikke åbnet). Ingen doser eller grænseværdier.
 - Figurerne `d-hovedhals`, `d-rygsoejle2`, `d-thorax`, `d-bugvaeg` er AI-billeder fra Artlist (Nano Banana) med egne tekster. Artlist-vilkår er læst (se ovenfor); "Artlist License" og anatomisk faglig gennemgang mangler før salg.
+
+### XLV Hjerte, lunger og lymfe (`data/hjertelunge.js`)
+- Egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale. Ingen doser eller grænseværdier.
+- Figurerne `d-hjerte` og `d-lunger` er AI-billeder fra Artlist (Nano Banana) med egne tekster. Artlist License og faglig gennemgang mangler før salg.
