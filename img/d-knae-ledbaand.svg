@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" font-family="Georgia,serif">
+<rect width="1500" height="1000" fill="#faf7f0"/>
+<text x="750" y="60" text-anchor="middle" font-size="38" fill="#2b2118">Knæets ledbånd og menisker, set forfra (skematisk)</text>
+<!-- femur -->
+<path d="M620 100 L880 100 L900 330 Q910 420 960 450 L960 470 Q800 500 640 470 L640 450 Q690 420 600 330 Z" fill="#eadfc8" stroke="#8a7656" stroke-width="4"/>
+<text x="750" y="250" text-anchor="middle" font-size="34" fill="#2b2118">Femur</text>
+<!-- tibia -->
+<path d="M590 560 Q750 590 910 560 L890 900 L610 900 Z" fill="#eadfc8" stroke="#8a7656" stroke-width="4"/>
+<text x="750" y="800" text-anchor="middle" font-size="34" fill="#2b2118">Tibia</text>
+<!-- fibula -->
+<path d="M960 600 L1040 600 L1030 900 L975 900 Z" fill="#eadfc8" stroke="#8a7656" stroke-width="4"/>
+<text x="1105" y="780" font-size="30" fill="#2b2118">Fibula</text>
+<!-- menisci -->
+<path d="M600 520 Q680 480 740 520 Q700 565 600 560 Z" fill="#9ec1cf" stroke="#3b5f8a" stroke-width="3"/>
+<path d="M770 520 Q830 480 920 520 Q930 565 830 560 Z" fill="#9ec1cf" stroke="#3b5f8a" stroke-width="3"/>
+<!-- cruciates -->
+<line x1="690" y1="470" x2="800" y2="555" stroke="#2f7a4f" stroke-width="12" stroke-linecap="round"/>
+<line x1="810" y1="470" x2="700" y2="555" stroke="#a33a2e" stroke-width="12" stroke-linecap="round"/>
+<!-- MCL / LCL -->
+<path d="M590 440 L575 600 L585 760" fill="none" stroke="#6b3fa0" stroke-width="16" stroke-linecap="round"/>
+<path d="M950 440 L975 540 L1005 600" fill="none" stroke="#c77a1e" stroke-width="12" stroke-linecap="round"/>
+<!-- patellar tendon note -->
+<g font-size="30" fill="#2b2118">
+<line x1="575" y1="620" x2="330" y2="620" stroke="#6b3fa0" stroke-width="3"/><text x="320" y="612" text-anchor="end">Mediale sideled (MCL)</text><text x="320" y="650" text-anchor="end" font-size="24">holder mod X-ben</text>
+<line x1="990" y1="560" x2="1150" y2="500" stroke="#c77a1e" stroke-width="3"/><text x="1160" y="500">Laterale sideled (LCL)</text><text x="1160" y="534" font-size="24">holder mod O-ben</text>
+<line x1="745" y1="512" x2="420" y2="400" stroke="#2f7a4f" stroke-width="3"/><text x="410" y="392" text-anchor="end">Bageste korsbånd (PCL)</text><text x="410" y="426" text-anchor="end" font-size="24">tibia kan ikke glide bagud</text>
+<line x1="755" y1="512" x2="1100" y2="380" stroke="#a33a2e" stroke-width="3"/><text x="1110" y="372">Forreste korsbånd (ACL)</text><text x="1110" y="406" font-size="24">tibia kan ikke glide fremad</text>
+<line x1="650" y1="545" x2="420" y2="520" stroke="#3b5f8a" stroke-width="3"/><text x="410" y="512" text-anchor="end">Meniskus medialis</text>
+<line x1="880" y1="550" x2="1150" y2="620" stroke="#3b5f8a" stroke-width="3"/><text x="1160" y="628">Meniskus lateralis</text>
+</g>
+<text x="750" y="960" text-anchor="middle" font-size="26" fill="#6b5a45">Forenklet tegning til undervisning. Korsbåndene krydser hinanden midt i leddet.</text>
+</svg>

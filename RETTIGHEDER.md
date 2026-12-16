@@ -343,3 +343,6 @@ Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurderin
 
 ### Regionsmapper i dybden (`dybde-oe.js`, `dybde-ue.js`, `dybde-st.js`)
 - Egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale (hverken skolens materiale eller betaklassens indhold er kopieret; kun mappernes struktur følger de fem eksamensspørgsmål). Ingen billeder, doser eller grænseværdier. Faglig gennemgang af en anatom/fysioterapeut mangler før salg.
+
+### L, lektion IV–VII (`data/tunge.js`) og figuren `d-knae-ledbaand`
+- Egne tekster uden skolemateriale. Figuren `d-knae-ledbaand` er tegnet som egen vektorgrafik (ingen AI, ingen kilde). Ingen doser eller grænseværdier. Faglig gennemgang mangler før salg.
