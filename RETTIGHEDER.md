@@ -327,3 +327,7 @@ Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurderin
 ### XLV Hjerte, lunger og lymfe (`data/hjertelunge.js`)
 - Egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale. Ingen doser eller grænseværdier.
 - Figurerne `d-hjerte` og `d-lunger` er AI-billeder fra Artlist (Nano Banana) med egne tekster. Artlist License og faglig gennemgang mangler før salg.
+
+### XLVI Bug- og bækkenorganer, XLVII Rygmarv, spinalnerver og plexus (`data/organer.js`, `data/spinalnerver.js`)
+- Egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale. Ingen doser eller grænseværdier.
+- Figurerne `d-organer` og `d-spinalnerve` er AI-billeder fra Artlist (Nano Banana) med egne tekster. Artlist License og faglig gennemgang mangler før salg.
