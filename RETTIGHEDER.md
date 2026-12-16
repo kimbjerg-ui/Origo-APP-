@@ -308,3 +308,10 @@ Ikke gjort: faktatjek mod kilder (fx Lex og Sundhed.dk) og gennemgang af en anat
 ## XLIII Skulder, albue, hofte og knæ (16. dec. 2026)
 - `data/regioner.js`: egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale (de skjulte skolekapitler er ikke åbnet). Ingen doser eller grænseværdier.
 - `img/d-skulder.svg`, `d-albue.svg`, `d-hofte.svg`, `d-knae.svg`: AI-genererede billeder (Artlist) med egne streger og tekster. Licensvilkår for kommerciel brug er ikke afklaret og skal tjekkes før salg. Anatomien er kun set efter visuelt, ikke af en fagperson.
+
+## Artlist-vilkår læst, 16. dec. 2026 (AI-genererede billeder)
+Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurdering.
+- Artlist gør ikke krav på resultatet og overdrager sine rettigheder til brugeren (14.9a). Kommerciel brug er ikke begrænset (14.9b), men betinget af vilkårene og gældende licensvilkår.
+- Brugeren er selv ansvarlig for, at brugen overholder vilkår, love og tredjeparts vilkår (14.5). Resultater er ikke garanteret originale, beskyttede eller ikke-krænkende, og kan ligne andre brugeres (14.10). Artlist fraskriver sig ansvar for krænkelser.
+- Åbent: (1) Artlist License (gælder Artlists egne assets) er ikke læst, og det er uklart, om den rammer genererede billeder. (2) Rene AI-billeder er ikke beskyttet af ophavsret alle steder. (3) Den konkrete plan skal tjekkes mod 14.20 (ubegrænsede planer kræver individuel brug) og evt. begrænsninger for brug i betalte produkter. (4) Gem egne kopier af billederne (14.14).
+- Skal tjekkes af en jurist før salg.
