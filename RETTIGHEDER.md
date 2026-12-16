@@ -334,3 +334,6 @@ Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurderin
 
 ### XLVIII Brusk, led og sener (`data/baevsener.js`)
 - Egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale. Ingen billeder. Ingen doser eller grænseværdier.
+
+### XLIX Anatomiens sprog (`data/sprog.js`)
+- Egne tekster, skrevet fra bunden af almindelig viden. Figuren `d-retninger` er tegnet som egen vektorgrafik (ingen AI, ingen kilde). Ingen doser eller grænseværdier.
