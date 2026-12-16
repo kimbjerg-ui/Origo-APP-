@@ -14,31 +14,31 @@ const VOPG = [
 // r(id, titel, tegninger, kapitler, [5 lister med stikord])
 const r = (id, t, plan, kap, L) => ({ id, t, type: 'region', plan, kap, g: L.map((p, i) => [VINKLER[i], p]), opg: 'Du har trukket regionen ' + t.toLowerCase() + '. Svar på alle fem spørgsmål, som du ville gøre til en eksamen.', spm: [] });
 const REGIONER = [
-  r('columna-thorax', 'Columna og thorax', ['d-rygsoejle', 'd-skelet'], ['skelet', 'led', 'muskler'], [
+  r('columna-thorax', 'Columna og thorax', ['d-rygsoejle2', 'd-thorax', 'd-skelet'], ['stamme', 'skelet', 'led', 'muskler'], [
     ['Fleksion og ekstension i sagittalplanet om en tværgående akse', 'Lateralfleksion i frontalplanet og rotation om længdeaksen. Rotationen er størst i hals og thorax', 'Ribbenenes bevægelse ved vejrtrækning: "pumpehåndtag" foroven og "spandehank" forneden', 'Fleksion: mavemusklerne arbejder koncentrisk. Erector spinae arbejder excentrisk, når man bøjer forover, og koncentrisk ved oprejsning', 'Respiration: diaphragma og intercostalmuskler'],
     ['Intervertebrale led med discus: fibrocartilaginøs symfyse', 'Facetled (zygapofysealled): planled, retning afgør bevægelsen', 'Costovertebrale og costotransversale led', 'Sternocostale led, 1. ribben er en synkondrose', 'Kapsel og ligamenter, jf. bindevæv'],
     ['M. erector spinae: iliocostalis, longissimus og spinalis. Udspring sacrum, crista iliaca og processus spinosi, hæfte ribben, processus transversi og kranium', 'Transversospinale: multifidus, semispinalis og rotatores', 'Mm. intercostales externi og interni, diaphragma, serratus posterior', 'Alle rygmuskler innerveres af rami posteriores, intercostalmusklerne af nn. intercostales, diaphragma af n. phrenicus'],
     ['Lig. longitudinale anterius og posterius, lig. flavum, lig. interspinale og supraspinale', 'Discus: anulus fibrosus og nucleus pulposus', 'Fascia thoracolumbalis', 'Membrana intercostalis og costale brusk (hyalin)'],
     ['31 par spinalnerver, ramus anterior og posterior', 'Rami posteriores til de dybe rygmuskler og huden på ryggen', 'Nn. intercostales (Th1–Th11) og n. subcostalis (Th12)', 'N. phrenicus (C3–C5) til diaphragma', 'Truncus sympathicus langs columna']]),
-  r('columna-bugvaeg', 'Columna og bugvæg', ['d-rygsoejle', 'd-muskler-for'], ['skelet', 'muskler'], [
+  r('columna-bugvaeg', 'Columna og bugvæg', ['d-rygsoejle2', 'd-bugvaeg'], ['stamme', 'skelet', 'muskler'], [
     ['Truncusfleksion: rectus abdominis arbejder koncentrisk. Rotation: obliquus externus på den ene side sammen med obliquus internus på den anden', 'Lateralfleksion og stabilisering af lænd og bækken', 'Transversus abdominis øger det intraabdominale tryk og stabiliserer', 'Isometrisk arbejde i mavemusklerne ved løft og stabilitet'],
     ['Lumbale facetled: stillet så fleksion og ekstension er frie, rotation er begrænset', 'Lumbosakralleddet (L5–S1)', 'Sacroiliacaleddet: lille bevægelse, stærke ledbånd', 'Discus mellem lændehvirvlerne'],
     ['M. rectus abdominis: crista pubica og symfysen op til costalbrusk og proc. xiphoideus, nn. intercostales (Th5–Th12)', 'M. obliquus externus og internus: ribben, crista iliaca, linea alba', 'M. transversus abdominis: dybeste lag, horisontale fibre', 'M. quadratus lumborum (n. subcostalis og L1–L3) og m. psoas major (plexus lumbalis)'],
     ['Linea alba og rectusskeden', 'Lig. inguinale og canalis inguinalis (svagt punkt for lyskebrok)', 'Aponeuroser fra de brede mavemuskler', 'Fascia thoracolumbalis'],
     ['Nn. intercostales (Th7–Th12) til bugvæggen', 'N. iliohypogastricus og n. ilioinguinalis (L1)', 'N. genitofemoralis (L1–L2)', 'Plexus lumbalis (L1–L4): n. femoralis og n. obturatorius']]),
-  r('nakke-hals', 'Nakke og hals', ['d-skelet', 'd-rygsoejle'], ['skelet', 'led', 'muskler'], [
+  r('nakke-hals', 'Nakke og hals', ['d-hovedhals', 'd-rygsoejle2'], ['stamme', 'skelet', 'led', 'muskler'], [
     ['C0–C1: nik (fleksion og ekstension). C1–C2: omkring halvdelen af halsens rotation', 'C2–C7: fleksion, ekstension, lateralfleksion og rotation', 'Muskler: SCM og scaleni bøjer og drejer, nakkemusklerne strækker. Koncentrisk og excentrisk arbejde, når hovedet holdes og bevæges', 'Isometrisk arbejde, når hovedet holdes oprejst'],
     ['Atlantooccipitalleddet (ellipsoid) mellem condyli occipitales og atlas', 'Atlantoaksialleddet: median led (dens) som drejeled og laterale planled', 'Uncovertebrale led (Luschka) og facetled C3–C7', 'Discus og kapsler'],
     ['M. sternocleidomastoideus: manubrium og clavicula til proc. mastoideus, n. accessorius (XI) og C2–C3', 'Mm. scaleni: halshvirvler til 1. og 2. ribben', 'Dybe nakkefleksorer: m. longus colli og capitis', 'Nakkeekstensorer: splenius, semispinalis capitis og de suboccipitale muskler (n. suboccipitalis, C1)', 'Øvre trapezius'],
     ['Lig. nuchae', 'Membrana tectoria, lig. cruciforme og lig. alare omkring dens', 'Fascia colli (lag omkring muskler, organer og kar)', 'Platysma'],
     ['Plexus cervicalis (C1–C4): n. occipitalis minor, n. auricularis magnus, nn. supraclaviculares, ansa cervicalis, n. phrenicus', 'N. occipitalis major (C2)', 'Rødderne til plexus brachialis (C5–Th1) mellem scalenus anterior og medius', 'N. accessorius, n. vagus og truncus sympathicus']]),
-  r('ansigt-kaebe', 'Ansigt, kæbe og nakke', ['d-skelet', 'd-muskler-for'], ['skelet', 'led', 'muskler'], [
+  r('ansigt-kaebe', 'Ansigt, kæbe og nakke', ['d-hovedhals', 'd-skelet'], ['stamme', 'skelet', 'led', 'muskler'], [
     ['Kæben: åbning (depression), lukning (elevation), protrusion, retrusion og sidebevægelse', 'Åbning er rotation og glidning i kæbeleddet. Frihedsgrader: rotation og translation', 'Tyggemusklerne lukker kæben (koncentrisk). Excentrisk arbejde bremser åbningen. Lateral pterygoid og suprahyoide muskler åbner', 'Mimik, synkning og tale'],
     ['Kæbeleddet (TMJ): caput mandibulae og fossa mandibularis med tuberculum articulare', 'Discus articularis (fibrocartilago) deler leddet i to rum', 'Kapsel og laterale ligament', 'Synoviale led. Dobbeltled: rotation underst, translation øverst'],
     ['M. masseter: arcus zygomaticus til angulus mandibulae, n. massetericus (V3)', 'M. temporalis: fossa temporalis til proc. coronoideus', 'M. pterygoideus medialis og lateralis (åbning, protrusion)', 'Mimiske muskler (fx orbicularis oculi og oris, zygomaticus), n. facialis (VII)', 'M. digastricus (to bug: V3 og VII), suprahyoide og infrahyoide muskler'],
     ['Discus articularis og kapsel', 'Lig. laterale og lig. stylomandibulare', 'Galea aponeurotica, fascia temporalis og parotisfascien', 'Suturer i kraniet (fibrøse led)'],
     ['N. trigeminus (V): V1 øjet, V2 overkæben, V3 underkæben (motorisk til tyggemusklerne og sensorisk)', 'N. facialis (VII): mimiske muskler, forløber gennem parotis og deler sig i grene (temporal, zygomatisk, buccal, mandibulær og cervikal)', 'N. hypoglossus (XII) til tungen og n. glossopharyngeus (IX)', 'N. alveolaris inferior (gren af V3) til underkæbens tænder']]),
-  r('baekken', 'Bækken og bækkenbund', ['d-skelet', 'd-muskler-for'], ['skelet', 'led', 'muskler'], [
+  r('baekken', 'Bækken og bækkenbund', ['d-bugvaeg', 'd-skelet'], ['stamme', 'skelet', 'led', 'muskler'], [
     ['Bækkenets bevægelser: foroverbøjning og bagudbøjning (tilt), lille bevægelse i SI-leddene', 'Bækkenbunden: støtter organerne, lukker for urin og afføring og samarbejder med diaphragma og transversus abdominis', 'Bækkenbunden arbejder isometrisk (støtte) og koncentrisk (lukning), og slappes af ved afføring og vandladning'],
     ['Sacroiliacaleddet: synovialt planled foran og syndesmose bagtil. Næsten uden bevægelse', 'Symfysen: fibrocartilaginøs forbindelse mellem skambenene', 'Lumbosakralleddet og sacrococcygealleddet'],
     ['M. levator ani: puborectalis, pubococcygeus og iliococcygeus', 'M. coccygeus', 'M. piriformis og m. obturator internus (hofterotatorer i bækkenet)', 'Ydre analsphincter og perineale muskler', 'Innervation: n. levator ani (S3–S4) og n. pudendus'],
@@ -95,62 +95,62 @@ const REGIONER = [
 ];
 const g = (id, t, plan, kap, opg, G, spm) => ({ id, t, type: 'generel', plan, kap, opg, g: G, spm });
 const GENERELLE = [
-  g('organer', 'Bug- og bækkenorganer', ['d-muskler-for'], ['muskler'], 'Beskriv form, funktion og beliggenhed for bug- og bækkenorganerne.', [
+  g('organer', 'Bug- og bækkenorganer', ['d-organer', 'd-bugvaeg'], ['organer', 'muskler'], 'Beskriv form, funktion og beliggenhed for bug- og bækkenorganerne.', [
     ['Bughulen og peritoneum', ['Peritoneum parietale og viscerale', 'Intraperitoneale og retroperitoneale organer', 'Fire kvadranter og ni regioner']],
     ['Organer i bughulen', ['Mave, tyndtarm (duodenum, jejunum, ileum) og tyktarm', 'Lever (højre øvre del) og galdeblære', 'Pancreas (retroperitonealt) og milt', 'Nyrer (retroperitoneale, omkring Th12–L3) og urinledere']],
     ['Bækkenorganer', ['Urinblære og urinrør', 'Rektum og analkanal', 'Kvinder: uterus, tuber, ovarier og vagina. Mænd: prostata og sædblærer', 'Bækkenbunden som støtte']]],
     ['Hvilke organer ligger retroperitonealt?', 'Hvad ligger i højre øvre kvadrant?']),
-  g('lunger', 'Lunger, luftveje og respiration', ['d-skelet'], ['skelet'], 'Beskriv lungerne, luftvejene og vejrtrækningen.', [
+  g('lunger', 'Lunger, luftveje og respiration', ['d-lunger', 'd-thorax'], ['hjertelunge', 'stamme'], 'Beskriv lungerne, luftvejene og vejrtrækningen.', [
     ['Luftvejene', ['Næse, svælg og strubehoved', 'Trachea med C-formede bruskringe', 'Hovedbronkier (højre er kortere, bredere og mere lodret), bronkier og bronkioler', 'Alveoler: type I-celler (gasudveksling) og type II (surfaktant)']],
     ['Lungerne', ['Højre lunge tre lapper, venstre to', 'Hilum og pleura (parietalt og viscerale blad)', 'Pleurahulen med lidt væske']],
     ['Respiration', ['Indånding: diaphragma og intercostales externi udvider brystkassen, trykket falder', 'Udånding i hvile er passiv', 'Gasudveksling ved diffusion over alveolevæggen', 'Regulering fra medulla efter CO2 og pH']]],
     ['Hvorfor ender fremmedlegemer oftere i højre lunge?', 'Hvad gør surfaktant?']),
-  g('hjerte', 'Hjerte og blodkar', ['d-kar-lemmer'], ['nerverkar'], 'Beskriv hjertets og blodkarrenes opbygning og funktion.', [
+  g('hjerte', 'Hjerte og blodkar', ['d-hjerte', 'd-kar-lemmer'], ['hjertelunge', 'nerverkar'], 'Beskriv hjertets og blodkarrenes opbygning og funktion.', [
     ['Hjertet', ['Fire kamre: to atrier og to ventrikler', 'AV-klapper (tricuspidalis og mitralis) og semilunarklapper (pulmonal og aorta)', 'Kranspulsårer: LAD, Cx og RCA', 'Ledningssystemet: sinusknude, AV-knude, His-bundt og Purkinje-fibre', 'Pericardium']],
     ['Kredsløbene', ['Lungekredsløb: højre side, lavt tryk', 'Systemkredsløb: venstre side, højt tryk', 'Hjertecyklus: systole og diastole']],
     ['Karrene', ['Arterier (elastiske og muskulære), arterioler, kapillærer, venoler og vener', 'Karvæggen: intima, media og adventitia', 'Veneklapper og musklernes pumpe', 'Blodtryk og perifer modstand']]],
     ['Hvorfor er venstre ventrikels væg tykkere end højre?', 'Hvad styrer hjertets rytme?']),
-  g('lymfe', 'Lymfesystemet', ['d-kar-lemmer'], ['nerverkar'], 'Beskriv lymfesystemets opbygning og funktion. Hvor er der mange lymfeknuder, som modtager lymfe fra arm og ben?', [
+  g('lymfe', 'Lymfesystemet', ['d-kar-lemmer'], ['hjertelunge', 'nerverkar'], 'Beskriv lymfesystemets opbygning og funktion. Hvor er der mange lymfeknuder, som modtager lymfe fra arm og ben?', [
     ['Opbygning', ['Lymfekapillærer, lymfekar og lymfeknuder', 'Lymfoide organer: thymus, milt, mandler og lymfeknuder', 'Ductus thoracicus (venstre side og underkroppen) og ductus lymphaticus dexter (højre øvre del)', 'Munder i venevinklen mellem v. jugularis interna og v. subclavia']],
     ['Funktion', ['Tager overskydende vævsvæske med tilbage til blodet', 'Immunforsvar: lymfocytter og filtrering i knuderne', 'Optager fedt fra tarmen']],
     ['Knudegrupper', ['Arm: aksillære, cubitale og supraclaviculære knuder', 'Ben: inguinale (overfladiske og dybe) og popliteale knuder', 'Bækken og bug: iliacale og paraaortale knuder', 'Hoved og hals: cervikale knuder']]],
     ['Hvad sker der med lymfen fra venstre arm?', 'Hvorfor kan lymfeknuder hæve ved infektion?']),
-  g('spinalnerve', 'Spinalnerven fra medulla til forgrening', ['d-rygsoejle'], ['nervesystem'], 'Beskriv, hvordan en spinalnerve dannes fra medulla spinalis og forgrener sig uden for rygsøjlen.', [
+  g('spinalnerve', 'Spinalnerven fra medulla til forgrening', ['d-spinalnerve', 'd-rygsoejle'], ['spinalnerver', 'nervesystem'], 'Beskriv, hvordan en spinalnerve dannes fra medulla spinalis og forgrener sig uden for rygsøjlen.', [
     ['Dannelsen', ['Dorsal rod: sensorisk med spinalganglion', 'Ventral rod: motorisk fra forhornet', 'Rødderne forenes og danner spinalnerven i foramen intervertebrale', '31 par spinalnerver. Cauda equina under conus medullaris']],
     ['Forgreningen', ['Ramus anterior til lemmer og bugvæg, ofte via plexus', 'Ramus posterior til de dybe rygmuskler og huden på ryggen', 'Ramus meningeus og rami communicantes (sympatisk)']]],
     ['Hvorfor er der flere spinalnerver end hvirvler i halsen?', 'Hvad ligger i dorsalroden?']),
-  g('plexus', 'Nerveplexus', ['d-nerver-arm', 'd-nerver-ben'], ['nerverkar'], 'Hvad er en nerveplexus?', [
+  g('plexus', 'Nerveplexus', ['d-nerver-arm', 'd-nerver-ben'], ['spinalnerver', 'nerverkar'], 'Hvad er en nerveplexus?', [
     ['Definition', ['Netværk af ventrale rami fra flere spinalnerver', 'Fibre blandes og fordeles, så en perifer nerve får fibre fra flere segmenter']],
     ['De fire plexus', ['Plexus cervicalis (C1–C4)', 'Plexus brachialis (C5–Th1): rødder, trunci, divisioner, fasciklerne, terminale grene', 'Plexus lumbalis (L1–L4)', 'Plexus sacralis (L4–S4)']],
     ['Betydning', ['Skade på en rod giver delvise udfald i flere nerver', 'Skade på en perifer nerve giver et mere afgrænset udfald']]],
     ['Hvilke nerver udgår fra plexus brachialis?', 'Hvad adskiller et dermatom fra en nerves sensoriske område?']),
-  g('ledtyper', 'Ledtyper', ['d-led'], ['led'], 'Gør rede for de forskellige ledtyper.', [
+  g('ledtyper', 'Ledtyper', ['d-led'], ['baevsener', 'led'], 'Gør rede for de forskellige ledtyper.', [
     ['Fibrøse led', ['Suturer i kraniet', 'Syndesmoser (fx mellem tibia og fibula)', 'Gomphosis (tænder)']],
     ['Brusklevende led', ['Synkondroser (fx epifysefuger)', 'Symfyser (fx symfysen og discus)']],
     ['Synoviale led', ['Kugleled, hængselled, drejeled, sadelled, ellipsoidled og planled', 'Opbygning: kapsel, synovialmembran, synovialvæske, ledbrusk', 'Frihedsgrader og forholdet mellem bevægelighed og stabilitet']]],
     ['Giv et eksempel på hver synovial ledtype.', 'Hvad betyder frihedsgrader?']),
-  g('brusk', 'Bruskvæv', ['d-knogle'], ['skelet', 'led'], 'Hvad kendetegner de forskellige brusktyper? Giv et eksempel på, hvor hver type findes.', [
+  g('brusk', 'Bruskvæv', ['d-knogle'], ['baevsener', 'skelet', 'led'], 'Hvad kendetegner de forskellige brusktyper? Giv et eksempel på, hvor hver type findes.', [
     ['Hyalin brusk', ['Findes i ledflader, costalbrusk, trachea, næse og epifysefuger', 'Glat og stødabsorberende, kollagen type II']],
     ['Fibrøs brusk', ['Findes i discus, menisker, labrum og symfyser', 'Tæt kollagen type I, tåler træk og tryk']],
     ['Elastisk brusk', ['Findes i øremuslingen og epiglottis', 'Elastiske fibre gør den bøjelig']],
     ['Fælles', ['Få celler (kondrocytter) og ingen blodkar. Næring ved diffusion', 'Perichondrium omgiver de fleste typer, men ikke ledbrusken']]],
     ['Hvorfor heler brusk dårligt?', 'Hvad adskiller en menisk fra ledbrusk?']),
-  g('bursae', 'Bursae og seneskeder', ['d-led'], ['led'], 'Beskriv opbygning og funktion af bursae og seneskeder, og nævn eksempler.', [
+  g('bursae', 'Bursae og seneskeder', ['d-led'], ['baevsener', 'led'], 'Beskriv opbygning og funktion af bursae og seneskeder, og nævn eksempler.', [
     ['Bursa (slimsæk)', ['Lukket sæk med synovialmembran og lidt væske', 'Mindsker friktion mellem sene, muskel, hud og knogle', 'Eksempler: bursa subacromialis, olecrani, prepatellaris, trochanterica, retrocalcanea']],
     ['Seneskede', ['Dobbeltvægget synovialt rør omkring en sene', 'Beskytter og lader senen glide, især hvor den løber under retinakler og ringbånd', 'Eksempler: bicepssenens lange hoved, fleksor- og ekstensorsener i hånd og fod']],
     ['Klinik', ['Bursitis og seneskedebetændelse giver smerte, hævelse og varme']]],
     ['Hvad adskiller en bursa fra en seneskede?', 'Hvor finder du en bursa ved knæet?']),
-  g('roerknogle', 'Rørknogler', ['d-knogle'], ['skelet'], 'Beskriv opbygningen af en rørknogle.', [
+  g('roerknogle', 'Rørknogler', ['d-knogle'], ['baevsener', 'skelet'], 'Beskriv opbygningen af en rørknogle.', [
     ['Dele', ['Diafyse (skaft) med kompakt knogle og marvhule', 'Metafyse og epifyse med spongiøs knogle', 'Epifysefuge hos børn (længdevækst)', 'Ledbrusk på ledenderne']],
     ['Hinder og marv', ['Periost udvendigt og endost indvendigt', 'Rød marv (blodcelledannelse) og gul marv (fedt)', 'Foramen nutricium for blodkar']],
     ['Mikrostruktur', ['Osteoner (Haversiske systemer) i kompakt knogle', 'Trabekler i spongiøs knogle følger belastningslinjerne']]],
     ['Hvorfor er epifysefugen et svagt sted hos børn?', 'Hvor ligger den røde marv hos voksne?']),
-  g('retinakler', 'Retinakler og kulisser', ['d-albue'], ['led', 'regioner'], 'Beskriv funktionen af retinakler og kulisser.', [
+  g('retinakler', 'Retinakler og kulisser', ['d-albue'], ['baevsener', 'led', 'regioner'], 'Beskriv funktionen af retinakler og kulisser.', [
     ['Retinakler', ['Fortykkelser af fascien, som holder senerne tæt på leddet', 'Forhindrer "bueskydning" af senerne', 'Eksempler: retinaculum flexorum og extensorum ved håndled og ankel']],
     ['Kulisser', ['Knogle- eller bindevævsrender og ringe, som guider senen og ændrer dens træklinje', 'Eksempler: ringbånd (pulleys) over fingrenes fleksorsener, rille bag mediale og laterale malleol']],
     ['Betydning', ['Forbedrer momentarmen og effektiviteten', 'Kan give klem og irritation, fx carpaltunnelsyndrom']]],
     ['Hvad sker der med en fingers bøjning, hvis et ringbånd brister?', 'Hvad er forskellen på retinakel og kulisse?']),
-  g('skeletmuskel', 'Skeletmuskel: makroskopisk opbygning', ['d-sarkomer'], ['led', 'muskler'], 'Beskriv den generelle opbygning af en skeletmuskel.', [
+  g('skeletmuskel', 'Skeletmuskel: makroskopisk opbygning', ['d-sarkomer'], ['baevsener', 'led', 'muskler'], 'Beskriv den generelle opbygning af en skeletmuskel.', [
     ['Lagene', ['Muskelfiber, fascikel og hel muskel', 'Endomysium omkring fibre, perimysium omkring fascikler, epimysium omkring musklen', 'Fascie udenom']],
     ['Fæste og form', ['Muskelbug og sene eller aponeurose', 'Origo (udspring) og insertion (hæfte)', 'Former: fusiform, fjerformet, bred og flad']],
     ['Forsyning', ['Motorisk nerve med endeplader', 'Blodforsyning gennem kar i bindevævet', 'Motorisk enhed: én nervecelle og dens fibre']]],
