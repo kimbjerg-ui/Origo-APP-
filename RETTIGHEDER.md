@@ -319,3 +319,7 @@ Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurderin
 ## Mundtlig anatomi, opbygning efter eksamensform (16. dec. 2026)
 - Opbygningen (region, fem anatomi-spørgsmål og tolv generelle spørgsmål) følger en almindelig anatomi-eksamens struktur, som brugeren har vist. Regionnavne er almindelige anatomiske betegnelser.
 - Alle stikord og formuleringer er skrevet af Origo fra almindelig anatomisk viden. Intet er kopieret fra skolens opgavetekst eller materiale.
+
+### XLIV Hoved, hals og stamme (`data/stamme.js`)
+- Egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale (de skjulte skolekapitler er ikke åbnet). Ingen doser eller grænseværdier.
+- Figurerne `d-hovedhals`, `d-rygsoejle2`, `d-thorax`, `d-bugvaeg` er AI-billeder fra Artlist (Nano Banana) med egne tekster. Artlist-vilkår er læst (se ovenfor); "Artlist License" og anatomisk faglig gennemgang mangler før salg.
