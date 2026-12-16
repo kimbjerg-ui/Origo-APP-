@@ -300,3 +300,7 @@ Ikke gjort: faktatjek mod kilder (fx Lex og Sundhed.dk) og gennemgang af en anat
 - `mundtlig.js`: egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale. Regioner og generelle spørgsmål er Origos egen inddeling. Bruger kun egne tegninger fra kapitlerne.
 - `synopsis.js`: egne tekster. I den rene variant er skolens rammer (tid, antal deltagere) fjernet fra indledningen.
 - Ikke gennemgået af en fagperson. Må ikke fremstå som pensum eller facit.
+
+## XLII Nerver og kar i lemmerne (16. dec. 2026)
+- `data/nerverkar.js`: egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale. Ingen doser eller grænseværdier.
+- `img/d-nerver-arm.svg`, `d-nerver-ben.svg`, `d-kar-lemmer.svg`: AI-genererede billeder (Artlist) med egne streger og tekster. Licensvilkår for kommerciel brug i betalt app er ikke afklaret og skal tjekkes før salg. Anatomien er kun set efter visuelt, ikke af en fagperson.

@@ -32,6 +32,7 @@ OB.REN = {
     skelet: true, // egne tekster og tegninger, skrevet fra bunden uden skolemateriale; jf. RETTIGHEDER.md
     led: true, // egne tekster, skrevet fra bunden uden skolemateriale, jf. RETTIGHEDER.md
     muskler: true, // egne tekster, skrevet fra bunden uden skolemateriale, jf. RETTIGHEDER.md
+    nerverkar: true, // egne tekster, skrevet fra bunden uden skolemateriale, jf. RETTIGHEDER.md
     nuklear: true, // egne tekster og tegninger
     kredslob: true, // egne tekster og diagrammer, Gray (offentligt domæne), jf. RETTIGHEDER.md
     fysiologi: true, // egne tekster og diagrammer, Gray (offentligt domæne)
