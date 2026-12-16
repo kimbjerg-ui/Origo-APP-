@@ -30,6 +30,7 @@ OB.REN = {
     billeddiag: true, // egne tekster og tegninger, faktatjekket mod Lex og Sundhed.dk, intet kopieret
     snitanatomi: true, // egne tekster og tegninger
     skelet: true, // egne tekster, skrevet fra bunden uden skolemateriale; ingen billeder, jf. RETTIGHEDER.md
+    led: true, // egne tekster, skrevet fra bunden uden skolemateriale, jf. RETTIGHEDER.md
     nuklear: true, // egne tekster og tegninger
     kredslob: true, // egne tekster og diagrammer, Gray (offentligt domæne), jf. RETTIGHEDER.md
     fysiologi: true, // egne tekster og diagrammer, Gray (offentligt domæne)
