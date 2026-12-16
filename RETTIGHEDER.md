@@ -340,3 +340,6 @@ Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurderin
 
 ### L De tunge emner, trin for trin (`data/tunge.js`)
 - Egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale. Figurerne `d-plexus-brachialis` og `d-blodets-vej` er tegnet som egen vektorgrafik (ingen AI, ingen kilde). Ingen doser eller grænseværdier.
+
+### Regionsmapper i dybden (`dybde-oe.js`, `dybde-ue.js`, `dybde-st.js`)
+- Egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale (hverken skolens materiale eller betaklassens indhold er kopieret; kun mappernes struktur følger de fem eksamensspørgsmål). Ingen billeder, doser eller grænseværdier. Faglig gennemgang af en anatom/fysioterapeut mangler før salg.

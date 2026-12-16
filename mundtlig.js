@@ -217,12 +217,34 @@ export function mundtlig(ctx, arg) {
     <h1>${esc(x.t)}</h1>
     <p class="lead">${reg ? 'Mappen følger de fem spørgsmål, du får til eksamen. Læs hver del, og brug stikordene som din tjekliste.' : esc(x.opg)}</p>
     <div class="synbs" style="margin:0 0 14px"><button type="button" class="btn acc" id="mOev">Øv denne med tid</button></div>
+    <div id="mDyb"></div>
     ${x.g.map(([h, p], i) => `<section class="card" style="margin-top:14px"><h2>${esc(h)}</h2>${reg ? `<p class="mut" style="margin:0 0 10px">Eksamensspørgsmål: ${esc(VOPG[i])}</p>` : ''}<ul class="syl">${p.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`).join('')}
     ${x.spm.length ? `<section class="card" style="margin-top:14px"><h2>Opfølgende spørgsmål</h2><ol class="syl">${x.spm.map(q => `<li>${esc(q)}</li>`).join('')}</ol></section>` : ''}
     ${imgs.length ? `<section class="card" style="margin-top:14px"><h2>Tegninger</h2>${imgs.map(id => `<figure style="margin:0 0 14px"><img src="${esc(OB.PLANCHER[id].src)}" alt="${esc(OB.PLANCHER[id].t?.da || OB.PLANCHER[id].t || x.t)}" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto" loading="lazy"><figcaption class="mut small" style="text-align:center">${esc(OB.PLANCHER[id].t?.da || OB.PLANCHER[id].t || '')}</figcaption></figure>`).join('')}</section>` : ''}
     ${kap.length ? `<section class="card" style="margin-top:14px"><h2>Læs mere</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${kap.map(k => `<a class="chip" href="#${esc(k)}">${esc((OB.KAPITLER.find(c => c.id === k) || {}).titel || k)}</a>`).join('')}</div></section>` : ''}
     </div>`;
     app.querySelector('#mOev').onclick = () => { location.hash = '#mundtlig/' + x.id; };
+    if (reg) dybde(x);
+  }
+
+  // Dybdeindhold pr. region (hentes først, når mappen åbnes)
+  async function dybde(x) {
+    const grp = ['skulder', 'albue', 'haandled', 'haand'].includes(x.id) ? 'oe' : ['hofte', 'knae', 'ankel', 'fod'].includes(x.id) ? 'ue' : 'st';
+    let d;
+    try { d = (await import('./dybde-' + grp + '.js?v=1')).D[x.id]; } catch (e) { return; }
+    const box = app.querySelector('#mDyb');
+    if (!d || !box || !location.hash.startsWith('#mundtlig/laes-')) return;
+    const tbl = (head, rows) => `<div style="overflow-x:auto"><table class="tbl" style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr>${head.map(h => `<th style="text-align:left;padding:6px 8px;border-bottom:2px solid var(--line,#ccc)">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid var(--line,#ddd)${i ? '' : ';font-weight:600'}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const det = (n, h, body, open) => `<details class="card" style="margin-top:14px"${open ? ' open' : ''}><summary style="cursor:pointer;font:600 20px var(--serif)">${n} · ${esc(h)}</summary><div style="margin-top:12px">${body}</div></details>`;
+    const led = d.led.map(l => `<div style="margin:0 0 14px;padding:12px;border:1px solid var(--line,#ddd);border-radius:10px"><h3 style="margin:0 0 6px">${esc(l.n)}</h3><p style="margin:0 0 6px"><b>Type:</b> ${esc(l.type)}</p>${[['Ledflader', l.fl], ['Frihedsgrader', l.fr], ['Kapsel', l.ka], ['Ligamenter', l.lig], ['Fibrøst væv/brusk', l.fi]].filter(a => a[1]).map(([a, b]) => `<p style="margin:0 0 6px"><b>${a}:</b> ${esc(b)}</p>`).join('')}</div>`).join('');
+    box.innerHTML = `<section class="card" style="margin-top:14px"><h2>Overblik</h2><p style="margin:0">${esc(d.ov)}</p></section>
+    ${det('1', 'Funktionel anatomi', tbl(['Bevægelse', 'Muskler', 'Muskelarbejde'], d.bev), true)}
+    ${det('2', 'Led', led)}
+    ${det('3', 'Muskler', tbl(['Muskel', 'Udspring', 'Hæfte', 'Funktion', 'Nerve'], d.musk))}
+    ${det('4', 'Bindevæv', tbl(['Struktur', 'Beskrivelse'], d.bv))}
+    ${det('5', 'Nerver', tbl(['Nerve', 'Forløb', 'Forsyner'], d.ner) + `<h3 style="margin:16px 0 6px">Sådan lærer du det trin for trin</h3><ol class="syl">${d.trin.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`)}
+    <section class="card" style="margin-top:14px"><h2>Klinisk</h2><p style="margin:0">${esc(d.klin)}</p><p class="mut small" style="margin:10px 0 0">Undervisningsmateriale. Ikke medicinsk rådgivning.</p></section>
+    <h2 style="margin:22px 0 0">Stikord til eksamen</h2>`;
   }
 
   function spoerg(x) {
