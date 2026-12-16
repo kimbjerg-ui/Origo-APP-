@@ -3,8 +3,12 @@
 (function () {
   const t = (da, en) => ({ __t: [da, en] });
   const pick = (v, i) => Array.isArray(v) ? v.map(x => pick(x, i)) : v && v.__t ? v.__t[i] : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pick(x, i)])) : v;
+  Object.assign(OB.PLANCHER, {
+    'd-muskler-for': { t: 'Musklerne set forfra', d: 'De vigtigste overfladiske muskler med funktion.', src: 'img/d-muskler-for.svg' },
+    'd-muskler-bag': { t: 'Musklerne set bagfra', d: 'De vigtigste overfladiske muskler med funktion.', src: 'img/d-muskler-bag.svg' }
+  });
   const LES = [
-    { nr: 'I', min: 11, plancher: [],
+    { nr: 'I', min: 11, plancher: ['d-muskler-for', 'd-muskler-bag'],
       titel: t('Hals, ryg, bryst og mave', 'Neck, back, chest and abdomen'),
       intro: t('Stammens muskler holder dig oprejst, drejer kroppen og hjælper dig med at trække vejret. Her får du de vigtigste.', 'The muscles of the trunk keep you upright, turn the body and help you breathe. Here are the most important ones.'),
       afsnit: [
@@ -29,7 +33,7 @@
         { t: 'sf', q: t('Rectus abdominis drejer overkroppen.', 'Rectus abdominis rotates the trunk.'), r: false, x: t('Det gør de skrå mavemuskler. Rectus abdominis bøjer.', 'The oblique muscles do that. Rectus abdominis flexes.') },
         { t: 'par', q: t('Match muskel og funktion.', 'Match the muscle with its function.'), p: [[t('Sternocleidomastoideus', 'Sternocleidomastoid'), t('Drejer og bøjer hovedet', 'Rotates and flexes the head')], [t('Obliquus externus', 'External oblique'), t('Drejer og sidebøjer overkroppen', 'Rotates and side-bends the trunk')], [t('Pectoralis major', 'Pectoralis major'), t('Fører armen ind og fremad', 'Adducts the arm and brings it forward')]], x: t('Husk at knytte muskel og bevægelse sammen.', 'Remember to tie muscle and movement together.') }
       ] },
-    { nr: 'II', min: 11, plancher: [],
+    { nr: 'II', min: 11, plancher: ['d-muskler-for'],
       titel: t('Skulder, arm og hånd', 'Shoulder, arm and hand'),
       intro: t('Overekstremitetens muskler gør os i stand til at løfte, række og gribe. Her er de vigtigste i skulder, overarm, underarm og hånd.', 'The muscles of the upper limb let us lift, reach and grasp. Here are the most important ones in the shoulder, upper arm, forearm and hand.'),
       afsnit: [
@@ -54,7 +58,7 @@
         { t: 'sf', q: t('Infraspinatus er en indadroterende muskel.', 'Infraspinatus is a medial rotator.'), r: false, x: t('Infraspinatus udadroterer. Subscapularis indadroterer.', 'Infraspinatus laterally rotates. Subscapularis medially rotates.') },
         { t: 'par', q: t('Match nerve og område.', 'Match the nerve with its area.'), p: [[t('N. musculocutaneus', 'Musculocutaneous nerve'), t('Biceps og brachialis', 'Biceps and brachialis')], [t('N. radialis', 'Radial nerve'), t('Triceps og underarmens strækkere', 'Triceps and forearm extensors')], [t('N. ulnaris', 'Ulnar nerve'), t('De fleste af håndens små muskler', 'Most small muscles of the hand')]], x: t('Alle fire nerver kommer fra plexus brachialis.', 'All four nerves come from the brachial plexus.') }
       ] },
-    { nr: 'III', min: 11, plancher: [],
+    { nr: 'III', min: 11, plancher: ['d-muskler-bag'],
       titel: t('Hofte, lår, ben og fod', 'Hip, thigh, leg and foot'),
       intro: t('Underekstremitetens muskler bærer os, driver os fremad og holder balancen. Her er de vigtigste fra hofte til fod.', 'The muscles of the lower limb carry us, drive us forward and keep our balance. Here are the most important ones from hip to foot.'),
       afsnit: [
