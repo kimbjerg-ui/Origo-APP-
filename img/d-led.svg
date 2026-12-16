@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 0 1200 620" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect x="-150" width="1200" height="620" fill="#FBF8F2"/>
+<text x="450" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Et synovialled</text>
+<text x="450" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Snit gennem et led, fx knæet</text>
+<rect x="370" y="90" width="160" height="190" rx="16" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="3"/>
+<rect x="370" y="340" width="160" height="190" rx="16" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="3"/>
+<rect x="373" y="262" width="154" height="20" rx="9" fill="#7FB7D8"/>
+<rect x="373" y="338" width="154" height="20" rx="9" fill="#7FB7D8"/>
+<rect x="373" y="282" width="154" height="56" fill="#CFE9F5"/>
+<path d="M373,300 Q415,296 440,310 Q415,324 373,322 Z M527,300 Q485,296 460,310 Q485,324 527,322 Z" fill="#E8C98A" stroke="#8A6D3B" stroke-width="2"/>
+<path d="M360,250 L360,372" stroke="#2F7D74" stroke-width="9" stroke-linecap="round"/>
+<path d="M540,250 L540,372" stroke="#2F7D74" stroke-width="9" stroke-linecap="round"/>
+<path d="M349,252 L349,370" stroke="#C9A227" stroke-width="3" stroke-dasharray="2 5"/>
+<path d="M551,252 L551,370" stroke="#C9A227" stroke-width="3" stroke-dasharray="2 5"/>
+<path d="M340,200 L340,420 M560,200 L560,420" stroke="#B5432A" stroke-width="7" stroke-linecap="round"/>
+<g stroke="#6E675B" stroke-width="1.5" fill="none">
+<path d="M400,270 L225,150"/><path d="M349,300 L225,250"/><path d="M450,300 L225,310"/><path d="M385,311 L225,470"/><path d="M473,160 L675,150"/><path d="M540,300 L675,300"/><path d="M560,400 L675,430"/>
+</g>
+<g font-size="15">
+<text x="215" y="146" text-anchor="end" font-weight="bold">Ledbrusk</text><text x="215" y="163" text-anchor="end" fill="#6E675B">Glat, dæmper og mindsker friktion</text>
+<text x="215" y="246" text-anchor="end" font-weight="bold">Synovialhinde</text><text x="215" y="263" text-anchor="end" fill="#6E675B">Danner synovia</text>
+<text x="215" y="306" text-anchor="end" font-weight="bold">Ledhule</text><text x="215" y="323" text-anchor="end" fill="#6E675B">Fyldt med synovia (ledvæske)</text>
+<text x="215" y="466" text-anchor="end" font-weight="bold">Menisk</text><text x="215" y="483" text-anchor="end" fill="#6E675B">Fiberbrusk, fordeler trykket</text>
+<text x="685" y="146" font-weight="bold">Knogle</text><text x="685" y="163" fill="#6E675B">Med ledbrusk yderst</text>
+<text x="685" y="296" font-weight="bold">Ledkapsel</text><text x="685" y="313" fill="#6E675B">Omslutter hele leddet</text>
+<text x="685" y="426" font-weight="bold">Ledbånd</text><text x="685" y="443" fill="#6E675B">Knogle til knogle, stabiliserer</text></g>
+<text x="450" y="590" text-anchor="middle" font-size="14" fill="#6E675B">Blå: ledbrusk. Grøn: ledkapsel. Rød: ledbånd. Gul prikket: synovialhinde.</text>
+</svg>

@@ -3,8 +3,12 @@
 (function () {
   const t = (da, en) => ({ __t: [da, en] });
   const pick = (v, i) => Array.isArray(v) ? v.map(x => pick(x, i)) : v && v.__t ? v.__t[i] : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pick(x, i)])) : v;
+  Object.assign(OB.PLANCHER, {
+    'd-led': { t: 'Et synovialled', d: 'Ledbrusk, ledhule, kapsel, ledbånd, menisk og synovialhinde.', src: 'img/d-led.svg' },
+    'd-sarkomer': { t: 'Sarkomeren: glidende filamenter', d: 'Aktin og myosin i afslappet og sammentrukket muskel.', src: 'img/d-sarkomer.svg' }
+  });
   const LES = [
-    { nr: 'I', min: 10, plancher: [],
+    { nr: 'I', min: 10, plancher: ['d-led'],
       titel: t('Led og bevægelser', 'Joints and movements'),
       intro: t('Led forbinder knogler og afgør, hvordan vi kan bevæge os. Her lærer du ledtyperne og de ord, man bruger om bevægelser.', 'Joints connect bones and decide how we can move. Here you learn the types of joints and the words used for movements.'),
       afsnit: [
@@ -32,7 +36,7 @@
         { t: 'sf', q: t('Ekstension mindsker vinklen i et led.', 'Extension decreases the angle at a joint.'), r: false, x: t('Det er fleksion, der mindsker vinklen. Ekstension øger den.', 'Flexion decreases the angle. Extension increases it.') },
         { t: 'par', q: t('Match bevægelse og beskrivelse.', 'Match the movement with the description.'), p: [[t('Pronation', 'Pronation'), t('Håndfladen vender nedad', 'Palm turns down')], [t('Supination', 'Supination'), t('Håndfladen vender opad', 'Palm turns up')], [t('Plantarfleksion', 'Plantarflexion'), t('Tæerne peger nedad', 'Toes point down')]], x: t('Pronation og supination er drejninger af underarmen. Plantarfleksion sker i anklen.', 'Pronation and supination are turnings of the forearm. Plantarflexion happens at the ankle.') }
       ] },
-    { nr: 'II', min: 11, plancher: [],
+    { nr: 'II', min: 11, plancher: ['d-sarkomer'],
       titel: t('Muskelvæv og kontraktion', 'Muscle tissue and contraction'),
       intro: t('Muskler skaber bevægelse ved at trække sig sammen. Her ser du de tre muskeltyper, og hvordan en skeletmuskelcelle forkorter sig.', 'Muscles create movement by contracting. Here you see the three muscle types and how a skeletal muscle cell shortens.'),
       afsnit: [
