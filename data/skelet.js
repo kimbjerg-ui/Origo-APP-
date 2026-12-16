@@ -4,8 +4,13 @@
 (function () {
   const t = (da, en) => ({ __t: [da, en] });
   const pick = (v, i) => Array.isArray(v) ? v.map(x => pick(x, i)) : v && v.__t ? v.__t[i] : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pick(x, i)])) : v;
+  Object.assign(OB.PLANCHER, {
+    'd-knogle': { t: 'Opbygning af en lang knogle', d: 'Kompakt og spongiøs knogle, marvhule, periost, diafyse og epifyse.', src: 'img/d-knogle.svg' },
+    'd-heling': { t: 'Sådan heler et knoglebrud', d: 'Hæmatom, blød kallus, hård kallus og remodellering.', src: 'img/d-heling.svg' },
+    'd-rygsoejle': { t: 'Rygsøjlen set fra siden', d: 'Hals-, bryst- og lændedel, korsben og de fire kurver.', src: 'img/d-rygsoejle.svg' }
+  });
   const LES = [
-    { nr: 'I', min: 10, plancher: [],
+    { nr: 'I', min: 10, plancher: ['d-knogle'],
       titel: t('Knoglevæv og skelettets opgaver', 'Bone tissue and the functions of the skeleton'),
       intro: t('Knogler er levende væv, der hele livet bygges op og nedbrydes igen. Her ser du, hvad skelettet bruges til, og hvordan en knogle er bygget.', 'Bones are living tissue that is built up and broken down throughout life. Here you see what the skeleton is for and how a bone is built.'),
       afsnit: [
@@ -33,7 +38,7 @@
         { t: 'sf', q: t('Knoglevæv er dødt væv, der ikke ændrer sig hos voksne.', 'Bone tissue is dead tissue that does not change in adults.'), r: false, x: t('Knoglen remodelleres hele livet.', 'Bone is remodelled throughout life.') },
         { t: 'par', q: t('Match celle og opgave.', 'Match the cell with its task.'), p: [[t('Osteoblast', 'Osteoblast'), t('Danner nyt knoglevæv', 'Forms new bone tissue')], [t('Osteoklast', 'Osteoclast'), t('Nedbryder knoglevæv', 'Breaks down bone tissue')], [t('Osteocyt', 'Osteocyte'), t('Vedligeholder knoglevævet', 'Maintains the bone tissue')]], x: t('Osteoblaster bygger op, osteoklaster nedbryder, og osteocytter vedligeholder.', 'Osteoblasts build up, osteoclasts break down and osteocytes maintain.') }
       ] },
-    { nr: 'II', min: 10, plancher: [],
+    { nr: 'II', min: 10, plancher: ['d-heling'],
       titel: t('Knoglens vækst, heling og svækkelse', 'Bone growth, healing and weakening'),
       intro: t('Knogler vokser fra brusk, heler efter brud og kan blive skrøbelige med alderen. Her ser du, hvordan det foregår.', 'Bones grow from cartilage, heal after fractures and can become fragile with age. Here you see how this works.'),
       afsnit: [
@@ -61,7 +66,7 @@
         { t: 'sf', q: t('Ved osteoporose er opbygningen af knogle større end nedbrydningen.', 'In osteoporosis the build-up of bone is greater than the breakdown.'), r: false, x: t('Nedbrydningen overstiger opbygningen, så knoglemassen falder.', 'Breakdown exceeds build-up, so bone mass falls.') },
         { t: 'par', q: t('Match tilstand og beskrivelse.', 'Match the condition with the description.'), p: [[t('Rakitis', 'Rickets'), t('Bløde knogler hos børn ved D-vitaminmangel', 'Soft bones in children due to vitamin D deficiency')], [t('Osteomalaci', 'Osteomalacia'), t('Bløde knogler hos voksne ved D-vitaminmangel', 'Soft bones in adults due to vitamin D deficiency')], [t('Osteoporose', 'Osteoporosis'), t('Nedsat knoglemasse og skrøbelig struktur', 'Reduced bone mass and fragile structure')]], x: t('Rakitis og osteomalaci skyldes D-vitaminmangel. Osteoporose er nedsat knoglemasse.', 'Rickets and osteomalacia are due to vitamin D deficiency. Osteoporosis is reduced bone mass.') }
       ] },
-    { nr: 'III', min: 12, plancher: [],
+    { nr: 'III', min: 12, plancher: ['d-rygsoejle'],
       titel: t('Kranie, rygsøjle og brystkasse', 'Skull, spine and rib cage'),
       intro: t('Det aksiale skelet er kroppens midterakse: kraniet, rygsøjlen og brystkassen. Det udgør 80 af de 206 knogler.', 'The axial skeleton is the body\'s central axis: the skull, the spine and the rib cage. It makes up 80 of the 206 bones.'),
       afsnit: [
