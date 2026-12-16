@@ -33,6 +33,7 @@ OB.REN = {
     led: true, // egne tekster, skrevet fra bunden uden skolemateriale, jf. RETTIGHEDER.md
     muskler: true, // egne tekster, skrevet fra bunden uden skolemateriale, jf. RETTIGHEDER.md
     nerverkar: true, // egne tekster, skrevet fra bunden uden skolemateriale, jf. RETTIGHEDER.md
+    tunge: true, // egne tekster og egne vektortegninger, jf. RETTIGHEDER.md
     sprog: true, // egne tekster og egen tegning, jf. RETTIGHEDER.md
     baevsener: true, // egne tekster, jf. RETTIGHEDER.md
     organer: true, spinalnerver: true, // egne tekster og AI-figurer, jf. RETTIGHEDER.md

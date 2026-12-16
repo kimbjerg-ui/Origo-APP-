@@ -105,7 +105,7 @@ const GENERELLE = [
     ['Lungerne', ['Højre lunge tre lapper, venstre to', 'Hilum og pleura (parietalt og viscerale blad)', 'Pleurahulen med lidt væske']],
     ['Respiration', ['Indånding: diaphragma og intercostales externi udvider brystkassen, trykket falder', 'Udånding i hvile er passiv', 'Gasudveksling ved diffusion over alveolevæggen', 'Regulering fra medulla efter CO2 og pH']]],
     ['Hvorfor ender fremmedlegemer oftere i højre lunge?', 'Hvad gør surfaktant?']),
-  g('hjerte', 'Hjerte og blodkar', ['d-hjerte', 'd-kar-lemmer'], ['hjertelunge', 'nerverkar'], 'Beskriv hjertets og blodkarrenes opbygning og funktion.', [
+  g('hjerte', 'Hjerte og blodkar', ['d-hjerte', 'd-blodets-vej', 'd-kar-lemmer'], ['tunge', 'hjertelunge', 'nerverkar'], 'Beskriv hjertets og blodkarrenes opbygning og funktion.', [
     ['Hjertet', ['Fire kamre: to atrier og to ventrikler', 'AV-klapper (tricuspidalis og mitralis) og semilunarklapper (pulmonal og aorta)', 'Kranspulsårer: LAD, Cx og RCA', 'Ledningssystemet: sinusknude, AV-knude, His-bundt og Purkinje-fibre', 'Pericardium']],
     ['Kredsløbene', ['Lungekredsløb: højre side, lavt tryk', 'Systemkredsløb: venstre side, højt tryk', 'Hjertecyklus: systole og diastole']],
     ['Karrene', ['Arterier (elastiske og muskulære), arterioler, kapillærer, venoler og vener', 'Karvæggen: intima, media og adventitia', 'Veneklapper og musklernes pumpe', 'Blodtryk og perifer modstand']]],
@@ -119,7 +119,7 @@ const GENERELLE = [
     ['Dannelsen', ['Dorsal rod: sensorisk med spinalganglion', 'Ventral rod: motorisk fra forhornet', 'Rødderne forenes og danner spinalnerven i foramen intervertebrale', '31 par spinalnerver. Cauda equina under conus medullaris']],
     ['Forgreningen', ['Ramus anterior til lemmer og bugvæg, ofte via plexus', 'Ramus posterior til de dybe rygmuskler og huden på ryggen', 'Ramus meningeus og rami communicantes (sympatisk)']]],
     ['Hvorfor er der flere spinalnerver end hvirvler i halsen?', 'Hvad ligger i dorsalroden?']),
-  g('plexus', 'Nerveplexus', ['d-nerver-arm', 'd-nerver-ben'], ['spinalnerver', 'nerverkar'], 'Hvad er en nerveplexus?', [
+  g('plexus', 'Nerveplexus', ['d-plexus-brachialis', 'd-nerver-arm', 'd-nerver-ben'], ['tunge', 'spinalnerver', 'nerverkar'], 'Hvad er en nerveplexus?', [
     ['Definition', ['Netværk af ventrale rami fra flere spinalnerver', 'Fibre blandes og fordeles, så en perifer nerve får fibre fra flere segmenter']],
     ['De fire plexus', ['Plexus cervicalis (C1–C4)', 'Plexus brachialis (C5–Th1): rødder, trunci, divisioner, fasciklerne, terminale grene', 'Plexus lumbalis (L1–L4)', 'Plexus sacralis (L4–S4)']],
     ['Betydning', ['Skade på en rod giver delvise udfald i flere nerver', 'Skade på en perifer nerve giver et mere afgrænset udfald']]],

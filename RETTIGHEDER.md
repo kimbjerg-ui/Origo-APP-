@@ -337,3 +337,6 @@ Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurderin
 
 ### XLIX Anatomiens sprog (`data/sprog.js`)
 - Egne tekster, skrevet fra bunden af almindelig viden. Figuren `d-retninger` er tegnet som egen vektorgrafik (ingen AI, ingen kilde). Ingen doser eller grænseværdier.
+
+### L De tunge emner, trin for trin (`data/tunge.js`)
+- Egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale. Figurerne `d-plexus-brachialis` og `d-blodets-vej` er tegnet som egen vektorgrafik (ingen AI, ingen kilde). Ingen doser eller grænseværdier.
