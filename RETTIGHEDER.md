@@ -288,6 +288,6 @@ Ikke gjort: faktatjek mod kilder (fx Lex og Sundhed.dk) og gennemgang af en anat
 
 ## Musklerne i krop og lemmer (XLI), 16. dec. 2026
 
-Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-muskler-for` og `d-muskler-bag` (`.svg`) er tegnet med kode som skematiske figurer. Skrevet fra bunden ud fra almen anatomisk viden, uden at åbne eller bruge skolemateriale (slides, kompendier eller de skjulte kapitler). Kapitlet ændrer ikke på, at de er skjulte.
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Figurerne `img/d-muskler-for` og `d-muskler-bag` (`.svg`) bruger billeder genereret med AI (Artlist, modellen Nano Banana 3, 16. dec. 2026, uden tekst i billedet). Pile og tekster er egne. OBS: Artlist-licensens vilkår for kommerciel brug og AI-genererede billeder i en betalt app er ikke afklaret og skal tjekkes før salg. Anatomien er kontrolleret ved syn, ikke af en fagperson. Skrevet fra bunden ud fra almen anatomisk viden, uden at åbne eller bruge skolemateriale (slides, kompendier eller de skjulte kapitler). Kapitlet ændrer ikke på, at de er skjulte.
 
 Ikke gjort: faktatjek mod kilder (fx Lex og Sundhed.dk) og gennemgang af en anatom eller fysioterapeut før betalt brug. Muskelfunktioner og nerveforsyning er forenklet til hovedfunktioner.
