@@ -9,6 +9,7 @@
     'd-heling': { t: 'Sådan heler et knoglebrud', d: 'Hæmatom, blød kallus, hård kallus og remodellering.', src: 'img/d-heling.svg' },
     'd-rygsoejle': { t: 'Rygsøjlen set fra siden', d: 'Hals-, bryst- og lændedel, korsben og de fire kurver.', src: 'img/d-rygsoejle.svg' }
   });
+  OB.PLANCHER['d-skelet'] = { t: 'Skelettet set forfra', d: 'De vigtigste knogler i det aksiale og appendikulære skelet.', src: 'img/d-skelet.svg' };
   const LES = [
     { nr: 'I', min: 10, plancher: ['d-knogle'],
       titel: t('Knoglevæv og skelettets opgaver', 'Bone tissue and the functions of the skeleton'),
@@ -95,7 +96,7 @@
         { t: 'sf', q: t('Atlas (C1) har en tap, dens, som axis drejer om.', 'Atlas (C1) has a peg, the dens, around which axis rotates.'), r: false, x: t('Det er omvendt: axis (C2) har tappen, og atlas drejer om den.', 'It is the other way round: axis (C2) has the peg and atlas rotates around it.') },
         { t: 'par', q: t('Match del af rygsøjlen og antal hvirvler.', 'Match the part of the spine with the number of vertebrae.'), p: [[t('Halsdel', 'Cervical'), t('7', '7')], [t('Brystdel', 'Thoracic'), t('12', '12')], [t('Lændedel', 'Lumbar'), t('5', '5')]], x: t('Hals 7, bryst 12 og lænd 5 hvirvler.', 'Cervical 7, thoracic 12 and lumbar 5 vertebrae.') }
       ] },
-    { nr: 'IV', min: 12, plancher: [],
+    { nr: 'IV', min: 12, plancher: ['d-skelet'],
       titel: t('Arme, ben og bækken', 'Arms, legs and pelvis'),
       intro: t('Det appendikulære skelet er skulderbæltet, bækkenet og knoglerne i arme og ben. Det udgør 126 af de 206 knogler.', 'The appendicular skeleton is the shoulder girdle, the pelvis and the bones of the arms and legs. It makes up 126 of the 206 bones.'),
       afsnit: [
