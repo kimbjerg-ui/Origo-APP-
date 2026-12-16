@@ -158,12 +158,13 @@ const GENERELLE = [
 ];
 
 const ALLE = [...REGIONER, ...GENERELLE];
-const TIDER = [10, 15, 20, 30];
+const TIDER = [10, 15, 20];
+const FORB = 40;
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 export function mundtlig(ctx, arg) {
   const { app, S, save, toast, OB } = ctx;
-  S.mund ||= { min: 15, hist: {} };
+  S.mund ||= { min: 10, hist: {}, forb: true };
   const M = S.mund;
   M.hist ||= {};
   let tick = 0, rest = 0;
@@ -180,7 +181,8 @@ export function mundtlig(ctx, arg) {
     <section class="card synsel">
       <h2>Træk et spørgsmål</h2>
       <div class="synbs"><button type="button" class="btn acc" id="mTr">Træk tilfældigt</button><button type="button" class="btn line" id="mTrR">Kun region</button><button type="button" class="btn line" id="mTrG">Kun generelt spørgsmål</button></div>
-      <div class="synrow" style="margin-top:18px"><b>Svartid</b><div class="synbs">${TIDER.map(t => `<button type="button" class="synb" data-min="${t}" aria-pressed="${t === M.min}">${t} min</button>`).join('')}</div><span class="mut small">Din egen eksamens tid kan være en anden. Vælg den, der passer til dig.</span></div>
+      <div class="synrow" style="margin-top:18px"><b>Svartid</b><div class="synbs">${TIDER.map(t => `<button type="button" class="synb" data-min="${t}" aria-pressed="${t === M.min}">${t} min</button>`).join('')}</div><span class="mut small">Standard er 10 minutters eksamination.</span></div>
+      <div class="synrow"><b>Forberedelse</b><div class="synbs"><button type="button" class="synb" id="mForb" aria-pressed="${M.forb !== false}">${FORB} min forberedelse først</button></div><span class="mut small">Slå fra, hvis du kun vil øve selve svaret.</span></div>
     </section>
     <section class="card" style="margin-top:18px"><h2>Regioner</h2><div class="synbs">${REGIONER.map(chip).join('')}</div></section>
     <section class="card" style="margin-top:18px"><h2>Generelle spørgsmål</h2><div class="synbs">${GENERELLE.map(chip).join('')}</div></section>
@@ -190,6 +192,7 @@ export function mundtlig(ctx, arg) {
     app.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { location.hash = '#mundtlig/' + b.dataset.id; });
     app.querySelectorAll('[data-min]').forEach(b => b.onclick = () => { M.min = +b.dataset.min; save(); oversigt(); });
     const traek = L => { const x = L[Math.floor(Math.random() * L.length)]; location.hash = '#mundtlig/' + x.id; };
+    app.querySelector('#mForb').onclick = () => { M.forb = M.forb === false; save(); oversigt(); };
     app.querySelector('#mTr').onclick = () => traek(ALLE);
     app.querySelector('#mTrR').onclick = () => traek(REGIONER);
     app.querySelector('#mTrG').onclick = () => traek(GENERELLE);
@@ -197,7 +200,8 @@ export function mundtlig(ctx, arg) {
 
   function spoerg(x) {
     stop();
-    rest = M.min * 60;
+    let fase = M.forb !== false ? 'forb' : 'svar';
+    rest = (fase === 'forb' ? FORB : M.min) * 60;
     const imgs = (x.plan || []).filter(id => OB.PLANCHER?.[id]?.src);
     app.innerHTML = `<div class="syn">
     <a class="eback" href="#mundtlig">← Mundtlig anatomi</a>
@@ -205,17 +209,22 @@ export function mundtlig(ctx, arg) {
     <h1>${esc(x.t)}</h1>
     <section class="card" style="margin-top:14px"><p style="font-size:19px;line-height:1.5;margin:0 0 14px">${esc(x.opg)}</p>${x.type === 'region' ? `<ol class="syl" style="margin:0 0 14px">${VOPG.map((q, i) => `<li><b>${esc(VINKLER[i].slice(3))}:</b> ${esc(q)}</li>`).join('')}</ol>` : ''}
       <p class="mut small" style="margin:0 0 14px">Tal højt. Start med et overblik, og byg svaret op trin for trin. Når du er færdig, kan du se stikordene og krydse af.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span id="mT" style="font:600 34px var(--serif);min-width:90px" aria-live="off">${mmss(rest)}</span><button type="button" class="btn acc" id="mGo">Start tiden</button><button type="button" class="btn line" id="mDone">Jeg er færdig. Vis stikord</button></div></section>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span id="mF" class="mut small" style="width:100%"></span><span id="mT" style="font:600 34px var(--serif);min-width:90px" aria-live="off">${mmss(rest)}</span><button type="button" class="btn acc" id="mGo">Start tiden</button><button type="button" class="btn line" id="mDone">Jeg er færdig. Vis stikord</button></div></section>
     <section id="mSvar"></section>
     </div>`;
-    const t = app.querySelector('#mT'), go = app.querySelector('#mGo');
+    const t = app.querySelector('#mT'), go = app.querySelector('#mGo'), fl = app.querySelector('#mF');
+    const txt = () => { fl.textContent = fase === 'forb' ? `Forberedelse (${FORB} min). Brug den til at skrive stikord og planlægge dit svar.` : `Eksamination (${M.min} min). Tal højt.`; };
+    txt();
     go.onclick = () => {
       if (tick) { stop(); go.textContent = 'Fortsæt'; return; }
       go.textContent = 'Pause';
       tick = setInterval(() => {
         if (!location.hash.startsWith('#mundtlig')) return stop();
         rest = Math.max(0, rest - 1); t.textContent = mmss(rest);
-        if (!rest) { stop(); go.textContent = 'Start igen'; rest = M.min * 60; toast('Tiden er gået. Afslut dit svar, og tjek stikordene.'); }
+        if (!rest) {
+          if (fase === 'forb') { fase = 'svar'; rest = M.min * 60; t.textContent = mmss(rest); txt(); toast('Forberedelsen er slut. Nu starter eksaminationen.'); return; }
+          stop(); go.textContent = 'Start igen'; rest = M.min * 60; t.textContent = mmss(rest); toast('Tiden er gået. Afslut dit svar, og tjek stikordene.');
+        }
       }, 1000);
     };
     app.querySelector('#mDone').onclick = () => { stop(); svar(x, imgs); app.querySelector('#mSvar').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
