@@ -273,3 +273,9 @@ Ikke gjort: gennemgang af en radiograf eller onkolog før betalt brug.
 Ikke gjort: juridisk gennemgang, og bekræftelse fra info@openanatomy.org om brug i en betalt app.
 
 **Sådan fjernes knæbilledet fra atlasset hurtigt:** i `data/figurer.js` sættes `BRUG_ATLAS = false`. Så bruges Origos egen tegning. Derefter kan `img/knae-3d.webp` og mappen `licenser/` slettes. Bump `?v=` for figurer.js i app.html og `CACHE` i sw.js.
+
+## Skelettet og knoglerne (XXXIX), 16. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk, uden billeder (kun tekst og tabeller). Skrevet fra bunden ud fra almen anatomisk viden, uden at åbne eller bruge skolemateriale (slides, kompendier eller de skjulte kapitler `knogler`, `skulder`, `albue`, `hofte`, `fod`, `ryg`). Kapitlet erstatter ikke dem og ændrer ikke på, at de er skjulte.
+
+Ikke gjort: faktatjek mod kilder (fx Lex og Sundhed.dk) og gennemgang af en anatom eller fysioterapeut før betalt brug. Rygsøjlens og knoglernes antal og navne er standardviden, men bør stikprøvetjekkes.
