@@ -346,3 +346,6 @@ Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurderin
 
 ### L, lektion IV–VII (`data/tunge.js`) og figuren `d-knae-ledbaand`
 - Egne tekster uden skolemateriale. Figuren `d-knae-ledbaand` er tegnet som egen vektorgrafik (ingen AI, ingen kilde). Ingen doser eller grænseværdier. Faglig gennemgang mangler før salg.
+
+### Genererede kort (`dybdekort.js`), "Skjul svar" i mapperne og L lektion VIII (myotomer, dermatomer, nerveskader)
+- Kortene genereres i browseren ud fra Origos egne regionstabeller (`dybde-*.js`). Lektion VIII og figuren `d-myotomer` er egne tekster og egen vektorgrafik. Ideen til kort fra strukturerede data og "skjul svar" er hentet fra en beskrivelse af betaappen. Intet indhold fra skolemateriale, eksamensark eller betaens fulde indhold er brugt eller læst. Faglig gennemgang mangler før salg.

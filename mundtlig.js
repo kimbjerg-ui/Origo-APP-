@@ -234,17 +234,21 @@ export function mundtlig(ctx, arg) {
     try { d = (await import('./dybde-' + grp + '.js?v=1')).D[x.id]; } catch (e) { return; }
     const box = app.querySelector('#mDyb');
     if (!d || !box || !location.hash.startsWith('#mundtlig/laes-')) return;
-    const tbl = (head, rows) => `<div style="overflow-x:auto"><table class="tbl" style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr>${head.map(h => `<th style="text-align:left;padding:6px 8px;border-bottom:2px solid var(--line,#ccc)">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid var(--line,#ddd)${i ? '' : ';font-weight:600'}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const tbl = (head, rows, hid = []) => `<div style="overflow-x:auto"><table class="tbl" style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr>${head.map(h => `<th style="text-align:left;padding:6px 8px;border-bottom:2px solid var(--line,#ccc)">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${hid.includes(i) ? ' data-h="1"' : ''} style="padding:6px 8px;vertical-align:top;border-bottom:1px solid var(--line,#ddd)${i ? '' : ';font-weight:600'}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     const det = (n, h, body, open) => `<details class="card" style="margin-top:14px"${open ? ' open' : ''}><summary style="cursor:pointer;font:600 20px var(--serif)">${n} · ${esc(h)}</summary><div style="margin-top:12px">${body}</div></details>`;
     const led = d.led.map(l => `<div style="margin:0 0 14px;padding:12px;border:1px solid var(--line,#ddd);border-radius:10px"><h3 style="margin:0 0 6px">${esc(l.n)}</h3><p style="margin:0 0 6px"><b>Type:</b> ${esc(l.type)}</p>${[['Ledflader', l.fl], ['Frihedsgrader', l.fr], ['Kapsel', l.ka], ['Ligamenter', l.lig], ['Fibrøst væv/brusk', l.fi]].filter(a => a[1]).map(([a, b]) => `<p style="margin:0 0 6px"><b>${a}:</b> ${esc(b)}</p>`).join('')}</div>`).join('');
-    box.innerHTML = `<section class="card" style="margin-top:14px"><h2>Overblik</h2><p style="margin:0">${esc(d.ov)}</p></section>
-    ${det('1', 'Funktionel anatomi', tbl(['Bevægelse', 'Muskler', 'Muskelarbejde'], d.bev), true)}
+    box.innerHTML = `<style>#mDyb.skjul td[data-h]:not(.vist){color:transparent;background:var(--line,#ddd);cursor:pointer;user-select:none}#mDyb.skjul td[data-h]:not(.vist) *{color:transparent}</style><div class="synbs" style="margin:0 0 4px"><button type="button" class="btn line" id="mSkjul" aria-pressed="false">Skjul svar (træn dig selv)</button></div><p class="mut small" id="mSkjulT" style="margin:4px 0 0" hidden>Tryk på en grå celle for at se svaret. Tryk på knappen igen for at vise alt.</p>
+    <section class="card" style="margin-top:14px"><h2>Overblik</h2><p style="margin:0">${esc(d.ov)}</p></section>
+    ${det('1', 'Funktionel anatomi', tbl(['Bevægelse', 'Muskler', 'Muskelarbejde'], d.bev, [1, 2]), true)}
     ${det('2', 'Led', led)}
-    ${det('3', 'Muskler', tbl(['Muskel', 'Udspring', 'Hæfte', 'Funktion', 'Nerve'], d.musk))}
-    ${det('4', 'Bindevæv', tbl(['Struktur', 'Beskrivelse'], d.bv))}
-    ${det('5', 'Nerver', tbl(['Nerve', 'Forløb', 'Forsyner'], d.ner) + `<h3 style="margin:16px 0 6px">Sådan lærer du det trin for trin</h3><ol class="syl">${d.trin.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`)}
+    ${det('3', 'Muskler', tbl(['Muskel', 'Udspring', 'Hæfte', 'Funktion', 'Nerve'], d.musk, [1, 2, 3, 4]))}
+    ${det('4', 'Bindevæv', tbl(['Struktur', 'Beskrivelse'], d.bv, [1]))}
+    ${det('5', 'Nerver', tbl(['Nerve', 'Forløb', 'Forsyner'], d.ner, [1, 2]) + `<h3 style="margin:16px 0 6px">Sådan lærer du det trin for trin</h3><ol class="syl">${d.trin.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`)}
     <section class="card" style="margin-top:14px"><h2>Klinisk</h2><p style="margin:0">${esc(d.klin)}</p><p class="mut small" style="margin:10px 0 0">Undervisningsmateriale. Ikke medicinsk rådgivning.</p></section>
     <h2 style="margin:22px 0 0">Stikord til eksamen</h2>`;
+    const sk = box.querySelector('#mSkjul'), skt = box.querySelector('#mSkjulT');
+    sk.onclick = () => { const on = !box.classList.contains('skjul'); box.classList.toggle('skjul', on); sk.setAttribute('aria-pressed', on); sk.textContent = on ? 'Vis alle svar' : 'Skjul svar (træn dig selv)'; skt.hidden = !on; box.querySelectorAll('td.vist').forEach(c => c.classList.remove('vist')); if (on) box.querySelectorAll('details').forEach(x => { x.open = true; }); };
+    box.addEventListener('click', e => { const c = e.target.closest('td[data-h]'); if (c && box.classList.contains('skjul')) c.classList.toggle('vist'); });
   }
 
   function spoerg(x) {

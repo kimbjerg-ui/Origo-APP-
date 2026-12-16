@@ -6,7 +6,7 @@ import { grupper, gruppeSync } from './grupper.js?v=72';
 import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
-import { mundtlig } from './mundtlig.js?v=8';
+import { mundtlig } from './mundtlig.js?v=9';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
@@ -440,6 +440,7 @@ for (const [k, n] of Object.entries(OB.NERVER)) {
 }
 for (const k of KAPS) LES(k.id).forEach((l, n) => l.quiz.forEach((q, j) => q.fig || CARDS.push(q.t === 'raek' ? { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.a.map((t, i) => `${i + 1}. ${t}`).join('  ·  '), x: q.x, self: true } : q.t === 'par' ? { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.p.map(p => `${p[0]} → ${p[1]}`).join('  ·  '), x: q.x, self: true } : { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.a[q.r], d: q.a.filter((_, x) => x !== q.r), x: q.x })));
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
+if (REN) import('./dybdekort.js?v=1').then(m => m.dybdeKort(CARDS, CARD)).catch(() => {});
 const INT = [0, 1, 2, 4, 8, 16];
 const inScope = (c, sc) => sc === 'alt' ? c.kaps.includes('egne') || c.kaps.some(id => kapSyn(KAP[id])) : c.kaps.includes(sc);
 // Egne kort: brugerens egne spørgsmål og svar. Gemmes i S.mine og følger med profilen. Øves som vendekort, man selv bedømmer.
