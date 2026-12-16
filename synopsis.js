@@ -115,7 +115,7 @@ const SPM = [
 const byId = (L, id) => L.find(x => x.id === id);
 
 export function synopsis(ctx) {
-  const { app, S, save, toast } = ctx;
+  const { app, S, save, toast, ren } = ctx;
   S.syn ||= { m: '', t: '', txt: {} };
   S.syn.txt ||= {};
   const Y = S.syn;
@@ -133,10 +133,10 @@ export function synopsis(ctx) {
     const m = byId(MAAL, Y.m), f = byId(FORM, Y.t);
     const btn = (L, cur, a) => L.map(x => `<button type="button" class="synb" data-${a}="${x.id}" aria-pressed="${x.id === cur}">${esc(x.t)}</button>`).join('');
     app.innerHTML = `<div class="syn">
-    <a class="eback" href="#eksamen">← Eksamen</a>
-    <div class="kick">Eksamen · 2. semester · del 1</div>
+    <a class="eback" href="${ren ? '#hjem' : '#eksamen'}">← ${ren ? 'Hjem' : 'Eksamen'}</a>
+    <div class="kick">${ren ? 'Eksamen · holdtræning' : 'Eksamen · 2. semester · del 1'}</div>
     <h1>Synopsis-hjælper</h1>
-    <p class="lead">Du får tildelt en målgruppe og en træningsform og har 48 timer til at skrive en synopsis. Derefter viser du et program på 10 minutter for 3 til 6 deltagere og bliver eksamineret i 10 minutter i valg af øvelser, didaktik, progression og regression. Vælg dit case, og få hjælp til at tænke og skrive.</p>
+    <p class="lead">${ren ? 'Vælg en målgruppe og en træningsform, og få hjælp til at planlægge et hold, skrive en synopsis og øve de spørgsmål, du kan få. Din underviser fastsætter rammerne for din eksamen.' : 'Du får tildelt en målgruppe og en træningsform og har 48 timer til at skrive en synopsis. Derefter viser du et program på 10 minutter og bliver eksamineret.'}</p>
     <section class="card synsel">
       <h2>Dit case</h2>
       <div class="synrow"><b>Målgruppe</b><div class="synbs">${btn(MAAL, Y.m, 'm')}</div></div>

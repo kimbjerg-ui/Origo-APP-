@@ -295,3 +295,8 @@ Ikke gjort: faktatjek mod kilder (fx Lex og Sundhed.dk) og gennemgang af en anat
 ## AI-genererede anatomibilleder, 16. dec. 2026
 
 `img/d-skelet`, `d-rygsoejle`, `d-knogle` og `d-led` (`.svg`) bruger billeder genereret med AI (Artlist, modellen Nano Banana 3, uden tekst i billedet). De erstatter de tidligere kodetegnede versioner af `d-knogle`, `d-rygsoejle` og `d-led`. Pile og tekster er egne. Samme forbehold som for musklerne: Artlist-licensens vilkår for kommerciel brug i en betalt app skal afklares før salg, og anatomien er kontrolleret ved syn, ikke af en fagperson.
+
+## Mundtlig anatomi og synopsis-hjælper (16. dec. 2026)
+- `mundtlig.js`: egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale. Regioner og generelle spørgsmål er Origos egen inddeling. Bruger kun egne tegninger fra kapitlerne.
+- `synopsis.js`: egne tekster. I den rene variant er skolens rammer (tid, antal deltagere) fjernet fra indledningen.
+- Ikke gennemgået af en fagperson. Må ikke fremstå som pensum eller facit.
