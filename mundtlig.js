@@ -158,6 +158,13 @@ const GENERELLE = [
 ];
 
 const ALLE = [...REGIONER, ...GENERELLE];
+// Inddeling: overekstremitet (OE), underekstremitet (UE), hoved, hals og stamme
+const GRP = [
+  ['oe', 'Overekstremitet (OE)', ['skulder', 'albue', 'haandled', 'haand']],
+  ['ue', 'Underekstremitet (UE)', ['hofte', 'knae', 'ankel', 'fod']],
+  ['st', 'Hoved, hals og stamme', ['ansigt-kaebe', 'nakke-hals', 'columna-thorax', 'columna-bugvaeg', 'baekken']]
+];
+const grpAf = id => (GRP.find(g => g[2].includes(id)) || [])[1] || '';
 const TIDER = [10, 15, 20];
 const FORB = 40;
 const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -184,18 +191,38 @@ export function mundtlig(ctx, arg) {
       <div class="synrow" style="margin-top:18px"><b>Svartid</b><div class="synbs">${TIDER.map(t => `<button type="button" class="synb" data-min="${t}" aria-pressed="${t === M.min}">${t} min</button>`).join('')}</div><span class="mut small">Standard er 10 minutters eksamination.</span></div>
       <div class="synrow"><b>Forberedelse</b><div class="synbs"><button type="button" class="synb" id="mForb" aria-pressed="${M.forb !== false}">${FORB} min forberedelse først</button></div><span class="mut small">Slå fra, hvis du kun vil øve selve svaret.</span></div>
     </section>
-    <section class="card" style="margin-top:18px"><h2>Regioner</h2><div class="synbs">${REGIONER.map(chip).join('')}</div></section>
-    <section class="card" style="margin-top:18px"><h2>Generelle spørgsmål</h2><div class="synbs">${GENERELLE.map(chip).join('')}</div></section>
+    ${GRP.map(([, navn, ids]) => `<section class="card" style="margin-top:18px"><h2>${esc(navn)}</h2><p class="mut small" style="margin:0 0 10px">Åbn mappen for at læse regionens fem eksamensspørgsmål, eller øv med tid.</p>${ids.map(id => REGIONER.find(r => r.id === id)).filter(Boolean).map(r => { const h = M.hist[r.id]; return `<div class="synrow" style="flex-direction:row;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><b>${esc(r.t)}${h ? ` <span class="mut small">· ${h.pct}%</span>` : ''}</b><span class="synbs"><button type="button" class="synb" data-laes="${r.id}">Mappe</button><button type="button" class="synb" data-id="${r.id}">Øv</button></span></div>`; }).join('')}</section>`).join('')}
+    <section class="card" style="margin-top:18px"><h2>Generelle spørgsmål</h2>${GENERELLE.map(r => { const h = M.hist[r.id]; return `<div class="synrow" style="flex-direction:row;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><b>${esc(r.t)}${h ? ` <span class="mut small">· ${h.pct}%</span>` : ''}</b><span class="synbs"><button type="button" class="synb" data-laes="${r.id}">Mappe</button><button type="button" class="synb" data-id="${r.id}">Øv</button></span></div>`; }).join('')}</section>
     <p class="mut small" style="margin-top:14px">Procenttallet er din seneste selvvurdering, når du har afkrydset stikordene.</p>
     <p class="note" style="margin-top:20px">Indholdet er skrevet af Origo som øvehjælp og er ikke pensum. Regionerne er Origos egen inddeling. Tjek altid mod jeres undervisning og de krav, jeres eksamen stiller. Er du i tvivl om noget, så spørg din underviser.</p>
     </div>`;
     app.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { location.hash = '#mundtlig/' + b.dataset.id; });
+    app.querySelectorAll('[data-laes]').forEach(b => b.onclick = () => { location.hash = '#mundtlig/laes-' + b.dataset.laes; });
     app.querySelectorAll('[data-min]').forEach(b => b.onclick = () => { M.min = +b.dataset.min; save(); oversigt(); });
     const traek = L => { const x = L[Math.floor(Math.random() * L.length)]; location.hash = '#mundtlig/' + x.id; };
     app.querySelector('#mForb').onclick = () => { M.forb = M.forb === false; save(); oversigt(); };
     app.querySelector('#mTr').onclick = () => traek(ALLE);
     app.querySelector('#mTrR').onclick = () => traek(REGIONER);
     app.querySelector('#mTrG').onclick = () => traek(GENERELLE);
+  }
+
+  function mappe(x) {
+    stop();
+    const imgs = (x.plan || []).filter(id => OB.PLANCHER?.[id]?.src);
+    const reg = x.type === 'region';
+    const kap = (x.kap || []).filter(k => (OB.KAPITLER || []).some(c => c.id === k && !c.skjult));
+    app.innerHTML = `<div class="syn">
+    <a class="eback" href="#mundtlig">← Mundtlig anatomi</a>
+    <div class="kick">${reg ? 'Region · ' + esc(grpAf(x.id)) : 'Generelt spørgsmål'} · mappe</div>
+    <h1>${esc(x.t)}</h1>
+    <p class="lead">${reg ? 'Mappen følger de fem spørgsmål, du får til eksamen. Læs hver del, og brug stikordene som din tjekliste.' : esc(x.opg)}</p>
+    <div class="synbs" style="margin:0 0 14px"><button type="button" class="btn acc" id="mOev">Øv denne med tid</button></div>
+    ${x.g.map(([h, p], i) => `<section class="card" style="margin-top:14px"><h2>${esc(h)}</h2>${reg ? `<p class="mut" style="margin:0 0 10px">Eksamensspørgsmål: ${esc(VOPG[i])}</p>` : ''}<ul class="syl">${p.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`).join('')}
+    ${x.spm.length ? `<section class="card" style="margin-top:14px"><h2>Opfølgende spørgsmål</h2><ol class="syl">${x.spm.map(q => `<li>${esc(q)}</li>`).join('')}</ol></section>` : ''}
+    ${imgs.length ? `<section class="card" style="margin-top:14px"><h2>Tegninger</h2>${imgs.map(id => `<figure style="margin:0 0 14px"><img src="${esc(OB.PLANCHER[id].src)}" alt="${esc(OB.PLANCHER[id].t?.da || OB.PLANCHER[id].t || x.t)}" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto" loading="lazy"><figcaption class="mut small" style="text-align:center">${esc(OB.PLANCHER[id].t?.da || OB.PLANCHER[id].t || '')}</figcaption></figure>`).join('')}</section>` : ''}
+    ${kap.length ? `<section class="card" style="margin-top:14px"><h2>Læs mere</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${kap.map(k => `<a class="chip" href="#${esc(k)}">${esc((OB.KAPITLER.find(c => c.id === k) || {}).titel || k)}</a>`).join('')}</div></section>` : ''}
+    </div>`;
+    app.querySelector('#mOev').onclick = () => { location.hash = '#mundtlig/' + x.id; };
   }
 
   function spoerg(x) {
@@ -250,6 +277,7 @@ export function mundtlig(ctx, arg) {
     box.querySelector('#mNy').onclick = () => { const L = ALLE.filter(y => y.id !== x.id); location.hash = '#mundtlig/' + L[Math.floor(Math.random() * L.length)].id; };
   }
 
+  const lm = arg && arg.startsWith('laes-') ? ALLE.find(y => y.id === arg.slice(5)) : null;
   const x = arg && ALLE.find(y => y.id === arg);
-  if (x) spoerg(x); else oversigt();
+  if (lm) mappe(lm); else if (x) spoerg(x); else oversigt();
 }
