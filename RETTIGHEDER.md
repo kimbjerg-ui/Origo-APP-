@@ -285,3 +285,9 @@ Ikke gjort: faktatjek mod kilder (fx Lex og Sundhed.dk) og gennemgang af en anat
 Tekst skrevet af Claude som Origos egen, på dansk og engelsk. Tegningerne `img/d-led` og `d-sarkomer` (`.svg`) er tegnet med kode. Skrevet fra bunden ud fra almen anatomisk viden, uden at åbne eller bruge skolemateriale (slides, kompendier eller de skjulte kapitler `skulder`, `albue`, `hofte`, `fod`, `bevaegelser`). Kapitlet ændrer ikke på, at de er skjulte.
 
 Ikke gjort: faktatjek mod kilder (fx Lex og Sundhed.dk) og gennemgang af en anatom eller fysioterapeut før betalt brug.
+
+## Musklerne i krop og lemmer (XLI), 16. dec. 2026
+
+Tekst skrevet af Claude som Origos egen, på dansk og engelsk, uden billeder (kun tekst og tabeller). Skrevet fra bunden ud fra almen anatomisk viden, uden at åbne eller bruge skolemateriale (slides, kompendier eller de skjulte kapitler). Kapitlet ændrer ikke på, at de er skjulte.
+
+Ikke gjort: faktatjek mod kilder (fx Lex og Sundhed.dk) og gennemgang af en anatom eller fysioterapeut før betalt brug. Muskelfunktioner og nerveforsyning er forenklet til hovedfunktioner.
