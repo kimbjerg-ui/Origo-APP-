@@ -304,3 +304,7 @@ Ikke gjort: faktatjek mod kilder (fx Lex og Sundhed.dk) og gennemgang af en anat
 ## XLII Nerver og kar i lemmerne (16. dec. 2026)
 - `data/nerverkar.js`: egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale. Ingen doser eller grænseværdier.
 - `img/d-nerver-arm.svg`, `d-nerver-ben.svg`, `d-kar-lemmer.svg`: AI-genererede billeder (Artlist) med egne streger og tekster. Licensvilkår for kommerciel brug i betalt app er ikke afklaret og skal tjekkes før salg. Anatomien er kun set efter visuelt, ikke af en fagperson.
+
+## XLIII Skulder, albue, hofte og knæ (16. dec. 2026)
+- `data/regioner.js`: egne tekster, skrevet fra bunden af almindelig anatomisk viden uden skolemateriale (de skjulte skolekapitler er ikke åbnet). Ingen doser eller grænseværdier.
+- `img/d-skulder.svg`, `d-albue.svg`, `d-hofte.svg`, `d-knae.svg`: AI-genererede billeder (Artlist) med egne streger og tekster. Licensvilkår for kommerciel brug er ikke afklaret og skal tjekkes før salg. Anatomien er kun set efter visuelt, ikke af en fagperson.
