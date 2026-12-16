@@ -315,3 +315,7 @@ Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurderin
 - Brugeren er selv ansvarlig for, at brugen overholder vilkår, love og tredjeparts vilkår (14.5). Resultater er ikke garanteret originale, beskyttede eller ikke-krænkende, og kan ligne andre brugeres (14.10). Artlist fraskriver sig ansvar for krænkelser.
 - Åbent: (1) Artlist License (gælder Artlists egne assets) er ikke læst, og det er uklart, om den rammer genererede billeder. (2) Rene AI-billeder er ikke beskyttet af ophavsret alle steder. (3) Den konkrete plan skal tjekkes mod 14.20 (ubegrænsede planer kræver individuel brug) og evt. begrænsninger for brug i betalte produkter. (4) Gem egne kopier af billederne (14.14).
 - Skal tjekkes af en jurist før salg.
+
+## Mundtlig anatomi, opbygning efter eksamensform (16. dec. 2026)
+- Opbygningen (region, fem anatomi-spørgsmål og tolv generelle spørgsmål) følger en almindelig anatomi-eksamens struktur, som brugeren har vist. Regionnavne er almindelige anatomiske betegnelser.
+- Alle stikord og formuleringer er skrevet af Origo fra almindelig anatomisk viden. Intet er kopieret fra skolens opgavetekst eller materiale.
