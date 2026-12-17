@@ -9,7 +9,7 @@
     'd-kar-lemmer': { t: 'Pulsårer i arm og ben', d: 'Arterier og pulspunkter.', src: 'img/d-kar-lemmer.svg' }
   });
   const LES = [
-    { nr: 'I', min: 10, plancher: ["d-nerver-arm", 'sp-plexus-brachialis'],
+    { nr: 'I', min: 10, plancher: ["d-nerver-arm", 'sp-plexus-brachialis', 'sb-55', 'sb-56', 'sb-59', 'sb-60', 'sb-63', 'sb-147', 'sb-148', 'sb-152'],
       titel: t("Armens nerver", "Nerves of the arm"),
       intro: t("Nerverne til armen udgår fra nervepletten i armhulen. Kender du nerven, kan du forklare, hvorfor en skade giver netop de symptomer.", "The nerves of the arm start from a nerve network at the shoulder. If you know the nerve you can explain why an injury gives exactly those symptoms."),
       afsnit: [
@@ -28,7 +28,7 @@
         { t: 'sf', q: t("N. ulnaris går gennem carpaltunnelen.", "The ulnar nerve passes through the carpal tunnel."), r: false, x: t("Det er n. medianus. N. ulnaris ligger bag mediale epikondyl.", "That is the median nerve. The ulnar nerve lies behind the medial epicondyle.") },
         { t: 'par', q: t("Match nerve og udfald.", "Match the nerve with the deficit."), p: [[t("N. radialis", "Radial nerve"), t("Faldhånd", "Wrist drop")], [t("N. ulnaris", "Ulnar nerve"), t("Klohånd", "Claw hand")], [t("N. medianus", "Median nerve"), t("Carpaltunnelsyndrom", "Carpal tunnel syndrome")], [t("N. axillaris", "Axillary nerve"), t("Svækket abduktion af skulderen", "Weak shoulder abduction")]], x: t("Hvert udfald følger nervens muskler og følelsesområde.", "Each deficit follows the muscles and sensory area of the nerve.") },
       ] },
-    { nr: 'II', min: 10, plancher: ["d-nerver-ben", 'sp-fodnerver', 'sp-gluteal-nerver'],
+    { nr: 'II', min: 10, plancher: ["d-nerver-ben", 'sp-fodnerver', 'sp-gluteal-nerver', 'sb-123', 'sb-124', 'sb-127', 'sb-128', 'sb-131', 'sb-135', 'sb-136', 'sb-139', 'sb-140', 'sb-143'],
       titel: t("Benets nerver", "Nerves of the leg"),
       intro: t("Benets nerver kommer fra lænden og korsbenet. Den største er isjiasnerven, som deler sig i to bag knæet.", "The nerves of the leg come from the lumbar and sacral spine. The largest is the sciatic nerve, which divides in two behind the knee."),
       afsnit: [
@@ -47,7 +47,7 @@
         { t: 'sf', q: t("N. obturatorius styrer quadriceps.", "The obturator nerve supplies the quadriceps."), r: false, x: t("Den styrer adduktorerne.", "It supplies the adductors.") },
         { t: 'par', q: t("Match nerve og funktion.", "Match nerve and function."), p: [[t("N. femoralis", "Femoral nerve"), t("Knæstrækning", "Knee extension")], [t("N. tibialis", "Tibial nerve"), t("Plantarfleksion", "Plantarflexion")], [t("N. gluteus inferior", "Inferior gluteal nerve"), t("Gluteus maximus", "Gluteus maximus")], [t("N. obturatorius", "Obturator nerve"), t("Adduktion af hoften", "Hip adduction")]], x: t("Hver nerve følger sine muskler.", "Each nerve follows its muscles.") },
       ] },
-    { nr: 'III', min: 9, plancher: ["d-kar-lemmer", 'sp-haand-arterier', 'sp-vena-cava'],
+    { nr: 'III', min: 9, plancher: ["d-kar-lemmer", 'sp-haand-arterier', 'sp-vena-cava', 'sb-104', 'sb-107', 'sb-111', 'sb-119', 'sb-155', 'sb-156', 'sb-158', 'sb-159', 'sb-179', 'sb-191'],
       titel: t("Pulsårer og vener i hals, arm og ben", "Arteries and veins of neck, arm and leg"),
       intro: t("Arterierne fører blodet ud til lemmerne, og venerne fører det tilbage. Flere af dem kan mærkes som pulspunkter, som du bruger i undersøgelse og førstehjælp.", "The arteries carry blood out to the limbs and the veins carry it back. Several can be felt as pulse points, which you use in examination and first aid."),
       afsnit: [
