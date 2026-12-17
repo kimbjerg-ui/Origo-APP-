@@ -6,7 +6,7 @@ import { grupper, gruppeSync } from './grupper.js?v=72';
 import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
-import { mundtlig } from './mundtlig.js?v=14';
+import { mundtlig } from './mundtlig.js?v=15';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
@@ -31,7 +31,9 @@ if (LANG === 'en') {
   for (const [id, o] of Object.entries(OB.KAPITLER_EN || {})) { const k = OB.KAPITLER.find(x => x.id === id); if (k) Object.assign(k, o); }
 }
 // Plancher, der ikke findes i denne variant (fx OpenStax i den rene), fjernes fra lektionerne, så de ikke går i stykker.
-for (const L of [OB.LEKTIONER, OB.LEKTIONER_EN || {}]) for (const arr of Object.values(L)) for (const l of arr) if (l && Array.isArray(l.plancher)) l.plancher = l.plancher.filter(x => OB.PLANCHER[x]);
+// Origos egne tegninger vises sidst: de er svagere end atlasplancherne.
+const ownPl = id => { const p = OB.PLANCHER[id]; return p && p.src && !(p.sp || p.cu || p.sb || p.sv || p.os) ? 1 : 0; };
+for (const L of [OB.LEKTIONER, OB.LEKTIONER_EN || {}]) for (const arr of Object.values(L)) for (const l of arr) if (l && Array.isArray(l.plancher)) l.plancher = l.plancher.filter(x => OB.PLANCHER[x]).sort((a, b) => ownPl(a) - ownPl(b));
 const KAPS = OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && (!k.skjult || k.kun3d)); // kun3d: skjult kapitel, men 3D og anatomi-quiz må bruge dets strukturer (rene varianten)
 const KAP = Object.fromEntries(KAPS.map(k => [k.id, k]));
 // Spørgsmålstyper ud over de fire svarmuligheder: t:'sf' (sandt/falsk, r: true/false), t:'raek' (a: trin i rigtig rækkefølge), t:'par' (p: [[venstre, højre], …]). Nye spørgsmål lægges altid sidst i listen, så gemt fremgang passer.
@@ -1388,7 +1390,7 @@ function lookup(arg) {
     const hit = items.filter(x => (!f || x.s.toLowerCase().includes(f)) && (!LCAT || x.g === LCAT));
     $('#lres').innerHTML = hit.length ? ['Muskler', 'Nerver', 'Knogler', 'Plancher'].map(g => { const h = hit.filter(x => x.g === g); return h.length ? `<div class="grp">${g}</div>` + h.map(x => `<button data-k="${x.k}" aria-pressed="${x.k === lsel}">${esc(x.t)}</button>`).join('') : ''; }).join('') : '<p class="mut" style="padding:14px;margin:0">Ingen træf.</p>';
   }
-  const gal = ids => `<div class="gal">${ids.map(id => `<button data-pl="${id}"${OB.PLANCHER[id].sv ? ' class="sv"' : ''}><img src="${src(id)}" alt="" loading="lazy"><span>${esc(OB.PLANCHER[id].t)}</span></button>`).join('')}</div>`;
+  const gal = ids => `<div class="gal">${[...ids].sort((a, b) => ownPl(a) - ownPl(b)).map(id => `<button data-pl="${id}"${OB.PLANCHER[id].sv ? ' class="sv"' : ''}><img src="${src(id)}" alt="" loading="lazy"><span>${esc(OB.PLANCHER[id].t)}</span></button>`).join('')}</div>`;
   const galG = () => { const ids = Object.keys(OB.PLANCHER), gr = [...new Set(ids.map(i => OB.PLANCHER[i].sv ? OB.PLANCHER[i].g : 'Plancher'))]; return gr.map(g => { const l = ids.filter(i => (OB.PLANCHER[i].sv ? OB.PLANCHER[i].g : 'Plancher') === g); return `<h3 class="galh">${esc(g === 'Plancher' ? 'Plancher' : g === 'Anatomi' ? 'Anatomiske illustrationer' : g === 'Patologi' ? 'Sygdomme (patologi)' : 'Fysiologi')} <span class="mut">${l.length}</span></h3>${gal(l)}`; }).join(''); };
   async function det(k) {
     lsel = k; list($('#lq').value); const d = $('#ldet'); const bar = '<div class="lbar"><button type="button" class="btn line" id="lBackBtn">‹ Tilbage</button></div>';
@@ -1398,7 +1400,7 @@ function lookup(arg) {
       const kind = i => PL[i].sb ? 'sb' : PL[i].cu ? 'cu' : PL[i].sp ? 'sp' : PL[i].sv ? 'sv' : PL[i].src ? 'ori' : 'gray';
       const area = i => PL[i].sb || PL[i].cu || PL[i].sp ? PL[i].omr : PL[i].sv ? (PL[i].g === 'Anatomi' ? 'Servier: anatomi' : PL[i].g === 'Patologi' ? 'Servier: sygdomme' : 'Servier: fysiologi') : PL[i].src ? 'Origo-diagrammer' : "Gray's Anatomy (1918)";
       const srcTxt = i => kind(i) === 'sb' ? `Sobotta 1930, fig. ${PL[i].sb}` : kind(i) === 'cu' ? `Cunningham 1909, fig. ${PL[i].cu}` : kind(i) === 'sp' ? `Spalteholz 1930, fig. ${PL[i].sp}` : kind(i) === 'sv' ? 'Servier Medical Art' : kind(i) === 'ori' ? 'Origo' : `Gray 1918, fig. ${i.slice(1).replace(/[a-z]+$/, '')}`;
-      const areas = [...new Set(ids.map(area))].sort((a, b) => a.localeCompare(b, 'da'));
+      const areas = [...new Set(ids.map(area))].sort((a, b) => (a === 'Origo-diagrammer') - (b === 'Origo-diagrammer') || a.localeCompare(b, 'da'));
       let fa = '', fq = '';
       const draw = () => {
         const q = fq.trim().toLowerCase();

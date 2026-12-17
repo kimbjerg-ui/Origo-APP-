@@ -3,6 +3,7 @@
 // Tjek altid mod jeres undervisning og de krav, jeres eksamen stiller.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+const ownPl = id => { const p = OB.PLANCHER?.[id]; return p && p.src && !(p.sp || p.cu || p.sb || p.sv || p.os) ? 1 : 0; };
 const VINKLER = ['1. Funktionel anatomi', '2. Led', '3. Muskler', '4. Bindevæv', '5. Nerver'];
 const VOPG = [
   'Beskriv bevægelserne over regionens led: frihedsgrader, akser, hvilke muskler der arbejder, og hvilken type muskelarbejde det er.',
@@ -208,7 +209,7 @@ export function mundtlig(ctx, arg) {
 
   function mappe(x) {
     stop();
-    const imgs = (x.plan || []).filter(id => OB.PLANCHER?.[id]?.src);
+    const imgs = (x.plan || []).filter(id => OB.PLANCHER?.[id]?.src).sort((a, b) => ownPl(a) - ownPl(b));
     const reg = x.type === 'region';
     const kap = (x.kap || []).filter(k => (OB.KAPITLER || []).some(c => c.id === k && !c.skjult));
     app.innerHTML = `<div class="syn">
@@ -255,7 +256,7 @@ export function mundtlig(ctx, arg) {
     stop();
     let fase = M.forb !== false ? 'forb' : 'svar';
     rest = (fase === 'forb' ? FORB : M.min) * 60;
-    const imgs = (x.plan || []).filter(id => OB.PLANCHER?.[id]?.src);
+    const imgs = (x.plan || []).filter(id => OB.PLANCHER?.[id]?.src).sort((a, b) => ownPl(a) - ownPl(b));
     app.innerHTML = `<div class="syn">
     <a class="eback" href="#mundtlig">← Mundtlig anatomi</a>
     <div class="kick">${x.type === 'region' ? 'Region' : 'Generelt spørgsmål'}</div>
