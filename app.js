@@ -6,7 +6,7 @@ import { grupper, gruppeSync } from './grupper.js?v=72';
 import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
-import { mundtlig } from './mundtlig.js?v=10';
+import { mundtlig } from './mundtlig.js?v=11';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
@@ -1378,7 +1378,7 @@ function lookup(arg) {
     ...Object.entries(OB.MUSKLER).filter(([k]) => kapsOf(k).length).map(([k, m]) => ({ g: 'Muskler', k, t: m.n, s: [m.n, m.o, m.i, m.inn, m.f, m.g].join(' ') })),
     ...Object.entries(OB.NERVER).map(([k, n]) => ({ g: 'Nerver', k: 'n:' + k, t: n.n, s: [n.n, n.til, n.fra, n.note].join(' ') })),
     ...Object.entries(OB.KNOGLER).map(([k, b]) => ({ g: 'Knogler', k, t: b.n, s: [b.n, b.da, ...b.punkter].join(' ') })),
-    { g: 'Plancher', k: 'plancher', t: 'Alle plancher', s: 'planche gray billede tegning' }
+    { g: 'Plancher', k: 'plancher', t: 'Alle plancher', s: 'planche gray spalteholz billede tegning opslagsværk atlas' }
   ];
   const GRP = [['Muskler', 'Muskler'], ['Nerver', 'Nerver'], ['Knogler', 'Knogler'], ['Plancher', 'Billeder']];
   function list(f) {
@@ -1394,8 +1394,24 @@ function lookup(arg) {
     lsel = k; list($('#lq').value); const d = $('#ldet'); const bar = '<div class="lbar"><button type="button" class="btn line" id="lBackBtn">‹ Tilbage</button></div>';
     if (!k) { d.innerHTML = '<p class="mut lhint">Vælg en muskel, nerve eller knogle, eller søg øverst.</p>'; return; }
     if (k === 'plancher') {
-      d.innerHTML = bar + `<h2>Plancher og illustrationer</h2><p class="mut" style="margin:0">${Object.keys(OB.PLANCHER).length} billeder. Tryk på et billede for at se det i fuld størrelse.</p>${galG()}`;
-      d.onclick = e => { const b = e.target.closest('[data-pl]'); if (b) openPlate(b.dataset.pl); };
+      const PL = OB.PLANCHER, ids = Object.keys(PL);
+      const kind = i => PL[i].sp ? 'sp' : PL[i].sv ? 'sv' : PL[i].src ? 'ori' : 'gray';
+      const area = i => PL[i].sp ? PL[i].omr : PL[i].sv ? (PL[i].g === 'Anatomi' ? 'Servier: anatomi' : PL[i].g === 'Patologi' ? 'Servier: sygdomme' : 'Servier: fysiologi') : PL[i].src ? 'Origo-diagrammer' : "Gray's Anatomy (1918)";
+      const srcTxt = i => kind(i) === 'sp' ? `Spalteholz 1930, fig. ${PL[i].sp}` : kind(i) === 'sv' ? 'Servier Medical Art' : kind(i) === 'ori' ? 'Origo' : `Gray 1918, fig. ${i.slice(1).replace(/[a-z]+$/, '')}`;
+      const areas = [...new Set(ids.map(area))].sort((a, b) => a.localeCompare(b, 'da'));
+      let fa = '', fq = '';
+      const draw = () => {
+        const q = fq.trim().toLowerCase();
+        const hit = ids.filter(i => (!fa || area(i) === fa) && (!q || `${PL[i].t} ${PL[i].d || ''} ${area(i)} ${srcTxt(i)}`.toLowerCase().includes(q)));
+        const gr = areas.filter(a => hit.some(i => area(i) === a));
+        $('#plcnt').textContent = hit.length + ' af ' + ids.length + ' billeder';
+        $('#plres').innerHTML = gr.length ? gr.map(a => { const l = hit.filter(i => area(i) === a); return `<h3 class="galh">${esc(a)} <span class="mut">${l.length}</span></h3><div class="gal">${l.map(i => `<button data-pl="${i}"${PL[i].sv ? ' class="sv"' : ''}><img src="${src(i)}" alt="" loading="lazy"><span>${esc(PL[i].t)}<small class="mut" style="display:block;font-size:11px">${esc(srcTxt(i))}</small></span></button>`).join('')}</div>`; }).join('') : '<p class="mut">Ingen billeder passer. Prøv et andet ord.</p>';
+        $('#plchips').innerHTML = `<button type="button" class="chip${fa ? '' : ' on'}" data-a="">Alle</button>` + areas.map(a => `<button type="button" class="chip${fa === a ? ' on' : ''}" data-a="${esc(a)}">${esc(a)}</button>`).join('');
+      };
+      d.innerHTML = bar + `<h2>Plancher og illustrationer</h2><p class="mut" style="margin:0">Opslagsværk over alle billeder i appen. Søg på led, muskel, organ eller figurnummer, eller vælg et område. Tryk på et billede for at se det stort med kilde.</p><input type="search" id="plq" placeholder="Søg i billeder, fx knæ, hjerte, plexus" aria-label="Søg i billeder" style="width:100%;margin:12px 0 8px;box-sizing:border-box"><div class="lcats" id="plchips" role="group" aria-label="Vælg område"></div><p class="mut" id="plcnt" style="margin:6px 0 0"></p><div id="plres"></div>`;
+      draw();
+      $('#plq').oninput = e => { fq = e.target.value; draw(); };
+      d.onclick = e => { const c = e.target.closest('[data-a]'); if (c) { fa = c.dataset.a; draw(); return; } const b = e.target.closest('[data-pl]'); if (b) openPlate(b.dataset.pl, [...d.querySelectorAll('#plres [data-pl]')].map(x => x.dataset.pl)); };
       return;
     }
     if (k.startsWith('n:') ? !OB.NERVER[k.slice(2)] : !OB.MUSKLER[k] && !OB.KNOGLER[k]) { lsel = null; d.innerHTML = '<p class="mut lhint">Vælg en muskel, nerve eller knogle, eller søg øverst.</p>'; return; }

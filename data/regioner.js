@@ -31,7 +31,7 @@
         { t: 'sf', q: t("Rotatorcuffen centrerer ledhovedet i ledskålen.", "The rotator cuff centres the humeral head in the socket."), r: true, x: t("Det er deres vigtigste opgave ud over at bevæge armen.", "This is their key task besides moving the arm.") },
         { t: 'par', q: t("Match muskel og nerve.", "Match muscle and nerve."), p: [[t("Deltoideus", "Deltoideus"), t("N. axillaris", "Axillary nerve")], [t("Supraspinatus", "Supraspinatus"), t("N. suprascapularis", "Suprascapular nerve")], [t("Trapezius", "Trapezius"), t("N. accessorius", "Accessory nerve")], [t("Rhomboideus", "Rhomboideus"), t("N. dorsalis scapulae", "Dorsal scapular nerve")]], x: t("Hver muskel har sin nerve.", "Each muscle has its nerve.") },
       ] },
-    { nr: 'II', min: 11, plancher: ["d-albue"],
+    { nr: 'II', min: 11, plancher: ["d-albue", 'sp-haandled', 'sp-haand-arterier'],
       titel: t("Albue, underarm og hånd", "Elbow, forearm and hand"),
       intro: t("Albuen placerer hånden, underarmen drejer den, og hånden udfører de fine opgaver. Her får du knogler, led, muskelgrupper og de typiske skader.", "The elbow positions the hand, the forearm rotates it and the hand performs the fine tasks. Here are the bones, joints, muscle groups and typical injuries."),
       afsnit: [
@@ -52,7 +52,7 @@
         { t: 'sf', q: t("N. medianus løber gennem carpaltunnelen.", "The median nerve runs through the carpal tunnel."), r: true, x: t("Sammen med ni fleksorsener.", "Together with nine flexor tendons.") },
         { t: 'par', q: t("Match skade og sted.", "Match injury and site."), p: [[t("Tennisalbue", "Tennis elbow"), t("Laterale epikondyl", "Lateral epicondyle")], [t("Golfalbue", "Golfer's elbow"), t("Mediale epikondyl", "Medial epicondyle")], [t("Colles-fraktur", "Colles fracture"), t("Distale radius", "Distal radius")], [t("Carpaltunnelsyndrom", "Carpal tunnel syndrome"), t("N. medianus", "Median nerve")]], x: t("Hver skade rammer en bestemt struktur.", "Each injury affects a specific structure.") },
       ] },
-    { nr: 'III', min: 11, plancher: ["d-hofte"],
+    { nr: 'III', min: 11, plancher: ["d-hofte", 'sp-hoftemuskler'],
       titel: t("Hofte og lår", "Hip and thigh"),
       intro: t("Hoften bærer kroppens vægt og skal være både stærk og bevægelig. Låret rummer de store muskler, der får os til at gå, rejse os og løbe.", "The hip carries the weight of the body and must be both strong and mobile. The thigh holds the large muscles that make us walk, rise and run."),
       afsnit: [

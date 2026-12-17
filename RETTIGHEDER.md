@@ -372,3 +372,7 @@ Kilde: Artlists brugsvilkår, afsnit 14 "AI Services". Ikke en juridisk vurderin
 - Ikke brugt, med vilje: Wellcomes andre Spalteholz-scanninger er mærket "In copyright" (1899–1903, 1913–14) eller CC BY-NC (1906-udgaven, Barker-udgaven, Toldt 1900). Kun scanningen med Public Domain Mark er brugt.
 - Rettelse til afsnittet "Gray-plancher: fornyet rettighedstjek": billedfiler kan nu hentes fra `iiif.wellcomecollection.org` (domænet er tilladt for sessionen), men ikke fra Wikimedia Commons (HTTP 429) eller Internet Archives billedservere.
 - Ikke juridisk rådgivning. Bed en jurist bekræfte, før appen sælges.
+
+## Spalteholz, anden runde (17. dec. 2026): 28 figurer mere, i alt 41
+
+Samme kilde og samme vurdering som første runde (Hand Atlas of Human Anatomy, engelsk udgave 1930, Wellcome Collection b31362126, Public Domain Mark; Spalteholz d. 1940, Barker d. 1943; udgivet 1930, i USA frit fra 1. jan. 2026). Nye figurer: 254, 260, 263, 266, 290, 350, 359, 364, 370, 376, 379, 433, 463, 466, 471, 477, 480, 510, 548, 550, 611, 631, 640, 671, 675, 680, 847, 883. Figurer hvor sidens tekst løb ind i billedet er udeladt. Billederne er beskåret (tekstlinjer med figurtekst fjernet) og gemt som webp. De nye billeder er ikke forhåndscachet i sw.js (hentes ved første visning). Samme to usikkerheder som før: udgivelsesåret er kun taget fra Wellcomes katalog, og tegnerne er ikke identificeret. Ikke juridisk rådgivning; jurist bør bekræfte før salg.

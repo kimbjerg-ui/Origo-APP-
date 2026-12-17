@@ -8,7 +8,7 @@
     'd-lunger': { t: 'Luftveje og lunger', d: 'Struben, luftrøret, bronkierne og lungelapperne.', src: 'img/d-lunger.svg' }
   });
   const LES = [
-    { nr: 'I', min: 12, plancher: ["d-hjerte"],
+    { nr: 'I', min: 12, plancher: ["d-hjerte", 'sp-hjerte-nedefra', 'sp-hjerte-muskler', 'sp-hjerte-snit', 'sp-aortaklapper', 'sp-kranspulsaarer'],
       titel: t("Hjertets opbygning", "Structure of the heart"),
       intro: t("Hjertet er en muskelpumpe på størrelse med en knyttet næve. Det ligger i mediastinum, lidt til venstre for midtlinjen, og pumper blod rundt i to kredsløb.", "The heart is a muscular pump the size of a clenched fist. It lies in the mediastinum, slightly left of the midline, and pumps blood around two circuits."),
       afsnit: [
@@ -27,7 +27,7 @@
         { t: 'sf', q: t("Truncus pulmonalis fører iltet blod fra hjertet.", "The pulmonary trunk carries oxygenated blood from the heart."), r: false, x: t("Den fører iltfattigt blod til lungerne.", "It carries deoxygenated blood to the lungs.") },
         { t: 'par', q: t("Match kar og funktion.", "Match vessel and function."), p: [[t("Aorta", "Aorta"), t("Fører iltet blod ud i kroppen", "Carries oxygenated blood to the body")], [t("Truncus pulmonalis", "Pulmonary trunk"), t("Fører blod til lungerne", "Carries blood to the lungs")], [t("Vena cava", "Vena cava"), t("Bringer blod tilbage til højre atrium", "Brings blood back to the right atrium")], [t("Lungevenerne", "Pulmonary veins"), t("Fører iltet blod til venstre atrium", "Carry oxygenated blood to the left atrium")]], x: t("Hvert kar har en fast rolle.", "Each vessel has a fixed role.") },
       ] },
-    { nr: 'II', min: 12, plancher: ["d-lunger"],
+    { nr: 'II', min: 12, plancher: ["d-lunger", 'sp-hojre-lunge', 'sp-bronkietrae', 'sp-thoraxhule'],
       titel: t("Luftveje og lunger", "Airways and lungs"),
       intro: t("Luftvejene leder luften fra næsen til lungeblærerne, hvor ilt og kuldioxid udveksles. Her får du den anatomiske opbygning.", "The airways lead air from the nose to the alveoli, where oxygen and carbon dioxide are exchanged. Here is the anatomical structure."),
       afsnit: [

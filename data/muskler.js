@@ -8,7 +8,7 @@
     'd-muskler-bag': { t: 'Musklerne set bagfra', d: 'De vigtigste overfladiske muskler med funktion.', src: 'img/d-muskler-bag.svg' }
   });
   const LES = [
-    { nr: 'I', min: 11, plancher: ['d-muskler-for', 'd-muskler-bag'],
+    { nr: 'I', min: 11, plancher: ['d-muskler-for', 'd-muskler-bag', 'sp-halsmuskler', 'sp-brystmuskler', 'sp-bugmuskler', 'sp-thorax-indefra'],
       titel: t('Hals, ryg, bryst og mave', 'Neck, back, chest and abdomen'),
       intro: t('Stammens muskler holder dig oprejst, drejer kroppen og hjælper dig med at trække vejret. Her får du de vigtigste.', 'The muscles of the trunk keep you upright, turn the body and help you breathe. Here are the most important ones.'),
       afsnit: [
@@ -58,7 +58,7 @@
         { t: 'sf', q: t('Infraspinatus er en indadroterende muskel.', 'Infraspinatus is a medial rotator.'), r: false, x: t('Infraspinatus udadroterer. Subscapularis indadroterer.', 'Infraspinatus laterally rotates. Subscapularis medially rotates.') },
         { t: 'par', q: t('Match nerve og område.', 'Match the nerve with its area.'), p: [[t('N. musculocutaneus', 'Musculocutaneous nerve'), t('Biceps og brachialis', 'Biceps and brachialis')], [t('N. radialis', 'Radial nerve'), t('Triceps og underarmens strækkere', 'Triceps and forearm extensors')], [t('N. ulnaris', 'Ulnar nerve'), t('De fleste af håndens små muskler', 'Most small muscles of the hand')]], x: t('Alle fire nerver kommer fra plexus brachialis.', 'All four nerves come from the brachial plexus.') }
       ] },
-    { nr: 'III', min: 11, plancher: ['d-muskler-bag'],
+    { nr: 'III', min: 11, plancher: ['d-muskler-bag', 'sp-hoftemuskler'],
       titel: t('Hofte, lår, ben og fod', 'Hip, thigh, leg and foot'),
       intro: t('Underekstremitetens muskler bærer os, driver os fremad og holder balancen. Her er de vigtigste fra hofte til fod.', 'The muscles of the lower limb carry us, drive us forward and keep our balance. Here are the most important ones from hip to foot.'),
       afsnit: [

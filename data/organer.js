@@ -7,7 +7,7 @@
     'd-organer': { t: 'Bugorganer', d: 'Lever, mavesæk, milt og tarme.', src: 'img/d-organer.svg' }
   });
   const LES = [
-    { nr: 'I', min: 12, plancher: ["d-organer"],
+    { nr: 'I', min: 12, plancher: ["d-organer", 'sp-mavesaek', 'sp-lever', 'sp-tyndtarm', 'sp-vena-porta'],
       titel: t("Bugorganer og fordøjelseskanalen", "Abdominal organs and the digestive tract"),
       intro: t("Bughulen rummer fordøjelseskanalen og de store kirtler. Her får du organernes placering og de vigtigste kar og nerver.", "The abdominal cavity holds the digestive tract and the large glands. Here are the positions of the organs and the main vessels and nerves."),
       afsnit: [

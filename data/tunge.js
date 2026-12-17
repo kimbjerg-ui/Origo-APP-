@@ -10,7 +10,7 @@
     'd-blodets-vej': { t: 'Blodets vej gennem hjertet', d: 'To pumper i seks stationer med klapper.', src: 'img/d-blodets-vej.svg' }
   });
   const LES = [
-    { nr: 'I', min: 14, plancher: ["d-plexus-brachialis"],
+    { nr: 'I', min: 14, plancher: ["d-plexus-brachialis", 'sp-plexus-brachialis'],
       titel: t("Plexus brachialis, trin for trin", "Brachial plexus, step by step"),
       intro: t("Plexus brachialis er et af de sværeste emner, fordi alt flettes sammen. Den bliver nemmere, når du tager den i fem trin i samme rækkefølge hver gang: rødder, trunci, divisioner, fasciklar, nerver.", "The brachial plexus is one of the hardest topics because everything is woven together. It gets easier when you take it in five steps in the same order every time: roots, trunks, divisions, cords, nerves."),
       afsnit: [

@@ -10,7 +10,7 @@
     'd-bugvaeg': { t: 'Bugvæg og bækken', d: 'Mavemuskler og bækkenknogler.', src: 'img/d-bugvaeg.svg' }
   });
   const LES = [
-    { nr: 'I', min: 11, plancher: ["d-hovedhals"],
+    { nr: 'I', min: 11, plancher: ["d-hovedhals", 'sp-kaebeled', 'sp-halsmuskler'],
       titel: t("Hoved, kæbe og hals", "Head, jaw and neck"),
       intro: t("Hovedet rummer hjernen og sanserne, kæben tygger og taler, og halsen bærer og bevæger hovedet. Her får du knogler, led, muskler og de vigtigste nerver.", "The head holds the brain and senses, the jaw chews and speaks, and the neck carries and moves the head. Here are the bones, joints, muscles and the most important nerves."),
       afsnit: [
@@ -31,7 +31,7 @@
         { t: 'sf', q: t("Kæbeleddet har en discus, der deler leddet i to rum.", "The jaw joint has a disc that divides it into two compartments."), r: true, x: t("Rotation i det nedre og glidning i det øvre rum.", "Rotation in the lower and gliding in the upper compartment.") },
         { t: 'par', q: t("Match nerve og funktion.", "Match nerve and function."), p: [[t("N. trigeminus", "Trigeminal nerve"), t("Tyggemuskler og følelse", "Chewing muscles and sensation")], [t("N. facialis", "Facial nerve"), t("Mimik", "Facial expression")], [t("N. accessorius", "Accessory nerve"), t("SCM og trapezius", "SCM and trapezius")], [t("N. phrenicus", "Phrenic nerve"), t("Mellemgulvet", "The diaphragm")]], x: t("Hver nerve har sit område.", "Each nerve has its territory.") },
       ] },
-    { nr: 'II', min: 12, plancher: ["d-rygsoejle2"],
+    { nr: 'II', min: 12, plancher: ["d-rygsoejle2", 'sp-lumbal-snit', 'sp-lumbal-ledbaand', 'sp-atlas-ledbaand'],
       titel: t("Rygsøjlen og ryggen", "The spine and the back"),
       intro: t("Rygsøjlen skal være stærk nok til at bære kroppen og bevægelig nok til at bøje, dreje og vippe. Her får du opbygning, led, ledbånd, muskler og nerver.", "The spine must be strong enough to carry the body and mobile enough to bend, turn and tilt. Here are structure, joints, ligaments, muscles and nerves."),
       afsnit: [
@@ -52,7 +52,7 @@
         { t: 'sf', q: t("Erector spinae strækker rygsøjlen.", "Erector spinae extends the spine."), r: true, x: t("Den holder kroppen oprejst.", "It keeps the body upright.") },
         { t: 'par', q: t("Match tilstand og beskrivelse.", "Match condition and description."), p: [[t("Diskusprolaps", "Disc herniation"), t("Disken trykker på en nerverod", "The disc presses on a nerve root")], [t("Skoliose", "Scoliosis"), t("Sidekrumning med drejning", "Lateral curvature with rotation")], [t("Spinalstenose", "Spinal stenosis"), t("Indsnævret rygmarvskanal", "Narrowed spinal canal")], [t("Cauda equina syndrom", "Cauda equina syndrome"), t("Akut, kræver øjeblikkelig hjælp", "Acute, requires immediate help")]], x: t("Hver tilstand har sine kendetegn.", "Each condition has its features.") },
       ] },
-    { nr: 'III', min: 11, plancher: ["d-thorax"],
+    { nr: 'III', min: 11, plancher: ["d-thorax", 'sp-thorax-indefra', 'sp-brystmuskler', 'sp-thoraxhule'],
       titel: t("Thorax og åndedræt", "Thorax and breathing"),
       intro: t("Brystkassen beskytter hjerte og lunger og er samtidig en bevægelig pumpe. Her får du knogler, led, åndedrætsmuskler og de vigtigste nerver.", "The chest protects the heart and lungs and is also a mobile pump. Here are bones, joints, breathing muscles and the most important nerves."),
       afsnit: [
@@ -71,7 +71,7 @@
         { t: 'sf', q: t("Udånding i hvile kræver aktiv sammentrækning af mavemusklerne.", "Quiet expiration requires active contraction of the abdominal muscles."), r: false, x: t("Den er for det meste passiv.", "It is mostly passive.") },
         { t: 'par', q: t("Match del og funktion.", "Match part and function."), p: [[t("Diaphragma", "Diaphragm"), t("Den vigtigste indåndingsmuskel", "The main inspiratory muscle")], [t("Pleura", "Pleura"), t("Lader lungen følge brystkassen", "Lets the lung follow the chest wall")], [t("Mediastinum", "Mediastinum"), t("Rum for hjerte og store kar", "Space for heart and great vessels")], [t("Costalbrusk", "Costal cartilage"), t("Giver brystkassen fleksibilitet", "Gives the chest wall flexibility")]], x: t("Hver del har sin rolle i åndedrættet.", "Each part has its role in breathing.") },
       ] },
-    { nr: 'IV', min: 11, plancher: ["d-bugvaeg"],
+    { nr: 'IV', min: 11, plancher: ["d-bugvaeg", 'sp-bugmuskler', 'sp-lyskekanal', 'sp-lyskering'],
       titel: t("Mave og bækken", "Abdomen and pelvis"),
       intro: t("Maveregionen skal både beskytte organerne og stabilisere kroppen. Bækkenet forbinder ryggen med benene og rummer bækkenbunden.", "The abdomen must protect the organs and stabilise the body. The pelvis connects the spine to the legs and holds the pelvic floor."),
       afsnit: [
