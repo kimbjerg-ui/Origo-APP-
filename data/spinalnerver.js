@@ -26,7 +26,7 @@
         { t: 'sf', q: t("Grå substans ligger yderst i rygmarven.", "Grey matter lies outermost in the spinal cord."), r: false, x: t("Den ligger inderst. Hvid substans er yderst.", "It lies innermost. White matter is outermost.") },
         { t: 'par', q: t("Match nerverod og område.", "Match nerve root and area."), p: [[t("C6", "C6"), t("Tommelfinger", "Thumb")], [t("C8", "C8"), t("Lillefinger", "Little finger")], [t("L5", "L5"), t("Fodryg", "Dorsum of foot")], [t("S1", "S1"), t("Yderside af foden", "Outer foot")]], x: t("Brug dem som huskeregel.", "Use them as a rule of thumb.") },
       ] },
-    { nr: 'II', min: 11, plancher: [],
+    { nr: 'II', min: 11, plancher: ['sp-gluteal-nerver'],
       titel: t("Plexus og perifere nerver", "Plexuses and peripheral nerves"),
       intro: t("Ventrale rami fra flere segmenter flettes sammen til nervefletninger, plexus. Derfra udgår de perifere nerver til arme, ben og stamme.", "Ventral rami from several segments are woven together into nerve plexuses. From these arise the peripheral nerves to arms, legs and trunk."),
       afsnit: [

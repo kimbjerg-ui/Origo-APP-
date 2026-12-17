@@ -48,7 +48,7 @@
         { t: 'sf', q: t("Højre ventrikel har den tykkeste væg.", "The right ventricle has the thickest wall."), r: false, x: t("Det er venstre ventrikel.", "It is the left ventricle.") },
         { t: 'par', q: t("Match station og indhold.", "Match station and content."), p: [[t("Højre atrium", "Right atrium"), t("Modtager blod fra vena cava", "Receives blood from the vena cava")], [t("Venstre ventrikel", "Left ventricle"), t("Pumper ud i aorta", "Pumps into the aorta")], [t("Lungerne", "Lungs"), t("Blodet optager ilt", "The blood takes up oxygen")], [t("Mitralklappen", "Mitral valve"), t("Mellem venstre atrium og ventrikel", "Between left atrium and ventricle")]], x: t("Følg blodets cirkel.", "Follow the circle of the blood.") },
       ] },
-    { nr: 'III', min: 12, plancher: [],
+    { nr: 'III', min: 12, plancher: ['sp-rotatorcuff-bag', 'sp-rotatorcuff-for'],
       titel: t("Rotatorcuff og skulderrytme, trin for trin", "Rotator cuff and shoulder rhythm, step by step"),
       intro: t("Skulderen er kroppens mest bevægelige led, men også et af de mest sårbare. Her får du de fire små muskler, der holder kuglen i skålen, og forklaringen på, hvorfor armen kan løftes over hovedet.", "The shoulder is the body's most mobile joint but also one of the most vulnerable. Here are the four small muscles that keep the ball in the socket and the explanation of why the arm can be lifted above the head."),
       afsnit: [
@@ -67,7 +67,7 @@
         { t: 'sf', q: t("Rotatorcuffen er en stor muskel på overarmens forside.", "The rotator cuff is one large muscle on the front of the upper arm."), r: false, x: t("Det er fire små muskler omkring skulderleddet.", "It is four small muscles around the shoulder joint.") },
         { t: 'par', q: t("Match muskel og nerve.", "Match muscle and nerve."), p: [[t("Supraspinatus", "Supraspinatus"), t("N. suprascapularis", "Suprascapular nerve")], [t("Teres minor", "Teres minor"), t("N. axillaris", "Axillary nerve")], [t("Infraspinatus", "Infraspinatus"), t("N. suprascapularis (samme som supraspinatus)", "Suprascapular nerve (same as supraspinatus)")], [t("Subscapularis", "Subscapularis"), t("Nn. subscapulares", "Subscapular nerves")]], x: t("Rotatorcuffens nerver.", "The nerves of the rotator cuff.") },
       ] },
-    { nr: 'IV', min: 14, plancher: [],
+    { nr: 'IV', min: 14, plancher: ['sp-gluteal-nerver'],
       titel: t("Lumbosakral plexus og ischiadicus, trin for trin", "Lumbosacral plexus and the sciatic nerve, step by step"),
       intro: t("Benets nerver kommer fra to sammenhængende nervefletninger i lænden og bækkenet. Her får du overblikket, og så følger vi den længste nerve i kroppen, n. ischiadicus, fra bækkenet til foden.", "The nerves of the leg come from two connected plexuses in the lower back and pelvis. Here is the overview, and then we follow the longest nerve in the body, the sciatic nerve, from the pelvis to the foot."),
       afsnit: [
@@ -88,7 +88,7 @@
         { t: 'sf', q: t("Plexus lumbalis ligger bag piriformis i bækkenet.", "The lumbar plexus lies behind piriformis in the pelvis."), r: false, x: t("Det er plexus sacralis. Plexus lumbalis ligger i psoas major.", "That is the sacral plexus. The lumbar plexus lies in psoas major.") },
         { t: 'par', q: t("Match nerve og område.", "Match nerve and area."), p: [[t("N. femoralis", "Femoral nerve"), t("Quadriceps", "Quadriceps")], [t("N. obturatorius", "Obturator nerve"), t("Adduktorerne", "Adductors")], [t("N. gluteus inferior", "Inferior gluteal nerve"), t("Gluteus maximus", "Gluteus maximus")], [t("N. tibialis", "Tibial nerve"), t("Læggens bagside", "Back of the calf")]], x: t("Nerverne i benet.", "The nerves of the leg.") }
       ] },
-    { nr: 'V', min: 14, plancher: ["d-knae-ledbaand"],
+    { nr: 'V', min: 14, plancher: ["d-knae-ledbaand", 'sp-knae-for', 'sp-knae-bag'],
       titel: t("Knæets ledbånd og menisker, trin for trin", "Ligaments and menisci of the knee, step by step"),
       intro: t("Knæet er et hængsel, men uden knoglestabilitet: lårbenets runde kondyler hviler på skinnebenets næsten flade plateau. Alt stabilitet kommer fra bånd, menisker og muskler. Her tager vi dem i fire trin.", "The knee is a hinge but without bony stability: the rounded condyles of the femur rest on the almost flat plateau of the tibia. All stability comes from ligaments, menisci and muscles. We take them in four steps."),
       afsnit: [
@@ -111,7 +111,7 @@
         { t: 'sf', q: t("Korsbåndene sidder uden for ledkapslen på knæets yderside.", "The cruciate ligaments lie outside the joint capsule on the outer side of the knee."), r: false, x: t("De ligger inde i leddet, mellem kondylerne.", "They lie inside the joint, between the condyles.") },
         { t: 'par', q: t("Match bånd og funktion.", "Match ligament and function."), p: [[t("ACL", "ACL"), t("Tibia frem", "Tibia forward")], [t("PCL", "PCL"), t("Tibia bagud", "Tibia backward")], [t("MCL", "MCL"), t("Valgus", "Valgus")], [t("LCL", "LCL"), t("Varus", "Varus")]], x: t("De fire hovedbånd.", "The four main ligaments.") }
       ] },
-    { nr: 'VI', min: 12, plancher: [],
+    { nr: 'VI', min: 12, plancher: ['sp-fodled'],
       titel: t("Anklens ledbånd, trin for trin", "Ligaments of the ankle, step by step"),
       intro: t("Anklen forstuves oftere end noget andet led. Her får du de tre grupper af ledbånd og forklaringen på, hvorfor ydersiden skades og indersiden næsten aldrig.", "The ankle is sprained more often than any other joint. Here are the three groups of ligaments and the explanation of why the outer side is hurt and the inner side almost never."),
       afsnit: [
@@ -132,7 +132,7 @@
         { t: 'sf', q: t("Anklens mediale bånd er svagere end de laterale.", "The medial ankle ligaments are weaker than the lateral ones."), r: false, x: t("Lig. deltoideum er meget stærkt.", "The deltoid ligament is very strong.") },
         { t: 'par', q: t("Match bånd og gruppe.", "Match ligament and group."), p: [[t("ATFL", "ATFL"), t("Lateralt", "Lateral")], [t("Lig. deltoideum", "Deltoid ligament"), t("Medialt", "Medial")], [t("Lig. tibiofibulare", "Tibiofibular ligament"), t("Syndesmose", "Syndesmosis")], [t("CFL", "CFL"), t("Lateralt (calcaneus til fibula)", "Lateral (calcaneus to fibula)")]], x: t("Ledbåndene omkring anklen.", "The ligaments around the ankle.") }
       ] },
-    { nr: 'VII', min: 12, plancher: [],
+    { nr: 'VII', min: 12, plancher: ['sp-baekkenbund', 'sp-baekkenmuskler'],
       titel: t("Bækkenbunden, trin for trin", "The pelvic floor, step by step"),
       intro: t("Bækkenbunden er et muskelgulv i bunden af bækkenet. Den bærer organerne, lukker for urin og afføring og samarbejder med mave, ryg og mellemgulv. Her er den i fire trin.", "The pelvic floor is a muscular floor at the bottom of the pelvis. It supports the organs, closes for urine and stool and works together with the abdomen, back and diaphragm. Here it is in four steps."),
       afsnit: [

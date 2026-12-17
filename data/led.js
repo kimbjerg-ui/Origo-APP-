@@ -64,7 +64,7 @@
         { t: 'sf', q: t('En motorisk enhed er en motorisk nervecelle og de muskelfibre, den styrer.', 'A motor unit is one motor neuron and the muscle fibres it controls.'), r: true, x: t('Små enheder giver fine bevægelser.', 'Small units give fine movements.') },
         { t: 'par', q: t('Match fibertype og egenskab.', 'Match the fibre type with its property.'), p: [[t('Type I', 'Type I'), t('Langsom og udholdende', 'Slow and enduring')], [t('Type II', 'Type II'), t('Hurtig og kraftfuld, trættes før', 'Fast and powerful, tires sooner')], [t('Sene', 'Tendon'), t('Forbinder muskel med knogle', 'Connects muscle to bone')]], x: t('Type I bruger ilt og holder længe. Type II giver kraft.', 'Type I uses oxygen and lasts long. Type II gives power.') }
       ] },
-    { nr: 'III', min: 12, plancher: [],
+    { nr: 'III', min: 12, plancher: ['sp-skulderled', 'sp-albueled', 'sp-hofteled', 'sp-knae-for', 'sp-fodled'],
       titel: t('De store led: skulder, albue, hofte, knæ og ankel', 'The major joints: shoulder, elbow, hip, knee and ankle'),
       intro: t('Her får du overblikket over kroppens store led: hvad de består af, hvordan de bevæger sig, og hvor de typisk bliver skadet.', 'Here you get an overview of the body\'s major joints: what they consist of, how they move and where they are typically injured.'),
       afsnit: [

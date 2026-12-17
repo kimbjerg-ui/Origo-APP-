@@ -26,7 +26,7 @@
         { t: 'sf', q: t("Det meste af næringsoptagelsen sker i tyktarmen.", "Most nutrient absorption takes place in the large intestine."), r: false, x: t("Det sker i tyndtarmen.", "It takes place in the small intestine.") },
         { t: 'par', q: t("Match organ og opgave.", "Match organ and task."), p: [[t("Lever", "Liver"), t("Danner galde", "Makes bile")], [t("Milt", "Spleen"), t("Renser blodet", "Cleans the blood")], [t("Tyktarm", "Large intestine"), t("Optager vand", "Absorbs water")], [t("Tyndtarm", "Small intestine"), t("Optager næringsstoffer", "Absorbs nutrients")]], x: t("Hvert organ har sin hovedopgave.", "Each organ has a main task.") },
       ] },
-    { nr: 'II', min: 11, plancher: [],
+    { nr: 'II', min: 11, plancher: ['sp-baekkenorganer'],
       titel: t("Bækkenorganer", "Pelvic organs"),
       intro: t("Bækkenet rummer urinvejenes nedre del, endetarmen og de indre kønsorganer. Bækkenbunden bærer dem nedefra.", "The pelvis holds the lower urinary tract, the rectum and the internal reproductive organs. The pelvic floor supports them from below."),
       afsnit: [

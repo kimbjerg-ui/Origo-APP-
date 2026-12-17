@@ -6,7 +6,7 @@
   Object.assign(OB.PLANCHER, {
   });
   const LES = [
-    { nr: 'I', min: 11, plancher: [],
+    { nr: 'I', min: 11, plancher: ['sp-knae-snit'],
       titel: t("Brusk, ledtyper og rørknogle", "Cartilage, joint types and long bones"),
       intro: t("Brusk og knogle er kroppens støttevæv. Her får du de tre typer brusk, ledtyperne og rørknoglens opbygning.", "Cartilage and bone are the supporting tissues of the body. Here are the three types of cartilage, the joint types and the structure of a long bone."),
       afsnit: [
@@ -27,7 +27,7 @@
         { t: 'sf', q: t("Epiglottis består af elastisk brusk.", "The epiglottis is made of elastic cartilage."), r: true, x: t("Den er bøjelig.", "It is flexible.") },
         { t: 'par', q: t("Match led og type.", "Match joint and type."), p: [[t("Albue", "Elbow"), t("Hængselled", "Hinge")], [t("Atlas og axis", "Atlas and axis"), t("Drejeled", "Pivot")], [t("Hofte", "Hip"), t("Kugleled", "Ball-and-socket")], [t("Suturer", "Sutures"), t("Fibrøst led", "Fibrous joint")]], x: t("Ledtypen følger bevægeligheden.", "The joint type follows the mobility.") },
       ] },
-    { nr: 'II', min: 11, plancher: [],
+    { nr: 'II', min: 11, plancher: ['sp-rotatorcuff-for'],
       titel: t("Skeletmuskel, sener og slimsække", "Skeletal muscle, tendons and bursae"),
       intro: t("Her får du skeletmuskelens opbygning samt de strukturer, der hjælper sener og muskler med at glide: seneskeder, slimsække, retinakler og kulisser.", "Here are the structure of skeletal muscle and the structures that help tendons and muscles glide: tendon sheaths, bursae, retinacula and tunnels."),
       afsnit: [
