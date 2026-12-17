@@ -6,7 +6,7 @@ import { grupper, gruppeSync } from './grupper.js?v=72';
 import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
-import { mundtlig } from './mundtlig.js?v=15';
+import { mundtlig } from './mundtlig.js?v=16';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
@@ -22,7 +22,7 @@ const dayStr = (d = new Date()) => d.toISOString().slice(0, 10);
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return dayStr(d); };
 const app = $('#app');
 const src = id => OB.PLANCHER[id]?.src || `img/${id}.webp`;
-const kilde = id => OB.PLANCHER[id]?.sb ? `Planche: J. Sobotta, Atlas of Human Anatomy (1930), fig. ${OB.PLANCHER[id].sb}. Offentligt domæne.` : OB.PLANCHER[id]?.cu ? `Planche: D. J. Cunningham, Text-book of Anatomy (1909), fig. ${OB.PLANCHER[id].cu}. Offentligt domæne.` : OB.PLANCHER[id]?.sp ? `Planche: W. Spalteholz, Hand Atlas of Human Anatomy (1930), fig. ${OB.PLANCHER[id].sp}. Offentligt domæne.` : OB.PLANCHER[id]?.sv ? 'Illustration: Servier Medical Art, CC BY 4.0.' : OB.PLANCHER[id]?.os ? 'Figur: OpenStax, Anatomy and Physiology 2e, CC BY-NC-SA 4.0.' : OB.PLANCHER[id]?.src ? 'Diagram: Origo.' : `Gray's Anatomy, fig. ${id.slice(1).replace(/[a-z]+$/, '')}.`;
+const kilde = id => OB.PLANCHER[id]?.py ? `Planche: W. Pye, Elementary Bandaging and Surgical Dressing (1886)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.wo ? `Planche: A. S. Woodwark, Medical Nursing (1914)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.sb ? `Planche: J. Sobotta, Atlas of Human Anatomy (1930), fig. ${OB.PLANCHER[id].sb}. Offentligt domæne.` : OB.PLANCHER[id]?.cu ? `Planche: D. J. Cunningham, Text-book of Anatomy (1909), fig. ${OB.PLANCHER[id].cu}. Offentligt domæne.` : OB.PLANCHER[id]?.sp ? `Planche: W. Spalteholz, Hand Atlas of Human Anatomy (1930), fig. ${OB.PLANCHER[id].sp}. Offentligt domæne.` : OB.PLANCHER[id]?.sv ? 'Illustration: Servier Medical Art, CC BY 4.0.' : OB.PLANCHER[id]?.os ? 'Figur: OpenStax, Anatomy and Physiology 2e, CC BY-NC-SA 4.0.' : OB.PLANCHER[id]?.src ? 'Diagram: Origo.' : `Gray's Anatomy, fig. ${id.slice(1).replace(/[a-z]+$/, '')}.`;
 
 // ---------- kapitler ----------
 // Engelsk indhold: oversættelser (OB.LEKTIONER_EN) lægges oven på de danske lektioner, når sproget er engelsk.
@@ -32,7 +32,7 @@ if (LANG === 'en') {
 }
 // Plancher, der ikke findes i denne variant (fx OpenStax i den rene), fjernes fra lektionerne, så de ikke går i stykker.
 // Origos egne tegninger vises sidst: de er svagere end atlasplancherne.
-const ownPl = id => { const p = OB.PLANCHER[id]; return p && p.src && !(p.sp || p.cu || p.sb || p.sv || p.os) ? 1 : 0; };
+const ownPl = id => { const p = OB.PLANCHER[id]; return p && p.src && !(p.sp || p.cu || p.sb || p.sv || p.os || p.py || p.wo) ? 1 : 0; };
 for (const L of [OB.LEKTIONER, OB.LEKTIONER_EN || {}]) for (const arr of Object.values(L)) for (const l of arr) if (l && Array.isArray(l.plancher)) l.plancher = l.plancher.filter(x => OB.PLANCHER[x]).sort((a, b) => ownPl(a) - ownPl(b));
 const KAPS = OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && (!k.skjult || k.kun3d)); // kun3d: skjult kapitel, men 3D og anatomi-quiz må bruge dets strukturer (rene varianten)
 const KAP = Object.fromEntries(KAPS.map(k => [k.id, k]));
@@ -1397,9 +1397,9 @@ function lookup(arg) {
     if (!k) { d.innerHTML = '<p class="mut lhint">Vælg en muskel, nerve eller knogle, eller søg øverst.</p>'; return; }
     if (k === 'plancher') {
       const PL = OB.PLANCHER, ids = Object.keys(PL);
-      const kind = i => PL[i].sb ? 'sb' : PL[i].cu ? 'cu' : PL[i].sp ? 'sp' : PL[i].sv ? 'sv' : PL[i].src ? 'ori' : 'gray';
-      const area = i => PL[i].sb || PL[i].cu || PL[i].sp ? PL[i].omr : PL[i].sv ? (PL[i].g === 'Anatomi' ? 'Servier: anatomi' : PL[i].g === 'Patologi' ? 'Servier: sygdomme' : 'Servier: fysiologi') : PL[i].src ? 'Origo-diagrammer' : "Gray's Anatomy (1918)";
-      const srcTxt = i => kind(i) === 'sb' ? `Sobotta 1930, fig. ${PL[i].sb}` : kind(i) === 'cu' ? `Cunningham 1909, fig. ${PL[i].cu}` : kind(i) === 'sp' ? `Spalteholz 1930, fig. ${PL[i].sp}` : kind(i) === 'sv' ? 'Servier Medical Art' : kind(i) === 'ori' ? 'Origo' : `Gray 1918, fig. ${i.slice(1).replace(/[a-z]+$/, '')}`;
+      const kind = i => PL[i].py ? 'py' : PL[i].wo ? 'wo' : PL[i].sb ? 'sb' : PL[i].cu ? 'cu' : PL[i].sp ? 'sp' : PL[i].sv ? 'sv' : PL[i].src ? 'ori' : 'gray';
+      const area = i => PL[i].py || PL[i].wo || PL[i].sb || PL[i].cu || PL[i].sp ? PL[i].omr : PL[i].sv ? (PL[i].g === 'Anatomi' ? 'Servier: anatomi' : PL[i].g === 'Patologi' ? 'Servier: sygdomme' : 'Servier: fysiologi') : PL[i].src ? 'Origo-diagrammer' : "Gray's Anatomy (1918)";
+      const srcTxt = i => kind(i) === 'py' ? `Pye 1886${PL[i].f ? ', fig. ' + PL[i].f : ''}` : kind(i) === 'wo' ? `Woodwark 1914${PL[i].f ? ', fig. ' + PL[i].f : ''}` : kind(i) === 'sb' ? `Sobotta 1930, fig. ${PL[i].sb}` : kind(i) === 'cu' ? `Cunningham 1909, fig. ${PL[i].cu}` : kind(i) === 'sp' ? `Spalteholz 1930, fig. ${PL[i].sp}` : kind(i) === 'sv' ? 'Servier Medical Art' : kind(i) === 'ori' ? 'Origo' : `Gray 1918, fig. ${i.slice(1).replace(/[a-z]+$/, '')}`;
       const areas = [...new Set(ids.map(area))].sort((a, b) => (a === 'Origo-diagrammer') - (b === 'Origo-diagrammer') || a.localeCompare(b, 'da'));
       let fa = '', fq = '';
       const draw = () => {

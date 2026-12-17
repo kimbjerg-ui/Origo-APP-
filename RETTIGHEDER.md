@@ -386,3 +386,8 @@ Tilføjelse (17. dec. 2026): yderligere 18 Cunningham-figurer (hoved, hals, brys
 ## Sobotta-plancher (17. dec. 2026): 31 hele plancher, `data/sobotta.js`
 
 Kilde: Johannes Sobotta (død 1945), Atlas of Human Anatomy, 4. engelske udgave ved J. P. McMurrich (død 1939), G. E. Stechert, New York 1930, scannet af Wellcome Collection (b31359723, Public Domain Mark). Udgivet 1930, så frit i USA fra 1. jan. 2026; forfatter og redaktør døde for over 70 år siden (EU). Usikkerhed: tegnerne (Sobottas atlas er tegnet af flere kunstnere) er ikke identificeret, og det kan ikke udelukkes, at en af dem døde senere end 1955. Figurnumre er læst fra scanningen; sider hvor numrene ikke kunne læses, er ikke brugt. Ikke juridisk rådgivning; jurist bør bekræfte før salg.
+
+
+## Sygeplejeplancher (18. dec. 2026): 57 figurer, `data/sygepleje.js`
+
+Kilder, begge scannet af Wellcome Collection med Public Domain Mark: Walter Pye, Elementary Bandaging and Surgical Dressing (London 1886, b21778656; 25 figurer) og A. S. Woodwark, Medical Nursing (London 1914, b21165488; Woodwark døde 1945; 32 figurer inkl. 6 feberkurver). Begge frie i USA (udgivet før 1931) og i EU for Woodwarks vedkommende. Pye: udgivet 1886, så forfatteren skulle være død efter 1955 for at være beskyttet i EU, hvilket er usandsynligt, men dødsåret er ikke verificeret. Illustratørerne er ikke identificeret. Ikke brugt: Practical Nursing (Maxwell og Pope, 1914), da medforfatteren Amy Popes dødsår ikke kunne findes; Bowsers bandageringsbog og Humphrys Manual of Nursing (begge "In copyright" hos Wellcome). Figurnumre er aflæst fra siderne; feberkurvernes sygdomsnavne er udledt af teksten omkring dem. Ikke juridisk rådgivning; jurist bør bekræfte før salg.
