@@ -380,3 +380,5 @@ Samme kilde og samme vurdering som første runde (Hand Atlas of Human Anatomy, e
 ## Cunningham-plancher (17. dec. 2026): 14 figurer, `data/cunningham.js`
 
 Kilde: D. J. Cunningham (død 1909), Text-book of Anatomy, W. Wood and Company, New York 1909, scannet af Wellcome Collection (b21225059, Public Domain Mark). Både forfatter (død for over 70 år siden) og udgivelse (før 1931) er uden for beskyttelse i EU og USA. Figurer: 265, 266, 267, 268, 272, 276, 278, 285, 288, 291, 294, 295, 299, 309 (underarm, hånd, lår, sæde, underben, fod, rygmuskler). Billederne er beskåret, så sidetekst og figurtekst er fjernet, og gemt som webp. Tegnerne er ikke identificeret (som for Spalteholz). Ikke juridisk rådgivning; jurist bør bekræfte før salg.
+
+Tilføjelse (17. dec. 2026): yderligere 18 Cunningham-figurer (hoved, hals, bryst, bugvæg, lyske, bækken): 310, 314, 320–325, 334, 335, 337a, 337b, 339, 340, 342, 344, 345, 346, 350. Samme kilde og vurdering som ovenfor, i alt 32 figurer fra Cunningham. De nye billeder er ikke forhåndscachet.

@@ -8,7 +8,7 @@
     'd-muskler-bag': { t: 'Musklerne set bagfra', d: 'De vigtigste overfladiske muskler med funktion.', src: 'img/d-muskler-bag.svg' }
   });
   const LES = [
-    { nr: 'I', min: 11, plancher: ['d-muskler-for', 'd-muskler-bag', 'sp-halsmuskler', 'sp-brystmuskler', 'sp-bugmuskler', 'sp-thorax-indefra', 'cu-ryg-dyb'],
+    { nr: 'I', min: 11, plancher: ['d-muskler-for', 'd-muskler-bag', 'sp-halsmuskler', 'sp-brystmuskler', 'sp-bugmuskler', 'sp-thorax-indefra', 'cu-ryg-dyb', 'cu-ansigt', 'cu-tyggemuskler1', 'cu-tyggemuskler2', 'cu-pterygoid', 'cu-hals-side', 'cu-hals-dyb', 'cu-suboccipital', 'cu-brystvaeg', 'cu-diafragma', 'cu-bugvaeg-dyb', 'cu-skraa-ext', 'cu-skraa-int', 'cu-bagvaeg2'],
       titel: t('Hals, ryg, bryst og mave', 'Neck, back, chest and abdomen'),
       intro: t('Stammens muskler holder dig oprejst, drejer kroppen og hjælper dig med at trække vejret. Her får du de vigtigste.', 'The muscles of the trunk keep you upright, turn the body and help you breathe. Here are the most important ones.'),
       afsnit: [
