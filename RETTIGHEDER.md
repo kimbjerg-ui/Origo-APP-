@@ -404,3 +404,13 @@ Kilde: Richard C. Cabot (død 1939), Physical Diagnosis, 5. udgave, William Wood
 ## Kapitel LJ "Klinisk undersøgelse i billeder" (18. dec. 2026)
 
 `data/klinisk-undersoegelse.js`: 3 lektioner, 18 quizspørgsmål, dansk og engelsk. Egne tekster, brugt med Cabot-planchernes rettighedsstatus (se ovenfor). Ingen doser eller grænseværdier. Skal gennemses af en læge før salg.
+
+## Ergoterapi: kilder undersøgt, ingen brugt (18. dec. 2026)
+
+Ingen af nedenstående er brugt i appen. Ergoterapi skal bygges med egne tegninger (Origo-diagrammer), hvis det bliver aktuelt.
+
+- Dunton, *Occupation Therapy: a manual for nurses* (1915): Dunton døde 1966, så værket er stadig beskyttet i EU. Må ikke bruges.
+- McKenzie, *Reclaiming the maimed* (1918, Wellcome-værk brfvdsnn): McKenzie døde 1938, men Wellcome mærker værket "In copyright". Bruges ikke, samme princip som Bowser og Humphry.
+- Wellcomes øvrige ergoterapi-materiale (fx Devine 1921): "In copyright". Må ikke bruges.
+- Deane, *Gymnastic treatment for joint and muscle disabilities* (1918): Wellcome Public Domain Mark, men Deanes dødsår er ikke fundet, og bogen hører til fysioterapi. Ikke brugt.
+- Husk: Wellcomes "Public Domain Mark" er ikke en juridisk garanti.
