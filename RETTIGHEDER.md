@@ -400,3 +400,7 @@ Fire lektioner (bandagering, skinner og nødhjælp, sengeleje og tryksår, puls 
 ## Cabot-plancher til lægeområdet (18. dec. 2026): 29 figurer, `data/cabot.js`
 
 Kilde: Richard C. Cabot (død 1939), Physical Diagnosis, 5. udgave, William Wood and Company, New York 1912, scannet af Wellcome Collection (b21175883, Public Domain Mark; originalen fra Countway Library via Medical Heritage Library). Udgivet 1912, så frit i USA; Cabot døde for over 70 år siden (EU). Usikkerhed: illustratørerne er ikke identificeret. Kun tegninger, diagrammer og instrumentbilleder er brugt; fotografier af patienter er bevidst udeladt (patienternes værdighed). Titler og beskrivelser er Origos egne og udledt af figurerne og deres labels; en læge bør gennemse dem. Ikke juridisk rådgivning; jurist bør bekræfte før salg.
+
+## Kapitel LJ "Klinisk undersøgelse i billeder" (18. dec. 2026)
+
+`data/klinisk-undersoegelse.js`: 3 lektioner, 18 quizspørgsmål, dansk og engelsk. Egne tekster, brugt med Cabot-planchernes rettighedsstatus (se ovenfor). Ingen doser eller grænseværdier. Skal gennemses af en læge før salg.
