@@ -395,3 +395,8 @@ Kilder, begge scannet af Wellcome Collection med Public Domain Mark: Walter Pye,
 ## Kapitel LI "Sygepleje i billeder" (18. dec. 2026): `data/sygeplejebilleder.js`
 
 Fire lektioner (bandagering, skinner og nødhjælp, sengeleje og tryksår, puls og feberkurver) med Origos egne tekster og 28 quiz-spørgsmål, skrevet fra almen sygeplejefaglig viden uden skolemateriale. Tegningerne er plancherne fra `data/sygepleje.js` (Pye 1886, Woodwark 1914). Ingen doser og ingen grænseværdier. De gamle metoder (fx genoplivning, dampbade) vises ikke som anvisninger; teksten henviser til moderne retningslinjer. Faktatjek mod en sygeplejefaglig kilde (fx Dansk Sygeplejeråd eller Sundhed.dk) anbefales før salg. Ikke juridisk rådgivning.
+
+
+## Cabot-plancher til lægeområdet (18. dec. 2026): 29 figurer, `data/cabot.js`
+
+Kilde: Richard C. Cabot (død 1939), Physical Diagnosis, 5. udgave, William Wood and Company, New York 1912, scannet af Wellcome Collection (b21175883, Public Domain Mark; originalen fra Countway Library via Medical Heritage Library). Udgivet 1912, så frit i USA; Cabot døde for over 70 år siden (EU). Usikkerhed: illustratørerne er ikke identificeret. Kun tegninger, diagrammer og instrumentbilleder er brugt; fotografier af patienter er bevidst udeladt (patienternes værdighed). Titler og beskrivelser er Origos egne og udledt af figurerne og deres labels; en læge bør gennemse dem. Ikke juridisk rådgivning; jurist bør bekræfte før salg.
