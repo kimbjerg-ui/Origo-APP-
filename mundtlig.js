@@ -3,7 +3,7 @@
 // Tjek altid mod jeres undervisning og de krav, jeres eksamen stiller.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const ownPl = id => { const p = OB.PLANCHER?.[id]; return p && p.src && !(p.sp || p.cu || p.sb || p.sv || p.os || p.py || p.wo || p.cb) ? 1 : 0; };
+const ownPl = id => { const p = OB.PLANCHER?.[id]; return p && p.src && !(p.sp || p.cu || p.sb || p.sv || p.os || p.py || p.wo || p.cb || p.nci) ? 1 : 0; };
 const VINKLER = ['1. Funktionel anatomi', '2. Led', '3. Muskler', '4. Bindevæv', '5. Nerver'];
 const VOPG = [
   'Beskriv bevægelserne over regionens led: frihedsgrader, akser, hvilke muskler der arbejder, og hvilken type muskelarbejde det er.',

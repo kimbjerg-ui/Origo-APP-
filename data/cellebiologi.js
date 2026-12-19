@@ -50,7 +50,7 @@
         { q: t('Hvorfor skal væsker, der gives i blodbanen, have samme koncentration som blodet?', 'Why must fluids given into the bloodstream have the same concentration as blood?'), a: [t('Ellers hæver eller skrumper cellerne på grund af osmose', 'Otherwise the cells swell or shrink because of osmosis'), t('Ellers stopper Na⁺/K⁺-pumpen helt i alle celler', 'Otherwise the Na⁺/K⁺ pump stops completely in all cells'), t('Ellers kan ilt ikke diffundere ind i cellerne', 'Otherwise oxygen cannot diffuse into the cells'), t('Ellers mister cellerne deres kerne og deler sig', 'Otherwise the cells lose their nucleus and divide')], r: 0, x: t('Vand søger mod den side, hvor der er flest opløste partikler.', 'Water moves towards the side with the most dissolved particles.') }
       ] },
 
-    { nr: 'III', min: 8, plancher: ['d-celle'],
+    { nr: 'III', min: 8, plancher: ['d-celle', 'nci-2513', 'nci-2512', 'nci-2493'],
       titel: t('Celledeling og DNA', 'Cell division and DNA'),
       intro: t('Fra DNA til protein, og hvordan cellen deler sig.', 'From DNA to protein, and how the cell divides.'),
       afsnit: [

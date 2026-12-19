@@ -414,3 +414,15 @@ Ingen af nedenstående er brugt i appen. Ergoterapi skal bygges med egne tegning
 - Wellcomes øvrige ergoterapi-materiale (fx Devine 1921): "In copyright". Må ikke bruges.
 - Deane, *Gymnastic treatment for joint and muscle disabilities* (1918): Wellcome Public Domain Mark, men Deanes dødsår er ikke fundet, og bogen hører til fysioterapi. Ikke brugt.
 - Husk: Wellcomes "Public Domain Mark" er ikke en juridisk garanti.
+
+## NCI-tegninger af normale og kræftceller (19. dec. 2026): 3 figurer, `data/nci.js`
+
+Kilde: National Cancer Institute, NCI Visuals Online, nr. 2493 (Normal And Cancer Cells, Labeled), 2512 (Normal And Cancer Cells Structure) og 2513 (Cell Division). Tegner: Pat Kenny (1989–1990). Kreditering: "Pat Kenny, National Cancer Institute".
+
+Tjek: NCI-siderne for alle tre viser "Reuse Restrictions: None, this image is in the public domain" (læst via søgning 19. dec. 2026; NCI var ikke direkte tilgængelig fra byggemiljøet den dag). Wikimedia Commons har kopier med licens "Public domain" og "Copyrighted: False". Filerne er hentet af Kim fra Commons, ikke fra NCI. Billederne er konverteret til webp og ellers uændrede; teksten på billederne er engelsk.
+
+Vist i: Cellebiologi, lektion III (Celledeling og DNA), og i planchevisningen under "Celler og kræft (NCI)".
+
+Ikke brugt: de stadie- og metastasetegninger af Terese Winslow (fx nr. 13328, 13326, 13301, 7285, 9153, 9232, 8277). Siderne er mærket "copyright protected", så de må ikke bruges uden tilladelse fra rettighedshaveren. Prostatabilledet 12161 kunne ikke læses, men har samme tegner. Mitosis (nr. 1761) og Cell Characteristics (nr. 2514) er læst som public domain, men er endnu ikke hentet.
+
+Ikke juridisk rådgivning; jurist bør bekræfte før salg.
