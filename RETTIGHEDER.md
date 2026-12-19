@@ -440,3 +440,12 @@ Ikke juridisk rådgivning; jurist bør bekræfte før salg.
 - LM Hånd og finmotorik, LN Ergonomi og arbejdsstillinger, LO Aktivitetsanalyse og LP Strålebehandling i dybden.
 - Tolv egne tegninger: `img/ergo-*.svg` og `img/straale-*.svg` (samt engelske `-en.svg`, endnu ikke koblet til appen). Tegnet af Origo som forenklede skemaer, intet kopieret.
 - Tekster skrevet af Origo ud fra almen faglig viden. Ingen doser og ingen grænseværdier (strålebehandling uden antal gange eller styrke). Skal gennemses af en ergoterapeut (LM, LN, LO) og en radiograf eller onkolog (LP) før salg.
+
+## Studieteknik og Journalføring (kapitel LQ og LR, 19. dec. 2026)
+
+Egne tekster og seks egne tegninger (`img/st-*.svg`, `img/jf-*.svg` med `-en`-udgaver). Intet er kopieret fra bøger, kurser eller sider. Studieteknik bygger på almindeligt kendte principper (spredt gentagelse, selvtest, forklaring med egne ord). Journalføring beskriver almindelig praksis for dokumentation og fortrolighed og er ikke juridisk rådgivning. Regler om journal, indsigt og tavshedspligt ændrer sig og bør tjekkes af en jurist eller underviser før salg.
+
+## Engelske tegninger (19. dec. 2026)
+
+De egne tegninger har en engelsk udgave (`-en.svg`). `app.js` bruger den, når sproget er engelsk. Ingen nye kilder.
+

@@ -70,6 +70,12 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 | LL | Sygepleje i praksis, del 2 | 3 | 12 | 4 | Egen tegning 4 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
 | LI | Sygepleje i billeder | 4 | 24 | 36 | Pye 1886 21, Woodwark 1914 15 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
 | LJ | Klinisk undersøgelse i billeder | 3 | 18 | 29 | Cabot 1912 29 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| LM | Hånd og finmotorik | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut eller fysioterapeut |
+| LN | Ergonomi og arbejdsstillinger | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut eller fysioterapeut |
+| LO | Aktivitetsanalyse | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut |
+| LP | Strålebehandling i dybden | 3 | 9 | 3 | Egen tegning 3 | Ja | Radiograf eller onkolog |
+| LQ | Studieteknik for sundhedsuddannelser | 3 | 9 | 3 | Egen tegning 3 | Ja | Underviser eller studievejleder |
+| LR | Journalføring og dokumentation | 3 | 9 | 3 | Egen tegning 3 | Ja | Sygeplejerske, og underviser eller jurist for regler om journal og fortrolighed |
 | XXXV | Strålefysik og strålebeskyttelse | 3 | 25 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
 | XXXVI | Billeddiagnostiske metoder | 3 | 27 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
 | XXXVII | Snitanatomi | 3 | 24 | 3 | Egen tegning 3 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
@@ -80,7 +86,7 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 ## Ting, der skal afklares uden for faggennemsynet
 
 - **Jurist:** rettighederne til alle kilder, før salg. Se `RETTIGHEDER.md`.
-- **OpenStax-figurer:** kapitlerne VIII og IX indeholder OpenStax-plader (CC BY-NC-SA). `openstax: false` i `data/ren.js` skal skjule dem i den rene udgave. Verificér i appen, at ingen vises.
+- **OpenStax-figurer:** kapitlerne VIII og IX indeholder OpenStax-plader (CC BY-NC-SA). `openstax: false` i `data/ren.js` skal skjule dem i den rene udgave. Verificeret 19. dec. 2026 i den kørende app: ingen OpenStax-figurer vises i den rene udgave, ingen lektioner peger på manglende figurer, og fodnote og kreditering nævner dem ikke.
 - **BodyParts3D:** appen og `RETTIGHEDER.md` siger CC BY 4.0, men de downloadede README-filer siger CC BY-SA 2.1 Japan. Tjek den version, der faktisk bruges.
 - **Terese Winslows NCI-illustrationer** er ophavsretligt beskyttede og bruges ikke.
 - **Artlist-licens** er ikke læst.
@@ -88,15 +94,4 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 
 ## Sådan gennemgår du
 
-Åbn https://origo-app.kimbjerg.workers.dev/app.html og gå til **Lær**. Tag ét kapitel ad gangen. Kapitlerne LK og LL (sygepleje i praksis) er nye og har ikke været gennemset af andre end Origo.
-
-## Tilføjet 19. dec. 2026 (efter oversigten ovenfor)
-
-| Nr. | Kapitel | Lektioner | Quiz | Tegninger | Kilder | Vises i ren udgave | Foreslået gennemsyn |
-|---|---|---|---|---|---|---|---|
-| LM | Hånd og finmotorik | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut eller fysioterapeut |
-| LN | Ergonomi og arbejdsstillinger | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut eller fysioterapeut |
-| LO | Aktivitetsanalyse | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut |
-| LP | Strålebehandling i dybden | 3 | 9 | 3 | Egen tegning 3 | Ja | Radiograf eller onkolog |
-
-LM og LN er sat til at vises for ergoterapi (LN også for fysioterapi), LP for radiografi. Kapitlerne LK, LL og LM til LP er nye og er ikke gennemset af andre end Origo.
+Åbn https://origo-app.kimbjerg.workers.dev/app.html og gå til **Lær**. Tag ét kapitel ad gangen. Kapitlerne LK til LR er nye og har ikke været gennemset af andre end Origo. Tegningerne findes også i en engelsk udgave, som vises, når appen står på engelsk.
