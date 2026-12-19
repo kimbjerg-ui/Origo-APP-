@@ -89,3 +89,14 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 ## Sådan gennemgår du
 
 Åbn https://origo-app.kimbjerg.workers.dev/app.html og gå til **Lær**. Tag ét kapitel ad gangen. Kapitlerne LK og LL (sygepleje i praksis) er nye og har ikke været gennemset af andre end Origo.
+
+## Tilføjet 19. dec. 2026 (efter oversigten ovenfor)
+
+| Nr. | Kapitel | Lektioner | Quiz | Tegninger | Kilder | Vises i ren udgave | Foreslået gennemsyn |
+|---|---|---|---|---|---|---|---|
+| LM | Hånd og finmotorik | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut eller fysioterapeut |
+| LN | Ergonomi og arbejdsstillinger | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut eller fysioterapeut |
+| LO | Aktivitetsanalyse | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut |
+| LP | Strålebehandling i dybden | 3 | 9 | 3 | Egen tegning 3 | Ja | Radiograf eller onkolog |
+
+LM og LN er sat til at vises for ergoterapi (LN også for fysioterapi), LP for radiografi. Kapitlerne LK, LL og LM til LP er nye og er ikke gennemset af andre end Origo.

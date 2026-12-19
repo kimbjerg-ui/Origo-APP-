@@ -435,3 +435,8 @@ Ikke juridisk rådgivning; jurist bør bekræfte før salg.
 ## Sygepleje i praksis, del 2 (kapitel LL, 19. dec. 2026)
 - Tre egne tegninger: `img/sy-vener.svg`, `img/sy-smerte.svg`, `img/sy-tryksaar.svg` (samt engelske `-en.svg`, endnu ikke koblet til appen). Tegnet af Origo som forenklede skemaer, intet kopieret.
 - Tekster skrevet af Origo ud fra almen sygeplejefaglig viden. Ingen doser og ingen grænseværdier. Blodprøvetagning er beskrevet som anatomi og stedvalg, ikke teknik. Skal gennemses af en sygeplejerske før salg.
+
+## Ergoterapi og strålebehandling (kapitel LM, LN, LO, LP, 19. dec. 2026)
+- LM Hånd og finmotorik, LN Ergonomi og arbejdsstillinger, LO Aktivitetsanalyse og LP Strålebehandling i dybden.
+- Tolv egne tegninger: `img/ergo-*.svg` og `img/straale-*.svg` (samt engelske `-en.svg`, endnu ikke koblet til appen). Tegnet af Origo som forenklede skemaer, intet kopieret.
+- Tekster skrevet af Origo ud fra almen faglig viden. Ingen doser og ingen grænseværdier (strålebehandling uden antal gange eller styrke). Skal gennemses af en ergoterapeut (LM, LN, LO) og en radiograf eller onkolog (LP) før salg.

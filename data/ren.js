@@ -10,6 +10,8 @@ OB.REN = {
     oevelser: true, // egne tekster og tolv egne streg-tegninger, ingen eksterne kilder
     biokemi: true, // egne tekster og tre egne tegninger, ingen eksterne kilder
     hygiejne: true, // egne tekster og tre egne tegninger, faglig reference (WHO, SSI), intet kopieret
+    ergohaand: true, ergonomi: true, aktivitetsanalyse: true, // egne tekster og tegninger, ingen doser
+    straalebehandling: true, // egne tekster og tegninger, ingen doser
     sygeplejepraksis2: true, // egne tekster og tre egne tegninger (vener, smerteskala, tryksår), ingen doser
     sygeplejepraksis: true, // egne tekster og tre egne tegninger (pulspunkter, injektionssteder, lejring), ingen doser
     klinundersoegelse: true, // egne tekster, Cabot 1912, ingen doser
