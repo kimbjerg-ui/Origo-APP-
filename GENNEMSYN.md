@@ -76,6 +76,7 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 | LP | Strålebehandling i dybden | 3 | 9 | 3 | Egen tegning 3 | Ja | Radiograf eller onkolog |
 | LQ | Studieteknik for sundhedsuddannelser | 3 | 9 | 3 | Egen tegning 3 | Ja | Underviser eller studievejleder |
 | LR | Journalføring og dokumentation | 3 | 9 | 3 | Egen tegning 3 | Ja | Sygeplejerske, og underviser eller jurist for regler om journal og fortrolighed |
+| LS | Holdtræning: opbyg og led et pas | 3 | 9 | 3 | Egen tegning 3 | Ja | Fysioterapeut |
 | XXXV | Strålefysik og strålebeskyttelse | 3 | 25 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
 | XXXVI | Billeddiagnostiske metoder | 3 | 27 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
 | XXXVII | Snitanatomi | 3 | 24 | 3 | Egen tegning 3 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |

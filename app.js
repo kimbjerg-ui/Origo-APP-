@@ -22,7 +22,7 @@ const dayStr = (d = new Date()) => d.toISOString().slice(0, 10);
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return dayStr(d); };
 const app = $('#app');
 // Egne tegninger har en engelsk udgave (-en.svg), som bruges, når sproget er engelsk.
-const ENSVG = new Set(['ergo-analyse', 'ergo-belastning', 'ergo-graduering', 'ergo-greb', 'ergo-haand', 'ergo-nerver', 'ergo-neutral', 'ergo-siddende', 'ergo-venn', 'jf-fakta', 'jf-formaal', 'jf-tavshed', 'st-aktiv', 'st-glemmekurve', 'st-plan', 'straale-forloeb', 'straale-fraktion', 'straale-volumener', 'sy-injektionssteder', 'sy-lejring', 'sy-pulspunkter', 'sy-smerte', 'sy-tryksaar', 'sy-vener']);
+const ENSVG = new Set(['ergo-analyse', 'ergo-belastning', 'ergo-graduering', 'ergo-greb', 'ergo-haand', 'ergo-nerver', 'ergo-neutral', 'ergo-siddende', 'ergo-venn', 'ht-instruktion', 'ht-pas', 'ht-tilpas', 'jf-fakta', 'jf-formaal', 'jf-tavshed', 'st-aktiv', 'st-glemmekurve', 'st-plan', 'straale-forloeb', 'straale-fraktion', 'straale-volumener', 'sy-injektionssteder', 'sy-lejring', 'sy-pulspunkter', 'sy-smerte', 'sy-tryksaar', 'sy-vener']);
 const src = id => { const s = OB.PLANCHER[id]?.src || `img/${id}.webp`, m = /^img\/([a-z-]+)\.svg$/.exec(s); return LANG === 'en' && m && ENSVG.has(m[1]) ? `img/${m[1]}-en.svg` : s; };
 const kilde = id => OB.PLANCHER[id]?.nci ? `Billede: ${OB.PLANCHER[id].cr}, National Cancer Institute (NCI Visuals Online, nr. ${OB.PLANCHER[id].nci}). Offentligt domæne.` : OB.PLANCHER[id]?.cb ? `Planche: R. C. Cabot, Physical Diagnosis (1912)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.py ? `Planche: W. Pye, Elementary Bandaging and Surgical Dressing (1886)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.wo ? `Planche: A. S. Woodwark, Medical Nursing (1914)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.sb ? `Planche: J. Sobotta, Atlas of Human Anatomy (1930), fig. ${OB.PLANCHER[id].sb}. Offentligt domæne.` : OB.PLANCHER[id]?.cu ? `Planche: D. J. Cunningham, Text-book of Anatomy (1909), fig. ${OB.PLANCHER[id].cu}. Offentligt domæne.` : OB.PLANCHER[id]?.sp ? `Planche: W. Spalteholz, Hand Atlas of Human Anatomy (1930), fig. ${OB.PLANCHER[id].sp}. Offentligt domæne.` : OB.PLANCHER[id]?.sv ? 'Illustration: Servier Medical Art, CC BY 4.0.' : OB.PLANCHER[id]?.os ? 'Figur: OpenStax, Anatomy and Physiology 2e, CC BY-NC-SA 4.0.' : OB.PLANCHER[id]?.src ? 'Diagram: Origo.' : `Gray's Anatomy, fig. ${id.slice(1).replace(/[a-z]+$/, '')}.`;
 
@@ -1591,6 +1591,7 @@ function snippet(b, ws) {
   const s = Math.max(0, i - 50); let e = Math.min(b.length, i + 110);
   return (s ? '… ' : '') + b.slice(s, e).trim() + (e < b.length ? ' …' : '');
 }
+let sogAndre = false;
 function sog() {
   TRACK('soeg');
   if (!REN && !OB.EKS && !sog.loading) { sog.loading = true; const sc = document.createElement('script'); sc.src = 'data/eksamen.js'; sc.onload = () => { EIDX = null; $('#sQ')?.dispatchEvent(new Event('input')); }; document.head.append(sc); }
@@ -1604,12 +1605,16 @@ function sog() {
     const q = inp.value.trim(), ws = lc(q).split(/\s+/).filter(Boolean).flatMap(synOf);
     if (!q) { res.innerHTML = tom(); hits = []; return; }
     hits = findAll(q);
-    if (!hits.length) { res.innerHTML = `<p class="stom">Ingen træf for «${esc(q)}». Prøv et kortere ord, eller stav det på latin.</p>`; return; }
+    // Med en valgt uddannelse skjules lektioner fra andre fag som standard. En knap viser dem igen.
+    const andre = S.udd ? hits.filter(x => x.g === 'Lektioner' && / · Andet fag$/.test(x.sub || '')) : [];
+    const andreKnap = andre.length ? `<p class="mut small" style="margin:10px 12px 0"><button class="pill" type="button" data-andre="${sogAndre ? 0 : 1}">${sogAndre ? 'Skjul lektioner fra andre fag' : `Vis ${andre.length} lektion${andre.length === 1 ? '' : 'er'} fra andre fag`}</button></p>` : '';
+    if (andre.length && !sogAndre) hits = hits.filter(x => !andre.includes(x));
+    if (!hits.length) { res.innerHTML = `<p class="stom">Ingen træf for «${esc(q)}». Prøv et kortere ord, eller stav det på latin.</p>${andreKnap}`; return; }
     const best = g => Math.max(-1, ...hits.filter(x => x.g === g).map(x => x.sc));
     res.innerHTML = [...GRP].sort((a, b) => best(b) - best(a)).map(g => {
       const h = hits.filter(x => x.g === g); if (!h.length) return '';
       return `<section><h3>${g} <span class="mut">${h.length}</span></h3>${h.slice(0, 6).map(x => `<button class="shit" type="button" data-i="${hits.indexOf(x)}"><b>${mark(x.t, ws)}</b>${x.sub ? `<span class="ssub">${esc(x.sub)}</span>` : ''}${x.b ? `<span class="ssn">${mark(snippet(x.b, ws), ws)}</span>` : ''}</button>`).join('')}${h.length > 6 ? `<p class="mut small" style="margin:4px 12px 0">og ${h.length - 6} mere. Skriv flere ord for at finde det præcise.</p>` : ''}</section>`;
-    }).join('');
+    }).join('') + andreKnap;
   }
   function go(x) {
     if (x.plate) { close(); openPlate(x.plate); return; }
@@ -1626,7 +1631,7 @@ function sog() {
     if (e.key === 'ArrowDown') { e.preventDefault(); b[Math.min(i + 1, b.length - 1)].focus(); }
     if (e.key === 'ArrowUp') { e.preventDefault(); i ? b[i - 1].focus() : inp.focus(); }
   };
-  res.onclick = e => { const w = e.target.closest('[data-w]'); if (w) { inp.value = w.dataset.w; draw(); inp.focus(); return; } const b = e.target.closest('[data-i]'); if (b) go(hits[+b.dataset.i]); };
+  res.onclick = e => { const a = e.target.closest('[data-andre]'); if (a) { sogAndre = a.dataset.andre === '1'; draw(); return; } const w = e.target.closest('[data-w]'); if (w) { inp.value = w.dataset.w; draw(); inp.focus(); return; } const b = e.target.closest('[data-i]'); if (b) go(hits[+b.dataset.i]); };
   draw(); inp.focus();
 }
 

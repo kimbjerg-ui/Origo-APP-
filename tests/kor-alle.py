@@ -16,6 +16,9 @@ ok('Alle script-versioner er ens', len({v for _, v in scripts}) == 1, str({v for
 ok('Alle data-filer ligger i sw.js', all(s in sw for s, _ in scripts if s.startswith('data/') and s != 'data/openstax.js'), str([s for s, _ in scripts if s.startswith('data/') and s != 'data/openstax.js' and s not in sw]))
 for f in ['app.js'] + [s for s, _ in scripts]:
     r = subprocess.run(['node', '--check', f'{ROD}/{f}'], capture_output=True, text=True); ok('Syntaks ' + f, r.returncode == 0, r.stderr[:200])
+ensvg = set(re.findall(r"'([a-z0-9-]+)'", re.search(r'const ENSVG = new Set\(\[([^\]]*)\]\)', open(f'{ROD}/app.js', encoding='utf-8').read()).group(1)))
+filer = {f[:-7] for f in os.listdir(f'{ROD}/img') if f.endswith('-en.svg')}
+ok('Alle engelske tegninger er koblet på i app.js (ENSVG)', filer <= ensvg, str(sorted(filer - ensvg)))
 # 2. Browser
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT)], cwd=ROD, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.2)
 try:

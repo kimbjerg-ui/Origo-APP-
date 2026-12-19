@@ -13,6 +13,7 @@ OB.REN = {
     ergohaand: true, ergonomi: true, aktivitetsanalyse: true, // egne tekster og tegninger, ingen doser
     straalebehandling: true, // egne tekster og tegninger, ingen doser
     studieteknik: true, // egne tekster og tegninger, intet kopieret
+    holdtraening: true, // egne tekster og tegninger, ingen tal eller doser; bør gennemses af fysioterapeut
     journalfoering: true, // egne tekster og tegninger, intet kopieret; regler bør tjekkes af fagperson
     sygeplejepraksis2: true, // egne tekster og tre egne tegninger (vener, smerteskala, tryksår), ingen doser
     sygeplejepraksis: true, // egne tekster og tre egne tegninger (pulspunkter, injektionssteder, lejring), ingen doser
