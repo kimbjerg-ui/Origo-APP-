@@ -729,7 +729,7 @@ function home() {
   <div id="exBox" hidden class="card" style="margin:-6px 0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   <div class="duo">
     ${TOM ? `<a class="cont" href="#noter"><span class="eyebrow">Kom i gang</span><span class="t">Læg dit eget stof ind</span><p>Upload dine noter, slides og PDF'er under Mit stof, og få kort og spørgsmål ud fra dem.</p><span style="display:flex;align-items:center;gap:14px;margin-top:8px;flex-wrap:wrap;position:relative"><span class="btn acc">Åbn Mit stof</span></span></a>` : started ? '' : `<a class="cont" href="#${last}">
-      <img src="${src(les.plancher[0])}" alt="">
+      ${les.plancher[0] ? `<img src="${src(les.plancher[0])}" alt="">` : ''}
       <span class="eyebrow">${started ? 'Fortsæt hvor du slap' : 'Start her'}</span>
       <span class="t">${esc(KAP[kap].titel)}</span><span class="les">${les.nr}. ${esc(les.titel)}</span>
       <p>${esc(les.intro)}</p>
@@ -810,7 +810,7 @@ function chapter(kap) {
   const k = KAP[kap], L = LES(kap);
   app.innerHTML = `<div class="kick">Kapitel ${k.nr}</div><h1>${esc(k.titel)}</h1><p class="lead" style="margin-bottom:28px">${esc(k.intro)}</p>
   <div class="mgrid">${L.map((l, i) => `<a class="card" href="#${kap}-${i + 1}" style="text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;padding:0;overflow:hidden">
-    <span style="display:grid;place-items:center;height:170px;background:var(--paper)"><img src="${src(l.plancher[0])}" alt="" style="max-height:150px;max-width:90%;object-fit:contain"></span>
+    ${l.plancher[0] ? `<span style="display:grid;place-items:center;height:170px;background:var(--paper)"><img src="${src(l.plancher[0])}" alt="" style="max-height:150px;max-width:90%;object-fit:contain"></span>` : ''}
     <span style="padding:4px 18px 18px;display:flex;flex-direction:column;gap:6px"><span class="kick">Lektion ${l.nr} · ca. ${l.min} min${S.done[`${kap}-${i + 1}`] ? ' · <b style="color:var(--acc-ink)">✓ gennemført</b>' : ''}${medalje(`${kap}-${i + 1}`) ? ' ' + medSvg(medalje(`${kap}-${i + 1}`), 18) : ''}</span><b style="font:600 22px var(--serif)">${esc(l.titel)}</b><span class="mut small">${esc(l.intro)}</span></span></a>`).join('')}</div>`;
 }
 

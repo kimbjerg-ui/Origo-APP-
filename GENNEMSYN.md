@@ -87,7 +87,7 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 
 - **Jurist:** rettighederne til alle kilder, før salg. Se `RETTIGHEDER.md`.
 - **OpenStax-figurer:** kapitlerne VIII og IX indeholder OpenStax-plader (CC BY-NC-SA). `openstax: false` i `data/ren.js` skal skjule dem i den rene udgave. Verificeret 19. dec. 2026 i den kørende app: ingen OpenStax-figurer vises i den rene udgave, ingen lektioner peger på manglende figurer, og fodnote og kreditering nævner dem ikke.
-- **BodyParts3D:** appen og `RETTIGHEDER.md` siger CC BY 4.0, men de downloadede README-filer siger CC BY-SA 2.1 Japan. Tjek den version, der faktisk bruges.
+- **BodyParts3D:** kildens egen licenside angiver i dag CC BY 4.0 (19. dec. 2026), som appen krediterer. De tidligere downloadede README-filer sagde CC BY-SA 2.1 Japan. Jurist bør bekræfte, at den ældre licens ikke stiller strengere krav til modeller fra de gamle filer. Se `RETTIGHEDER.md`.
 - **Terese Winslows NCI-illustrationer** er ophavsretligt beskyttede og bruges ikke.
 - **Artlist-licens** er ikke læst.
 - **Praktisk:** CVR, moms, Stripe, a-kasse og test på rigtig iPad og iPhone.

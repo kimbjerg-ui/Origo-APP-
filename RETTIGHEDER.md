@@ -449,3 +449,7 @@ Egne tekster og seks egne tegninger (`img/st-*.svg`, `img/jf-*.svg` med `-en`-ud
 
 De egne tegninger har en engelsk udgave (`-en.svg`). `app.js` bruger den, når sproget er engelsk. Ingen nye kilder.
 
+## BodyParts3D: licensen afklaret (19. dec. 2026)
+
+Kildens egen licenside (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html, sidst opdateret 27. feb. 2025) angiver **Creative Commons Attribution 4.0 International (CC BY 4.0)**, uden share-alike, med kravet om at nævne "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". Det passer med appens kreditering og med `data/credits.js`. De README-filer, der blev downloadet tidligere, angav CC BY-SA 2.1 Japan, sandsynligvis en ældre licens. Origo deler allerede de ændrede 3D-modeller under CC BY-SA 4.0 (via Z-Anatomy og Open3DModel), så et share-alike-krav er opfyldt i praksis. Siden blev hentet fra en gemt kopi; en jurist bør bekræfte, at den licens, der gjaldt, da filerne blev hentet, ikke stiller strengere krav til modeller, der stammer fra de ældre filer.
+

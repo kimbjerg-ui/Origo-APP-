@@ -1,0 +1,55 @@
+#!/usr/bin/env python3 -I
+"""Samlet test af Origo. Kør fra repoets rod:  python3 -I tests/kor-alle.py
+Starter selv en lokal server, tester dansk og engelsk og skriver OK eller FEJL for hvert punkt."""
+import re, subprocess, sys, time, os, signal
+from playwright.sync_api import sync_playwright
+ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PORT = 8798; U = f'http://localhost:{PORT}/'
+fejl = []
+def ok(navn, betingelse, detalje=''):
+    print(('OK   ' if betingelse else 'FEJL ') + navn + (f'  {detalje}' if detalje and not betingelse else ''))
+    if not betingelse: fejl.append(navn)
+# 1. Filer og versioner
+html = open(f'{ROD}/app.html', encoding='utf-8').read(); sw = open(f'{ROD}/sw.js', encoding='utf-8').read()
+scripts = [(s, v) for s, v in re.findall(r'<script src="([^"?]+)\?v=(\d+)"', html) if "'" not in s]
+ok('Alle script-filer findes', all(os.path.exists(f'{ROD}/{s}') for s, _ in scripts), str([s for s, _ in scripts if not os.path.exists(f'{ROD}/{s}')]))
+ok('Alle script-versioner er ens', len({v for _, v in scripts}) == 1, str({v for _, v in scripts}))
+ok('Alle data-filer ligger i sw.js', all(s in sw for s, _ in scripts if s.startswith('data/') and s != 'data/openstax.js'), str([s for s, _ in scripts if s.startswith('data/') and s != 'data/openstax.js' and s not in sw]))
+for f in ['app.js'] + [s for s, _ in scripts]:
+    r = subprocess.run(['node', '--check', f'{ROD}/{f}'], capture_output=True, text=True); ok('Syntaks ' + f, r.returncode == 0, r.stderr[:200])
+# 2. Browser
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT)], cwd=ROD, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.2)
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for lang in ('da', 'en'):
+            c = b.new_context(viewport={'width': 430, 'height': 900}); pg = c.new_page(); errs = []; fire = set()
+            pg.on('response', lambda r: fire.add(r.url) if r.status >= 400 else None)
+            pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+            pg.add_init_script("localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','%s')" % lang)
+            pg.goto(U + 'app.html'); pg.wait_for_timeout(1800)
+            ok(f'[{lang}] Siden indlæses uden fejl', not errs, str(errs[:2]))
+            fire.clear()
+            ok(f'[{lang}] Ren udgave', pg.evaluate('OVB_CONFIG.variant') == 'ren')
+            ok(f'[{lang}] Ingen OpenStax-figurer', pg.evaluate("Object.values(OB.PLANCHER).filter(p=>p.os).length") == 0)
+            skjult = pg.evaluate("OB.KAPITLER.filter(k=>['grundlag','grundlag-en'].includes(k.id)&&!k.skjult).length")
+            ok(f'[{lang}] Skjulte kapitler er skjult', skjult == 0)
+            r = pg.evaluate("""(()=>{const o=[];for(const [id,ls] of Object.entries(OB.LEKTIONER)){if(!Array.isArray(ls))continue;
+              ls.forEach((l,n)=>{(l.plancher||[]).forEach(x=>{if(!OB.PLANCHER[x])o.push(id+n+' mangler figur '+x)});
+              (l.quiz||[]).forEach((q,j)=>{const w=id+n+'.'+j;if(q.t==='par'){if(!q.p||q.p.length<2)o.push(w+' par')}else if(q.t==='raek'||q.t==='sf'){}
+              else if(!q.q||!q.a||q.a.length<2||q.r==null||q.r<0||q.r>=q.a.length)o.push(w+' flervalg');
+              if(!q.x)o.push(w+' mangler forklaring')})})}return o})()""")
+            ok(f'[{lang}] Lektioner og quiz er hele', not r, str(r[:4]) + f' ({len(r)})')
+            en = pg.evaluate("Object.entries(OB.LEKTIONER).filter(([id,l])=>Array.isArray(l)&&OB.LEKTIONER_EN&&OB.LEKTIONER_EN[id]&&OB.LEKTIONER_EN[id].length!==l.length).map(x=>x[0])")
+            ok(f'[{lang}] Engelske lektioner har samme antal som danske', not en, str(en))
+            urls = pg.evaluate("[...new Set(Object.keys(OB.PLANCHER).map(id=>{const p=OB.PLANCHER[id];return p.src||('img/'+id+'.webp')}))]")
+            dele = pg.evaluate("""async (u)=>{const bad=[];for(const x of u){const t=await fetch(x).then(r=>r.status).catch(()=>0);if(t!==200)bad.push(x+' '+t)}return bad}""", urls)
+            ok(f'[{lang}] Alle {len(urls)} figurer hentes', not dele, str(dele[:4]))
+            ids = pg.evaluate("OB.KAPITLER.filter(k=>!k.skjult).map(k=>k.id)"); mislykket = []
+            for i in ids:
+                pg.goto(U + 'app.html#' + i); pg.wait_for_timeout(250)
+            ok(f'[{lang}] {len(ids)} synlige kapitler åbner uden fejl', not errs and not fire, str(errs[:2]) + str(sorted(fire)[:3]))
+            c.close()
+        b.close()
+finally:
+    srv.send_signal(signal.SIGTERM)
+print('\n' + ('ALT OK' if not fejl else f'{len(fejl)} FEJL: ' + ', '.join(fejl))); sys.exit(1 if fejl else 0)
