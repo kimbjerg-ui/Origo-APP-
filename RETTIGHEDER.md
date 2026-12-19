@@ -431,3 +431,7 @@ Ikke juridisk rådgivning; jurist bør bekræfte før salg.
 - Tre egne tegninger: `img/sy-pulspunkter.svg`, `img/sy-injektionssteder.svg`, `img/sy-lejring.svg` (samt engelske `-en.svg`, endnu ikke koblet til appen). Tegnet af Origo som forenklede skemaer, intet kopieret fra andre tegninger eller fotos.
 - Tekster skrevet af Origo ud fra almen sygeplejefaglig viden. Ingen doser og ingen grænseværdier. Skal gennemses af en sygeplejerske før salg.
 - Injektionstekst er princip og stedvalg, ikke teknik. Teksten siger, at man kun må give injektion med uddannelse og beføjelse.
+
+## Sygepleje i praksis, del 2 (kapitel LL, 19. dec. 2026)
+- Tre egne tegninger: `img/sy-vener.svg`, `img/sy-smerte.svg`, `img/sy-tryksaar.svg` (samt engelske `-en.svg`, endnu ikke koblet til appen). Tegnet af Origo som forenklede skemaer, intet kopieret.
+- Tekster skrevet af Origo ud fra almen sygeplejefaglig viden. Ingen doser og ingen grænseværdier. Blodprøvetagning er beskrevet som anatomi og stedvalg, ikke teknik. Skal gennemses af en sygeplejerske før salg.

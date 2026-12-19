@@ -10,6 +10,7 @@ OB.REN = {
     oevelser: true, // egne tekster og tolv egne streg-tegninger, ingen eksterne kilder
     biokemi: true, // egne tekster og tre egne tegninger, ingen eksterne kilder
     hygiejne: true, // egne tekster og tre egne tegninger, faglig reference (WHO, SSI), intet kopieret
+    sygeplejepraksis2: true, // egne tekster og tre egne tegninger (vener, smerteskala, tryksår), ingen doser
     sygeplejepraksis: true, // egne tekster og tre egne tegninger (pulspunkter, injektionssteder, lejring), ingen doser
     klinundersoegelse: true, // egne tekster, Cabot 1912, ingen doser
     sygeplejebilleder: true, // egne tekster, gamle rettighedsfrie tegninger (Pye 1886, Woodwark 1914), ingen doser, jf. RETTIGHEDER.md
