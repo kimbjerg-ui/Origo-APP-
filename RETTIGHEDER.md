@@ -426,3 +426,8 @@ Vist i: Cellebiologi, lektion III (Celledeling og DNA), og i planchevisningen un
 Ikke brugt: de stadie- og metastasetegninger af Terese Winslow (fx nr. 13328, 13326, 13301, 7285, 9153, 9232, 8277). Siderne er mærket "copyright protected", så de må ikke bruges uden tilladelse fra rettighedshaveren. Prostatabilledet 12161 kunne ikke læses, men har samme tegner. Mitosis (nr. 1761) og Cell Characteristics (nr. 2514) er læst som public domain, men er endnu ikke hentet.
 
 Ikke juridisk rådgivning; jurist bør bekræfte før salg.
+
+## Sygepleje i praksis (kapitel LK, 19. dec. 2026)
+- Tre egne tegninger: `img/sy-pulspunkter.svg`, `img/sy-injektionssteder.svg`, `img/sy-lejring.svg` (samt engelske `-en.svg`, endnu ikke koblet til appen). Tegnet af Origo som forenklede skemaer, intet kopieret fra andre tegninger eller fotos.
+- Tekster skrevet af Origo ud fra almen sygeplejefaglig viden. Ingen doser og ingen grænseværdier. Skal gennemses af en sygeplejerske før salg.
+- Injektionstekst er princip og stedvalg, ikke teknik. Teksten siger, at man kun må give injektion med uddannelse og beføjelse.
