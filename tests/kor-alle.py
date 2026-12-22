@@ -46,6 +46,8 @@ try:
             ok(f'[{lang}] Ingen rå koder i titler og introer', not raa, str(raa))
             kort = pg.evaluate("Object.entries(OB.LEKTIONER).flatMap(([id,ls])=>Array.isArray(ls)?ls.flatMap((l,n)=>(l.kort||[]).map((k,j)=>(k.k==='info'?(!k.pl||OB.PLANCHER[k.pl])&&k.h&&(k.p||k.liste&&k.liste.length):k.k==='tryk'?k.img&&k.x&&k.m[k.r]&&k.m.every(m=>m.length===4):k.k==='quiz'&&l.quiz[k.n]&&Array.isArray(l.quiz[k.n].a))?0:id+'-'+(n+1)+' kort '+j)).filter(Boolean):[])")
             ok(f'[{lang}] Kort er hele', not kort, str(kort))
+            dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===30?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
+            ok(f'[{lang}] Dagens patient: 30 hele cases med gyldige lektioner', not dag, str(dag))
             en = pg.evaluate("Object.entries(OB.LEKTIONER).filter(([id,l])=>Array.isArray(l)&&OB.LEKTIONER_EN&&OB.LEKTIONER_EN[id]&&OB.LEKTIONER_EN[id].length!==l.length).map(x=>x[0])")
             ok(f'[{lang}] Engelske lektioner har samme antal som danske', not en, str(en))
             urls = pg.evaluate("[...new Set(Object.keys(OB.PLANCHER).map(id=>{const p=OB.PLANCHER[id];return p.src||('img/'+id+'.webp')}))]")

@@ -7,7 +7,7 @@ export function kortvis(c) {
   const { app, l, id, src, esc, swipe } = c, K = l.kort, svar = K.map(() => null);
   const opg = K.filter(x => x.k !== 'info').length;
   let i = 0, ret = 1;
-  app.innerHTML = `<div class="kv"><div class="kvtop"><a class="kvx" href="#${id}" aria-label="Luk kortene">✕</a><div class="kvbar" aria-hidden="true">${K.map(() => '<i></i>').join('')}</div><span class="mut small" id="kvn"></span></div><div id="kvk" aria-live="polite"></div></div>`;
+  app.innerHTML = `<div class="kv"><div class="kvtop"><a class="kvx" href="#${c.luk || id}" aria-label="Luk kortene">✕</a><div class="kvbar" aria-hidden="true">${K.map(() => '<i></i>').join('')}</div><span class="mut small" id="kvn"></span></div><div id="kvk" aria-live="polite"></div></div>`;
   const box = app.querySelector('#kvk');
   const gaa = d => { const j = i + d; if (j < 0 || j > K.length) return; if (d > 0 && K[i] && K[i].k !== 'info' && !svar[i]) return; ret = d; i = j; vis(true); };
   const giv = (ok, valgt, fejl) => { if (svar[i]) return; svar[i] = { ok, valgt }; c.svar(ok, fejl); vis(false); };
@@ -23,8 +23,8 @@ export function kortvis(c) {
     if (s.k === 'tryk') box.innerHTML = `<article class="kvkort"><div class="kick">Tryk på tegningen</div><h1>${esc(s.q)}</h1><div class="kvtryk"><img src="${s.img}" alt="">${s.m.map((m, j) => `<button data-m="${j}" class="${a ? (j === s.r ? 'ja' : j === a.valgt ? 'nej' : '') : ''}" style="left:${m[0] * 100}%;top:${m[1] * 100}%" aria-label="${a ? esc(m[2]) : 'Punkt ' + (j + 1)}"${a ? ' aria-disabled="true"' : ''}></button>${a && (j === s.r || j === a.valgt) ? `<span class="kvnavn ${j === s.r ? 'ja' : 'nej'}" style="left:${m[0] * 100}%;top:${m[1] * 100}%">${esc(m[2])}</span>` : ''}`).join('')}</div>${a ? forkl(a.ok, s.x) : ''}</article>${bund(!a)}`;
     if (s.k === 'quiz') {
       const q = l.quiz[s.n]; s.o ||= q.fast ? q.a.map((t, j) => ({ t, r: j === q.r })) : c.shuf(q.a.map((t, j) => ({ t, r: j === q.r })));
-      box.innerHTML = `<article class="kvkort"><div class="kick">Tjek dig selv</div><h1>${esc(q.q)}</h1><div class="opts" role="group">${s.o.map((o, j) => `<button class="opt${a ? (o.r ? ' right' : j === a.valgt ? ' wrongo' : '') : ''}" data-j="${j}"${a ? ' aria-disabled="true"' : ''}>${esc(o.t)}</button>`).join('')}</div>${a ? forkl(a.ok, q.x) : ''}</article>${bund(!a)}`;
-      box.querySelector('.opts').onclick = e => { const b = e.target.closest('[data-j]'); if (!b || a) return; const o = s.o[+b.dataset.j]; giv(o.r, +b.dataset.j, { id: `q:${id}:${s.n}`, q: q.q, a: q.a[q.r], d: q.a.filter((_, j) => j !== q.r), x: q.x }); };
+      box.innerHTML = `<article class="kvkort"><div class="kick">${esc(q.kick || 'Tjek dig selv')}</div><h1>${q.html ? q.q : esc(q.q)}</h1><div class="opts" role="group">${s.o.map((o, j) => `<button class="opt${a ? (o.r ? ' right' : j === a.valgt ? ' wrongo' : '') : ''}" data-j="${j}"${a ? ' aria-disabled="true"' : ''}>${esc(o.t)}</button>`).join('')}</div>${a ? forkl(a.ok, q.x) : ''}</article>${bund(!a)}`;
+      box.querySelector('.opts').onclick = e => { const b = e.target.closest('[data-j]'); if (!b || a) return; const o = s.o[+b.dataset.j]; giv(o.r, +b.dataset.j, { id: q.fid || `q:${id}:${s.n}`, kid: q.kid, kap: q.kap, q: q.q, a: q.a[q.r], d: q.a.filter((_, j) => j !== q.r), x: q.x }); };
     }
     if (s.k === 'tryk' && !a) box.querySelector('.kvtryk').onclick = e => {
       const b = e.target.closest('[data-m]'); let v = b ? +b.dataset.m : -1;
@@ -47,8 +47,9 @@ export function kortvis(c) {
   }
   let faerdig = false, ny = false;
   function slut() {
-    if (!faerdig) { faerdig = true; ny = c.faerdig(); }
+    if (!faerdig) { faerdig = true; ny = c.faerdig?.(); }
     const ok = svar.filter(x => x?.ok).length;
+    if (c.slut) { box.innerHTML = `<article class="kvkort kvslut">${c.slut(ok, opg)}</article>`; c.slutKlar?.(box); knapper(true); return; }
     box.innerHTML = `<article class="kvkort kvslut"><div class="kvtal">${ok}/${opg}</div><h1>Lektionen er gennemført</h1>${ny ? '<span class="chip acc">+40 XP</span>' : ''}<p>${ok === opg ? 'Alt rigtigt. Flot!' : 'Det, du svarede forkert på, kommer igen i repetitionen.'}</p>
       <div class="kvvalg">${c.naeste ? `<a class="btn acc" href="#${c.naeste.id}">Næste lektion: ${esc(c.naeste.titel)}</a>` : ''}<a class="btn line" href="#${id}">Læs hele lektionen</a><button class="btn ghost" id="kvI">Tag kortene igen</button></div>
       <button class="btn ghost" id="kvM">Hvad synes du om kortene?</button></article>`;

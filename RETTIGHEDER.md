@@ -476,3 +476,7 @@ Slået op hos: sundhed.dk (validerede balancetest, GCS, delir, apopleksi, hofteb
 - Clinical Frailty Scale (Dalhousie University)
 
 TOBS nævnes ved navn og princip. Selve pointskemaet er ikke gengivet. Rettighederne til Berg Balance Scale, DEMMI, Braden, COPM og AMPS er ikke undersøgt, og de er derfor heller ikke med.
+
+## Dagens patient (23. dec. 2026)
+
+24 korte, opdigtede cases i egne ord (`data/dagens.js`), ingen billeder og intet kopieret. Ingen doser og ingen grænseværdier. Slået op hos sundhed.dk: anafylaksi, hjernerystelse og lavt blodsukker. Forbrænding følger ERC 2021. Resten er almen faglig viden og skal gennemses.
