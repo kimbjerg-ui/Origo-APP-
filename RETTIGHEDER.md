@@ -484,3 +484,7 @@ TOBS nævnes ved navn og princip. Selve pointskemaet er ikke gengivet. Rettighed
 ## Lommekort (23. dec. 2026)
 
 18 tjeklister i egne ord (`data/lommekort.js`). Almindeligt kendte huskeregler (ISBAR, ABCDE, de fem øjeblikke, stræk-snak-smil) er beskrevet uden at kopiere skemaer eller plakater. Slået op hos: Ugeskrift for Læger 172/47 (ABCDE), Gribskov og Faxe Kommuners faldinstrukser, sundhed.dk (apopleksi, delir) og SSI (håndhygiejne). Resten er almen faglig viden og skal gennemses.
+
+## Samtaletræning (23. dec. 2026)
+
+Tolv opdigtede samtaler i egne ord (`data/samtaler.js`) og to fælles lommekort. Intet er kopieret fra kommunikationsmodeller eller undervisningsmateriale. Slået op hos: Sundhedsstyrelsens lommekort om tolkning (maj 2025), Nationalt Videnscenter for Demens og sundhed.dk (råd om kommunikation ved demens) og AHRQ (teach-back), sundhed.dk og Røde Kors (krisereaktioner) og Barrett m.fl. 2019 (følelser kan ikke aflæses sikkert ud fra ansigtet alene). Siden om konflikter bruger Origos egen trappe med fire trin og ikke den kendte konflikttrappes trin, tekst eller tegning. En samtale om selvmordstanker er bevidst ikke med, før en fagperson har skrevet eller godkendt den.

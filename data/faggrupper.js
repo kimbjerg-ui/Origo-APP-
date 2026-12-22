@@ -45,11 +45,11 @@ OB.LAG = {
 // Kernen for hvert studie, i den rækkefølge kapitlerne vises. Resten ligger under "Mere, der kan være relevant" (eller er skjult, hvis faget er '-' i OB.LAG).
 // Udvalgt af Origo som et første bud. En studerende eller underviser fra hvert fag bør rette til, se GENNEMSYN.md.
 OB.KERNE = {
-  fys: ['muskler', 'led', 'regioner', 'nerverkar', 'skelet', 'spinalnerver', 'tunge', 'testpraksis', 'patientcases', 'biomekanik', 'oevelser', 'holdtraening', 'fysiologi', 'kredslob', 'nervesystem', 'patologi', 'baevsener', 'stamme', 'forflytning', 'ergonomi'],
+  fys: ['muskler', 'led', 'regioner', 'nerverkar', 'skelet', 'spinalnerver', 'tunge', 'testpraksis', 'patientcases', 'biomekanik', 'oevelser', 'holdtraening', 'fysiologi', 'kredslob', 'nervesystem', 'patologi', 'baevsener', 'stamme', 'forflytning', 'ergonomi', 'psykologi'],
   syg: ['vitale', 'sygeplejepraksis', 'sygeplejepraksis2', 'sygeplejebilleder', 'hygiejne', 'akut', 'patientcases', 'testpraksis', 'kredslob', 'farmakologi', 'patologi', 'mikrobiologi', 'ernaering', 'nyrehormon', 'fordoejelse', 'psykologi', 'etikjura', 'journalfoering'],
   sosu: ['vitale', 'hygiejne', 'forflytning', 'sygeplejepraksis2', 'sygeplejebilleder', 'ernaering', 'akut', 'patientcases', 'testpraksis', 'psykologi', 'etikjura', 'journalfoering', 'folkesundhed', 'ergonomi', 'kredslob', 'fordoejelse'],
   erg: ['ergohaand', 'aktivitetsanalyse', 'ergonomi', 'patientcases', 'testpraksis', 'muskler', 'led', 'nerverkar', 'nervesystem', 'skelet', 'regioner', 'biomekanik', 'forflytning', 'psykologi', 'patologi', 'journalfoering'],
-  med: ['klinundersoegelse', 'patientcases', 'testpraksis', 'kredslob', 'hjertelunge', 'nyrehormon', 'nervesystem', 'patologi', 'farmakologi', 'mikrobiologi', 'blodimmun', 'haemostase', 'biokemi', 'cellebiologi', 'genetik', 'organer', 'stamme', 'regioner', 'nerverkar', 'spinalnerver', 'akut'],
-  rad: ['straaling', 'billeddiag', 'snitanatomi', 'nuklear', 'straalebehandling', 'skelet', 'led', 'regioner', 'stamme', 'hjertelunge', 'organer', 'kredslob', 'hygiejne', 'akut', 'etikjura'],
-  bio: ['labteknik', 'blodimmun', 'haemostase', 'kemi', 'biokemi', 'cellebiologi', 'mikrobiologi', 'genetik', 'hygiejne', 'nyrehormon', 'patologi', 'patientcases', 'evidens', 'etikjura']
+  med: ['klinundersoegelse', 'patientcases', 'testpraksis', 'kredslob', 'hjertelunge', 'nyrehormon', 'nervesystem', 'patologi', 'farmakologi', 'mikrobiologi', 'blodimmun', 'haemostase', 'biokemi', 'cellebiologi', 'genetik', 'organer', 'stamme', 'regioner', 'nerverkar', 'spinalnerver', 'akut', 'psykologi'],
+  rad: ['straaling', 'billeddiag', 'snitanatomi', 'nuklear', 'straalebehandling', 'skelet', 'led', 'regioner', 'stamme', 'hjertelunge', 'organer', 'kredslob', 'hygiejne', 'akut', 'etikjura', 'psykologi'],
+  bio: ['labteknik', 'blodimmun', 'haemostase', 'kemi', 'biokemi', 'cellebiologi', 'mikrobiologi', 'genetik', 'hygiejne', 'nyrehormon', 'patologi', 'patientcases', 'evidens', 'etikjura', 'psykologi']
 };

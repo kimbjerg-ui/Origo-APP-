@@ -50,6 +50,22 @@
        ['Hvad ændrer det?|What changes it?', 'Hvad gør det bedre eller værre?|What makes it better or worse?']],
       'Spørg igen, når lindringen skulle have virket. Brystsmerter eller pludselig voldsom smerte skal ses akut.|Ask again when the relief should have worked. Chest pain or sudden severe pain needs urgent help.', 'sygeplejepraksis2-2'],
 
+    ['forstaaet', 'alle', 'Tal, så du bliver forstået|Speak so you are understood', 'Når du skal forklare noget vigtigt|When you need to explain something important', 'd-kommunikation',
+      [['Ro og øjenhøjde|Calm and eye level', 'Sæt dig ned, sluk for støj, og sig, hvem du er.|Sit down, turn off noise and say who you are.'],
+       ['Spørg først|Ask first', '"Hvad ved du allerede om det?"|"What do you already know about it?"'],
+       ['Én ting ad gangen|One thing at a time', 'Korte sætninger og hverdagsord. Hold pauser.|Short sentences and everyday words. Pause.'],
+       ['Bed om gensvar|Ask for it back', '"Fortæl mig med dine egne ord, hvad du skal, så jeg kan høre, om jeg var tydelig."|"Tell me in your own words what to do, so I can hear whether I was clear."'],
+       ['Skriv det ned|Write it down', 'Det vigtigste på papir, og hvem man kan ringe til.|The key points on paper, and who to call.']],
+      'Et nik betyder ikke altid ja. Bestil tolk, hvis sproget er en barriere, og brug ikke børn til det.|A nod does not always mean yes. Book an interpreter if language is a barrier, and do not use children.', 'psykologi-1'],
+
+    ['gensvar', 'alle', 'Giv og få gensvar|Give and get feedback', 'Med medstuderende, kolleger og din vejleder|With fellow students, colleagues and your supervisor', '',
+      [['Bed om lov|Ask permission', '"Må jeg sige noget, jeg lagde mærke til?"|"May I mention something I noticed?"'],
+       ['Vær konkret|Be specific', 'Sig, hvornår det var, og hvad du så.|Say when it was and what you saw.'],
+       ['Sig virkningen|Name the effect', '"Hun holdt op med at fortælle."|"She stopped talking."'],
+       ['Spørg|Ask', '"Hvad tænker du selv?"|"What do you think yourself?"'],
+       ['Når du får gensvar|When you receive it', 'Lyt færdig, sig tak, og vælg én ting at prøve.|Listen to the end, say thank you and choose one thing to try.']],
+      'Er en patient i fare, så venter du ikke på et godt tidspunkt. Sig det med det samme.|If a patient is in danger, do not wait for a good moment. Say it at once.', 'psykologi-1'],
+
     ['faldet', ['sosu', 'syg', 'fys', 'erg'], 'En borger ligger på gulvet|A person is on the floor', 'Før du hjælper op|Before you help them up', '',
       [['Løft ikke|Do not lift', 'Sæt dig ned, tal roligt, og læg noget blødt under hovedet.|Sit down, speak calmly and put something soft under the head.'],
        ['Er personen vågen?|Is the person awake?', 'Tjek bevidsthed og vejrtrækning først.|Check consciousness and breathing first.'],
