@@ -4,7 +4,7 @@ OB.KAPITLER_EN = OB.KAPITLER_EN || {};
 OB.LEKTIONER_EN.fordoejelse = [
   {
     titel: `The digestive tract`,
-    intro: `Food is a long tube through the body. Along the way it is broken down so the body can use it.`,
+    intro: `The digestive tract is a long tube through the body. Along the way food is broken down so the body can use it.`,
     afsnit: [
       { h: `A tube with stations`, p: `<p>The digestive tract runs from the mouth to the rectum. Each station has its job: the <b>mouth</b> chews and mixes with saliva, the <b>oesophagus</b> transports, the <b>stomach</b> mixes and starts protein digestion, the <b>small intestine</b> digests and absorbs most of it, and the <b>large intestine</b> absorbs water and salts and forms the stool.</p>` },
       { h: `Peristalsis`, p: `<p>The smooth muscle of the tract contracts in waves, so the food is pushed forward. This is called <b>peristalsis</b>. You do not have to think about it, because it is controlled by the autonomic nervous system and by the tract's own nerves.</p>` },

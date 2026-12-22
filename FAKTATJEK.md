@@ -1,0 +1,42 @@
+# Faktatjek af de synlige kapitler (22. dec. 2026)
+
+De danske tekster, quizspørgsmål og tegningsbeskrivelser i de 54 synlige kapitler er læst igennem af Claude (AI). Det er en gennemlæsning, ikke en faglig godkendelse: fagpersonerne i `GENNEMSYN.md` skal stadig godkende. Tvivlsomme steder er slået op hos officielle kilder. Ikke gennemgået i denne omgang: teksten inde i de enkelte tegninger (kun få stikprøver), de engelske oversættelser i deres helhed, muskel- og nerveopslag, mundtlig-delen og de skjulte kapitler.
+
+## Rettet
+
+| Kapitel | Før | Nu | Kilde |
+|---|---|---|---|
+| Hygiejne | Håndvask og håndsprit må ikke kombineres | Efter håndvask tørres hænderne helt, og man slutter med håndsprit | SSI, plakat 9 og 10b |
+| Hygiejne, Patologi | Håndsprit i 20-30 sekunder | Mindst 30 sekunder | SSI, plakat 9 |
+| Hygiejne | Værnemidler: rør kun ydersiden | Undgå at røre ydersiden med bare hænder | Almen faglig viden |
+| Hygiejne | Smittekæden "seks led" | Fem led, som på tegningen | Intern modstrid |
+| Akut | Forbrænding: lunkent vand | Køligt rindende vand i mindst 20 minutter | ERC 2021, dansk oversættelse |
+| Akut | Kvælning: kun rygslag | Rygslag og mavestød på skift, HLR ved bevidstløshed | Almen faglig viden (ERC), bør tjekkes af instruktør |
+| Akut, Sygepleje i billeder | Løft den blødende arm eller det blødende ben | Direkte tryk, tourniquet hvis tryk ikke er nok | ERC 2021, dansk oversættelse |
+| Patologi | Ring 112, hvis personen ikke trækker vejret normalt | Ring 112 for enhver bevidstløs | Samme råd som i Akut-kapitlet |
+| Vitale tegn | Kun SBAR | ISBAR nævnt (Identifikation, Situation, Baggrund, Analyse, Råd) | Dansk Selskab for Patientsikkerhed |
+| Kemi | Opkast som årsag til metabolisk acidose | Kraftig opkastning giver alkalose | Almen faglig viden |
+| Billeddiagnostik | Mindst 7 dage mellem to kontrastundersøgelser | Afhænger af nyrefunktionen: timer til flere dage | ESUR 2023 |
+| Laboratorieteknik | Stikskade: skyl, bløde, desinficér | Lad det bløde uden at presse, vask med vand og sæbe, desinficér | Sundhed.dk, OUH, Aarhus Universitet |
+| Folkesundhed | "Pauser på mindst 10 minutter tæller" | Muskelstyrkende aktivitet mindst to gange om ugen | Sundhedsstyrelsen 2023 |
+| Nyre og hormoner | ADH giver tørst | Tørst udløses samtidig af det koncentrerede blod | Almen faglig viden |
+| Nerver og kar | N. ulnaris og "musearm" | Tryk ved "snurrebenet" | Almen faglig viden |
+| Anatomiens sprog | M. flexor carpi radialis longus (findes ikke) | M. extensor carpi radialis longus | Almen faglig viden |
+| Sygepleje i praksis 2 | Tryksår starter ofte ved knoglen | Kan starte i huden eller dybt ved knoglen | Almen faglig viden |
+| Klinisk undersøgelse | Flere forkerte billedtitler | Rettet efter bogens billedtekster | Cabot 1912 |
+
+Derudover er der rettet mindre sproglige fejl i Fordøjelse, Biokemi, Genetik, Øvelser, Hånd, Strålebehandling, Ernæring, Psykologi og Hjerte/lunger.
+
+## Slået op og fundet i orden
+
+Førstehjælpens tre hovedpunkter (Falck 2025), Kostrådscirklens seks grupper (Fødevarestyrelsen) og protein til ældre fra 70 år (Sundhed.dk om NNR 2023).
+
+## Kilder
+
+- SSI: hygiejne.ssi.dk (NIR Håndhygiejne, plakat 9 og 10b)
+- ERC 2021 førstehjælp på dansk: cprguidelines.eu (Key Messages First Aid DK). 2025-udgaven er ikke læst og bør tjekkes.
+- Dansk Selskab for Patientsikkerhed: Håndbog i sikker mundtlig kommunikation; Region Hovedstaden: Psyk ISBAR
+- ESUR om ventetid mellem kontraststoffer: doi.org/10.1007/s00330-023-10085-5
+- Sundhedsstyrelsen 2023: Anbefalinger for fysisk aktivitet, voksne 18-64 år
+- Fødevarestyrelsen: Fakta om Kostrådscirklen
+- Sundhed.dk: Opfølgning på stikskader; Nordiske næringsstofanbefalinger

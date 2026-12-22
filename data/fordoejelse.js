@@ -11,7 +11,7 @@ Object.assign(OB.PLANCHER, {
 OB.LEKTIONER.fordoejelse = [
   {
     nr: 'I', titel: 'Fordøjelseskanalen', min: 8,
-    intro: 'Maden er et langt rør igennem kroppen. Undervejs bliver den slået i stykker, så kroppen kan bruge den.',
+    intro: 'Fordøjelseskanalen er et langt rør gennem kroppen. Undervejs bliver maden slået i stykker, så kroppen kan bruge den.',
     plancher: ['d-fordojelse'],
     afsnit: [
       { h: 'Et rør med stationer', p: '<p>Fordøjelseskanalen går fra munden til endetarmen. Hver station har sin opgave: <b>mundhulen</b> tygger og blander med spyt, <b>spiserøret</b> transporterer, <b>mavesækken</b> blander og starter proteinfordøjelsen, <b>tyndtarmen</b> fordøjer og optager det meste, og <b>tyktarmen</b> optager vand og salte og former afføringen.</p>' },

@@ -55,7 +55,7 @@
            ['Stand with your feet hip width apart, with a hand on a support if needed.', 'Press up onto the toes as high as you can without the knees bending.', 'Lower the heels slowly back down.']],
           ['lægmusklerne bag på underbenet.', 'the calf muscles at the back of the lower leg.'],
           ['at vippe ud til siden, så anklerne ruller.', 'tipping outward so the ankles roll.'],
-          ['Stå på kanten af en trappetrin for større bevægelse. Gør den sværere på ét ben.', 'Stand on the edge of a step for a larger range of movement. Make it harder on one leg.'])
+          ['Stå på kanten af et trappetrin for større bevægelse. Gør den sværere på ét ben.', 'Stand on the edge of a step for a larger range of movement. Make it harder on one leg.'])
       ],
       strukturer: [],
       klinik: t('<p>Når du instruerer en øvelse, så vis den først, brug korte og klare ord, og ret kun ét punkt ad gangen. Tilpas dybde og belastning til personens kunnen og smerte.</p>', '<p>When you instruct an exercise, demonstrate it first, use short and clear words, and correct only one point at a time. Adapt depth and load to the person’s ability and pain.</p>'),
