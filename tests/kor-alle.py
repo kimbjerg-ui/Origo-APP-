@@ -44,7 +44,7 @@ try:
             ok(f'[{lang}] Lektioner og quiz er hele', not r, str(r[:4]) + f' ({len(r)})')
             raa = pg.evaluate(r"Object.entries(OB.LEKTIONER).flatMap(([id,ls])=>Array.isArray(ls)?ls.map((l,n)=>/<\w/.test((l.intro||'')+(l.titel||''))?id+'-'+(n+1):0).filter(Boolean):[])")
             ok(f'[{lang}] Ingen rå koder i titler og introer', not raa, str(raa))
-            kort = pg.evaluate("Object.entries(OB.LEKTIONER).flatMap(([id,ls])=>Array.isArray(ls)?ls.flatMap((l,n)=>(l.kort||[]).map((k,j)=>(k.k==='info'?OB.PLANCHER[k.pl]&&k.h&&k.p:k.k==='tryk'?k.img&&k.x&&k.m[k.r]&&k.m.every(m=>m.length===4):k.k==='quiz'&&l.quiz[k.n]&&Array.isArray(l.quiz[k.n].a))?0:id+'-'+(n+1)+' kort '+j)).filter(Boolean):[])")
+            kort = pg.evaluate("Object.entries(OB.LEKTIONER).flatMap(([id,ls])=>Array.isArray(ls)?ls.flatMap((l,n)=>(l.kort||[]).map((k,j)=>(k.k==='info'?(!k.pl||OB.PLANCHER[k.pl])&&k.h&&(k.p||k.liste&&k.liste.length):k.k==='tryk'?k.img&&k.x&&k.m[k.r]&&k.m.every(m=>m.length===4):k.k==='quiz'&&l.quiz[k.n]&&Array.isArray(l.quiz[k.n].a))?0:id+'-'+(n+1)+' kort '+j)).filter(Boolean):[])")
             ok(f'[{lang}] Kort er hele', not kort, str(kort))
             en = pg.evaluate("Object.entries(OB.LEKTIONER).filter(([id,l])=>Array.isArray(l)&&OB.LEKTIONER_EN&&OB.LEKTIONER_EN[id]&&OB.LEKTIONER_EN[id].length!==l.length).map(x=>x[0])")
             ok(f'[{lang}] Engelske lektioner har samme antal som danske', not en, str(en))

@@ -461,3 +461,18 @@ Egne tekster og tre egne tegninger (`img/ht-*.svg` med `-en`-udgaver). Almindeli
 ## Cabot-plancher: titler og udklip rettet (22. dec. 2026)
 
 Alle 29 titler og beskrivelser i `data/cabot.js` er sammenholdt med billedteksterne i bogen, og figurnumrene er sat på. Flere titler var forkerte (bl.a. fig. 86, 171, 192, 199 og 216). `img/cb-191-tryk.webp` er et udsnit af fig. 130 uden navne, brugt til "tryk på tegningen". Fig. 139 er ifølge Cabot tegnet efter Spalteholz (Werner Spalteholz, død 1940). Kapitlerne vises nu med almindelige tal i appen; romertallene i dette dokument er de gamle numre.
+
+## Test i praksis og patientcases (22. dec. 2026)
+
+Egne tekster og ti egne tegninger (`img/te-*.svg` og `img/ca-*.svg` med `-en`-udgaver). Personerne i casene er opdigtede. Kendte test er beskrevet i egne ord: Timed Up and Go, 30 sekunders rejse-sætte-sig, tre stående stillinger, 6-minutters gangtest, gribestyrke, TOBS, AVPU og Glasgow Coma Scale. Ingen manual, skema eller tabel er kopieret, og der er ingen grænseværdier for et normalt resultat.
+
+Slået op hos: sundhed.dk (validerede balancetest, GCS, delir, apopleksi, hoftebrud, karpaltunnelsyndrom), Region Hovedstadens manual til 6-minutters gangtest, fysio.dk (rejse-sætte-sig), Shirley Ryan AbilityLab (gribestyrke), Brøndby og Fredericia Kommunes TOBS-instrukser. Resten er almen faglig viden og skal gennemses.
+
+**Bevidst udeladt, fordi kommerciel brug kræver tilladelse eller licens:**
+
+- Barthel-indeks (Maryland State Medical Society: frit til ikke-kommerciel brug)
+- MMSE (PAR)
+- MoCA (mocacognition.com)
+- Clinical Frailty Scale (Dalhousie University)
+
+TOBS nævnes ved navn og princip. Selve pointskemaet er ikke gengivet. Rettighederne til Berg Balance Scale, DEMMI, Braden, COPM og AMPS er ikke undersøgt, og de er derfor heller ikke med.

@@ -1,6 +1,6 @@
 # Gennemsyn af Origo: oversigt til fagpersoner
 
-Genereret 19. dec. 2026 ud fra appens egne data. Dette er et arbejdsdokument, ikke juridisk eller medicinsk rådgivning. Appen indeholder 54 kapitler, 194 lektioner og 1588 quizspørgsmål.
+Genereret 19. dec. 2026 ud fra appens egne data. Dette er et arbejdsdokument, ikke juridisk eller medicinsk rådgivning. Appen indeholder 56 kapitler, 194 lektioner og 1588 quizspørgsmål.
 
 ## Hvad gennemsynet skal afklare
 
@@ -81,6 +81,8 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 | 52 (før XXXVI) | Billeddiagnostiske metoder | 3 | 27 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
 | 53 (før XXXVII) | Snitanatomi | 3 | 24 | 3 | Egen tegning 3 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
 | 54 (før XXXVIII) | Nuklearmedicin og strålebehandling | 3 | 24 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
+| 55 (ny) | Test i praksis | 6 | 30 | 10 | Egen tegning 10 | Ja | Fysioterapeut (2 og 3), ergoterapeut (4), sygeplejerske (5), læge (6) |
+| 56 (ny) | Én borger, flere faglige blikke | 6 | 30 | 4 | Egen tegning 4 | Ja | En fagperson fra hvert af de fire fag |
 
 "Egen tegning" betyder tegnet af Origo. Gray 1918, Cabot 1912, Pye 1886, Woodwark 1914, Cunningham og Sobotta er gamle værker i det offentlige domæne. "sp" er Sobotta, "cu" er Cunningham, og "sb" er en intern kode for en atlaskilde, se `RETTIGHEDER.md`. NCI er National Cancer Institute (offentligt domæne). Rettigheder pr. kilde står i `RETTIGHEDER.md`.
 

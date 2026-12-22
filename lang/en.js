@@ -302,7 +302,7 @@ export const PATTERNS = [
   ['{#} af {#} lektioner', '{#} of {#} lessons'], ['af {#} kort sidder', 'of {#} cards stick'], ['Kapitlet er {#} % færdigt', 'The chapter is {#} % done'],
   ['Det, du er ved at glemme, og nogle nye. Omkring {#} minutter.', 'What you are about to forget, plus a few new ones. About {#} minutes.'],
   ['{#} tekststykker i indekset. Skriv, som du taler, eller brug fagord.', '{#} text passages in the index. Write the way you talk, or use technical terms.'], ['{#} dage til eksamen ·', '{#} days to the exam ·'], ['dage til eksamen ·', 'days to the exam ·'], ['{#} forkert, {#} rigtigt', '{#} wrong, {#} right'],
-  ['Kapitel {*} · {*}', 'Chapter {*} · {*}'], ['Kapitel {*}', 'Chapter {*}'], ['Lektion {*} · ca. {#} min', 'Lesson {*} · about {#} min'], ['Lektion {*} · ca. {#} min · {*}', 'Lesson {*} · about {#} min · {*}'],
+  ['Kapitel {*} · {*}', 'Chapter {*} · {*}'], ['Kapitel {*}', 'Chapter {*}'], ['Lektion {*} · ca. {#} min ·', 'Lesson {*} · about {#} min ·'], ['Lektion {*} · ca. {#} min', 'Lesson {*} · about {#} min'], ['Lektion {*} · ca. {#} min · {*}', 'Lesson {*} · about {#} min · {*}'],
   ['Lektion {*} · ca. {#} minutter · +40 XP', 'Lesson {*} · about {#} minutes · +40 XP'], ['Lektioner i {*}', 'Lessons in {*}'],
   ['Lag {#} er skrællet af ({#} {*}). Drej modellen for at skrælle fra en anden side.', 'Layer {#} peeled off ({#} {*}). Rotate the model to peel from another side.'],
   ['Lag {#} fjernet:', 'Layer {#} removed:'], ['Lag {#} er lagt tilbage. {#} lag er stadig skrællet af.', 'Layer {#} is back. {#} layers are still peeled off.'],
