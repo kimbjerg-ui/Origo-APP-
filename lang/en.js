@@ -95,6 +95,7 @@ export const EXACT = {
   'Øv hele kapitlet': 'Practise the whole chapter', 'Lektionen er gennemført': 'Lesson completed', 'Tag testen igen': 'Take the test again', '· +40 XP': '· +40 XP',
   'Alt rigtigt. Kortene fra lektionen kommer med i din repetition.': 'All correct. The cards from the lesson join your review.',
   'Det, du svarede forkert på, kommer igen i repetitionen.': 'What you got wrong will come back in your review.', 'Tjek dig selv': 'Check yourself', '+10 XP pr. rigtigt svar': '+10 XP per correct answer',
+  'Tilbage': 'Back', 'Rigtigt.': 'Correct.', 'Tag lektionen som kort': 'Take the lesson as cards', 'Tryk på tegningen': 'Tap the drawing', 'Tryk på et af de markerede punkter.': 'Tap one of the marked points.', 'Luk kortene': 'Close the cards', 'Tag kortene igen': 'Take the cards again', 'Læs hele lektionen': 'Read the full lesson', 'Hvad synes du om kortene?': 'What do you think of the cards?', 'Alt rigtigt. Flot!': 'All correct. Well done!',
   'Ikke helt.': 'Not quite.', 'Næste spørgsmål': 'Next question', 'Se resultat': 'See result', 'Alle kapitler': 'All chapters',
   'Hvilken nerve innerverer': 'Which nerve innervates', 'Hvor hæfter': 'Where does it insert:', 'Hvor udspringer': 'Where does it originate:', 'Hvad innerverer': 'What does it innervate:',
   'Bygges om til det nye format': 'Being rebuilt for the new format',

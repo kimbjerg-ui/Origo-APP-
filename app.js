@@ -7,6 +7,7 @@ import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
 import { mundtlig } from './mundtlig.js?v=17';
+import { kortvis } from './kort.js?v=1';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
@@ -37,6 +38,7 @@ if (LANG === 'en') {
 const ownPl = id => { const p = OB.PLANCHER[id]; return p && p.src && !(p.sp || p.cu || p.sb || p.sv || p.os || p.py || p.wo || p.cb || p.nci) ? 1 : 0; };
 for (const L of [OB.LEKTIONER, OB.LEKTIONER_EN || {}]) for (const arr of Object.values(L)) for (const l of arr) if (l && Array.isArray(l.plancher)) l.plancher = l.plancher.filter(x => OB.PLANCHER[x]).sort((a, b) => ownPl(a) - ownPl(b));
 const KAPS = OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && (!k.skjult || k.kun3d)); // kun3d: skjult kapitel, men 3D og anatomi-quiz må bruge dets strukturer (rene varianten)
+KAPS.filter(k => !k.skjult).forEach((k, i) => { k.nr = i + 1; }); // Almindelige kapiteltal i stedet for romertallene i datafilerne. Nye kapitler lægges sidst, så tallene ikke flytter sig.
 const KAP = Object.fromEntries(KAPS.map(k => [k.id, k]));
 // Spørgsmålstyper ud over de fire svarmuligheder: t:'sf' (sandt/falsk, r: true/false), t:'raek' (a: trin i rigtig rækkefølge), t:'par' (p: [[venstre, højre], …]). Nye spørgsmål lægges altid sidst i listen, så gemt fremgang passer.
 for (const ls of Object.values(OB.LEKTIONER)) if (Array.isArray(ls)) ls.forEach(l => { if (l && l.quiz) l.quiz = l.quiz.map(q => q.t === 'sf' ? { q: q.q, a: LANG === 'en' ? ['True', 'False'] : ['Sandt', 'Falsk'], r: q.r ? 0 : 1, x: q.x, fast: true } : q); });
@@ -899,7 +901,7 @@ function lesson(kap, i) {
     <ol>${L.map((x, j) => `<li><a href="#${kap}-${j + 1}"${j === i ? ' aria-current="page"' : ''}><span class="nr">${x.nr}</span>${esc(x.titel)}${S.done[`${kap}-${j + 1}`] ? '<span class="ok">✓</span>' : ''}</a></li>`).join('')}</ol>
   </aside>
   <article class="lart">
-    <div><div class="kick">Lektion ${l.nr} · ca. ${l.min} minutter · +40 XP</div><h1 style="margin-top:6px">${esc(l.titel)}</h1><p class="lead">${esc(l.intro)}</p>${tjekLinje(id)}${(() => { const r = relSlides(l); return r.length ? `<p class="urel"><b>Dine slides om dette:</b> ${r.map(x => `<a href="${x.href}" data-rel="slides">${esc(x.titel)}</a>`).join(' · ')}</p>` : ''; })()}</div>
+    <div><div class="kick">Lektion ${l.nr} · ca. ${l.min} minutter · +40 XP</div><h1 style="margin-top:6px">${esc(l.titel)}</h1><p class="lead">${esc(l.intro)}</p>${l.kort ? `<a class="btn acc kvstart" href="#${id}/kort">Tag lektionen som kort</a>` : ''}${tjekLinje(id)}${(() => { const r = relSlides(l); return r.length ? `<p class="urel"><b>Dine slides om dette:</b> ${r.map(x => `<a href="${x.href}" data-rel="slides">${esc(x.titel)}</a>`).join(' · ')}</p>` : ''; })()}</div>
     <figure class="fig" style="margin:0">
       <div class="ftabs" role="tablist">${l.anim ? '<button role="tab" aria-selected="true" data-t="an">Animation</button>' : ''}<button role="tab" aria-selected="${!l.anim}" data-t="pl">Plancher</button>${t3 ? '<button role="tab" aria-selected="false" data-t="3d">3D-model</button>' : ''}<span class="sp note" id="fHint">Tryk på planchen for at zoome</span></div>
       <div id="fBody"></div>
@@ -982,6 +984,14 @@ function lesson(kap, i) {
   quiz(kap, i);
 }
 
+// Prøve: lektionen som små kort (kort.js). Adresse: #<kapitel>-<nr>/kort
+function lessonKort(kap, i) {
+  const L = LES(kap), l = L[i], id = `${kap}-${i + 1}`; S.sidst = id; save(); TRACK('lektion_start', kap);
+  kortvis({ app, l, id, src, esc, swipe, shuf, toast, titel: p => OB.PLANCHER[p]?.t || '', mening: () => feedback(),
+    naeste: L[i + 1] ? { id: `${kap}-${i + 2}${L[i + 1].kort ? '/kort' : ''}`, titel: L[i + 1].titel } : null,
+    svar: (ok, f) => { touch(ok ? 10 : 0); TRACK(ok ? 'quiz_ok' : 'quiz_fejl', kap); if (!ok) noteFejl(f.id, { k: kap, q: f.q, a: f.a, d: f.d, x: f.x }); else if (S.fejl[f.id]) { grade(f.id, true, 1); save(); } },
+    faerdig: () => { const first = !S.done[id]; S.done[id] = true; touch(first ? 40 : 0); if (first) TRACK('lektion_faerdig', kap); return first; } });
+}
 function mcard(k, btn) {
   const m = OB.MUSKLER[k];
   return `<div class="card mcard"><div class="eyebrow">${esc(m.g)}</div><h3>${esc(m.n)}</h3>
@@ -1640,10 +1650,10 @@ const eksLoad = () => REN || OB.EKS ? Promise.resolve() : (eksLoad.p ||= new Pro
 function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
-  const les = parseLesson(h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
+  const kv = h.endsWith('/kort'), les = parseLesson(kv ? h.slice(0, -5) : h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
   const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (les) lesson(les[0], les[1]);
+  if (les) (kv && LES(les[0])[les[1]].kort ? lessonKort : lesson)(les[0], les[1]);
   else if (kap) { TRACK('kapitel_aabnet', h); chapter(h); }
   else if (REN && (h === 'eksamen' || h.startsWith('eks/'))) location.hash = '#mundtlig';
   else if (h === 'laer') chapters();

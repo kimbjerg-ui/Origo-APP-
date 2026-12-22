@@ -35,7 +35,7 @@
       ] },
     { nr: 'II', min: 7, plancher: ['py-61', 'py-53', 'py-64', 'py-45', 'py-105', 'py-129', 'py-136', 'py-111', 'py-171'],
       titel: t('Skinner, støtte og nødhjælp', 'Splints, support and first aid'),
-      intro: t('Ved brud, forstuvninger og blødninger handler første hjælp om at <b>støtte, stoppe blødning og tilkalde hjælp</b>. Her er principperne bag tegningerne.', 'With fractures, sprains and bleeding, first aid is about <b>supporting, stopping bleeding and calling for help</b>. These are the principles behind the drawings.'),
+      intro: t('Ved brud, forstuvninger og blødninger handler første hjælp om at støtte, stoppe blødning og tilkalde hjælp. Her er principperne bag tegningerne.', 'With fractures, sprains and bleeding, first aid is about supporting, stopping bleeding and calling for help. These are the principles behind the drawings.'),
       afsnit: [
         { h: t('Støtte ved brud eller mistanke om brud', 'Support for a fracture or suspected fracture'),
           p: t('<p>Princippet er at <b>holde leddet over og under bruddet i ro</b> i den stilling, patienten har det bedst i. En skinne kan være en fast skinne, et sammenrullet tæppe eller en slynge. Polstr, hvor skinnen berører huden, og tjek cirkulation, bevægelse og følelse før og efter. Tegningerne viser skinner om arm og ben samt en slynge af håndklæder ved kravebensbrud.</p>',

@@ -27,60 +27,60 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 | V | Hofte og knæ | 5 | 55 | 34 | Gray 1918 27, OpenStax 7 | Nej | Anatomi: fysioterapeut, læge eller anatomiunderviser |
 | VI | Underben, fod og ankel | 4 | 41 | 22 | Gray 1918 17, OpenStax 5 | Nej | Anatomi: fysioterapeut, læge eller anatomiunderviser |
 | VII | Ryg, bug og hals | 4 | 43 | 34 | Gray 1918 26, OpenStax 8 | Nej | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| VIII | Hjerte, lunger og kredsløb | 6 | 68 | 29 | Gray 1918 15, Egen tegning 4, OpenStax 10 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske. tjek tal/enheder |
-| IX | Fysiologi under arbejde | 5 | 49 | 18 | Egen tegning 4, Gray 1918 3, OpenStax 11 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske. tjek tal/enheder |
-| X | Patologi og farmakologi | 6 | 65 | 6 | Egen tegning 6 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| XI | Fordøjelse og ernæring | 6 | 55 | 6 | Egen tegning 6 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske. tjek tal/enheder |
-| XII | Farmakologi | 5 | 41 | 1 | Egen tegning 1 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| XIII | Cellebiologi | 3 | 24 | 5 | Egen tegning 2, NCI 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
-| XIV | Klinisk fysiologi | 3 | 23 | 3 | Egen tegning 3 | Ja | Bevægelse og træning: fysioterapeut. tjek tal/enheder |
-| XV | Biomekanik | 4 | 34 | 4 | Egen tegning 4 | Ja | Bevægelse og træning: fysioterapeut |
-| XVI | Øvelsesbibliotek | 4 | 32 | 12 | Egen tegning 12 | Ja | Bevægelse og træning: fysioterapeut |
-| XVII | Biokemi og metabolisme | 3 | 27 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
-| XVIII | Hygiejne og smitteforebyggelse | 3 | 25 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| XIX | Forflytning og løft | 3 | 24 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| XX | Mikrobiologi og infektion | 3 | 25 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| XXI | Nervesystem og sanser | 3 | 24 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
-| XXII | Vitale tegn og observation | 3 | 24 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| XXIII | Nyre, væske og hormoner | 4 | 33 | 4 | Egen tegning 4 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
-| XXIV | Psykologi og kommunikation | 4 | 32 | 4 | Egen tegning 4 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
-| XXV | Etik, jura og patientrettigheder | 3 | 27 | 3 | Egen tegning 3 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
-| XXVI | Videnskabelig metode og evidens | 3 | 27 | 3 | Egen tegning 3 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
-| XXVII | Folkesundhed og forebyggelse | 3 | 25 | 3 | Egen tegning 3 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
-| XXVIII | Genetik | 3 | 25 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
-| XXIX | Akut og førstehjælp | 4 | 37 | 4 | Egen tegning 4 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| XXX | Ernæring og sundhed | 3 | 26 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| XXXI | Blod og immunsystem | 3 | 27 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
-| XXXII | Kemi for sundhedsfag | 3 | 25 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske. tjek tal/enheder |
-| XXXIII | Laboratorieteknik og kvalitetssikring | 3 | 25 | 3 | Egen tegning 3 | Ja | Laboratorie: biomedicinsk analytiker. tjek tal/enheder |
-| XXXIV | Hæmostase og klinisk biokemi | 3 | 24 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske. tjek tal/enheder |
-| XXXIX | Skelettet og knoglerne | 4 | 30 | 4 | Egen tegning 4 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XL | Led og muskler | 3 | 21 | 7 | Egen tegning 2, sp 5 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XLI | Musklerne i krop og lemmer | 3 | 21 | 34 | Egen tegning 2, sp 5, cu 27 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XLII | Nerver og kar i lemmerne | 3 | 18 | 36 | Egen tegning 3, sp 5, sb 28 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XLIII | Skulder, albue, hofte og knæ | 4 | 24 | 14 | Egen tegning 4, sp 3, cu 7 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XLIV | Hoved, hals og stamme | 4 | 24 | 33 | Egen tegning 4, sp 11, cu 18 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XLV | Hjerte, lunger og lymfe | 3 | 18 | 10 | Egen tegning 2, sp 8 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XLVI | Bug- og bækkenorganer | 2 | 12 | 6 | Egen tegning 1, sp 5 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XLVII | Rygmarv, spinalnerver og plexus | 2 | 12 | 3 | Egen tegning 1, sp 2 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XLVIII | Brusk, led og sener | 2 | 12 | 2 | sp 2 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XLIX | Anatomiens sprog | 3 | 21 | 1 | Egen tegning 1 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| L | De tunge emner, trin for trin | 8 | 49 | 13 | Egen tegning 4, sp 9 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| LK | Sygepleje i praksis | 3 | 12 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| LL | Sygepleje i praksis, del 2 | 3 | 12 | 4 | Egen tegning 4 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| LI | Sygepleje i billeder | 4 | 24 | 36 | Pye 1886 21, Woodwark 1914 15 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| LJ | Klinisk undersøgelse i billeder | 3 | 18 | 29 | Cabot 1912 29 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
-| LM | Hånd og finmotorik | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut eller fysioterapeut |
-| LN | Ergonomi og arbejdsstillinger | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut eller fysioterapeut |
-| LO | Aktivitetsanalyse | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut |
-| LP | Strålebehandling i dybden | 3 | 9 | 3 | Egen tegning 3 | Ja | Radiograf eller onkolog |
-| LQ | Studieteknik for sundhedsuddannelser | 3 | 9 | 3 | Egen tegning 3 | Ja | Underviser eller studievejleder |
-| LR | Journalføring og dokumentation | 3 | 9 | 3 | Egen tegning 3 | Ja | Sygeplejerske, og underviser eller jurist for regler om journal og fortrolighed |
-| LS | Holdtræning: opbyg og led et pas | 3 | 9 | 3 | Egen tegning 3 | Ja | Fysioterapeut |
-| XXXV | Strålefysik og strålebeskyttelse | 3 | 25 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
-| XXXVI | Billeddiagnostiske metoder | 3 | 27 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
-| XXXVII | Snitanatomi | 3 | 24 | 3 | Egen tegning 3 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
-| XXXVIII | Nuklearmedicin og strålebehandling | 3 | 24 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
+| 1 (før VIII) | Hjerte, lunger og kredsløb | 6 | 68 | 29 | Gray 1918 15, Egen tegning 4, OpenStax 10 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske. tjek tal/enheder |
+| 2 (før IX) | Fysiologi under arbejde | 5 | 49 | 18 | Egen tegning 4, Gray 1918 3, OpenStax 11 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske. tjek tal/enheder |
+| 3 (før X) | Patologi og farmakologi | 6 | 65 | 6 | Egen tegning 6 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 4 (før XI) | Fordøjelse og ernæring | 6 | 55 | 6 | Egen tegning 6 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske. tjek tal/enheder |
+| 5 (før XII) | Farmakologi | 5 | 41 | 1 | Egen tegning 1 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 6 (før XIII) | Cellebiologi | 3 | 24 | 5 | Egen tegning 2, NCI 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
+| 7 (før XIV) | Klinisk fysiologi | 3 | 23 | 3 | Egen tegning 3 | Ja | Bevægelse og træning: fysioterapeut. tjek tal/enheder |
+| 8 (før XV) | Biomekanik | 4 | 34 | 4 | Egen tegning 4 | Ja | Bevægelse og træning: fysioterapeut |
+| 9 (før XVI) | Øvelsesbibliotek | 4 | 32 | 12 | Egen tegning 12 | Ja | Bevægelse og træning: fysioterapeut |
+| 10 (før XVII) | Biokemi og metabolisme | 3 | 27 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
+| 11 (før XVIII) | Hygiejne og smitteforebyggelse | 3 | 25 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 12 (før XIX) | Forflytning og løft | 3 | 24 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 13 (før XX) | Mikrobiologi og infektion | 3 | 25 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 14 (før XXI) | Nervesystem og sanser | 3 | 24 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
+| 15 (før XXII) | Vitale tegn og observation | 3 | 24 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 16 (før XXIII) | Nyre, væske og hormoner | 4 | 33 | 4 | Egen tegning 4 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
+| 17 (før XXIV) | Psykologi og kommunikation | 4 | 32 | 4 | Egen tegning 4 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
+| 18 (før XXV) | Etik, jura og patientrettigheder | 3 | 27 | 3 | Egen tegning 3 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
+| 19 (før XXVI) | Videnskabelig metode og evidens | 3 | 27 | 3 | Egen tegning 3 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
+| 20 (før XXVII) | Folkesundhed og forebyggelse | 3 | 25 | 3 | Egen tegning 3 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
+| 21 (før XXVIII) | Genetik | 3 | 25 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
+| 22 (før XXIX) | Akut og førstehjælp | 4 | 37 | 4 | Egen tegning 4 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 23 (før XXX) | Ernæring og sundhed | 3 | 26 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 24 (før XXXI) | Blod og immunsystem | 3 | 27 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
+| 25 (før XXXII) | Kemi for sundhedsfag | 3 | 25 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske. tjek tal/enheder |
+| 26 (før XXXIII) | Laboratorieteknik og kvalitetssikring | 3 | 25 | 3 | Egen tegning 3 | Ja | Laboratorie: biomedicinsk analytiker. tjek tal/enheder |
+| 27 (før XXXIV) | Hæmostase og klinisk biokemi | 3 | 24 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske. tjek tal/enheder |
+| 28 (før XXXIX) | Skelettet og knoglerne | 4 | 30 | 4 | Egen tegning 4 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 29 (før XL) | Led og muskler | 3 | 21 | 7 | Egen tegning 2, sp 5 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 30 (før XLI) | Musklerne i krop og lemmer | 3 | 21 | 34 | Egen tegning 2, sp 5, cu 27 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 31 (før XLII) | Nerver og kar i lemmerne | 3 | 18 | 36 | Egen tegning 3, sp 5, sb 28 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 32 (før XLIII) | Skulder, albue, hofte og knæ | 4 | 24 | 14 | Egen tegning 4, sp 3, cu 7 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 33 (før XLIV) | Hoved, hals og stamme | 4 | 24 | 33 | Egen tegning 4, sp 11, cu 18 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 34 (før XLV) | Hjerte, lunger og lymfe | 3 | 18 | 10 | Egen tegning 2, sp 8 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 35 (før XLVI) | Bug- og bækkenorganer | 2 | 12 | 6 | Egen tegning 1, sp 5 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 36 (før XLVII) | Rygmarv, spinalnerver og plexus | 2 | 12 | 3 | Egen tegning 1, sp 2 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 37 (før XLVIII) | Brusk, led og sener | 2 | 12 | 2 | sp 2 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 38 (før XLIX) | Anatomiens sprog | 3 | 21 | 1 | Egen tegning 1 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 39 (før L) | De tunge emner, trin for trin | 8 | 49 | 13 | Egen tegning 4, sp 9 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 40 (før LK) | Sygepleje i praksis | 3 | 12 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 41 (før LL) | Sygepleje i praksis, del 2 | 3 | 12 | 4 | Egen tegning 4 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 49 (før LI) | Sygepleje i billeder | 4 | 24 | 36 | Pye 1886 21, Woodwark 1914 15 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 50 (før LJ) | Klinisk undersøgelse i billeder | 3 | 18 | 29 | Cabot 1912 29 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
+| 42 (før LM) | Hånd og finmotorik | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut eller fysioterapeut |
+| 43 (før LN) | Ergonomi og arbejdsstillinger | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut eller fysioterapeut |
+| 44 (før LO) | Aktivitetsanalyse | 3 | 9 | 3 | Egen tegning 3 | Ja | Ergoterapeut |
+| 45 (før LP) | Strålebehandling i dybden | 3 | 9 | 3 | Egen tegning 3 | Ja | Radiograf eller onkolog |
+| 46 (før LQ) | Studieteknik for sundhedsuddannelser | 3 | 9 | 3 | Egen tegning 3 | Ja | Underviser eller studievejleder |
+| 47 (før LR) | Journalføring og dokumentation | 3 | 9 | 3 | Egen tegning 3 | Ja | Sygeplejerske, og underviser eller jurist for regler om journal og fortrolighed |
+| 48 (før LS) | Holdtræning: opbyg og led et pas | 3 | 9 | 3 | Egen tegning 3 | Ja | Fysioterapeut |
+| 51 (før XXXV) | Strålefysik og strålebeskyttelse | 3 | 25 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
+| 52 (før XXXVI) | Billeddiagnostiske metoder | 3 | 27 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
+| 53 (før XXXVII) | Snitanatomi | 3 | 24 | 3 | Egen tegning 3 | Ja | Anatomi: fysioterapeut, læge eller anatomiunderviser |
+| 54 (før XXXVIII) | Nuklearmedicin og strålebehandling | 3 | 24 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
 
 "Egen tegning" betyder tegnet af Origo. Gray 1918, Cabot 1912, Pye 1886, Woodwark 1914, Cunningham og Sobotta er gamle værker i det offentlige domæne. "sp" er Sobotta, "cu" er Cunningham, og "sb" er en intern kode for en atlaskilde, se `RETTIGHEDER.md`. NCI er National Cancer Institute (offentligt domæne). Rettigheder pr. kilde står i `RETTIGHEDER.md`.
 

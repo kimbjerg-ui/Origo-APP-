@@ -457,3 +457,7 @@ Kildens egen licenside (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.ht
 
 Egne tekster og tre egne tegninger (`img/ht-*.svg` med `-en`-udgaver). Almindeligt kendte principper for at opbygge og lede et hold i egne ord, intet kopieret. Ingen gentagelser, tider eller belastninger. Det færdige pas med tidtager (listet som "kommer" for fysioterapi) er ikke bygget, fordi det kræver konkrete doser, som en fysioterapeut bør afgøre. Kapitlet bør gennemses af en fysioterapeut.
 
+
+## Cabot-plancher: titler og udklip rettet (22. dec. 2026)
+
+Alle 29 titler og beskrivelser i `data/cabot.js` er sammenholdt med billedteksterne i bogen, og figurnumrene er sat på. Flere titler var forkerte (bl.a. fig. 86, 171, 192, 199 og 216). `img/cb-191-tryk.webp` er et udsnit af fig. 130 uden navne, brugt til "tryk på tegningen". Fig. 139 er ifølge Cabot tegnet efter Spalteholz (Werner Spalteholz, død 1940). Kapitlerne vises nu med almindelige tal i appen; romertallene i dette dokument er de gamle numre.
