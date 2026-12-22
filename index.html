@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Origo – Studieapp til sundhedsuddannelserne</title>
-<meta name="description" content="Origo er en studieapp til sundhedsuddannelserne: lektioner og 3D-modeller, repetition der finder dine huller, eksamenstræning og dine egne slides og noter samlet ét sted. Gratis i beta.">
+<title>Origo – én patient om dagen</title>
+<meta name="description" content="Studieapp til sundhedsuddannelserne. Mød en patient, gæt, hvad der er galt, og lær det, der er relevant for dit studie. Gratis i beta.">
 <link rel="alternate" hreflang="da" href="https://origo-app.kimbjerg.workers.dev/">
 <link rel="alternate" hreflang="en" href="https://origo-app.kimbjerg.workers.dev/en/">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,8 +13,8 @@
 <link rel="icon" href="ikoner/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikoner/apple-touch-icon.png">
 <script>
-  // Gamle links til appen (fx …/Origo/#laer) sendes videre til app.html.
-  (function () { var h = location.hash.slice(1); if (h && !/^(saadan|installer|beta|top)$/.test(h)) location.replace('app.html' + location.hash); })();
+  // Gamle links til appen (fx …/#laer) sendes videre til app.html.
+  (function () { var h = location.hash.slice(1); if (h && !/^(studie|saadan|kan|start|installer|faq|beta|top)$/.test(h)) location.replace('app.html' + location.hash); })();
 </script>
 <link rel="stylesheet" href="vendor/fonts/fonts.css?v=69">
 <style>
@@ -102,144 +102,83 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
 @media (max-width:900px){.hero,.beta{grid-template-columns:1fr}.hero{padding-top:44px}.steps{grid-template-columns:1fr 1fr}.inst,.two{grid-template-columns:1fr}.plate{max-width:440px}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}.top .btn{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* prøv en patient */
+.prov{background:var(--s1);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:20px;padding:26px}
+.prov .eb{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.prov h2{font-size:30px;margin-bottom:10px}.prov p{margin:0 0 16px;color:var(--ink2)}.prov .sp{color:var(--ink);font-weight:600}
+.sv{display:grid;gap:9px}.sv button{all:unset;box-sizing:border-box;cursor:pointer;min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--s2)}
+.sv button:hover{border-color:var(--mut)}.sv button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sv .ja{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}.sv .nej{border-color:var(--warn);color:var(--warn)}
+.fk{margin-top:16px}.fk .btn{width:100%}
+/* studie */
+.stv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.stv button{all:unset;cursor:pointer;box-sizing:border-box;min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1)}
+.stv button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}.stv button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.stp h3{font-size:26px;margin-bottom:14px}.stp ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 24px;color:var(--ink2)}.stp li{padding:7px 0;border-bottom:1px solid var(--line)}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.tre figure{margin:0}.tre img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}.tre h3{font-size:22px;margin:16px 0 6px}.tre p{margin:0;color:var(--ink2);font-size:16px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding-top:34px;padding-bottom:44px}section{padding:52px 0}.tre{grid-template-columns:1fr}.tre img{max-width:300px;margin:0 auto}.tre figcaption{text-align:center}.prov{padding:20px}}
+
+/* prøv en patient */
+.prov{background:var(--s1);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:20px;padding:26px}
+.prov .eb{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.prov h2{font-size:30px;margin-bottom:10px}.prov p{margin:0 0 16px;color:var(--ink2)}.prov .sp{color:var(--ink);font-weight:600}
+.sv{display:grid;gap:9px}.sv button{all:unset;box-sizing:border-box;cursor:pointer;min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--s2)}
+.sv button:hover{border-color:var(--mut)}.sv button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sv .ja{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}.sv .nej{border-color:var(--warn);color:var(--warn)}
+.fk{margin-top:16px}.fk .btn{width:100%}
+/* studie */
+.stv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.stv button{all:unset;cursor:pointer;box-sizing:border-box;min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1)}
+.stv button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}.stv button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.stp h3{font-size:26px;margin-bottom:14px}.stp ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 24px;color:var(--ink2)}.stp li{padding:7px 0;border-bottom:1px solid var(--line)}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.tre figure{margin:0}.tre img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}.tre h3{font-size:22px;margin:16px 0 6px}.tre p{margin:0;color:var(--ink2);font-size:16px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding-top:34px;padding-bottom:44px}section{padding:52px 0}.tre{grid-template-columns:1fr}.tre img{max-width:300px;margin:0 auto}.tre figcaption{text-align:center}.prov{padding:20px}}
 </style>
 </head>
 <body id="top">
 <header><div class="wrap top">
   <a class="logo" href="#top">Origo<b>.</b></a>
-  <nav class="tnav"><a href="#kan">Det kan Origo</a><a href="#start">Kom i gang</a><a href="#faq">Spørgsmål</a><a href="en/" hreflang="en" lang="en">English</a></nav>
+  <nav class="tnav"><a href="#studie">Dit studie</a><a href="#saadan">Sådan virker det</a><a href="#faq">Spørgsmål</a><a href="en/" hreflang="en" lang="en">English</a></nav>
   <a class="btn acc sm" href="app.html#hjem">Åbn Origo</a>
 </div></header>
-
 <main>
 <div class="wrap hero">
   <div>
     <p class="kick">Gratis beta · for sundhedsstuderende</p>
-    <h1>Pensum, du <em class="la">kan</em> huske.</h1>
-    <p class="lead">Origo kommer med anatomi fra start: plancher, 3D-modeller du kan skrælle lag af, og repetition der finder dine huller, før eksaminatoren gør. Og så gør du den til din egen. Læg dine underviseres slides og dine noter ind, og øv det, dit fag har brug for.</p>
-    <div class="cta">
-      <a class="btn acc" href="app.html#hjem">Åbn Origo</a>
-      <a class="btn" href="#installer">Installér som app</a>
-      <a class="btn" href="#beta">Bliv betatester</a>
-    </div>
+    <h1>Én patient <em class="la">om dagen.</em></h1>
+    <p class="lead">Mød en patient, gæt, hvad der er galt, og lær noget, du kan bruge på dit studie. Det tager to minutter.</p>
+    <div class="cta"><a class="btn acc" href="app.html#dagens">Mød dagens patient</a><a class="btn" href="#studie">Se, hvad dit studie får</a></div>
+    <p class="mut" style="margin:18px 0 0">Ingen profil og ingen betaling. Du kan bare gå i gang.</p>
   </div>
-  <figure class="plate">
-    <span class="tag">Origo · insertio · innervation</span>
-    <img src="img/g409.webp" alt="Planche fra Gray's Anatomy med ryggens og skulderens muskler" width="600" height="600" loading="eager">
-    <figcaption>Gray's Anatomy (1918), offentligt domæne.</figcaption>
-  </figure>
+  <div class="prov" id="prov">
+    <p class="eb">Prøv her</p><h2>Bent sveder og ryster</h2><p>Bent er 61 år og får insulin. Han nåede ikke frokosten. Nu ryster han på hænderne, sveder og er usædvanlig vrissen.</p><p class="sp" id="provQ">Hvad er mest sandsynligt?</p>
+    <div class="sv" role="group" aria-labelledby="provQ"><button type="button">Begyndende feber</button><button type="button">Lavt blodsukker</button><button type="button">Almindelig stress</button><button type="button">Højt blodsukker</button></div>
+    <div class="fk" id="fk" role="status" hidden><p><b id="fkT"></b> Insulin uden mad kan få blodsukkeret til at falde. Hjernen mangler sukker, og så ændrer humøret sig.</p><a class="btn acc" href="app.html#dagens">Mød dagens patient</a></div>
+  </div>
 </div>
 
-<section id="kan"><div class="wrap">
-  <h2>Det kan Origo</h2>
-  <p class="sub">Alt det, du ellers skal lede efter i bogen, i dine slides og i dine noter, samlet ét sted og bygget til at blive husket.</p>
-  <div class="feat">
-    <figure class="fcard"><img src="img/skaerm/lektion.webp" alt="Lektion om rotatorcuffen med en planche fra Gray's Anatomy" width="480" height="886" loading="lazy">
-      <figcaption><h3>Korte lektioner med plancher</h3><p>11 kapitler fra bevægelser og planer til kredsløb, fysiologi og sygdomslære. Swipe gennem plancherne, læs klinikken, og tag testen til sidst.</p></figcaption></figure>
-    <figure class="fcard"><img src="img/skaerm/3d.webp" alt="3D-model af skulderen, hvor en muskel er markeret" width="480" height="886" loading="lazy">
-      <figcaption><h3>3D, du kan skrælle</h3><p>Drej skulder, arm, ben og ryg. Tryk på en muskel for at se navnet, og skræl de yderste lag af for at komme ind til de dybe.</p></figcaption></figure>
-    <figure class="fcard"><img src="img/skaerm/filer.webp" alt="En underviser-PowerPoint åbnet i Origo med punkter og underviserens noter" width="480" height="886" loading="lazy">
-      <figcaption><h3>Dine egne slides og noter</h3><p>Læg underviserens PowerPoint eller PDF ind. Bladr med swipe eller piletaster, skriv noter, og lav et kort ud fra en slide med ét tryk.</p></figcaption></figure>
-    <figure class="fcard"><img src="img/skaerm/sog.webp" alt="Søgning på supraspinatus med træf i muskler, egne filer og lektioner" width="480" height="886" loading="lazy">
-      <figcaption><h3>Søg i det hele</h3><p>Ét søgefelt finder muskler, nerver, lektioner, eksamensstof og dit eget materiale. Danske ord finder også de latinske.</p></figcaption></figure>
-  </div>
-  <div class="minis">
-    <div><b>Dagens repetition</b><span>Kort, der kommer igen, lige før du glemmer dem.</span></div>
-    <div><b>Eksamenstræning</b><span>Modelbesvarelser, stikord og mundtlig træning på tid.</span></div>
-    <div><b>Følger dig</b><span>Med en gratis profil er fremgang, noter og slides med på alle dine enheder.</span></div>
-    <div><b>Virker uden net</b><span>Installeret kan Origo åbne i toget, også uden forbindelse.</span></div>
-  </div>
+<section id="studie"><div class="wrap">
+  <h2>Det, dit studie har brug for</h2><p class="sub">Vælg dit studie. Så står det vigtigste for dig først, og resten kan du stadig finde.</p>
+  <div class="stv" role="group" aria-label="Dit studie"><button type="button" data-u="fys" aria-pressed="true">Fysioterapi</button><button type="button" data-u="syg" aria-pressed="false">Sygepleje</button><button type="button" data-u="sosu" aria-pressed="false">SOSU</button><button type="button" data-u="erg" aria-pressed="false">Ergoterapi</button><button type="button" data-u="med" aria-pressed="false">Medicin</button><button type="button" data-u="rad" aria-pressed="false">Radiografi</button><button type="button" data-u="bio" aria-pressed="false">Bioanalytik</button></div>
+  <div class="card stp" aria-live="polite"><h3 id="stH">20 kapitler til Fysioterapi</h3><ul id="stL"><li>Musklerne i krop og lemmer</li><li>Led og muskler</li><li>Skulder, albue, hofte og knæ</li><li>Nerver og kar i lemmerne</li><li>Skelettet og knoglerne</li><li>Rygmarv, spinalnerver og plexus</li><li>De tunge emner, trin for trin</li><li>Test i praksis</li><li>Én borger, flere faglige blikke</li><li>Biomekanik</li><li>Øvelsesbibliotek</li><li>Holdtræning: opbyg og led et pas</li><li>Fysiologi under arbejde</li><li>Hjerte, lunger og kredsløb</li><li>Nervesystem og sanser</li><li>Patologi og farmakologi</li><li>Brusk, led og sener</li><li>Hoved, hals og stamme</li><li>Forflytning og løft</li><li>Ergonomi og arbejdsstillinger</li></ul><a class="btn acc" id="stG" href="app.html?studie=fys#dagens">Start med Fysioterapi</a></div>
+  <p class="mut" style="margin:18px 0 0">Andet sundhedsfag? <a href="app.html#dagens">Start her</a>, og skriv til os, hvad du mangler.</p>
 </div></section>
 
 <section id="saadan"><div class="wrap">
-  <h2>Sådan virker Origo</h2>
-  <p class="sub">Jo mere du fodrer og træner, jo bedre rammer Origo dine huller. Trin 3 og 4 kører i ring, indtil du kan det.</p>
-  <div class="steps">
-    <div class="step now"><h3>Du fodrer den</h3><p>Dine underviseres PowerPoints og PDF'er og dine egne noter. Origo gør det hele søgbart.</p></div>
-    <div class="step"><h3>Origo forstår</h3><p>Du laver allerede kort med ét tryk fra en slide. Snart finder Origo selv begreberne og laver kortene for dig.</p><span class="soon">Delvist på vej</span></div>
-    <div class="step now"><h3>Du træner</h3><p>Lektioner, kort, tests og eksamenstræning. Med holdkoden får du holdets eget forelæsningsmateriale.</p></div>
-    <div class="step now"><h3>Origo lærer dig</h3><p>Holder styr på, hvad du blander sammen og glemmer, og giver dig det igen, før det forsvinder.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Hvad du får nu, og hvad der kommer</h2>
-  <p class="sub">Appen startede som et øvebord til anatomieksamen på fysioterapeutuddannelsen. Nu bygges den ud til alle sundhedsuddannelserne, og brugerne er med til at bestemme rækkefølgen.</p>
-  <div class="two">
-    <div class="card now"><h3>Det kan appen nu</h3><ul>
-      <li>Korte lektioner med test i 11 kapitler, fra bevægelser og planer over skulder, hofte og fod til kredsløb, fysiologi, sygdomslære og fordøjelse</li>
-      <li>3D-modeller af arm, ben, ryg og skelet, med lag du kan skrælle af</li>
-      <li>Læg dine egne PowerPoints og PDF'er ind, og få lavet flashcards og spørgsmål ud fra dem</li>
-      <li>Noter til hver lektion, egne lektioner og søgning i det hele</li>
-      <li>Repetition, tests og eksamenstræning</li>
-      <li>Studiegrupper, hvor du selv vælger, hvad der deles</li>
-      <li>Dansk og engelsk</li>
-      <li>Valgfri profil, så fremgang, noter og slides følger med på alle dine enheder</li>
-    </ul></div>
-    <div class="card"><h3>På sigt</h3><ul>
-      <li>Faglig gennemgang af alt indhold, før det åbnes for alle</li>
-      <li>Flere fag: farmakologi og kliniske cases</li>
-      <li>Flere uddannelser: sygeplejerske, ergoterapeut, radiograf og flere</li>
-      <li>Flere sprog, så appen kan bruges af studerende i andre lande</li>
-      <li>Baner, boss-kampe og holddyst</li>
-    </ul></div>
-  </div>
-</div></section>
-
-<section id="installer"><div class="wrap">
-  <h2>Installér Origo som app</h2>
-  <p class="sub">Origo kan ligge på din computer og telefon med sit eget ikon og åbne i sit eget vindue. Det er gratis og kræver ingen app-butik.</p>
-  <p class="ok" id="erInst" hidden>Origo er allerede installeret på denne enhed.</p>
-  <p id="instKnap" hidden><button class="btn acc" type="button" id="instBtn">Installér Origo</button></p>
-  <div class="inst">
-    <div class="card"><h3>Computer: Chrome eller Edge</h3><p>Åbn Origo, og klik på installér-ikonet yderst til højre i adresselinjen. Eller brug knappen ovenfor, når den vises.</p></div>
-    <div class="card"><h3>Mac: Safari</h3><p>Åbn Origo, vælg <b>Arkiv</b> i menulinjen og derefter <b>Føj til Dock</b>.</p></div>
-    <div class="card"><h3>iPhone og Android</h3><p>iPhone: tryk på Del-knappen og vælg <b>Føj til hjemmeskærm</b>. Android: åbn menuen i Chrome og vælg <b>Installér app</b>.</p></div>
-  </div>
-</div></section>
-
-<section id="start"><div class="wrap">
-  <h2>Kom i gang på fem minutter</h2>
-  <p class="sub">Sådan får du mest ud af de to ugers beta.</p>
-  <ol class="go">
-    <li><b>Installér Origo</b><span>Læg den på telefonen og computeren, så den åbner som en app. Se hvordan <a href="#installer">ovenfor</a>.</span></li>
-    <li><b>Opret en gratis profil</b><span>Tryk på «Log ind» øverst i appen. Så følger fremgang, noter og slides med på alle dine enheder. Det er valgfrit.</span></li>
-    <li><b>Sæt din eksamensdato</b><span>På forsiden af appen. Så tæller Origo ned og ved, hvor travlt du har.</span></li>
-    <li><b>Læg en forelæsning ind</b><span>Under <b>Mit stof → Slides og PDF</b>. Vælg underviserens PowerPoint eller PDF, og lav et par kort ud fra den.</span></li>
-    <li><b>Tag Dagens repetition hver dag</b><span>Fem minutter er nok. Origo spørger oftere om det, du glemmer.</span></li>
-    <li><b>Sig til, hvad der driller</b><span>Tryk på «Giv feedback» øverst i appen. Siden, du står på, sendes med, så fejlen er let at finde.</span></li>
-  </ol>
+  <h2>Sådan virker det</h2><div style="height:26px"></div>
+  <div class="tre"><figure><img src="img/skaerm/forside.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Mød dagens patient</h3><p>Der er én ny patient hver dag. Læs, hvad der sker, og gæt, hvad det kan være.</p></figcaption></figure><figure><img src="img/skaerm/hold.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Se det med flere faglige øjne</h3><p>Hvad gør fysioterapeuten, lægen eller sygeplejersken? Dit eget fag står øverst, når det er med.</p></figcaption></figure><figure><img src="img/skaerm/kort.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Gå i dybden, når du har tid</h3><p>Hver lektion findes som små kort med billeder og spørgsmål. Det, du glemmer, kommer igen.</p></figcaption></figure></div>
+  <div class="minis" style="margin-top:44px"><div><b>3D-modeller</b><span>Drej kroppen, og skræl musklerne af lag for lag.</span></div><div><b>Dine egne slides</b><span>Læg en PowerPoint eller PDF ind, og lav kort ud fra den.</span></div><div><b>Virker uden net</b><span>Læg Origo på hjemmeskærmen, og brug den i toget.</span></div><div><b>Dansk og engelsk</b><span>Skift sprog, når du vil.</span></div></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <h2>Spørgsmål og svar</h2>
-  <div class="faq">
-    <details><summary>Koster Origo noget?</summary><p>Nej, ikke i betaen. Senere kommer der en betalt udgave med mere indhold, men betatestere får besked i god tid og et særligt tilbud.</p></details>
-    <details><summary>Hvilke filer kan jeg lægge ind?</summary><p>PowerPoint (.pptx) og PDF. Fra Keynote og Google Slides kan du eksportere som PDF eller PowerPoint. Gamle .ppt-filer skal gemmes som .pptx først. Scannede PDF'er kan ses, men ikke søges i.</p></details>
-    <details><summary>Hvem kan se mine slides og noter?</summary><p>Kun dig. Filerne gemmes på din enhed. Er du logget ind, gemmes teksten fra dem også på din profil i EU, så du har den på alle dine enheder. Billederne bliver på enheden. Intet deles med andre. Læg kun materiale ind, du selv har adgang til gennem din uddannelse.</p></details>
-    <details><summary>Hvor meget kan jeg lægge ind?</summary><p>På din profil er der plads til 25 MB tekst. Det svarer til flere hundrede forelæsninger. På selve enheden afhænger det af, hvor meget plads browseren giver.</p></details>
-    <details><summary>Jeg går ikke på fysioterapi. Kan jeg bruge Origo?</summary><p>Ja. Anatomi og fysiologi er fælles for de fleste sundhedsuddannelser, og dine egne slides og noter virker uanset fag. Skriv i feedbacken, hvilke fag du mangler, så rykker de op i køen.</p></details>
-    <details><summary>Origo opfører sig mærkeligt efter en opdatering</summary><p>Genindlæs siden én gang. Har du installeret appen, så luk den helt og åbn den igen. Hjælper det ikke, så tryk på «Giv feedback» og skriv, hvad der sker.</p></details>
-  </div>
+  <h2>Spørgsmål og svar</h2><div class="faq" style="margin-top:26px"><details><summary>Hvem står bag Origo?</summary><p>Origo er lavet af Kim Bjerg, som har læst til fysioterapeut og selv manglede en nemmere måde at lære på.</p></details><details><summary>Koster det noget?</summary><p>Nej, ikke i betaen. Hvis der senere kommer en betalt udgave, får du besked i god tid.</p></details><details><summary>Er indholdet fagligt godkendt?</summary><p>Ikke endnu. Teksterne er skrevet til Origo med hjælp fra AI, og vigtige steder er tjekket mod kilder som sundhed.dk. Næste skridt er, at fagpersoner læser dem igennem. Brug derfor altid Origo sammen med dit pensum, og ikke til at behandle patienter.</p></details><details><summary>Skal jeg have en profil?</summary><p>Nej. Uden profil gemmes din fremgang på din enhed. Med en gratis profil følger den med på både telefon og computer.</p></details><details><summary>Hvem kan se mine slides og noter?</summary><p>Kun du, medmindre du selv deler dem i en studiegruppe. Læg kun materiale ind, du har lov til at bruge, og aldrig oplysninger om patienter.</p></details><details><summary>Hvordan får jeg Origo på telefonen?</summary><p>iPhone: åbn Origo i Safari, tryk på Del-knappen, og vælg Føj til hjemmeskærm. Android: åbn menuen i Chrome, og vælg Installér app.</p></details></div>
 </div></section>
 
 <section id="beta"><div class="wrap beta">
-  <div>
-    <h2>Bliv betatester</h2>
-    <p class="sub">Brug Origo 5 minutter om dagen i 2 uger, og fortæl os, hvad der virker, og hvad der mangler. Til gengæld er Origo gratis for dig, og du er med til at bestemme, hvad der bygges.</p>
-    <p class="mut">Vi gemmer kun det, du skriver her, og bruger det kun til at kontakte dig om betaen. Skriv, hvis du vil slettes.</p>
-  </div>
+  <div><h2>Hjælp os med at gøre den bedre</h2><p class="sub">Brug Origo i en uge, og fortæl ærligt, hvad der er godt, og hvad der irriterer dig.</p><p class="mut">Vi gemmer kun det, du skriver her, og bruger det kun til at kontakte dig om betaen. Skriv, hvis du vil slettes.</p></div>
   <form id="betaForm" novalidate>
     <label>Navn <input name="navn" autocomplete="name" maxlength="80"></label>
     <label>E-mail <input name="email" type="email" autocomplete="email" required maxlength="160"></label>
-    <label>Uddannelse
-      <select name="uddannelse" required>
-        <option value="">Vælg …</option>
-        <option>Fysioterapeut</option><option>Sygeplejerske</option><option>Ergoterapeut</option>
-        <option>Radiograf</option><option>Jordemoder</option><option>Bioanalytiker</option>
-        <option>Psykomotorisk terapeut</option><option>Medicin</option><option>Andet</option>
-      </select>
-    </label>
+    <label>Uddannelse <select name="uddannelse" required><option value="">Vælg …</option><option value="Fysioterapeut">Fysioterapeut</option><option value="Sygeplejerske">Sygeplejerske</option><option value="SOSU">SOSU</option><option value="Ergoterapeut">Ergoterapeut</option><option value="Radiograf">Radiograf</option><option value="Bioanalytiker">Bioanalytiker</option><option value="Medicin">Medicin</option><option value="Jordemoder">Jordemoder</option><option value="Psykomotorisk terapeut">Psykomotorisk terapeut</option><option value="Andet">Andet</option></select></label>
     <label>Skole og semester <input name="skole" maxlength="120" placeholder="fx KP, 2. semester"></label>
     <label class="chk"><input type="checkbox" name="ok" required> Jeg vil gerne kontaktes om Origo-betaen på e-mail.</label>
     <button class="btn acc" type="submit">Tilmeld mig</button>
@@ -247,46 +186,36 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
   </form>
 </div></section>
 </main>
-
-<footer><div class="wrap">Origo. Plancher: Henry Gray, <span class="la">Anatomy of the Human Body</span> (1918), offentligt domæne. Figurer: OpenStax Anatomy and Physiology 2e (CC BY-NC-SA 4.0). 3D-modeller: Open3DModel og Z-Anatomy (CC BY-SA 4.0), BodyParts3D (CC BY 4.0). Open3DModel er bygget på BodyParts3D og Z-Anatomy. Se kilder og privatliv i <a href="app.html#privatliv">appen</a>. <a href="en/" hreflang="en" lang="en">English</a></div></footer>
-
+<footer><div class="wrap">Origo er undervisningsmateriale og ikke rådgivning om behandling af patienter.<br><a href="app.html#privatliv">Privatliv</a> · <a href="app.html#vilkaar">Vilkår</a> · <a href="app.html#kreditering">Billeder og kilder</a> · <a href="en/" lang="en">English</a></div></footer>
 <script src="config.js"></script>
 <script>
-// Installér-knap (Chrome/Edge/Android) og besked, hvis appen allerede er installeret.
-let prompt = null;
-const erApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-if (erApp) document.getElementById('erInst').hidden = false;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; document.getElementById('instKnap').hidden = false; });
-document.getElementById('instBtn').addEventListener('click', async () => {
-  if (!prompt) return; prompt.prompt(); await prompt.userChoice; prompt = null;
-  document.getElementById('instKnap').hidden = true;
+// Prøv en patient
+const sv = [...document.querySelectorAll('.sv button')];
+sv.forEach((b, j) => b.onclick = () => { if (!document.getElementById('fk').hidden) return; sv[1].className = 'ja'; if (j !== 1) b.className = 'nej'; document.getElementById('fkT').textContent = j === 1 ? "Rigtigt." : "Ikke helt. Det er lavt blodsukker."; document.getElementById('fk').hidden = false; });
+// Vælg studie. Listen svarer til OB.KERNE i data/faggrupper.js.
+const ST = {"fys": {"n": "Fysioterapi", "k": ["Musklerne i krop og lemmer", "Led og muskler", "Skulder, albue, hofte og knæ", "Nerver og kar i lemmerne", "Skelettet og knoglerne", "Rygmarv, spinalnerver og plexus", "De tunge emner, trin for trin", "Test i praksis", "Én borger, flere faglige blikke", "Biomekanik", "Øvelsesbibliotek", "Holdtræning: opbyg og led et pas", "Fysiologi under arbejde", "Hjerte, lunger og kredsløb", "Nervesystem og sanser", "Patologi og farmakologi", "Brusk, led og sener", "Hoved, hals og stamme", "Forflytning og løft", "Ergonomi og arbejdsstillinger"]}, "syg": {"n": "Sygepleje", "k": ["Vitale tegn og observation", "Sygepleje i praksis", "Sygepleje i praksis, del 2", "Sygepleje i billeder", "Hygiejne og smitteforebyggelse", "Akut og førstehjælp", "Én borger, flere faglige blikke", "Test i praksis", "Hjerte, lunger og kredsløb", "Farmakologi", "Patologi og farmakologi", "Mikrobiologi og infektion", "Ernæring og sundhed", "Nyre, væske og hormoner", "Fordøjelse og ernæring", "Psykologi og kommunikation", "Etik, jura og patientrettigheder", "Journalføring og dokumentation"]}, "sosu": {"n": "SOSU", "k": ["Vitale tegn og observation", "Hygiejne og smitteforebyggelse", "Forflytning og løft", "Sygepleje i praksis, del 2", "Sygepleje i billeder", "Ernæring og sundhed", "Akut og førstehjælp", "Én borger, flere faglige blikke", "Test i praksis", "Psykologi og kommunikation", "Etik, jura og patientrettigheder", "Journalføring og dokumentation", "Folkesundhed og forebyggelse", "Ergonomi og arbejdsstillinger", "Hjerte, lunger og kredsløb", "Fordøjelse og ernæring"]}, "erg": {"n": "Ergoterapi", "k": ["Hånd og finmotorik", "Aktivitetsanalyse", "Ergonomi og arbejdsstillinger", "Én borger, flere faglige blikke", "Test i praksis", "Musklerne i krop og lemmer", "Led og muskler", "Nerver og kar i lemmerne", "Nervesystem og sanser", "Skelettet og knoglerne", "Skulder, albue, hofte og knæ", "Biomekanik", "Forflytning og løft", "Psykologi og kommunikation", "Patologi og farmakologi", "Journalføring og dokumentation"]}, "med": {"n": "Medicin", "k": ["Klinisk undersøgelse i billeder", "Én borger, flere faglige blikke", "Test i praksis", "Hjerte, lunger og kredsløb", "Hjerte, lunger og lymfe", "Nyre, væske og hormoner", "Nervesystem og sanser", "Patologi og farmakologi", "Farmakologi", "Mikrobiologi og infektion", "Blod og immunsystem", "Hæmostase og klinisk biokemi", "Biokemi og metabolisme", "Cellebiologi", "Genetik", "Bug- og bækkenorganer", "Hoved, hals og stamme", "Skulder, albue, hofte og knæ", "Nerver og kar i lemmerne", "Rygmarv, spinalnerver og plexus", "Akut og førstehjælp"]}, "rad": {"n": "Radiografi", "k": ["Strålefysik og strålebeskyttelse", "Billeddiagnostiske metoder", "Snitanatomi", "Nuklearmedicin og strålebehandling", "Strålebehandling i dybden", "Skelettet og knoglerne", "Led og muskler", "Skulder, albue, hofte og knæ", "Hoved, hals og stamme", "Hjerte, lunger og lymfe", "Bug- og bækkenorganer", "Hjerte, lunger og kredsløb", "Hygiejne og smitteforebyggelse", "Akut og førstehjælp", "Etik, jura og patientrettigheder"]}, "bio": {"n": "Bioanalytik", "k": ["Laboratorieteknik og kvalitetssikring", "Blod og immunsystem", "Hæmostase og klinisk biokemi", "Kemi for sundhedsfag", "Biokemi og metabolisme", "Cellebiologi", "Mikrobiologi og infektion", "Genetik", "Hygiejne og smitteforebyggelse", "Nyre, væske og hormoner", "Patologi og farmakologi", "Én borger, flere faglige blikke", "Videnskabelig metode og evidens", "Etik, jura og patientrettigheder"]}};
+document.querySelectorAll('.stv button').forEach(b => b.onclick = () => {
+  const u = b.dataset.u, s = ST[u]; document.querySelectorAll('.stv button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.getElementById('stH').textContent = "{} kapitler til {}".replace('{}', s.k.length).replace('{}', s.n);
+  document.getElementById('stL').replaceChildren(...s.k.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+  const g = document.getElementById('stG'); g.href = 'app.html?studie=' + u + '#dagens'; g.textContent = "Start med {}".replace('{}', s.n);
 });
-addEventListener('appinstalled', () => { document.getElementById('instKnap').hidden = true; document.getElementById('erInst').hidden = false; });
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-
-// Betatilmelding: gemmes i tabellen beta_tilmelding i Supabase (se supabase/beta.sql).
-const form = document.getElementById('betaForm'), msg = document.getElementById('betaMsg');
+// Betatilmelding: gemmes i tabellen beta_tilmelding i Supabase.
+const T = ["Skriv en gyldig e-mail.", "Vælg din uddannelse.", "Sæt flueben, så vi må skrive til dig.", "Tilmeldingen er ikke sat op endnu. Prøv igen senere.", "Sender …", "Tak! Du er tilmeldt.", "Det lykkedes ikke at sende. Prøv igen om lidt."], form = document.getElementById('betaForm'), msg = document.getElementById('betaMsg');
 const vis = (t, k) => { msg.textContent = t; msg.className = 'msg ' + (k || ''); };
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const f = new FormData(form), email = String(f.get('email') || '').trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return vis('Skriv en gyldig e-mail.', 'fejl');
-  if (!f.get('uddannelse')) return vis('Vælg din uddannelse.', 'fejl');
-  if (!f.get('ok')) return vis('Sæt flueben, så vi må skrive til dig.', 'fejl');
-  const cfg = window.OVB_CONFIG || {};
-  if (!cfg.supabaseUrl) return vis('Tilmeldingen er ikke sat op endnu. Prøv igen senere.', 'fejl');
-  const knap = form.querySelector('button'); knap.disabled = true; vis('Sender …');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return vis(T[0], 'fejl');
+  if (!f.get('uddannelse')) return vis(T[1], 'fejl');
+  if (!f.get('ok')) return vis(T[2], 'fejl');
+  const cfg = window.OVB_CONFIG || {}; if (!cfg.supabaseUrl) return vis(T[3], 'fejl');
+  const knap = form.querySelector('button'); knap.disabled = true; vis(T[4]);
   try {
-    const r = await fetch(cfg.supabaseUrl + '/rest/v1/beta_tilmelding', {
-      method: 'POST',
-      headers: { apikey: cfg.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify({ navn: String(f.get('navn') || '').trim() || null, email, uddannelse: f.get('uddannelse'), skole: String(f.get('skole') || '').trim() || null })
-    });
-    if (!r.ok) throw new Error(r.status);
-    form.reset(); vis('Tak! Du er tilmeldt. Vi skriver til dig, når betaen går i gang.', 'ok');
-  } catch (err) {
-    vis('Det lykkedes ikke at sende. Prøv igen om lidt.', 'fejl');
-  } finally { knap.disabled = false; }
+    const r = await fetch(cfg.supabaseUrl + '/rest/v1/beta_tilmelding', { method: 'POST', headers: { apikey: cfg.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ navn: String(f.get('navn') || '').trim() || null, email, uddannelse: f.get('uddannelse'), skole: String(f.get('skole') || '').trim() || null }) });
+    if (!r.ok) throw new Error(r.status); form.reset(); vis(T[5], 'ok');
+  } catch (err) { vis(T[6], 'fejl'); } finally { knap.disabled = false; }
 });
 </script>
 </body>

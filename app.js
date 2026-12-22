@@ -7,7 +7,7 @@ import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
 import { mundtlig } from './mundtlig.js?v=17';
-import { kortvis } from './kort.js?v=3';
+import { kortvis } from './kort.js?v=4';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
@@ -51,18 +51,19 @@ const SEMS = [...new Set(Object.values(SEM).flat())].sort();
 const ikkeFys = () => !!S.udd && S.udd !== 'fys';
 
 
-const semOn = n => ikkeFys() || !Array.isArray(S.sem) || S.sem.includes(n);
+const semOn = n => REN || ikkeFys() || !Array.isArray(S.sem) || S.sem.includes(n);
 const kapSyn = k => !!k && !k.skjult && (!SEM[k.id] || SEM[k.id].some(semOn));
 const kapSyn3 = k => kapSyn(k) || (!!k && !!k.kun3d && kapSyn({ ...k, skjult: false }));
 // Lag: hvert kapitel hører til ét fag, og hver uddannelse har kerne (K), tværfagligt (T) eller skjult (-) pr. fag. Se data/faggrupper.js.
 // Skjulte kapitler er stadig i appen: de kan åbnes under "Udforsk andre fag" og findes i søgning. Uden valgt uddannelse er alt kerne.
 const fagAf = id => (OB.FAGOMR || []).find(f => f.kaps.includes(id));
-const lagAf = k => { const t = OB.LAG && OB.LAG[S.udd]; if (!S.udd || !t || !k) return 'K'; const f = fagAf(k.id); return f ? (t[f.id] || 'T') : 'T'; };
+const lagAf = k => { const t = OB.LAG && OB.LAG[S.udd]; if (!S.udd || !t || !k) return 'K'; const f = fagAf(k.id), l = f ? (t[f.id] || 'T') : 'T', kerne = kerneFor(); return kerne ? (kerne.includes(k.id) ? 'K' : l === '-' ? '-' : 'T') : l; };
+const kerneFor = () => (OB.KERNE || {})[S.udd] || null;
 const FORST_ALLE = ['fysiologi', 'kredslob', 'patologi', 'farmakologi', 'fordoejelse'];
 const FORST_UDD = { rad: ['straaling', 'billeddiag', 'snitanatomi', 'nuklear', 'fysiologi', 'kredslob'], bio: ['blodimmun', 'kemi', 'labteknik', 'haemostase', 'fysiologi', 'patologi'] };
 const FORST_LISTE = () => FORST_UDD[S.udd] || FORST_ALLE;
 // Andre uddannelser end fysioterapi får fysiologi, kredsløb, patologi og fordøjelse først.
-const kapListe = () => { const l = OB.KAPITLER.filter(k => kapSyn(k) && lagAf(k) === 'K'); const FORST = FORST_LISTE(); return ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
+const kapListe = () => { const l = OB.KAPITLER.filter(k => kapSyn(k) && lagAf(k) === 'K'); const FORST = kerneFor() || FORST_LISTE(); return kerneFor() || ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
 const fagGrupper = list => {
   const F = OB.FAGOMR || [], ud = [];
   for (const f of F) { const ks = list.filter(k => f.kaps.includes(k.id)); if (ks.length) ud.push([f.navn, ks, list.indexOf(ks[0])]); }
@@ -72,7 +73,7 @@ const fagGrupper = list => {
 const kapTvaer = () => OB.KAPITLER.filter(k => kapSyn(k) && k.klar && KAP[k.id] && lagAf(k) === 'T');
 const kapAndre = () => OB.KAPITLER.filter(k => kapSyn(k) && k.klar && KAP[k.id] && lagAf(k) === '-');
 const alleBar = () => '';
-const semBar = () => ikkeFys() ? alleBar() : `<div class="sembar" role="group" aria-label="Semestre"><span class="mut">Mine semestre</span>${SEMS.map(n => `<button type="button" class="chip semc${semOn(n) ? ' on' : ''}" data-sem="${n}" aria-pressed="${semOn(n)}">${n}. semester</button>`).join('')}</div>`;
+const semBar = () => REN || ikkeFys() ? alleBar() : `<div class="sembar" role="group" aria-label="Semestre"><span class="mut">Mine semestre</span>${SEMS.map(n => `<button type="button" class="chip semc${semOn(n) ? ' on' : ''}" data-sem="${n}" aria-pressed="${semOn(n)}">${n}. semester</button>`).join('')}</div>`;
 // Til dig: hvad der er klar og hvad der er på vej for den valgte faggruppe. Viser kun kapitler, der faktisk er synlige.
 function tilDigKort() {
   const F = OB.FAG; if (!F) return '';
@@ -670,7 +671,7 @@ const studieKort = () => `<section class="card studiek" aria-labelledby="sk"><h2
 function vaelgStudie(k) { S.udd = k; SIDX = null; EIDX = null; save(); route(); }
 function studieDialog(velkomst) {
   const { d, close } = dialog(`<div class="eyebrow">${velkomst ? 'Velkommen til Origo' : 'Din uddannelse'}</div><h2>Hvad læser du?</h2>
-    ${velkomst ? sprogChips() : ''}<p class="mut">${velkomst ? 'Vælg dit studie, så får du din første patient. Det tager to minutter.' : 'Så viser Origo kernestoffet til dit studie først. Alt andet kan du stadig finde under Tværfagligt og Udforsk andre fag.'}</p>${uddChips()}
+    ${velkomst ? sprogChips() : ''}<p class="mut">${velkomst ? 'Vælg dit studie, så får du din første patient. Det tager to minutter.' : 'Så viser Origo kernestoffet til dit studie først. Alt andet kan du stadig finde under Mere, der kan være relevant.'}</p>${uddChips()}
     <div class="accr"><button class="btn" data-spring>${velkomst ? 'Spring over' : 'Luk'}</button></div>`, 'velk');
   const set = () => { try { localStorage.setItem('origo-velkommen', '1'); } catch (e) { } };
   sprogWire(d);
@@ -714,7 +715,7 @@ function planKort(kap, li, due, days) {
   const skridt = [];
   if (due && (!DAG() || dagKlar())) skridt.push({ pt: 'plan_rep', ikon: '↻', titel: dueNu ? 'Repetition' : 'Første kort', tekst: dueNu ? `Klar til gentagelse: ${dueNu}` : `${due} nye kort at prøve`, min: Math.max(1, Math.round(due * 0.4)), href: '#oev', id: 'goRep', ok: dueNu === 0 && svar.length > 0 });
   const nyF = filNy(); if (nyF) skridt.push({ pt: 'plan_slides', ikon: '⧉', titel: 'Dine slides', tekst: `${nyF.navn}: lav kort`, min: 3, href: `#filer/${nyF.id}`, ok: false });
-  if (les) skridt.push({ pt: 'plan_lektion', ikon: '▤', titel: 'Næste lektion', tekst: `${les.nr}. ${les.titel}`, min: Math.round(4 + (les.quiz || []).length * .5), href: `#${kap}-${nl + 1}`, ok: !!S.done[`${kap}-${nl + 1}`] });
+  if (les) skridt.push({ pt: 'plan_lektion', ikon: '▤', titel: 'Næste lektion', tekst: `${les.nr}. ${les.titel}`, min: Math.round(4 + (les.quiz || []).length * .5), href: `#${kap}-${nl + 1}/kort`, ok: !!S.done[`${kap}-${nl + 1}`] });
   if (svag) skridt.push({ pt: 'plan_svag', ikon: '◎', titel: 'Det der driller', tekst: `${KAP[svag[0]].titel}: ${Math.round(svag[1].w / (svag[1].r + svag[1].w) * 100)} % forkerte`, min: 5, href: '#oev', scope: svag[0], ok: svar.some(([id]) => CARD[id].kaps[0] === svag[0] && S.stats[id].w === 0) && svar.filter(([id]) => CARD[id].kaps[0] === svag[0]).length >= 5 });
   const klar = skridt.filter(x => x.ok).length, min = skridt.filter(x => !x.ok).reduce((a, x) => a + x.min, 0);
   if (!skridt.length) return '';
@@ -744,13 +745,13 @@ function dagKort(uge) {
       : `<h2 id="dagh">${esc(c.titel)}</h2><p class="dags">${esc(c.sker)}</p><a class="btn acc dagb" href="#dagens">Mød patienten</a><p class="mut small">${n ? `Bagefter: ${n} spørgsmål, du er ved at glemme. I alt ca. ${2 + Math.ceil(n / 2)} minutter.` : 'Ca. 2 minutter.'}</p>`}
     ${S.days.length ? `<div class="wkd">${uge}</div>` : ''}</section>`;
 }
-function dagens(ekstra) {
-  const c = dagSag(ekstra), rep = ekstra ? [] : dagRep(), foer = dagKlar() && !ekstra, [lk, ln] = parseLesson(c.lek) || ['', 0], les = lk && kapSyn(KAP[lk]) ? LES(lk)[ln] : null;
+function dagens(ekstra, ven) {
+  const c = ven || dagSag(ekstra), rep = ekstra ? [] : dagRep(), foer = dagKlar() && !ekstra, [lk, ln] = parseLesson(c.lek) || ['', 0], les = lk && kapSyn(KAP[lk]) ? LES(lk)[ln] : null;
   const eget = c.hold.find(h => h[0] === S.udd), hold = eget ? [eget, ...c.hold.filter(h => h !== eget)] : c.hold;
   const quiz = c.q.map((q, n) => ({ ...q, kick: n ? 'Og hvad så?' : 'Hvad tror du?', fid: `d:${c.id}:${n}`, kap: lk })).concat(rep.map(k => ({ q: k.q, html: true, a: [k.a, ...shuf(k.d).slice(0, 3)], r: 0, x: k.x, kick: 'Det her er du ved at glemme', kid: k.id, fid: k.id, kap: (k.kaps || [])[0] })));
   const kort = [{ k: 'info', fag: ekstra ? 'Én patient til' : 'Dagens patient', h: c.titel, p: esc(c.sker) }, { k: 'quiz', n: 0 }, { k: 'quiz', n: 1 },
     { k: 'info', h: 'Husk det her', p: esc(c.husk), liste: hold.map(h => `<b class="hf hf-${h[0]}">${esc(h[1])}${h === eget ? ' · dit fag' : ''}</b><br>${esc(h[2])}`) }, ...rep.map((_, n) => ({ k: 'quiz', n: n + 2 }))];
-  TRACK('lektion_start', 'dagens'); let gemt = false;
+  TRACK('lektion_start', ven ? 'ven' : 'dagens'); let gemt = false;
   kortvis({ app, id: 'dagens', luk: 'hjem', src, esc, swipe, shuf, toast, titel: p => OB.PLANCHER[p]?.t || '', l: { kort, quiz },
     svar: (ok, f) => {
       if (foer) return;
@@ -763,11 +764,15 @@ function dagens(ekstra) {
       const st = streak(), igen = DAG().length - dagAntal();
       return `<div class="kvtal">${ok}/${af}</div><h1>${ok === af ? 'Alt rigtigt. Flot!' : 'Klaret for i dag'}</h1><span class="chip acc">${st} ${st === 1 ? 'dag' : 'dage'} i træk</span>
         <p>${ok === af ? 'Der kommer en ny patient i morgen.' : 'Det, du svarede forkert på, kommer igen, så du husker det. Der kommer en ny patient i morgen.'}</p>
-        <div class="kvvalg"><a class="btn acc" href="#hjem">Færdig for i dag</a>${igen > 0 ? `<a class="btn line" href="#dagens/ekstra" id="dagE">Én patient til</a>` : ''}${les ? `<a class="btn ghost" href="#${c.lek}">Læs mere: ${esc(les.titel)}</a>` : ''}</div>
+        <div class="kvvalg"><a class="btn acc" href="#hjem">Færdig for i dag</a><button class="btn line" id="dagD">Send patienten til en ven</button>${igen > 0 ? `<a class="btn line" href="#dagens/ekstra" id="dagE">Én patient til</a>` : ''}${les ? `<a class="btn ghost" href="#${c.lek}">Læs mere: ${esc(les.titel)}</a>` : ''}</div>
         ${!deling() && !S.delSpurgt ? `<div class="card dagq" id="dagQ"><b>Må Origo tælle, om du kommer igen?</b><p>Så kan vi se, om appen er god nok. Et tilfældigt nummer følger med, men aldrig navn eller svar. Du kan slå det fra på forsiden. <a href="#privatliv">Læs mere</a></p><div class="row"><button class="btn line" data-del="1">Ja, det er fint</button><button class="btn line" data-del="0">Nej tak</button></div></div>` : ''}`;
     },
     slutKlar: box => {
       box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { S.delSpurgt = 1; save(); if (b.dataset.del === '1') { setDeling(true); TRACK('app_start', 'ja'); } $('#dagQ').remove(); toast(b.dataset.del === '1' ? 'Tak for hjælpen!' : 'Helt i orden.'); });
+      const del = box.querySelector('#dagD'); if (del) del.onclick = async () => {
+        const url = `${location.origin}${location.pathname}#dagens/${c.id}`, text = LANG === 'en' ? `"${c.titel}". What do you think it is? It takes two minutes.` : `"${c.titel}". Hvad tror du, det er? Det tager to minutter.`;
+        try { if (navigator.share) await navigator.share({ title: 'Origo', text, url }); else { await navigator.clipboard.writeText(`${text} ${url}`); toast('Linket er kopieret.'); } } catch (x) { if (x.name !== 'AbortError') toast('Det kunne ikke deles her.'); }
+      };
       const e = box.querySelector('#dagE'); if (e) e.onclick = x => { if (location.hash === '#dagens/ekstra') { x.preventDefault(); route(); } };
     } });
 }
@@ -808,7 +813,7 @@ function home() {
   ${started && S.days.length >= 3 && !S.eksamen && !S.exLuk ? `<div class="exq card"><label for="exH">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exH" type="date"><button class="btn line" id="exHok">Gem</button><button class="btn ghost" id="exHno">Ikke nu</button></div></div>` : ''}
   <div id="exBox" hidden class="card" style="margin:-6px 0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   <section aria-labelledby="kh" class="dk"><h2 id="kh">Dine kapitler</h2><div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<button type="button" class="btn line" id="visAlle" style="margin:14px 0 18px">${VISALLE ? 'Vis færre kapitler' : `Se alle kapitler (${kapListe().length})`}</button>` : ''}
-  ${kapTvaer().length ? `<details class="mere tv"><summary>Tværfagligt · ${kapTvaer().length} kapitler</summary><p class="mut small">Stof fra andre fag, som også er relevant for dit studie.</p><div class="kgrid">${kapTvaer().map(kapCard).join('')}</div></details>` : ''}
+  ${kapTvaer().length ? `<details class="mere tv"><summary>Mere, der kan være relevant · ${kapTvaer().length} kapitler</summary><p class="mut small">Stof fra andre fag, som også er relevant for dit studie.</p><div class="kgrid">${kapTvaer().map(kapCard).join('')}</div></details>` : ''}
   ${kapAndre().length ? `<a class="btn line" href="#fag" style="margin-top:6px">Udforsk andre fag</a>` : ''}</section>
   ${S.days.length >= 2 ? installKort() : ''}
   <details class="mere"><summary>Din fremgang og profil</summary>
@@ -861,7 +866,7 @@ function chapters() {
   const tv = kapTvaer();
   app.innerHTML = `<div class="kick">Lær</div><h1 style="margin-bottom:8px">Kapitler</h1><p class="lead" style="margin-bottom:22px">Korte lektioner med plancher, tekst, klinik og en test til sidst.</p>
   ${semBar()}${S.udd ? `<h2 class="lagh">Dit studie</h2>` : ''}${fagGrupper(kapListe())}
-  ${tv.length ? `<details class="mere tv"><summary>Tværfagligt · ${tv.length} kapitler</summary><p class="mut small" style="margin-bottom:6px">Stof fra andre fag, som også er relevant for dit studie.</p>${fagGrupper(tv)}</details>` : ''}
+  ${tv.length ? `<details class="mere tv"><summary>Mere, der kan være relevant · ${tv.length} kapitler</summary><p class="mut small" style="margin-bottom:6px">Stof fra andre fag, som også er relevant for dit studie.</p>${fagGrupper(tv)}</details>` : ''}
   ${kapAndre().length ? `<p style="margin-top:26px"><a class="btn line" href="#fag">Udforsk andre fag</a></p>` : ''}`;
   semWire();
 }
@@ -931,7 +936,7 @@ function feedback() {
 function velkomst(tving) {
   let set = false; try { set = localStorage.getItem('origo-velkommen') === '1'; } catch (e) { }
   if (tving) { studieDialog(false); return; }
-  if (set || S.udd) return;
+  if (set || S.udd || /^#dagens\/(?!ekstra)/.test(location.hash)) return; // et link fra en ven går direkte til patienten
   studieDialog(true);
 }
 
@@ -966,7 +971,7 @@ function lesson(kap, i) {
     <ol>${L.map((x, j) => `<li><a href="#${kap}-${j + 1}"${j === i ? ' aria-current="page"' : ''}><span class="nr">${x.nr}</span>${esc(x.titel)}${S.done[`${kap}-${j + 1}`] ? '<span class="ok">✓</span>' : ''}</a></li>`).join('')}</ol>
   </aside>
   <article class="lart">
-    <div><div class="kick">Lektion ${l.nr} · ca. ${l.min} minutter · +40 XP</div><h1 style="margin-top:6px">${esc(l.titel)}</h1><p class="lead">${esc(l.intro)}</p>${l.kort ? `<a class="btn acc kvstart" href="#${id}/kort">Tag lektionen som kort</a>` : ''}${tjekLinje(id)}${(() => { const r = relSlides(l); return r.length ? `<p class="urel"><b>Dine slides om dette:</b> ${r.map(x => `<a href="${x.href}" data-rel="slides">${esc(x.titel)}</a>`).join(' · ')}</p>` : ''; })()}</div>
+    <div><div class="kick">Lektion ${l.nr} · ca. ${l.min} minutter · +40 XP</div><h1 style="margin-top:6px">${esc(l.titel)}</h1><p class="lead">${esc(l.intro)}</p><a class="btn acc kvstart" href="#${id}/kort">Tag lektionen som kort</a>${tjekLinje(id)}${(() => { const r = relSlides(l); return r.length ? `<p class="urel"><b>Dine slides om dette:</b> ${r.map(x => `<a href="${x.href}" data-rel="slides">${esc(x.titel)}</a>`).join(' · ')}</p>` : ''; })()}</div>
     <figure class="fig" style="margin:0">
       <div class="ftabs" role="tablist">${l.anim ? '<button role="tab" aria-selected="true" data-t="an">Animation</button>' : ''}<button role="tab" aria-selected="${!l.anim}" data-t="pl">Plancher</button>${t3 ? '<button role="tab" aria-selected="false" data-t="3d">3D-model</button>' : ''}<span class="sp note" id="fHint">Tryk på planchen for at zoome</span></div>
       <div id="fBody"></div>
@@ -1049,11 +1054,32 @@ function lesson(kap, i) {
   quiz(kap, i);
 }
 
-// Prøve: lektionen som små kort (kort.js). Adresse: #<kapitel>-<nr>/kort
+// Lektioner uden håndskrevne kort får dem lavet af deres egen tekst: ét afsnit pr. kort, og efter hvert afsnit det spørgsmål, der passer bedst til det, man lige har læst.
+function autoKort(kap, i) {
+  const l = LES(kap)[i], rens = s => String(s || '').replace(/<[^>]+>/g, ' ').toLowerCase(), ord = s => new Set(rens(s).match(/[a-zæøåé]{5,}/g) || []);
+  const Q = l.quiz.map((q, j) => {
+    if (q.fig) return null;
+    const m = q.t === 'par' || q.t === 'raek' ? flervalg(kap, i, j, q) : null;
+    if (!m && !(Array.isArray(q.a) && q.r !== undefined)) return null;
+    if (m && !m.d.length) return null;
+    return { ...(m ? { q: m.q, html: true, a: [m.a, ...shuf(m.d).slice(0, 3)], r: 0, x: q.x || '' } : q), fid: `q:${kap}-${i + 1}:${j}`, w: ord(`${m ? m.q + ' ' + m.a : q.q + ' ' + q.a[q.r]} ${q.x}`) };
+  }).filter(Boolean);
+  const pl = l.plancher || [], kort = [{ k: 'info', pl: pl[0], h: l.titel, p: esc(l.intro) }], brugt = new Set(), max = 6;
+  l.afsnit.forEach((a, n) => {
+    kort.push({ k: 'info', pl: pl[n + 1], h: a.h, html: a.p });
+    const laest = ord(a.h + ' ' + a.p); let bedst = -1, sc = .34;
+    Q.forEach((q, j) => { if (brugt.has(j) || !q.w.size) return; const s = [...q.w].filter(x => laest.has(x)).length / q.w.size; if (s > sc) { sc = s; bedst = j; } });
+    if (bedst >= 0 && brugt.size < max) { brugt.add(bedst); kort.push({ k: 'quiz', n: bedst }); }
+  });
+  if (l.klinik) kort.push({ k: 'info', fag: 'I praksis', h: 'Brug det i praksis', html: l.klinik });
+  Q.forEach((q, j) => { if (!brugt.has(j) && brugt.size < max) { brugt.add(j); kort.push({ k: 'quiz', n: j }); } });
+  return { ...l, quiz: Q, kort };
+}
+// Lektionen som små kort (kort.js). Adresse: #<kapitel>-<nr>/kort
 function lessonKort(kap, i) {
-  const L = LES(kap), l = L[i], id = `${kap}-${i + 1}`; S.sidst = id; save(); TRACK('lektion_start', kap);
+  const L = LES(kap), l = L[i].kort ? L[i] : autoKort(kap, i), id = `${kap}-${i + 1}`; S.sidst = id; save(); TRACK('lektion_start', kap);
   kortvis({ app, l, id, src, esc, swipe, shuf, toast, titel: p => OB.PLANCHER[p]?.t || '', mening: () => feedback(),
-    naeste: L[i + 1] ? { id: `${kap}-${i + 2}${L[i + 1].kort ? '/kort' : ''}`, titel: L[i + 1].titel } : null,
+    naeste: L[i + 1] ? { id: `${kap}-${i + 2}/kort`, titel: L[i + 1].titel } : null,
     svar: (ok, f) => { touch(ok ? 10 : 0); TRACK(ok ? 'quiz_ok' : 'quiz_fejl', kap); if (!ok) noteFejl(f.id, { k: kap, q: f.q, a: f.a, d: f.d, x: f.x }); else if (S.fejl[f.id]) { grade(f.id, true, 1); save(); } },
     faerdig: () => { const first = !S.done[id]; S.done[id] = true; touch(first ? 40 : 0); if (first) TRACK('lektion_faerdig', kap); return first; } });
 }
@@ -1718,10 +1744,10 @@ function route() {
   const kv = h.endsWith('/kort'), les = parseLesson(kv ? h.slice(0, -5) : h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
   const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  if (les) (kv && LES(les[0])[les[1]].kort ? lessonKort : lesson)(les[0], les[1]);
+  if (les) (kv ? lessonKort : lesson)(les[0], les[1]);
   else if (kap) { TRACK('kapitel_aabnet', h); chapter(h); }
   else if (REN && (h === 'eksamen' || h.startsWith('eks/'))) location.hash = '#mundtlig';
-  else if (DAG() && (h === 'dagens' || h === 'dagens/ekstra')) dagens(h !== 'dagens');
+  else if (DAG() && (h === 'dagens' || h.startsWith('dagens/'))) { const ven = DAG().find(c => c.id === h.slice(7)); dagens(h === 'dagens/ekstra', ven); }
   else if (h === 'laer') chapters();
   else if (h === 'fag') fagSide();
   else if (h === 'oev') { TRACK('oev_start', S.scope); practice(); }
@@ -1756,6 +1782,8 @@ document.addEventListener('keydown', e => {
 // Sprogvælger i bunden af siden.
 $('footer .wrap')?.insertAdjacentHTML('afterbegin', `<label class="sprogv"><span>Sprog · Language</span><select id="sprogV" data-no-t>${SPROG.map(([k, n]) => `<option value="${k}"${k === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`);
 $('#sprogV').onchange = e => saetSprog(e.target.value);
+// Fra velkomstsiden kan man vælge studie: app.html?studie=fys#dagens
+{ const u = new URLSearchParams(location.search).get('studie'); if (u) { if (!S.udd && UDD.some(([k]) => k === u)) { S.udd = u; save(); } history.replaceState(null, '', location.pathname + location.hash); } }
 chips(); route(); velkomst();
 TRACK('app_start'); if (erApp()) TRACK('installeret');
 filIndlaes().then(() => { if (['', '#', '#hjem'].includes(location.hash)) home(); });

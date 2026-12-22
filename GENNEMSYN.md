@@ -99,3 +99,7 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 ## Sådan gennemgår du
 
 Åbn https://origo-app.kimbjerg.workers.dev/app.html og gå til **Lær**. Tag ét kapitel ad gangen. Kapitlerne LK til LR er nye og har ikke været gennemset af andre end Origo. Tegningerne findes også i en engelsk udgave, som vises, når appen står på engelsk.
+
+## Kernelister pr. studie
+
+`OB.KERNE` i `data/faggrupper.js` bestemmer, hvilke kapitler der står først for hvert studie. Listerne er Origos første bud. Bed én studerende eller underviser fra hvert fag om at svare på: Hvad mangler, og hvad hører ikke til her? Velkomstsiden viser de samme lister, og testpakken melder fejl, hvis de ikke passer sammen.

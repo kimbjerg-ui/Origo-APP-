@@ -1,7 +1,7 @@
 #!/usr/bin/env python3 -I
 """Samlet test af Origo. Kør fra repoets rod:  python3 -I tests/kor-alle.py
 Starter selv en lokal server, tester dansk og engelsk og skriver OK eller FEJL for hvert punkt."""
-import re, subprocess, sys, time, os, signal
+import json, re, subprocess, sys, time, os, signal
 from playwright.sync_api import sync_playwright
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PORT = 8798; U = f'http://localhost:{PORT}/'
 fejl = []
@@ -16,6 +16,11 @@ ok('Alle script-versioner er ens', len({v for _, v in scripts}) == 1, str({v for
 ok('Alle data-filer ligger i sw.js', all(s in sw for s, _ in scripts if s.startswith('data/') and s != 'data/openstax.js'), str([s for s, _ in scripts if s.startswith('data/') and s != 'data/openstax.js' and s not in sw]))
 for f in ['app.js'] + [s for s, _ in scripts]:
     r = subprocess.run(['node', '--check', f'{ROD}/{f}'], capture_output=True, text=True); ok('Syntaks ' + f, r.returncode == 0, r.stderr[:200])
+_f = open(f'{ROD}/data/faggrupper.js', encoding='utf-8').read().split('OB.KERNE = {')[1]
+kerne = {u: len(re.findall(r"'", l)) // 2 for u, l in re.findall(r'^  (\w+): \[(.*?)\]', _f, re.M)}
+for _s in ('index.html', 'en/index.html'):
+    _st = json.loads(re.search(r'const ST = (\{.*\});', open(f'{ROD}/{_s}', encoding='utf-8').read()).group(1))
+    ok(f'{_s}: kapitler pr. studie svarer til OB.KERNE', {u: len(x['k']) for u, x in _st.items()} == kerne, str(kerne))
 ensvg = set(re.findall(r"'([a-z0-9-]+)'", re.search(r'const ENSVG = new Set\(\[([^\]]*)\]\)', open(f'{ROD}/app.js', encoding='utf-8').read()).group(1)))
 filer = {f[:-7] for f in os.listdir(f'{ROD}/img') if f.endswith('-en.svg')}
 ok('Alle engelske tegninger er koblet på i app.js (ENSVG)', filer <= ensvg, str(sorted(filer - ensvg)))
