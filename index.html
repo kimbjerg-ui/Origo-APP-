@@ -132,6 +132,21 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
 .stp h3{font-size:26px;margin-bottom:14px}.stp ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 24px;color:var(--ink2)}.stp li{padding:7px 0;border-bottom:1px solid var(--line)}
 .tre{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.tre figure{margin:0}.tre img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}.tre h3{font-size:22px;margin:16px 0 6px}.tre p{margin:0;color:var(--ink2);font-size:16px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding-top:34px;padding-bottom:44px}section{padding:52px 0}.tre{grid-template-columns:1fr}.tre img{max-width:300px;margin:0 auto}.tre figcaption{text-align:center}.prov{padding:20px}}
+
+/* prøv en patient */
+.prov{background:var(--s1);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:20px;padding:26px}
+.prov .eb{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.prov h2{font-size:30px;margin-bottom:10px}.prov p{margin:0 0 16px;color:var(--ink2)}.prov .sp{color:var(--ink);font-weight:600}
+.sv{display:grid;gap:9px}.sv button{all:unset;box-sizing:border-box;cursor:pointer;min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--s2)}
+.sv button:hover{border-color:var(--mut)}.sv button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sv .ja{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}.sv .nej{border-color:var(--warn);color:var(--warn)}
+.fk{margin-top:16px}.fk .btn{width:100%}
+/* studie */
+.stv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.stv button{all:unset;cursor:pointer;box-sizing:border-box;min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1)}
+.stv button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}.stv button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.stp h3{font-size:26px;margin-bottom:14px}.stp ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 24px;color:var(--ink2)}.stp li{padding:7px 0;border-bottom:1px solid var(--line)}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.tre figure{margin:0}.tre img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}.tre h3{font-size:22px;margin:16px 0 6px}.tre p{margin:0;color:var(--ink2);font-size:16px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding-top:34px;padding-bottom:44px}section{padding:52px 0}.tre{grid-template-columns:1fr}.tre img{max-width:300px;margin:0 auto}.tre figcaption{text-align:center}.prov{padding:20px}}
 </style>
 </head>
 <body id="top">
@@ -166,7 +181,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
 <section id="saadan"><div class="wrap">
   <h2>Sådan virker det</h2><div style="height:26px"></div>
   <div class="tre"><figure><img src="img/skaerm/forside.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Mød dagens patient</h3><p>Der er én ny patient hver dag. Læs, hvad der sker, og gæt, hvad det kan være.</p></figcaption></figure><figure><img src="img/skaerm/hold.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Se det med flere faglige øjne</h3><p>Hvad gør fysioterapeuten, lægen eller sygeplejersken? Dit eget fag står øverst, når det er med.</p></figcaption></figure><figure><img src="img/skaerm/kort.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Gå i dybden, når du har tid</h3><p>Hver lektion findes som små kort med billeder og spørgsmål. Det, du glemmer, kommer igen.</p></figcaption></figure></div>
-  <div class="minis" style="margin-top:44px"><div><b>3D-modeller</b><span>Drej kroppen, og skræl musklerne af lag for lag.</span></div><div><b>Dine egne slides</b><span>Læg en PowerPoint eller PDF ind, og lav kort ud fra den.</span></div><div><b>Virker uden net</b><span>Læg Origo på hjemmeskærmen, og brug den i toget.</span></div><div><b>Dansk og engelsk</b><span>Skift sprog, når du vil.</span></div></div>
+  <div class="minis" style="margin-top:44px"><div><b>3D-modeller</b><span>Drej kroppen, og skræl musklerne af lag for lag.</span></div><div><b>Dine egne slides</b><span>Læg en PowerPoint eller PDF ind, og lav kort ud fra den.</span></div><div><b>Lommekort til praktikken</b><span>Korte tjeklister, fx når du skal ringe til lægen. Virker også uden net.</span></div><div><b>Dansk og engelsk</b><span>Skift sprog, når du vil.</span></div></div>
 </div></section>
 
 <section id="faq"><div class="wrap">

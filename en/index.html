@@ -132,6 +132,21 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
 .stp h3{font-size:26px;margin-bottom:14px}.stp ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 24px;color:var(--ink2)}.stp li{padding:7px 0;border-bottom:1px solid var(--line)}
 .tre{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.tre figure{margin:0}.tre img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}.tre h3{font-size:22px;margin:16px 0 6px}.tre p{margin:0;color:var(--ink2);font-size:16px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding-top:34px;padding-bottom:44px}section{padding:52px 0}.tre{grid-template-columns:1fr}.tre img{max-width:300px;margin:0 auto}.tre figcaption{text-align:center}.prov{padding:20px}}
+
+/* prøv en patient */
+.prov{background:var(--s1);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:20px;padding:26px}
+.prov .eb{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.prov h2{font-size:30px;margin-bottom:10px}.prov p{margin:0 0 16px;color:var(--ink2)}.prov .sp{color:var(--ink);font-weight:600}
+.sv{display:grid;gap:9px}.sv button{all:unset;box-sizing:border-box;cursor:pointer;min-height:50px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--s2)}
+.sv button:hover{border-color:var(--mut)}.sv button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sv .ja{background:var(--acc);color:var(--on-acc);border-color:var(--acc);font-weight:600}.sv .nej{border-color:var(--warn);color:var(--warn)}
+.fk{margin-top:16px}.fk .btn{width:100%}
+/* studie */
+.stv{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.stv button{all:unset;cursor:pointer;box-sizing:border-box;min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1)}
+.stv button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}.stv button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.stp h3{font-size:26px;margin-bottom:14px}.stp ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 24px;color:var(--ink2)}.stp li{padding:7px 0;border-bottom:1px solid var(--line)}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.tre figure{margin:0}.tre img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}.tre h3{font-size:22px;margin:16px 0 6px}.tre p{margin:0;color:var(--ink2);font-size:16px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding-top:34px;padding-bottom:44px}section{padding:52px 0}.tre{grid-template-columns:1fr}.tre img{max-width:300px;margin:0 auto}.tre figcaption{text-align:center}.prov{padding:20px}}
 </style>
 </head>
 <body id="top">
@@ -166,7 +181,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
 <section id="saadan"><div class="wrap">
   <h2>How it works</h2><div style="height:26px"></div>
   <div class="tre"><figure><img src="../img/skaerm/forside-en.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Meet today’s patient</h3><p>There is one new patient every day. Read what happens and work out what it could be.</p></figcaption></figure><figure><img src="../img/skaerm/hold-en.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>See it through several professions</h3><p>What does the physiotherapist, doctor or nurse do? Your own field comes first when it is included.</p></figcaption></figure><figure><img src="../img/skaerm/kort-en.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Go deeper when you have time</h3><p>Every lesson comes as small cards with pictures and questions. What you forget comes back.</p></figcaption></figure></div>
-  <div class="minis" style="margin-top:44px"><div><b>3D models</b><span>Turn the body and peel off the muscles layer by layer.</span></div><div><b>Your own slides</b><span>Add a PowerPoint or PDF and make cards from it.</span></div><div><b>Works offline</b><span>Put Origo on your home screen and use it on the train.</span></div><div><b>Danish and English</b><span>Switch language whenever you like.</span></div></div>
+  <div class="minis" style="margin-top:44px"><div><b>3D models</b><span>Turn the body and peel off the muscles layer by layer.</span></div><div><b>Your own slides</b><span>Add a PowerPoint or PDF and make cards from it.</span></div><div><b>Pocket cards for placement</b><span>Short checklists, for example for calling the doctor. They also work offline.</span></div><div><b>Danish and English</b><span>Switch language whenever you like.</span></div></div>
 </div></section>
 
 <section id="faq"><div class="wrap">

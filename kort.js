@@ -11,7 +11,7 @@ export function kortvis(c) {
   const box = app.querySelector('#kvk');
   const gaa = d => { const j = i + d; if (j < 0 || j > K.length) return; if (d > 0 && K[i] && K[i].k !== 'info' && !svar[i]) return; ret = d; i = j; vis(true); };
   const giv = (ok, valgt, fejl) => { if (svar[i]) return; svar[i] = { ok, valgt }; c.svar(ok, fejl); vis(false); };
-  const bund = laast => `<div class="kvbund${laast ? '' : ' fri'}">${i ? '<button class="btn ghost" id="kvT">Tilbage</button>' : ''}<button class="btn acc" id="kvN"${laast ? ' disabled' : ''}>${i < K.length - 1 ? 'Næste' : 'Se resultat'}</button></div>`;
+  const bund = laast => `<div class="kvbund${laast ? '' : ' fri'}">${i ? '<button class="btn ghost" id="kvT">Tilbage</button>' : ''}<button class="btn acc" id="kvN"${laast ? ' disabled' : ''}>${i < K.length - 1 ? 'Næste' : 'Se resultat'}</button></div>${c.meld ? '<button class="kvmeld" id="kvF">Er der en fejl på kortet?</button>' : ''}`;
   const forkl = (ok, x) => `<div class="expl${ok ? '' : ' bad'}"><b>${ok ? 'Rigtigt.' : 'Ikke helt.'}</b> <span>${esc(x)}</span></div>`;
 
   function vis(nyt) {
@@ -43,6 +43,7 @@ export function kortvis(c) {
     k.querySelectorAll('.kvtx table').forEach(t => { const h = [...t.querySelectorAll('thead th')].map(x => x.textContent); if (h.length < 3) return; t.classList.add('blok'); t.querySelectorAll('tbody tr').forEach(r => [...r.children].forEach((c, j) => { if (j && h[j]) c.dataset.th = h[j]; })); });
     if (nyt) k.classList.add(ret > 0 ? 'ind' : 'indt');
     box.querySelector('#kvN') && (box.querySelector('#kvN').onclick = () => gaa(1));
+    box.querySelector('#kvF') && (box.querySelector('#kvF').onclick = () => c.meld(i + 1, k.querySelector('h1')?.textContent || ''));
     box.querySelector('#kvT') && (box.querySelector('#kvT').onclick = () => gaa(-1));
     swipe(k, gaa);
     if (nyt) window.scrollTo(0, 0);

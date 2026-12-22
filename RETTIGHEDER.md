@@ -480,3 +480,7 @@ TOBS nævnes ved navn og princip. Selve pointskemaet er ikke gengivet. Rettighed
 ## Dagens patient (23. dec. 2026)
 
 24 korte, opdigtede cases i egne ord (`data/dagens.js`), ingen billeder og intet kopieret. Ingen doser og ingen grænseværdier. Slået op hos sundhed.dk: anafylaksi, hjernerystelse og lavt blodsukker. Forbrænding følger ERC 2021. Resten er almen faglig viden og skal gennemses.
+
+## Lommekort (23. dec. 2026)
+
+18 tjeklister i egne ord (`data/lommekort.js`). Almindeligt kendte huskeregler (ISBAR, ABCDE, de fem øjeblikke, stræk-snak-smil) er beskrevet uden at kopiere skemaer eller plakater. Slået op hos: Ugeskrift for Læger 172/47 (ABCDE), Gribskov og Faxe Kommuners faldinstrukser, sundhed.dk (apopleksi, delir) og SSI (håndhygiejne). Resten er almen faglig viden og skal gennemses.

@@ -7,7 +7,7 @@ import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
 import { mundtlig } from './mundtlig.js?v=17';
-import { kortvis } from './kort.js?v=4';
+import { kortvis } from './kort.js?v=5';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
@@ -724,6 +724,62 @@ function planKort(kap, li, due, days) {
   return `<section class="card plan" aria-labelledby="plh"><div class="plk"><span class="eyebrow">Din plan${ex}</span><h2 id="plh">${hoved}</h2></div>
     <ol class="plsk">${skridt.map(x => `<li class="${x.ok ? 'ok' : ''}"><a href="${x.href}"${x.id ? ` id="${x.id}"` : ''}${x.scope ? ` data-scope="${x.scope}"` : ''} data-pt="${x.pt}"><span class="pli" aria-hidden="true">${x.ok ? '✓' : x.ikon}</span><span class="plt"><b>${x.titel}</b><span>${esc(x.tekst)}</span></span><span class="plm">${x.ok ? 'Klaret' : x.min + ' min'}</span></a></li>`).join('')}</ol></section>`;
 }
+// Sender en besked til samme tabel som feedback-knappen.
+async function sendBesked(type, tekst, side) {
+  const cfg = window.OVB_CONFIG || {};
+  try { const r = await fetch(cfg.supabaseUrl + '/rest/v1/beta_besked', { method: 'POST', headers: { apikey: cfg.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ type, tekst: tekst.slice(0, 2000), side: side.slice(0, 200), enhed: enhed(), email: null }) }); return r.ok; } catch (e) { return false; }
+}
+// ---------- lommekort til praktikken ----------
+const LOMME = () => OB.LOMME ? OB.LOMME[LANG === 'en' ? 1 : 0] : [];
+const lommeMine = () => LOMME().filter(k => !S.udd || S.udd === 'andre' ? k.fag === 'alle' : k.fag !== 'alle' && k.fag.includes(S.udd)).concat(!S.udd || S.udd === 'andre' ? [] : LOMME().filter(k => k.fag === 'alle'));
+const lommeRaekke = k => `<a class="lom" href="#lommekort/${k.id}"><b>${esc(k.titel)}</b><span>${esc(k.naar)}</span></a>`;
+const lommeHjem = () => LOMME().length ? `<section class="lomh" aria-labelledby="lomt"><h2 id="lomt">Lommekort til praktikken</h2><div class="lomg">${lommeMine().slice(0, 3).map(lommeRaekke).join('')}</div><a class="btn line" href="#lommekort">Se alle lommekort</a></section>` : '';
+function lommekort(id) {
+  const k = LOMME().find(x => x.id === id);
+  if (!k) {
+    const m = lommeMine(), r = LOMME().filter(x => !m.includes(x));
+    app.innerHTML = `<div class="kick">Til praktikken</div><h1>Lommekort</h1><p class="lead" style="margin-bottom:20px">Korte tjeklister, du kan kigge på, lige før du skal bruge dem. De virker også uden net.</p>
+      <div class="lomg">${m.map(lommeRaekke).join('')}</div>${r.length ? `<h2 class="lagh" style="margin-top:28px">Fra andre fag</h2><div class="lomg">${r.map(lommeRaekke).join('')}</div>` : ''}`;
+    return;
+  }
+  TRACK('lektion_start', 'lommekort'); const [lk, ln] = parseLesson(k.lek) || [];
+  app.innerHTML = `<article class="lomk"><a class="lomb" href="#lommekort">← Alle lommekort</a><h1>${esc(k.titel)}</h1><p class="lead">${esc(k.naar)}</p>
+    <div class="lomt" role="group" aria-label="Tjekliste">${k.trin.map(t => `<button type="button" aria-pressed="false"><i aria-hidden="true"></i><span><b>${esc(t[0])}</b><span>${esc(t[1])}</span></span></button>`).join('')}</div>
+    <div class="lomn"><b>Husk</b><p>${esc(k.husk)}</p></div>
+    ${k.pl && OB.PLANCHER[k.pl] ? `<button type="button" class="lomp" data-pl="${k.pl}" aria-label="Vis planchen i fuld størrelse"><img src="${src(k.pl)}" alt="${esc(OB.PLANCHER[k.pl].t)}" loading="lazy"></button>` : ''}
+    <div class="row"><button type="button" class="btn line" id="lomN">Start forfra</button>${lk ? `<a class="btn ghost" href="#${k.lek}">Læs mere: ${esc(LES(lk)[ln].titel)}</a>` : ''}</div>
+    <p class="mut small">Det er en hjælp til at huske, ikke en instruks. Stedets retningslinjer gælder altid. Dine flueben gemmes ikke.</p><button class="kvmeld" id="lomF">Er der en fejl på kortet?</button></article>`;
+  const L = app.querySelectorAll('.lomt button'); L.forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+  $('#lomN').onclick = () => { L.forEach(b => b.setAttribute('aria-pressed', 'false')); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  $('#lomF').onclick = () => feedback({ nr: 1, h: k.titel });
+  app.querySelector('.lomp') && (app.querySelector('.lomp').onclick = () => openPlate(k.pl, [k.pl]));
+}
+// ---------- gennemsyn for fagpersoner (#gennemsyn, ikke i menuen) ----------
+function gennemsyn() {
+  const NK = 'origo-gennemsyn'; let G = {}; try { G = JSON.parse(localStorage.getItem(NK) || '{}'); } catch (e) { } G.s ||= {};
+  const gem = () => { try { localStorage.setItem(NK, JSON.stringify(G)); } catch (e) { } };
+  const A = [...DAG().map(c => ({ id: 'patient-' + c.id, t: c.titel, h: `<p>${esc(c.sker)}</p>${c.q.map(q => `<p><b>${esc(q.q)}</b></p><ul>${q.a.map((a, j) => `<li${j === q.r ? ' class="ja"' : ''}>${j === q.r ? '✓ ' : ''}${esc(a)}</li>`).join('')}</ul><p>${esc(q.x)}</p>`).join('')}<p><b>Husk:</b> ${esc(c.husk)}</p><ul>${c.hold.map(h => `<li><b>${esc(h[1])}:</b> ${esc(h[2])}</li>`).join('')}</ul>` })),
+    ...LOMME().map(k => ({ id: 'lomme-' + k.id, t: 'Lommekort: ' + k.titel, h: `<p>${esc(k.naar)}</p><ul>${k.trin.map(t => `<li><b>${esc(t[0])}:</b> ${esc(t[1])}</li>`).join('')}</ul><p><b>Husk:</b> ${esc(k.husk)}</p>` }))];
+  app.innerHTML = `<div class="prose gen"><div class="kick">For fagpersoner</div><h1>Fagligt gennemsyn</h1><p class="lead">Tak, fordi du hjælper. Læs så mange, du har tid til. Tryk "Ok" eller "Ret det her", og skriv, hvad der er galt. Du kan holde pause, for dine svar bliver på din enhed, til du sender dem.</p>
+    <label>Dit navn og din titel <input class="anin" id="gN" maxlength="120" value="${esc(G.n || '')}" placeholder="fx Anna Jensen, læge"></label><p class="mut small">Navn og titel sendes sammen med dine svar, så Origo kan se, hvem der har gennemset hvad. Dit navn bliver ikke vist i appen, uden at du har sagt ja.</p>
+    ${A.map(a => { const s = G.s[a.id] || {}; return `<details class="card" data-id="${a.id}"><summary><b>${esc(a.t)}</b> <em>${s.v === 'ok' ? '✓' : s.v === 'ret' ? '✎' : ''}</em></summary>${a.h}<div class="row"><button type="button" class="btn line" data-v="ok" aria-pressed="${s.v === 'ok'}">Ok</button><button type="button" class="btn line" data-v="ret" aria-pressed="${s.v === 'ret'}">Ret det her</button></div><textarea class="anin" rows="3" maxlength="700" placeholder="Hvad skal rettes?" aria-label="Hvad skal rettes?"${s.v === 'ret' ? '' : ' hidden'}>${esc(s.k || '')}</textarea></details>`; }).join('')}
+    <div class="gens"><span id="gT"></span><button class="btn acc" id="gS">Send svarene</button></div></div>`;
+  const tael = () => { const n = Object.values(G.s).filter(s => s.v).length; $('#gT').textContent = `${n} / ${A.length}`; }; tael();
+  $('#gN').oninput = e => { G.n = e.target.value; gem(); };
+  app.querySelectorAll('.gen details').forEach(d => {
+    const id = d.dataset.id, tx = d.querySelector('textarea');
+    d.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const s = G.s[id] ||= {}; s.v = b.dataset.v; s.sendt = 0; d.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); tx.hidden = s.v !== 'ret'; d.querySelector('em').textContent = s.v === 'ok' ? '✓' : '✎'; gem(); tael(); if (s.v === 'ret') tx.focus(); else { d.open = false; const n = d.nextElementSibling; if (n?.tagName === 'DETAILS') { n.open = true; n.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } });
+    tx.oninput = () => { G.s[id].k = tx.value; G.s[id].sendt = 0; gem(); };
+  });
+  $('#gS').onclick = async e => {
+    const nye = Object.entries(G.s).filter(([, s]) => s.v && !s.sendt); if (!(G.n || '').trim()) { toast('Skriv dit navn og din titel først.'); $('#gN').focus(); return; }
+    if (!nye.length) { toast('Der er ikke noget nyt at sende.'); return; }
+    e.target.disabled = true; const hoved = `Gennemsyn af ${G.n.trim()} (${LANG})\n`; let del = [], ok = true;
+    const ud = async () => { if (!del.length) return true; const r = await sendBesked('Fagtjek', hoved + del.map(([id, s]) => `${id}: ${s.v === 'ok' ? 'OK' : 'RET: ' + (s.k || '(uden kommentar)')}`).join('\n'), 'gennemsyn'); if (r) del.forEach(([, s]) => s.sendt = 1); del = []; return r; };
+    let l = hoved.length; for (const x of nye) { const n = x[0].length + 8 + (x[1].v === 'ret' ? (x[1].k || '').length + 18 : 0); if (l + n > 1900) { ok = await ud() && ok; l = hoved.length; } del.push(x); l += n; } ok = await ud() && ok;
+    gem(); e.target.disabled = false; toast(ok ? 'Tak! Dine svar er sendt.' : 'Noget blev ikke sendt. Prøv igen om lidt.');
+  };
+}
 // ---------- dagens patient og dagens 5 minutter ----------
 const DAG = () => OB.DAGENS && OB.DAGENS[LANG === 'en' ? 1 : 0];
 const dagKlar = () => S.dagens.d === dayStr() && !!S.dagens.ok;
@@ -752,7 +808,7 @@ function dagens(ekstra, ven) {
   const kort = [{ k: 'info', fag: ekstra ? 'Én patient til' : 'Dagens patient', h: c.titel, p: esc(c.sker) }, { k: 'quiz', n: 0 }, { k: 'quiz', n: 1 },
     { k: 'info', h: 'Husk det her', p: esc(c.husk), liste: hold.map(h => `<b class="hf hf-${h[0]}">${esc(h[1])}${h === eget ? ' · dit fag' : ''}</b><br>${esc(h[2])}`) }, ...rep.map((_, n) => ({ k: 'quiz', n: n + 2 }))];
   TRACK('lektion_start', ven ? 'ven' : 'dagens'); let gemt = false;
-  kortvis({ app, id: 'dagens', luk: 'hjem', src, esc, swipe, shuf, toast, titel: p => OB.PLANCHER[p]?.t || '', l: { kort, quiz },
+  kortvis({ app, id: 'dagens', luk: 'hjem', src, esc, swipe, shuf, toast, titel: p => OB.PLANCHER[p]?.t || '', l: { kort, quiz }, meld: (nr, h) => feedback({ nr, h: h === c.titel ? h : `${c.titel}, ${h}` }),
     svar: (ok, f) => {
       if (foer) return;
       if (f.kid) { grade(f.kid, ok); touch(ok ? 10 : 0); return; }
@@ -765,9 +821,13 @@ function dagens(ekstra, ven) {
       return `<div class="kvtal">${ok}/${af}</div><h1>${ok === af ? 'Alt rigtigt. Flot!' : 'Klaret for i dag'}</h1><span class="chip acc">${st} ${st === 1 ? 'dag' : 'dage'} i træk</span>
         <p>${ok === af ? 'Der kommer en ny patient i morgen.' : 'Det, du svarede forkert på, kommer igen, så du husker det. Der kommer en ny patient i morgen.'}</p>
         <div class="kvvalg"><a class="btn acc" href="#hjem">Færdig for i dag</a><button class="btn line" id="dagD">Send patienten til en ven</button>${igen > 0 ? `<a class="btn line" href="#dagens/ekstra" id="dagE">Én patient til</a>` : ''}${les ? `<a class="btn ghost" href="#${c.lek}">Læs mere: ${esc(les.titel)}</a>` : ''}</div>
-        ${!deling() && !S.delSpurgt ? `<div class="card dagq" id="dagQ"><b>Må Origo tælle, om du kommer igen?</b><p>Så kan vi se, om appen er god nok. Et tilfældigt nummer følger med, men aldrig navn eller svar. Du kan slå det fra på forsiden. <a href="#privatliv">Læs mere</a></p><div class="row"><button class="btn line" data-del="1">Ja, det er fint</button><button class="btn line" data-del="0">Nej tak</button></div></div>` : ''}`;
+        ${dagAntal() >= 3 && !S.savn ? `<form class="card dagq" id="dagS"><b>Hvad mangler du i Origo?</b><p>Du har mødt ${dagAntal()} patienter, så din mening tæller meget. Skriv ikke noget om patienter.</p><textarea class="anin" name="t" rows="3" maxlength="1500" aria-label="Hvad mangler du i Origo?"></textarea><div class="row"><button class="btn line" type="submit">Send</button><button class="btn ghost" type="button" id="dagSn">Ikke nu</button></div></form>` : !deling() && !S.delSpurgt ? `<div class="card dagq" id="dagQ"><b>Må Origo tælle, om du kommer igen?</b><p>Så kan vi se, om appen er god nok. Et tilfældigt nummer følger med, men aldrig navn eller svar. Du kan slå det fra på forsiden. <a href="#privatliv">Læs mere</a></p><div class="row"><button class="btn line" data-del="1">Ja, det er fint</button><button class="btn line" data-del="0">Nej tak</button></div></div>` : ''}`;
     },
     slutKlar: box => {
+      const f = box.querySelector('#dagS'); if (f) {
+        const luk = () => { S.savn = 1; save(); f.remove(); }; box.querySelector('#dagSn').onclick = luk;
+        f.onsubmit = async e => { e.preventDefault(); const tekst = f.t.value.trim(); if (!tekst) return f.t.focus(); const b = f.querySelector('[type=submit]'); b.disabled = true; if (await sendBesked('Idé', tekst, 'efter tredje patient')) { luk(); toast('Tak! Din besked er sendt.'); } else { b.disabled = false; toast('Beskeden kunne ikke sendes lige nu. Prøv igen om lidt.'); } };
+      }
       box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { S.delSpurgt = 1; save(); if (b.dataset.del === '1') { setDeling(true); TRACK('app_start', 'ja'); } $('#dagQ').remove(); toast(b.dataset.del === '1' ? 'Tak for hjælpen!' : 'Helt i orden.'); });
       const del = box.querySelector('#dagD'); if (del) del.onclick = async () => {
         const url = `${location.origin}${location.pathname}#dagens/${c.id}`, text = LANG === 'en' ? `"${c.titel}". What do you think it is? It takes two minutes.` : `"${c.titel}". Hvad tror du, det er? Det tager to minutter.`;
@@ -812,6 +872,7 @@ function home() {
   ${Object.keys(S.done).length || S.eksamen ? `<div class="strip" role="group" aria-label="Din status"><span><b class="acc">${videnAlt()} %</b> mestret</span><span class="lv" title="${niveau(S.xp).pct} % til næste niveau"><b>Niveau ${niveau(S.xp).n}</b> <em>${niveau(S.xp).navn}</em><i class="lvb"><i style="width:${niveau(S.xp).pct}%"></i></i></span>${days !== null && days >= 0 ? `<span><b>${days}</b> ${days === 1 ? 'dag' : 'dage'} til eksamen · <button id="setEx">ændr</button></span>` : `<span><button id="setEx">Sæt eksamensdato</button></span>`}</div>` : ''}
   ${started && S.days.length >= 3 && !S.eksamen && !S.exLuk ? `<div class="exq card"><label for="exH">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exH" type="date"><button class="btn line" id="exHok">Gem</button><button class="btn ghost" id="exHno">Ikke nu</button></div></div>` : ''}
   <div id="exBox" hidden class="card" style="margin:-6px 0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
+  ${lommeHjem()}
   <section aria-labelledby="kh" class="dk"><h2 id="kh">Dine kapitler</h2><div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<button type="button" class="btn line" id="visAlle" style="margin:14px 0 18px">${VISALLE ? 'Vis færre kapitler' : `Se alle kapitler (${kapListe().length})`}</button>` : ''}
   ${kapTvaer().length ? `<details class="mere tv"><summary>Mere, der kan være relevant · ${kapTvaer().length} kapitler</summary><p class="mut small">Stof fra andre fag, som også er relevant for dit studie.</p><div class="kgrid">${kapTvaer().map(kapCard).join('')}</div></details>` : ''}
   ${kapAndre().length ? `<a class="btn line" href="#fag" style="margin-top:6px">Udforsk andre fag</a>` : ''}</section>
@@ -905,11 +966,11 @@ const enhed = () => {
   const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone ? ', installeret' : '';
   return `${os}, ${br}${app}, ${innerWidth}×${innerHeight}`;
 };
-function feedback() {
+function feedback(fejl) {
   TRACK('feedback_aabnet');
-  const side = location.hash.slice(1) || 'hjem';
-  const { d, close } = dialog(`<form class="fbf" novalidate><div class="eyebrow">Beta</div><h2>Hvad skal Origo vide?</h2>
-    <p class="mut">Fejl, idéer og ros hjælper alle sammen. Siden, du står på, sendes med, så det er let at finde.</p>
+  const side = (fejl ? `${location.hash.slice(1)} · kort ${fejl.nr}: ${fejl.h}` : location.hash.slice(1) || 'hjem').slice(0, 200);
+  const { d, close } = dialog(`<form class="fbf" novalidate><div class="eyebrow">Beta</div><h2>${fejl ? 'Hvad er forkert?' : 'Hvad skal Origo vide?'}</h2>
+    <p class="mut">${fejl ? `${esc(fejl.h)}` : 'Fejl, idéer og ros hjælper alle sammen. Siden, du står på, sendes med, så det er let at finde.'}</p>
     <fieldset class="fbt"><legend>Hvad drejer det sig om?</legend>
       ${['Fejl', 'Idé', 'Ros', 'Andet'].map((t, i) => `<label><input type="radio" name="type" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</fieldset>
     <label>Din besked<textarea name="tekst" maxlength="2000" autofocus placeholder="Fx: 3D-modellen hakker på min telefon, når jeg skræller lag."></textarea></label>
@@ -936,7 +997,7 @@ function feedback() {
 function velkomst(tving) {
   let set = false; try { set = localStorage.getItem('origo-velkommen') === '1'; } catch (e) { }
   if (tving) { studieDialog(false); return; }
-  if (set || S.udd || /^#dagens\/(?!ekstra)/.test(location.hash)) return; // et link fra en ven går direkte til patienten
+  if (set || S.udd || /^#(gennemsyn|lommekort|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
   studieDialog(true);
 }
 
@@ -1078,7 +1139,7 @@ function autoKort(kap, i) {
 // Lektionen som små kort (kort.js). Adresse: #<kapitel>-<nr>/kort
 function lessonKort(kap, i) {
   const L = LES(kap), l = L[i].kort ? L[i] : autoKort(kap, i), id = `${kap}-${i + 1}`; S.sidst = id; save(); TRACK('lektion_start', kap);
-  kortvis({ app, l, id, src, esc, swipe, shuf, toast, titel: p => OB.PLANCHER[p]?.t || '', mening: () => feedback(),
+  kortvis({ app, l, id, src, esc, swipe, shuf, toast, titel: p => OB.PLANCHER[p]?.t || '', mening: () => feedback(), meld: (nr, h) => feedback({ nr, h }),
     naeste: L[i + 1] ? { id: `${kap}-${i + 2}/kort`, titel: L[i + 1].titel } : null,
     svar: (ok, f) => { touch(ok ? 10 : 0); TRACK(ok ? 'quiz_ok' : 'quiz_fejl', kap); if (!ok) noteFejl(f.id, { k: kap, q: f.q, a: f.a, d: f.d, x: f.x }); else if (S.fejl[f.id]) { grade(f.id, true, 1); save(); } },
     faerdig: () => { const first = !S.done[id]; S.done[id] = true; touch(first ? 40 : 0); if (first) TRACK('lektion_faerdig', kap); return first; } });
@@ -1640,6 +1701,7 @@ let SIDX = null;
 function fastIdx() {
   if (SIDX) return SIDX;
   const a = [];
+  for (const k of LOMME()) a.push({ g: 'Lommekort', t: k.titel, sub: k.naar, b: plain(k.trin.map(t => t.join(': ')).join(' ') + ' ' + k.husk), go: '#lommekort/' + k.id });
   for (const k of KAPS.filter(kapSyn)) LES(k.id).forEach((l, i) => a.push({ g: 'Lektioner', t: l.titel, sub: `Kapitel ${k.nr} · ${k.titel}${lagAf(k) === '-' ? ' · Andet fag' : ''}`, b: plain([l.intro, ...l.afsnit.map(x => x.h + '. ' + x.p), l.klinik].join(' ')), go: `#${k.id}-${i + 1}` }));
   for (const [k, m] of Object.entries(OB.MUSKLER)) if (kapsOf(k).length) a.push({ g: 'Muskler', t: m.n, sub: m.g, b: `Udspring: ${m.o}. Hæfte: ${m.i}. Innervation: ${m.inn} (${m.rod}). Funktion: ${m.f}.`, look: k });
   for (const [k, n] of Object.entries(OB.NERVER)) a.push({ g: 'Nerver', t: n.n, sub: n.rod, b: `${n.fra}. Forsyner ${n.til}. ${n.note || ''}`, look: 'n:' + k });
@@ -1742,12 +1804,14 @@ function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
   const kv = h.endsWith('/kort'), les = parseLesson(kv ? h.slice(0, -5) : h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
-  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') ? 'hjem' : h;
+  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h === 'gennemsyn' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) (kv ? lessonKort : lesson)(les[0], les[1]);
   else if (kap) { TRACK('kapitel_aabnet', h); chapter(h); }
   else if (REN && (h === 'eksamen' || h.startsWith('eks/'))) location.hash = '#mundtlig';
   else if (DAG() && (h === 'dagens' || h.startsWith('dagens/'))) { const ven = DAG().find(c => c.id === h.slice(7)); dagens(h === 'dagens/ekstra', ven); }
+  else if (h === 'lommekort' || h.startsWith('lommekort/')) lommekort(h.slice(10));
+  else if (h === 'gennemsyn' && DAG()) gennemsyn();
   else if (h === 'laer') chapters();
   else if (h === 'fag') fagSide();
   else if (h === 'oev') { TRACK('oev_start', S.scope); practice(); }
