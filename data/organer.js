@@ -50,6 +50,6 @@
   OB.LEKTIONER.organer = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.organer = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'organer', nr: 'XLVI', titel: 'Bug- og bækkenorganer', klar: true, intro: 'Fordøjelseskanalen, lever, galde og bugspytkirtel, urinveje og bækkenorganer. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { organer: { titel: 'Abdominal and pelvic organs', intro: 'Digestive tract, liver, bile and pancreas, urinary tract and pelvic organs. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'organer', nr: 'XLVI', titel: 'Bug- og bækkenorganer', klar: true, intro: 'Fordøjelseskanalen, lever, galde og bugspytkirtel, urinveje og bækkenorganer.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { organer: { titel: 'Abdominal and pelvic organs', intro: 'Digestive tract, liver, bile and pancreas, urinary tract and pelvic organs.' } });
 })();

@@ -8,7 +8,7 @@ export function program(c, id) {
   const valgt = { maal: null, oev: [], dosis: null, just: null }, navn = x.navn.split(',')[0];
   const ramme = (trin, html) => { app.innerHTML = `<div class="sam prv"><div class="kvtop"><a class="kvx" href="#program" aria-label="Luk programmet">✕</a><div class="bar" style="flex:1" aria-hidden="true"><i style="width:${trin * 20}%"></i></div><span class="mut small">Trin ${trin} af 5</span></div>${html}</div>`; window.scrollTo(0, 0); };
   function person() {
-    ramme(1, `<h1>${esc(x.titel)}</h1><p class="samh"><b>${esc(x.navn)}</b><br>${esc(x.sag)}</p><div class="samc"><div class="bob de">${esc(x.siger)}</div></div><div class="lomn fare"><b>Tjek først</b><p>${esc(x.tjek)}</p></div><div class="kvbund"><button class="btn acc" id="pgN">Byg et program</button></div><button class="kvmeld" id="pgF">Er der en fejl i casen?</button>`);
+    ramme(1, `<h1>${esc(x.titel)}</h1><div class="samp">${c.ansigt('program', x.id)}<p class="samh"><b>${esc(x.navn)}</b><br>${esc(x.sag)}</p></div><div class="samc"><div class="bob de">${esc(x.siger)}</div></div><div class="lomn fare"><b>Tjek først</b><p>${esc(x.tjek)}</p></div><div class="kvbund"><button class="btn acc" id="pgN">Byg et program</button></div><button class="kvmeld" id="pgF">Er der en fejl i casen?</button>`);
     app.querySelector('#pgN').onclick = maal; app.querySelector('#pgF').onclick = () => c.meld(1, x.titel);
   }
   // Ét valg ud af tre med svar med det samme.
@@ -53,7 +53,7 @@ export function program(c, id) {
   person();
   function liste() {
     app.innerHTML = `<div class="kick">Træning</div><h1>Byg et program</h1><p class="lead" style="margin-bottom:18px">Mød en person. Vælg mål, øvelser og mængde, og se, om det holder ugen efter.</p>
-      <div class="lomg">${L.map(y => `<a class="lom" href="#program/${y.id}"><b>${S.prog[y.id] !== undefined ? '✓ ' : ''}${esc(y.titel)}</b><span>${esc(y.navn)}${S.prog[y.id] !== undefined ? ` · ${S.prog[y.id]} %` : ''}</span></a>`).join('')}</div>
+      <div class="lomg">${L.map(y => `<a class="lom lomr${S.prog[y.id] !== undefined ? ' ok' : ''}" href="#program/${y.id}">${c.ansigt('program', y.id)}<b>${esc(y.titel)}</b><span>${esc(y.navn)}${S.prog[y.id] !== undefined ? ` · ${S.prog[y.id]} %` : ''}</span></a>`).join('')}</div>
       <p style="margin-top:22px"><a class="btn line" href="#traeningslaere">Læs om træningslære</a></p><p class="note">Personerne er opdigtede. Det er undervisning og ikke et træningsprogram til dig eller en patient.</p>`;
   }
 }

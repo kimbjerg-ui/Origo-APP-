@@ -71,6 +71,6 @@
   OB.LEKTIONER.nerverkar = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.nerverkar = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'nerverkar', nr: 'XLII', titel: 'Nerver og kar i lemmerne', klar: true, intro: 'Armens og benets nerver med udfald, og pulsårer og vener med pulspunkter. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { nerverkar: { titel: 'Nerves and vessels of the limbs', intro: 'Nerves of arm and leg with deficits, and arteries and veins with pulse points. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'nerverkar', nr: 'XLII', titel: 'Nerver og kar i lemmerne', klar: true, intro: 'Armens og benets nerver med udfald, og pulsårer og vener med pulspunkter.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { nerverkar: { titel: 'Nerves and vessels of the limbs', intro: 'Nerves of arm and leg with deficits, and arteries and veins with pulse points.' } });
 })();

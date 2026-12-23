@@ -99,6 +99,6 @@
   OB.LEKTIONER.regioner = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.regioner = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'regioner', nr: 'XLIII', titel: 'Skulder, albue, hofte og knæ', klar: true, intro: 'Region for region: knogler, led, muskler, nerver og typiske skader i skulder, albue og hånd, hofte og lår, knæ og fod. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { regioner: { titel: 'Shoulder, elbow, hip and knee', intro: 'Region by region: bones, joints, muscles, nerves and typical injuries of the shoulder, elbow and hand, hip and thigh, knee and foot. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'regioner', nr: 'XLIII', titel: 'Skulder, albue, hofte og knæ', klar: true, intro: 'Region for region: knogler, led, muskler, nerver og typiske skader i skulder, albue og hånd, hofte og lår, knæ og fod.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { regioner: { titel: 'Shoulder, elbow, hip and knee', intro: 'Region by region: bones, joints, muscles, nerves and typical injuries of the shoulder, elbow and hand, hip and thigh, knee and foot.' } });
 })();

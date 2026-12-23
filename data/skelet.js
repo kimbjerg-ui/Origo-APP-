@@ -130,6 +130,6 @@
   OB.LEKTIONER.skelet = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.skelet = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'skelet', nr: 'XXXIX', titel: 'Skelettet og knoglerne', klar: true, intro: 'Knoglevæv, vækst og heling, kranie, rygsøjle og brystkasse samt arme, ben og bækken. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { skelet: { titel: 'The skeleton and bones', intro: 'Bone tissue, growth and healing, the skull, spine and rib cage, and the arms, legs and pelvis. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'skelet', nr: 'XXXIX', titel: 'Skelettet og knoglerne', klar: true, intro: 'Knoglevæv, vækst og heling, kranie, rygsøjle og brystkasse samt arme, ben og bækken.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { skelet: { titel: 'The skeleton and bones', intro: 'Bone tissue, growth and healing, the skull, spine and rib cage, and the arms, legs and pelvis.' } });
 })();

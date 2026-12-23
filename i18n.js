@@ -1,10 +1,10 @@
 // Origo · sprog. Appen er skrevet på dansk. På andre sprog oversættes brugerfladen, mens den vises:
 // hver tekst på siden slås op i sprogets ordbog (lang/<sprog>.js), og det, der ikke står i ordbogen, forbliver dansk.
 // Lektionerne, muskelbeskrivelserne og eksamensstoffet er endnu kun på dansk (trin 2).
-import * as EN from './lang/en.js?v=75';
+import * as EN from './lang/en.js?v=76';
 import { N, NAVNSPROG } from './navne.js?v=70';
 const NAVNEAKTIV = NAVNSPROG !== 'la';
-import { PLANCHER as PL_EN } from './lang/plancher-en.js?v=75';
+import { PLANCHER as PL_EN } from './lang/plancher-en.js?v=76';
 Object.assign(EN.EXACT, PL_EN);
 const ORDBOG = { en: EN };
 export const SPROG = [['da', 'Dansk'], ['en', 'English']];

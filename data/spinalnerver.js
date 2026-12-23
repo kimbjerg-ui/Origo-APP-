@@ -48,6 +48,6 @@
   OB.LEKTIONER.spinalnerver = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.spinalnerver = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'spinalnerver', nr: 'XLVII', titel: 'Rygmarv, spinalnerver og plexus', klar: true, intro: 'Rygmarvens opbygning, spinalnerver, dermatomer og de fire nervefletninger. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { spinalnerver: { titel: 'Spinal cord, spinal nerves and plexuses', intro: 'Structure of the spinal cord, spinal nerves, dermatomes and the four plexuses. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'spinalnerver', nr: 'XLVII', titel: 'Rygmarv, spinalnerver og plexus', klar: true, intro: 'Rygmarvens opbygning, spinalnerver, dermatomer og de fire nervefletninger.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { spinalnerver: { titel: 'Spinal cord, spinal nerves and plexuses', intro: 'Structure of the spinal cord, spinal nerves, dermatomes and the four plexuses.' } });
 })();

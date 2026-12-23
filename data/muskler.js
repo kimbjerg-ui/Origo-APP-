@@ -88,6 +88,6 @@
   OB.LEKTIONER.muskler = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.muskler = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'muskler', nr: 'XLI', titel: 'Musklerne i krop og lemmer', klar: true, intro: 'De vigtigste muskler i hals, ryg, mave, arm og ben: funktion, antagonister, nerver og typiske udfald. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { muskler: { titel: 'The muscles of trunk and limbs', intro: 'The most important muscles of neck, back, abdomen, arm and leg: function, antagonists, nerves and typical deficits. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'muskler', nr: 'XLI', titel: 'Musklerne i krop og lemmer', klar: true, intro: 'De vigtigste muskler i hals, ryg, mave, arm og ben: funktion, antagonister, nerver og typiske udfald.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { muskler: { titel: 'The muscles of trunk and limbs', intro: 'The most important muscles of neck, back, abdomen, arm and leg: function, antagonists, nerves and typical deficits.' } });
 })();

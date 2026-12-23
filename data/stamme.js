@@ -95,6 +95,6 @@
   OB.LEKTIONER.stamme = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.stamme = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'stamme', nr: 'XLIV', titel: 'Hoved, hals og stamme', klar: true, intro: 'Hoved og kæbe, hals, rygsøjle, brystkasse og åndedræt, mave og bækken: knogler, led, muskler og nerver. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { stamme: { titel: 'Head, neck and trunk', intro: 'Head and jaw, neck, spine, chest and breathing, abdomen and pelvis: bones, joints, muscles and nerves. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'stamme', nr: 'XLIV', titel: 'Hoved, hals og stamme', klar: true, intro: 'Hoved og kæbe, hals, rygsøjle, brystkasse og åndedræt, mave og bækken: knogler, led, muskler og nerver.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { stamme: { titel: 'Head, neck and trunk', intro: 'Head and jaw, neck, spine, chest and breathing, abdomen and pelvis: bones, joints, muscles and nerves.' } });
 })();

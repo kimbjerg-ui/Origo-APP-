@@ -51,6 +51,6 @@
   OB.LEKTIONER.baevsener = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.baevsener = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'baevsener', nr: 'XLVIII', titel: 'Brusk, led og sener', klar: true, intro: 'Brusktyper, ledtyper, rørknogle, skeletmuskel, seneskeder, slimsække og retinakler. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { baevsener: { titel: 'Cartilage, joints and tendons', intro: 'Cartilage types, joint types, long bone, skeletal muscle, tendon sheaths, bursae and retinacula. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'baevsener', nr: 'XLVIII', titel: 'Brusk, led og sener', klar: true, intro: 'Brusktyper, ledtyper, rørknogle, skeletmuskel, seneskeder, slimsække og retinakler.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { baevsener: { titel: 'Cartilage, joints and tendons', intro: 'Cartilage types, joint types, long bone, skeletal muscle, tendon sheaths, bursae and retinacula.' } });
 })();

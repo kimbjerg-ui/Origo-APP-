@@ -68,6 +68,6 @@
   OB.LEKTIONER.hjertelunge = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.hjertelunge = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'hjertelunge', nr: 'XLV', titel: 'Hjerte, lunger og lymfe', klar: true, intro: 'Hjertets kamre, klapper og ledningssystem, luftveje og lunger samt lymfesystemet. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { hjertelunge: { titel: 'Heart, lungs and lymph', intro: 'Chambers, valves and conduction system of the heart, airways and lungs, and the lymphatic system. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'hjertelunge', nr: 'XLV', titel: 'Hjerte, lunger og lymfe', klar: true, intro: 'Hjertets kamre, klapper og ledningssystem, luftveje og lunger samt lymfesystemet.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { hjertelunge: { titel: 'Heart, lungs and lymph', intro: 'Chambers, valves and conduction system of the heart, airways and lungs, and the lymphatic system.' } });
 })();

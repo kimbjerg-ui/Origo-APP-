@@ -182,6 +182,6 @@
   OB.LEKTIONER.tunge = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.tunge = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'tunge', nr: 'L', titel: 'De tunge emner, trin for trin', klar: true, intro: 'Plexus brachialis, blodets vej gennem hjertet og rotatorcuffen, benets nerver, knæets og anklens ledbånd bækkenbunden samt myotomer, dermatomer og nerveskader forklaret i trin med huskeregler og tegninger. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { tunge: { titel: 'The hard topics, step by step', intro: 'The brachial plexus, the path of the blood through the heart and the rotator cuff explained in steps with memory aids and drawings. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'tunge', nr: 'L', titel: 'De tunge emner, trin for trin', klar: true, intro: 'Plexus brachialis, blodets vej gennem hjertet og rotatorcuffen, benets nerver, knæets og anklens ledbånd bækkenbunden samt myotomer, dermatomer og nerveskader forklaret i trin med huskeregler og tegninger.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { tunge: { titel: 'The hard topics, step by step', intro: 'The brachial plexus, the path of the blood through the heart and the rotator cuff explained in steps with memory aids and drawings.' } });
 })();

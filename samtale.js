@@ -9,7 +9,7 @@ export function samtale(c, id) {
   const valg = [], pct = () => Math.round(50 + valg.reduce((a, p) => a + (p - 1), 0) * 50 / s.ture.length);
   let t = 0;
   app.innerHTML = `<div class="sam"><div class="kvtop"><a class="kvx" href="#samtale" aria-label="Luk samtalen">✕</a><div class="samm"><span>Tryghed</span><div class="bar"><i id="samP" style="width:50%"></i></div></div></div>
-    <h1>${esc(s.titel)}</h1><p class="samh"><b>${esc(s.hvem)}</b><br>${esc(s.hvor)}</p><div class="samc" id="samC" role="log" aria-live="polite"></div><div id="samV"></div>
+    <h1>${esc(s.titel)}</h1><div class="samp">${c.ansigt('samtale', s.id)}<p class="samh"><b>${esc(s.hvem)}</b><br>${esc(s.hvor)}</p></div><div class="samc" id="samC" role="log" aria-live="polite"></div><div id="samV"></div>
     <button class="kvmeld" id="samF">Er der en fejl i samtalen?</button></div>`;
   const C = app.querySelector('#samC'), V = app.querySelector('#samV');
   app.querySelector('#samF').onclick = () => c.meld(t + 1, s.titel);
@@ -47,7 +47,7 @@ export function samtale(c, id) {
   function liste() {
     const f = L.filter(x => S.samt[x.id] !== undefined).length;
     app.innerHTML = `<div class="kick">For alle studier</div><h1>Øv en samtale</h1><p class="lead" style="margin-bottom:20px">Patienten siger noget, og du vælger dit svar. Så ser du, hvordan det bliver modtaget. Hver samtale tager ca. 3 minutter.</p>
-      ${f ? `<p class="mut">${f} af ${L.length} samtaler øvet</p>` : ''}<div class="lomg">${L.map(x => `<a class="lom" href="#samtale/${x.id}"><b>${S.samt[x.id] !== undefined ? '✓ ' : ''}${esc(x.titel)}</b><span>${esc(x.hvem)}</span></a>`).join('')}</div>
+      ${f ? `<p class="mut">${f} af ${L.length} samtaler øvet</p>` : ''}<div class="lomg">${L.map(x => `<a class="lom lomr${S.samt[x.id] !== undefined ? ' ok' : ''}" href="#samtale/${x.id}">${c.ansigt('samtale', x.id)}<b>${esc(x.titel)}</b><span>${esc(x.hvem)}</span></a>`).join('')}</div>
       <h2 class="lagh" style="margin-top:30px">Bliv bedre til mennesker</h2><div class="lomg"><a class="lom" href="#samtale/lyt"><b>Lyt bedre</b><span>Syv teknikker, du kan bruge i dag</span></a><a class="lom" href="#samtale/laes"><b>Læs personen</b><span>Se, gæt og spørg. Med en lille øvelse</span></a><a class="lom" href="#samtale/konflikt"><b>Løs en konflikt</b><span>Fire trin op og vejen ned igen</span></a><a class="lom" href="#samtale/reaktioner"><b>Sådan kan folk reagere</b><span>Vrede, tavshed, gråd eller jokes. Hvad kan ligge bag, og hvad hjælper?</span></a></div>
       <h2 class="lagh" style="margin-top:30px">Fem greb, der næsten altid virker</h2><ol class="kvliste samg"><li><b>Spørg åbent.</b> "Hvad er det værste ved det?" og ikke "Er du bange?"</li><li><b>Vent.</b> Tæl til tre, før du svarer.</li><li><b>Anerkend først.</b> "Det lyder hårdt", før du forklarer.</li><li><b>Bed om gensvar.</b> "Fortæl mig med dine egne ord, hvad du skal."</li><li><b>Aftal det næste.</b> Sig, hvad der sker nu, og hvornår du er tilbage.</li></ol>`;
   }

@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=75';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=76';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -7,10 +7,10 @@ import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
 import { mundtlig } from './mundtlig.js?v=17';
-import { kortvis } from './kort.js?v=6';
-import { samtale, samtaleNaeste } from './samtale.js?v=2';
-import { proeve, proeveNaeste } from './proeve.js?v=1';
-import { program, progNaeste } from './program.js?v=1';
+import { kortvis } from './kort.js?v=7';
+import { samtale, samtaleNaeste } from './samtale.js?v=3';
+import { proeve, proeveNaeste } from './proeve.js?v=2';
+import { program, progNaeste } from './program.js?v=2';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
@@ -625,10 +625,12 @@ document.addEventListener('keydown', e => {
 // ---------- visninger ----------
 // Kapitler med eget forsidebillede i img/cover. De andre viser første planche.
 const COVER = new Set('akut albue bevaegelser billeddiag biokemi biomekanik blodimmun cellebiologi ernaering etikjura evidens farmakologi fod folkesundhed fordoejelse forflytning fysiologi genetik haemostase hofte hygiejne kemi klinfys knogler kredslob labteknik mikrobiologi nervesystem nuklear nyrehormon oevelser patologi psykologi ryg skulder snitanatomi straaling vitale'.split(' '));
+const COVERF = { klinundersoegelse: 'undersoeg', testpraksis: 'test', sygeplejepraksis: 'seng', aktivitetsanalyse: 'koekken', ergohaand: 'haand', ergonomi: 'skrivebord', patientcases: 'ring', undervisning: 'samtale', traeningslaere: 'program', holdtraening: 'eksamen', journalfoering: 'svar', sygeplejepraksis2: 'blod' };
 const kapCard = k => {
   if (!k.klar || !KAP[k.id]) return `<div class="kap off"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:0"></i></span><small>Bygges om til det nye format</small></div>`;
-  const n = lessonDone(k.id), L = LES(k.id), pl = (L[0] && L[0].plancher || [])[0];
-  return `<a class="kap on" href="#${k.id}">${COVER.has(k.id) || pl ? `<img class="th" src="${COVER.has(k.id) ? `img/cover/${k.id}.svg` : src(pl)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:${viden(k.id)}%"></i></span><small>${n} af ${L.length} lektioner</small><span class="mst"><b>${viden(k.id)} %</b> mestret${(() => { const g = L.filter((_, i) => medalje(`${k.id}-${i + 1}`) === 'guld').length; return g ? ` <span class="mg">${medSvg('guld', 14)}${g}</span>` : ''; })()}</span></a>`;
+  const n = lessonDone(k.id), L = LES(k.id), pl = k.id === 'tunge' ? 'sp-rotatorcuff-bag' : (L[0] && L[0].plancher || [])[0];
+  const cf = COVERF[k.id], igang = n > 0 || viden(k.id) > 0;
+  return `<a class="kap on${igang ? ' igang' : ''}" href="#${k.id}">${COVER.has(k.id) || cf || pl ? `<img class="th" src="${COVER.has(k.id) ? `img/cover/${k.id}.svg` : cf ? `img/fl-${cf}.svg` : src(pl)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="nr">${k.nr}</span><b>${esc(k.titel)}</b>${igang ? `<span class="bar"><i style="width:${viden(k.id)}%"></i></span>` : ''}<small>${igang ? `${n} af ${L.length} lektioner` : `${L.length} lektioner`}</small><span class="mst"${igang ? '' : ' hidden'}><b>${viden(k.id)} %</b> mestret${(() => { const g = L.filter((_, i) => medalje(`${k.id}-${i + 1}`) === 'guld').length; return g ? ` <span class="mg">${medSvg('guld', 14)}${g}</span>` : ''; })()}</span></a>`;
 };
 function parseLesson(h) { const m = /^([a-z]+\d?)-(\d+)$/.exec(h || ''); return m && kapSyn(KAP[m[1]]) && LES(m[1])[+m[2] - 1] ? [m[1], +m[2] - 1] : null; }
 
@@ -730,7 +732,7 @@ function planKort(kap, li, due, days) {
   const skridt = [];
   if (due && (!DAG() || dagKlar())) skridt.push({ pt: 'plan_rep', ikon: '↻', titel: dueNu ? 'Repetition' : 'Første kort', tekst: dueNu ? `Klar til gentagelse: ${dueNu}` : `${due} nye kort at prøve`, min: Math.max(1, Math.round(due * 0.4)), href: '#oev', id: 'goRep', ok: dueNu === 0 && svar.length > 0 });
   const nyF = filNy(); if (nyF) skridt.push({ pt: 'plan_slides', ikon: '⧉', titel: 'Dine slides', tekst: `${nyF.navn}: lav kort`, min: 3, href: `#filer/${nyF.id}`, ok: false });
-  if (les) skridt.push({ pt: 'plan_lektion', ikon: '▤', titel: 'Næste lektion', tekst: `${les.nr}. ${les.titel}`, min: Math.round(4 + (les.quiz || []).length * .5), href: `#${kap}-${nl + 1}/kort`, ok: !!S.done[`${kap}-${nl + 1}`] });
+  if (les) skridt.push({ pt: 'plan_lektion', ikon: '▤', titel: 'Næste lektion', tekst: `${les.nr}. ${les.titel}`, min: les.min || Math.round(4 + (les.quiz || []).length * .5), href: `#${kap}-${nl + 1}/kort`, ok: !!S.done[`${kap}-${nl + 1}`] });
   if (svag) skridt.push({ pt: 'plan_svag', ikon: '◎', titel: 'Det der driller', tekst: `${KAP[svag[0]].titel}: ${Math.round(svag[1].w / (svag[1].r + svag[1].w) * 100)} % forkerte`, min: 5, href: '#oev', scope: svag[0], ok: svar.some(([id]) => CARD[id].kaps[0] === svag[0] && S.stats[id].w === 0) && svar.filter(([id]) => CARD[id].kaps[0] === svag[0]).length >= 5 });
   const klar = skridt.filter(x => x.ok).length, min = skridt.filter(x => !x.ok).reduce((a, x) => a + x.min, 0);
   if (!skridt.length) return '';
@@ -747,7 +749,7 @@ async function sendBesked(type, tekst, side) {
 // ---------- lommekort til praktikken ----------
 const LOMME = () => OB.LOMME ? OB.LOMME[LANG === 'en' ? 1 : 0] : [];
 const lommeMine = () => LOMME().filter(k => !S.udd || S.udd === 'andre' ? k.fag === 'alle' : k.fag !== 'alle' && k.fag.includes(S.udd)).concat(!S.udd || S.udd === 'andre' ? [] : LOMME().filter(k => k.fag === 'alle'));
-const lommeRaekke = k => `<a class="lom" href="#lommekort/${k.id}"><b>${esc(k.titel)}</b><span>${esc(k.naar)}</span></a>`;
+const lommeRaekke = k => { const b = (OB.LOMMEB || {})[k.id]; return `<a class="lom lomr" href="#lommekort/${k.id}">${b ? `<img class="lombi" src="img/fl-${b}.svg" alt="" width="84" height="64" loading="lazy">` : ''}<b>${esc(k.titel)}</b><span>${esc(k.naar)}</span></a>`; };
 function lommekort(id) {
   const k = LOMME().find(x => x.id === id);
   if (!k) {
@@ -771,7 +773,9 @@ function lommekort(id) {
 // ---------- samtaletræning, fælles for alle studier ----------
 const SAMT = () => { const L = OB.SAMTALER ? OB.SAMTALER[LANG === 'en' ? 1 : 0] : [], f = (OB.SAMFAG || {})[S.udd] || []; return [...f.map(i => L.find(x => x.id === i)).filter(Boolean), ...L.filter(x => !f.includes(x.id))]; };
 const SAMD = () => { const i = LANG === 'en' ? 1 : 0; return { lyt: OB.LYT[i], laes: OB.LAESPERSON[i], set: OB.SETGAET[i], trappe: OB.TRAPPE[i], reak: OB.REAKTIONER[i] }; };
-const SAMCTX = () => ({ app, L: SAMT(), D: SAMD(), S, esc, shuf, src, touch, save, track: TRACK, meld: (nr, h) => feedback({ nr, h }), laes: lek => { const [k, n] = parseLesson(lek) || []; return k ? `<a class="btn ghost" href="#${lek}">Læs mere: ${esc(LES(k)[n].titel)}</a>` : ''; } });
+// Ansigt til en opdigtet person (OB.ANSIGT). type: dagens, samtale, program eller proeve.
+const ansigt = (type, id, kl = '') => { const n = ((OB.ANSIGT || {})[type] || {})[id]; return n ? `<img class="ans ${kl}" src="img/a-${n}.svg" alt="" width="56" height="56" loading="lazy">` : ''; };
+const SAMCTX = () => ({ ansigt, app, L: SAMT(), D: SAMD(), S, esc, shuf, src, touch, save, track: TRACK, meld: (nr, h) => feedback({ nr, h }), laes: lek => { const [k, n] = parseLesson(lek) || []; return k ? `<a class="btn ghost" href="#${lek}">Læs mere: ${esc(LES(k)[n].titel)}</a>` : ''; } });
 // ---------- eksamenstræning med cases ----------
 const PRV = () => OB.PROEVE ? OB.PROEVE[LANG === 'en' ? 1 : 0] : [];
 const FAGN = { fys: ['Fysioterapi', 'Physiotherapy'], syg: ['Sygepleje', 'Nursing'], sosu: ['SOSU', 'Care studies'], erg: ['Ergoterapi', 'Occupational therapy'], med: ['Medicin', 'Medicine'], rad: ['Radiografi', 'Radiography'], bio: ['Bioanalytik', 'Biomedical laboratory science'] };
@@ -837,14 +841,14 @@ function dagKort(uge) {
   const top = `<div class="dagt"><span class="eyebrow">${klar ? 'Klaret for i dag' : 'Dagens patient'}</span>${st > 1 ? `<span class="dagf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg>${st} dage i træk</span>` : ''}</div>`;
   return `<section class="card dag${klar ? ' klar' : ''}" aria-labelledby="dagh">${top}
     ${klar ? `<h2 id="dagh">Næste patient kommer i morgen</h2><p>Du har mødt ${dagAntal()} af ${DAG().length} patienter.</p><div class="row"><a class="btn line" href="#dagens/ekstra">Én patient til</a></div>`
-      : `<h2 id="dagh">${esc(c.titel)}</h2><p class="dags">${esc(c.sker)}</p><a class="btn acc dagb" href="#dagens">Mød patienten</a><p class="mut small">${n ? `Bagefter: ${n} spørgsmål, du er ved at glemme. I alt ca. ${2 + Math.ceil(n / 2)} minutter.` : 'Ca. 2 minutter.'}</p>`}
+      : `<div class="dagp">${ansigt('dagens', c.id, 'stor')}<h2 id="dagh">${esc(c.titel)}</h2></div><p class="dags">${esc(c.sker)}</p><a class="btn acc dagb" href="#dagens">Mød patienten</a><p class="mut small">${n ? `Bagefter: ${n} spørgsmål, du er ved at glemme. I alt ca. ${2 + Math.ceil(n / 2)} minutter.` : 'Ca. 2 minutter.'}</p>`}
     ${S.days.length ? `<div class="wkd">${uge}</div>` : ''}</section>`;
 }
 function dagens(ekstra, ven) {
   const c = ven || dagSag(ekstra), rep = ekstra ? [] : dagRep(), foer = dagKlar() && !ekstra, [lk, ln] = parseLesson(c.lek) || ['', 0], les = lk && kapSyn(KAP[lk]) ? LES(lk)[ln] : null;
   const eget = c.hold.find(h => h[0] === S.udd), hold = eget ? [eget, ...c.hold.filter(h => h !== eget)] : c.hold;
   const quiz = c.q.map((q, n) => ({ ...q, kick: n ? 'Og hvad så?' : 'Hvad tror du?', fid: `d:${c.id}:${n}`, kap: lk })).concat(rep.map(k => ({ q: k.q, html: true, a: [k.a, ...shuf(k.d).slice(0, 3)], r: 0, x: k.x, kick: 'Det her er du ved at glemme', kid: k.id, fid: k.id, kap: (k.kaps || [])[0] })));
-  const kort = [{ k: 'info', fag: ekstra ? 'Én patient til' : 'Dagens patient', h: c.titel, p: esc(c.sker) }, { k: 'quiz', n: 0 }, { k: 'quiz', n: 1 },
+  const kort = [{ k: 'info', fag: ekstra ? 'Én patient til' : 'Dagens patient', h: c.titel, p: esc(c.sker), ans: ansigt('dagens', c.id, 'stor') }, { k: 'quiz', n: 0 }, { k: 'quiz', n: 1 },
     { k: 'info', h: 'Husk det her', p: esc(c.husk), liste: hold.map(h => `<b class="hf hf-${h[0]}">${esc(h[1])}${h === eget ? ' · dit fag' : ''}</b><br>${esc(h[2])}`) }, ...rep.map((_, n) => ({ k: 'quiz', n: n + 2 }))];
   TRACK('lektion_start', ven ? 'ven' : 'dagens'); let gemt = false;
   kortvis({ app, id: 'dagens', luk: 'hjem', src, esc, swipe, shuf, toast, titel: p => OB.PLANCHER[p]?.t || '', l: { kort, quiz }, meld: (nr, h) => feedback({ nr, h: h === c.titel ? h : `${c.titel}, ${h}` }),
@@ -1096,7 +1100,7 @@ function lesson(kap, i) {
     $('#pBig').onclick = () => openPlate(pid, l.plancher);
     if (l.plancher.length > 1) { $('#pBig').insertAdjacentHTML('afterend', `<button class="pnav pv" aria-label="Forrige planche"${fig.p ? '' : ' disabled'}>‹</button><button class="pnav nx" aria-label="Næste planche"${fig.p < l.plancher.length - 1 ? '' : ' disabled'}>›</button>`); body.querySelector('.pv').onclick = () => step(-1); body.querySelector('.nx').onclick = () => step(1); swipe($('#pBig'), step); }
     body.querySelector('.thumbs').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { fig.p = +b.dataset.p; plates(); } };
-    $('#fHint').textContent = l.plancher.length > 1 ? `Planche ${fig.p + 1} af ${l.plancher.length} · swipe eller brug piletasterne` : 'Tryk på planchen for at zoome';
+    $('#fHint').textContent = l.plancher.length > 1 ? innerWidth < 700 ? `Planche ${fig.p + 1} af ${l.plancher.length}` : `Planche ${fig.p + 1} af ${l.plancher.length} · swipe eller brug piletasterne` : 'Tryk på planchen for at zoome';
   }
   function step(d) { const j = fig.p + d; if (fig.tab !== 'pl' || j < 0 || j >= l.plancher.length) return; fig.p = j; plates(); }
   // Pile til siden blader i lektionens plancher, når man ikke skriver i et felt.
@@ -1589,7 +1593,11 @@ function lookup(arg) {
   function list(f) {
     f = (f || '').toLowerCase().trim(); LQ = $('#lq') ? $('#lq').value : f;
     $('#lcats').innerHTML = GRP.map(([g, n]) => `<button type="button" class="chip semc${LCAT === g ? ' on' : ''}" data-cat="${g}" aria-pressed="${LCAT === g}">${n} <span class="mut">${items.filter(x => x.g === g && g !== 'Plancher').length || Object.keys(OB.PLANCHER).length}</span></button>`).join('');
-    if (!f && !LCAT) { $('#lres').innerHTML = ''; return; }
+    if (!f && !LCAT) {
+      const bil = { Muskler: 'muskler', Nerver: 'nerverkar', Knogler: 'skelet', Plancher: 'kredslob' }, tx = { Muskler: 'Udspring, hæfte, nerve og funktion', Nerver: 'Rødder, forløb og udfald', Knogler: 'De steder, du kan mærke', Plancher: 'Alle tegninger og plancher' };
+      $('#look').classList.toggle('tom', !lsel); $('#lres').className = 'lres start'; $('#lres').innerHTML = GRP.map(([g, n]) => { const p = KAP[bil[g]] && (LES(bil[g])[0].plancher || [])[0]; return `<button type="button" class="lst" data-start="${g}">${p ? `<img src="${src(p)}" alt="" loading="lazy">` : ''}<b>${n}</b><span>${tx[g]}</span></button>`; }).join(''); return;
+    }
+    $('#look').classList.remove('tom'); $('#lres').className = 'lres';
     const hit = items.filter(x => (!f || x.s.toLowerCase().includes(f)) && (!LCAT || x.g === LCAT));
     $('#lres').innerHTML = hit.length ? ['Muskler', 'Nerver', 'Knogler', 'Plancher'].map(g => { const h = hit.filter(x => x.g === g); return h.length ? `<div class="grp">${g}</div>` + h.map(x => `<button data-k="${x.k}" aria-pressed="${x.k === lsel}">${esc(x.t)}</button>`).join('') : ''; }).join('') : '<p class="mut" style="padding:14px;margin:0">Ingen træf.</p>';
   }
@@ -1641,6 +1649,7 @@ function lookup(arg) {
     }
   }
   list(); $('#lq').oninput = e => list(e.target.value);
+  $('#lres').addEventListener('click', e => { const b = e.target.closest('[data-start]'); if (!b) return; LCAT = b.dataset.start; if (LCAT === 'Plancher') { LCAT = ''; location.hash = '#opslag/plancher'; } else list(''); window.scrollTo(0, 0); });
   $('#lcats').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; LCAT = LCAT === b.dataset.cat ? '' : b.dataset.cat; list($('#lq').value); };
   const aabn = k => { if (smalLook()) { LFRA = true; location.hash = '#opslag/' + encodeURIComponent(k); } else det(k); };
   const tilbage = () => { if (LFRA) { LFRA = false; history.back(); } else location.hash = '#opslag'; };

@@ -100,6 +100,6 @@
   OB.LEKTIONER.led = pick(LES, 0);
   OB.LEKTIONER_EN = OB.LEKTIONER_EN || {};
   OB.LEKTIONER_EN.led = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'led', nr: 'XL', titel: 'Led og muskler', klar: true, intro: 'Ledtyper og bevægelser, muskelvæv og kontraktion samt skulder, albue, hofte, knæ og ankel. Egne tekster, skrevet fra bunden.' });
-  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { led: { titel: 'Joints and muscles', intro: 'Joint types and movements, muscle tissue and contraction, and the shoulder, elbow, hip, knee and ankle. Own texts, written from scratch.' } });
+  OB.KAPITLER.push({ id: 'led', nr: 'XL', titel: 'Led og muskler', klar: true, intro: 'Ledtyper og bevægelser, muskelvæv og kontraktion samt skulder, albue, hofte, knæ og ankel.' });
+  OB.KAPITLER_EN = Object.assign(OB.KAPITLER_EN || {}, { led: { titel: 'Joints and muscles', intro: 'Joint types and movements, muscle tissue and contraction, and the shoulder, elbow, hip, knee and ankle.' } });
 })();

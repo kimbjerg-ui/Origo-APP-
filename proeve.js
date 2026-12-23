@@ -10,7 +10,7 @@ export function proeve(c, id) {
   const maal = new Set(), alle = x.g.flatMap(([, p], i) => p.map((_, j) => `${i}-${j}`)); let sagt = [];
   c.track('lektion_start', 'proeve');
   const ramme = (trin, html) => { clearInterval(ur); app.innerHTML = `<div class="sam prv"><div class="kvtop"><a class="kvx" href="#proeve" aria-label="Luk øvelsen">✕</a><div class="bar" style="flex:1" aria-hidden="true"><i style="width:${trin * 25}%"></i></div><span class="mut small">Trin ${trin} af 4</span></div>${html}</div>`; window.scrollTo(0, 0); };
-  const sag = `<div class="card samo"><b>${esc(x.titel)}</b><p>${esc(x.sag)}</p><p class="prvo">${esc(x.opg)}</p></div>`;
+  const sag = `<div class="card samo">${c.ansigt('proeve', x.id, 'hj')}<b>${esc(x.titel)}</b><p>${esc(x.sag)}</p><p class="prvo">${esc(x.opg)}</p></div>`;
   // Uret går videre, selv om fanen har været i baggrunden, fordi det regner fra et sluttidspunkt.
   function nedtael(sek, slut) {
     const til = Date.now() + sek * 1000, e = app.querySelector('#prvT'), b = app.querySelector('#prvB');
@@ -57,7 +57,7 @@ export function proeve(c, id) {
   et();
   function liste() {
     const mine = proeveMine(L, S.udd), rest = L.filter(y => !mine.includes(y));
-    const kort = y => `<a class="lom" href="#proeve/${y.id}"><b>${S.proeve[y.id] !== undefined ? '✓ ' : ''}${esc(y.titel)}</b><span>${esc(c.fag(y.fag))}${S.proeve[y.id] !== undefined ? ` · ${S.proeve[y.id]} %` : ''}</span></a>`;
+    const kort = y => `<a class="lom lomr${S.proeve[y.id] !== undefined ? ' ok' : ''}" href="#proeve/${y.id}">${c.ansigt('proeve', y.id)}<b>${esc(y.titel)}</b><span>${esc(c.fag(y.fag))}${S.proeve[y.id] !== undefined ? ` · ${S.proeve[y.id]} %` : ''}</span></a>`;
     app.innerHTML = `<div class="kick">Eksamen</div><h1>Øv dig til mundtlig eksamen</h1><p class="lead" style="margin-bottom:18px">Du får en case, to minutter til at forberede dig og fem til at svare højt. Bagefter ser du stikordene, og eksaminator stiller to spørgsmål.</p>
       <a class="btn acc" href="#proeve/${proeveNaeste(L, S).id}">Træk en case</a>
       <h2 class="lagh" style="margin-top:28px">Dine cases</h2><div class="lomg">${mine.map(kort).join('')}</div>
