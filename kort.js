@@ -5,8 +5,8 @@
 //   { k: 'quiz', n }                              spørgsmål nr. n fra lektionens egen quiz
 export function kortvis(c) {
   const { app, l, id, src, esc, swipe } = c, K = l.kort, svar = K.map(() => null);
-  const opg = K.filter(x => x.k !== 'info').length;
-  let i = 0, ret = 1;
+  // start: genoptag på det kort, hvor du slap. Kort før det tæller kun med, hvis du går tilbage til dem.
+  let i = Math.min(c.start || 0, K.length - 1), ret = 1, lav = i;
   app.innerHTML = `<div class="kv"><div class="kvtop"><a class="kvx" href="#${c.luk || id}" aria-label="Luk kortene">✕</a><div class="kvbar" aria-hidden="true">${K.map(() => '<i></i>').join('')}</div><span class="mut small" id="kvn"></span></div><div id="kvk" aria-live="polite"></div></div>`;
   const box = app.querySelector('#kvk');
   const gaa = d => { const j = i + d; if (j < 0 || j > K.length) return; if (d > 0 && K[i] && K[i].k !== 'info' && !svar[i]) return; ret = d; i = j; vis(true); };
@@ -17,6 +17,7 @@ export function kortvis(c) {
   function vis(nyt) {
     app.querySelectorAll('.kvbar i').forEach((e, j) => e.className = j < i ? 'f' : j === i ? 'n' : '');
     app.querySelector('#kvn').textContent = i < K.length ? `${i + 1}/${K.length}` : '';
+    lav = Math.min(lav, i); if (nyt) c.trin?.(i, K.length);
     const s = K[i], a = svar[i];
     if (!s) return slut();
     if (s.k === 'info') box.innerHTML = `<article class="kvkort${s.farve ? ' kvf kvf-' + s.farve : ''}">${s.pl ? `<button type="button" class="kvforst" data-forst="${s.pl}"><img class="kvimg${/\.svg$/.test(src(s.pl)) ? ' lys' : ''}" src="${src(s.pl)}" alt="${esc(c.titel(s.pl))}"><span>Gør større</span></button>` : ''}${s.ans || ''}${s.fag ? `<span class="kvfag">${esc(s.fag)}</span>` : ''}<h1>${esc(s.h)}</h1>${s.p ? `<p>${s.p}</p>` : ''}${s.html ? `<div class="kvtx">${s.html}</div>` : ''}${s.liste ? `<ul class="kvliste">${s.liste.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</article>${bund(false)}`;
@@ -52,12 +53,12 @@ export function kortvis(c) {
   let faerdig = false, ny = false;
   function slut() {
     if (!faerdig) { faerdig = true; ny = c.faerdig?.(); }
-    const ok = svar.filter(x => x?.ok).length;
+    const ok = svar.filter(x => x?.ok).length, opg = K.slice(lav).filter(x => x.k !== 'info').length;
     if (c.slut) { box.innerHTML = `<article class="kvkort kvslut">${c.slut(ok, opg)}</article>`; c.slutKlar?.(box); knapper(true); return; }
     box.innerHTML = `<article class="kvkort kvslut"><div class="kvtal">${ok}/${opg}</div><h1>Lektionen er gennemført</h1>${ny ? '<span class="chip acc">+40 XP</span>' : ''}<p>${ok === opg ? 'Alt rigtigt. Flot!' : 'Det, du svarede forkert på, kommer igen i repetitionen.'}</p>
       <div class="kvvalg">${c.naeste ? `<a class="btn acc" href="#${c.naeste.id}">Næste lektion: ${esc(c.naeste.titel)}</a>` : ''}<a class="btn line" href="#${id}">Læs hele lektionen</a><button class="btn ghost" id="kvI">Tag kortene igen</button></div>
       <button class="btn ghost" id="kvM">Hvad synes du om kortene?</button></article>`;
-    box.querySelector('#kvI').onclick = () => { svar.fill(null); K.forEach(s => delete s.o); i = 0; ret = 1; vis(true); };
+    box.querySelector('#kvI').onclick = () => { svar.fill(null); K.forEach(s => delete s.o); i = lav = 0; ret = 1; vis(true); };
     box.querySelector('#kvM').onclick = c.mening;
     knapper(true);
   }

@@ -10,7 +10,8 @@ A = { # hud, hår, stil, tøj, baggrund, ekstra
  'mu1': (LYS, '#5A3724', 'kort', '#2F7D74', '#F3E6C4', ''), 'mu2': (MOERK, '#1B1512', 'kort', '#E8A33D', '#D3DDF0', ''), 'mu3': (MEL, '#C99A54', 'kort', '#7A5EA8', '#CFE5DC', ''),
  'mm1': (OLIV, '#2A1C18', 'kort', '#3E5A9E', '#F3DDC9', 's'), 'mm2': (LYS, '#6B4630', 'kort', '#4F8F6B', '#E5DBF0', 'b'), 'mm3': (MEL, '#8E857B', 'kort', '#D9654A', '#D3DDF0', 's'), 'mm4': (BRUN, '#201815', 'kort', '#2F7D74', '#F3D6CF', 's'),
  'mg1': (LYS, '#C9C4BC', 'kort', '#3E5A9E', '#CFE5DC', 'r'), 'mg2': (MEL, '#D8D3CB', 'skaldet', '#4F8F6B', '#F3DDC9', 'r'), 'mg3': (LYS, '#E6E1D8', 'skaldet', '#7A5EA8', '#D3DDF0', 'bmr'), 'mg4': (MEL, '#DAD5CC', 'kort', '#D9654A', '#E5DBF0', 'mr'),
- 'b1': (LYS, '#7A5230', 'barn', '#E8A33D', '#CFE5DC', '')}
+ 'b1': (LYS, '#7A5230', 'barn', '#E8A33D', '#CFE5DC', ''),
+ 'b2': (MEL, '#8A4B2E', 'hale', '#7A5EA8', '#F3E6C4', '')}
 for n, ((h, hm), hr, st, tr, bg, ex) in A.items():
     o = ''
     if st == 'langt': o += sti(glat([(-54, -20), (-40, -62), (0, -76), (40, -62), (54, -20), (58, 30), (52, 74), (30, 82), (-30, 82), (-52, 74), (-58, 30)]), hr)

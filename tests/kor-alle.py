@@ -68,8 +68,8 @@ try:
             ok(f'[{lang}] Byg et program er helt', not prg, str(prg))
             sam = pg.evaluate("OB.SAMTALER.flatMap(L=>L.map(s=>{const m=/^(.+)-(\\d+)$/.exec(s.lek);return s.titel&&s.hvem&&s.hvor&&s.raad.length===3&&s.bag&&s.teori&&s.sikker&&s.ture.length===3&&s.ture.every(t=>t.siger&&t.svar.length===3&&t.svar.some(a=>a.p===2)&&t.svar.every(a=>a.t&&a.r&&a.h))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:s.id})).filter(Boolean)")
             ok(f'[{lang}] Samtaler er hele', not sam, str(sam))
-            dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===56?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
-            ok(f'[{lang}] Dagens patient: 56 hele cases med gyldige lektioner', not dag, str(dag))
+            dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===84?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
+            ok(f'[{lang}] Dagens patient: 84 hele cases med gyldige lektioner', not dag, str(dag))
             if lang == 'en':
                 rest = {}
                 for side in ('hjem', 'opslag/plancher', 'filer', 'mundtlig', 'mundtlig/skulder', 'synopsis', 'overblik', 'tutor', 'privatliv', 'vilkaar', 'kreditering', 'kredslob-2'):
@@ -77,7 +77,18 @@ try:
                     r = pg.evaluate("""()=>{document.querySelectorAll('details').forEach(d=>d.open=true);const R=/[æøåÆØÅ]|\\b(og|ikke|til|som|hvad|eller|skal|hvis|fra|bliver|dig|med|af)\\b/,o=[],w=document.createTreeWalker(document.querySelector('#app'),4);let n;while(n=w.nextNode()){const t=n.data.trim();if(R.test(t)&&!n.parentElement.closest('style,script,[data-no-t]'))o.push(t.slice(0,60))}return o}""")
                     if r: rest[side] = r[:3]
                 ok('[en] Ingen dansk tekst tilbage på de store sider', not rest, str(rest))
-            an = pg.evaluate("""async()=>{const f=[],A=OB.ANSIGT||{};for(const c of OB.DAGENS[0])if(!(A.dagens||{})[c.id]&&!['skaevt','stuen'].includes(c.id))f.push('dagens '+c.id);for(const [t,l] of [['samtale',OB.SAMTALER],['program',OB.PROGRAM],['proeve',OB.PROEVE]])for(const x of l[0])if(!(A[t]||{})[x.id]&&x.id!=='b-vej'&&x.id!=='b-urin')f.push(t+' '+x.id);for(const u of new Set([...Object.values(A).flatMap(o=>Object.values(o)).map(n=>'img/a-'+n+'.svg'),...Object.values(OB.LOMMEB||{}).map(n=>'img/fl-'+n+'.svg')])){const r=await fetch(u);if(!r.ok)f.push(u)}return f}""")
+            # Forsidens store kort skifter efter situationen
+            pg.goto(U + 'app.html#hjem'); pg.wait_for_timeout(300)
+            gemt = pg.evaluate("localStorage.oevebord2 || ''"); fs = []
+            for navn, ventet, st in (('ny', 'patient', "{udd:'syg'}"), ('eksamen', 'eksamen', "{udd:'med',eksamen:d(9),days:[d(-1)],sager:{dvt:1}}"), ('midt', 'lektion', "{udd:'fys',days:[d(-1)],sager:{dvt:1},midt:{id:'muskler-1',i:4,n:11,d:d(-1)}}"),
+                                     ('væk', 'patient', "{udd:'erg',days:[d(-6)],sager:{dvt:1}}"), ('gentag', 'gentag', "{udd:'syg',days:[d(0)],sager:{dvt:1},dagens:{d:d(0),id:'dvt',ok:1},done:{'vitale-1':true},cards:{'q:vitale-1-0':{box:2,due:d(-1)},'q:vitale-1-1':{box:2,due:d(-1)}}}"), ('klaret', 'samtale', "{udd:'sosu',days:[d(0)],sager:{dvt:1},dagens:{d:d(0),id:'dvt',ok:1}}")):
+                pg.evaluate("s=>{const d=n=>{const x=new Date();x.setHours(12);x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};localStorage.oevebord2=JSON.stringify(eval('('+s+')'))}", st)
+                pg.reload(); pg.wait_for_timeout(450)
+                fik = pg.evaluate("(document.querySelector('.dag')||{dataset:{}}).dataset.top||''")
+                if fik != ventet: fs.append(f'{navn}: {fik}')
+            pg.evaluate("g=>{if(g)localStorage.oevebord2=g;else localStorage.removeItem('oevebord2')}", gemt); pg.reload(); pg.wait_for_timeout(400)
+            ok(f'[{lang}] Forsiden viser det rigtige i seks situationer', not fs, str(fs))
+            an = pg.evaluate("""async()=>{const f=[],A=OB.ANSIGT||{};for(const c of OB.DAGENS[0])if(!(A.dagens||{})[c.id]&&!['skaevt','stuen','kontrol'].includes(c.id))f.push('dagens '+c.id);for(const [t,l] of [['samtale',OB.SAMTALER],['program',OB.PROGRAM],['proeve',OB.PROEVE]])for(const x of l[0])if(!(A[t]||{})[x.id]&&x.id!=='b-vej'&&x.id!=='b-urin')f.push(t+' '+x.id);for(const u of new Set([...Object.values(A).flatMap(o=>Object.values(o)).map(n=>'img/a-'+n+'.svg'),...Object.values(OB.LOMMEB||{}).map(n=>'img/fl-'+n+'.svg')])){const r=await fetch(u);if(!r.ok)f.push(u)}return f}""")
             ok(f'[{lang}] Alle opdigtede personer har et ansigt, og billederne findes', not an, str(an[:6]))
             en = pg.evaluate("Object.entries(OB.LEKTIONER).filter(([id,l])=>Array.isArray(l)&&OB.LEKTIONER_EN&&OB.LEKTIONER_EN[id]&&OB.LEKTIONER_EN[id].length!==l.length).map(x=>x[0])")
             ok(f'[{lang}] Engelske lektioner har samme antal som danske', not en, str(en))
