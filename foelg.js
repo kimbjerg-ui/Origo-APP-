@@ -8,6 +8,7 @@ const forloeb = p => { const u = [TIDLIG]; p.forEach((x, i) => { let t = u[u.len
 const trin = t => t >= 86 ? 3 : t >= 50 ? 2 : t >= 27 ? 1 : 0;
 const MAAL = [['Vejrtrækning', ['Meget hurtig', 'Hurtig', 'Lidt hurtig', 'Rolig']], ['Bevidsthed', ['Svær at vække', 'Forvirret', 'Ikke sig selv', 'Klar i hovedet']], ['Varme', ['Brændende varm', 'Varm', 'Lidt varm', 'Normal']]];
 export function foelg(c, id) {
+  const mit = !!c.L[0].fag[c.S.udd]; if (!id && mit) id = c.S.udd; // har man valgt studie, er man sit eget fag
   const { app, S, esc, shuf } = c, P = c.L[0], F = P.fag[id], FAG = [...new Set([S.udd, ...Object.keys(P.fag)])].filter(f => P.fag[f]), gemt = S.foelg[P.id] || {};
   const godt = forloeb([2, 2, 2, 2]);
   if (!F) return vaelgFag();
@@ -78,7 +79,7 @@ export function foelg(c, id) {
       <h2>Tag det her med</h2><ol class="kvliste">${P.husk.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
       <details class="card samteo"><summary><b>Imens gjorde de andre det her</b></summary><dl class="foa">${andre.map(x => `<dt>${esc(c.fag(x))}</dt><dd>${esc(P.fag[x].valg11[0][0])}. ${esc(P.fag[x].valg15[0][0])}.</dd>`).join('')}</dl></details>
       <p class="mut small">${P.navn} er opdigtet. I virkeligheden kan en patient blive dårligere, selv om alle gør det rigtige. Følg altid reglerne på din arbejdsplads.</p>
-      <div class="kvvalg">${(ny[0] || andre[0]) ? `<a class="btn acc" href="#foelg/${ny[0] || andre[0]}">Se dagen fra et andet fag: ${esc(c.fag(ny[0] || andre[0]))}</a>` : ''}<button class="btn line" id="foR">Prøv dagen igen</button>${P.lek.map(c.laes).join('')}<a class="btn ghost" href="#foelg">Alle fag</a><a class="btn ghost" href="#hjem">Til forsiden</a></div><button class="kvmeld" id="foF">Er der en fejl her?</button></div>`;
+      <div class="kvvalg">${!mit && (ny[0] || andre[0]) ? `<a class="btn acc" href="#foelg/${ny[0] || andre[0]}">Se dagen fra et andet fag: ${esc(c.fag(ny[0] || andre[0]))}</a>` : ''}<button class="btn line" id="foR">Prøv dagen igen</button>${P.lek.map(c.laes).join('')}${mit ? '' : '<a class="btn ghost" href="#foelg">Alle fag</a>'}<a class="btn ghost" href="#hjem">Til forsiden</a></div><button class="kvmeld" id="foF">Er der en fejl her?</button></div>`;
     app.querySelector('#foR').onclick = () => foelg(c, id); app.querySelector('#foF').onclick = () => c.meld(5, `${P.navn}, ${c.fag(id)}`); window.scrollTo(0, 0); app.querySelector('h1').focus({ preventScroll: true });
   }
   morgen();

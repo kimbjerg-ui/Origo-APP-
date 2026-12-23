@@ -102,7 +102,7 @@ export const EXACT = {
   "Vælg dit studie, så får du din første patient. Det tager to minutter.": "Choose your study and meet your first patient. It takes two minutes.",
   "Din plan": "Your plan",
   'I praksis': 'In practice', 'Brug det i praksis': 'Use it in practice', 'Send patienten til en ven': 'Send the patient to a friend', 'Linket er kopieret.': 'The link is copied.', 'Det kunne ikke deles her.': 'It could not be shared here.',
-  'Så viser Origo kernestoffet til dit studie først. Alt andet kan du stadig finde under Mere, der kan være relevant.': 'Origo shows the core of your study first. You can still find everything else under More that may be relevant.',
+  'Så ser du det, der hører til dit studie. Du kan altid skifte.': 'Then you see what belongs to your programme. You can always switch.',
   "Er der en fejl på kortet?": "Is there a mistake on this card?",
   "Hvad er forkert?": "What is wrong?",
   "Hvad mangler du i Origo?": "What are you missing in Origo?",

@@ -56,12 +56,11 @@ export function proeve(c, id) {
   }
   et();
   function liste() {
-    const mine = proeveMine(L, S.udd), rest = L.filter(y => !mine.includes(y));
+    const mine = proeveMine(L, S.udd);
     const kort = y => `<a class="lom lomr${S.proeve[y.id] !== undefined ? ' ok' : ''}" href="#proeve/${y.id}">${c.ansigt('proeve', y.id)}<b>${esc(y.titel)}</b><span>${esc(c.fag(y.fag))}${S.proeve[y.id] !== undefined ? ` · ${S.proeve[y.id]} %` : ''}</span></a>`;
     app.innerHTML = `<div class="kick">Eksamen</div><h1>Øv dig til mundtlig eksamen</h1><p class="lead" style="margin-bottom:18px">Du får en case, to minutter til at forberede dig og fem til at svare højt. Bagefter ser du stikordene, og eksaminator stiller to spørgsmål.</p>
       <a class="btn acc" href="#proeve/${proeveNaeste(L, S).id}">Træk en case</a>
       <h2 class="lagh" style="margin-top:28px">Dine cases</h2><div class="lomg">${mine.map(kort).join('')}</div>
-      ${rest.length ? `<details class="mere" style="margin-top:22px"><summary>Cases fra andre fag</summary><div class="lomg">${rest.map(kort).join('')}</div></details>` : ''}
       ${c.anatomi ? '<p style="margin-top:22px"><a class="btn line" href="#mundtlig">Mundtlig anatomi, region for region</a></p>' : ''}
       <p class="note" style="margin-top:20px">Casene er opdigtede og er ikke pensum. Tjek altid, hvad din egen eksamen kræver.</p>`;
   }

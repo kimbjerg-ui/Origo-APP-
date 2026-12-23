@@ -24,7 +24,7 @@ export function saetSprog(l) {
 // Ordbogen fylder meget, så den hentes kun, når der er valgt engelsk.
 let D = null;
 if (LANG === 'en') {
-  const [EN, { MERE, MERE_M }, { PLANCHER }] = await Promise.all([import('./lang/en.js?v=90'), import('./lang/mere-en.js?v=90'), import('./lang/plancher-en.js?v=90')]);
+  const [EN, { MERE, MERE_M }, { PLANCHER }] = await Promise.all([import('./lang/en.js?v=91'), import('./lang/mere-en.js?v=91'), import('./lang/plancher-en.js?v=91')]);
   D = { EXACT: { ...MERE, ...EN.EXACT, ...PLANCHER }, PATTERNS: [...EN.PATTERNS, ...MERE_M] };
 }
 const NUM = '(\\d[\\d.,]*)', ALT = '(.+?)';

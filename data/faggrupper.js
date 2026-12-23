@@ -38,6 +38,8 @@ OB.FORSIDE = {
 };
 // De samtaler, der ligner hverdagen på studiet mest, står først. Resten følger efter.
 OB.SAMFAG = { fys: ['oevelser', 'holdet', 'vaner', 'gensvar'], syg: ['bange', 'doede', 'vred', 'tolk'], sosu: ['nejtak', 'hjem', 'nysgerrig', 'truer'], erg: ['oevelser', 'nejtak', 'nikker', 'holdet'], med: ['nikker', 'doede', 'vaner', 'tolk'], rad: ['bange', 'nikker', 'tolk', 'uenige'], bio: ['bange', 'vred', 'uenige', 'gensvar'] };
+// Kapitler, der er skrevet til bestemte studier. De vises ikke på de andre studier, heller ikke i søgning. Står et kapitel ikke her, afgør OB.LAG det.
+OB.KUN = { sygeplejepraksis: ['syg'], sygeplejepraksis2: ['syg', 'sosu'], sygeplejebilleder: ['syg', 'sosu'], aktivitetsanalyse: ['erg'], ergohaand: ['erg', 'fys'], klinundersoegelse: ['med'], labteknik: ['bio'], straaling: ['rad'], nuklear: ['rad'], straalebehandling: ['rad'], billeddiag: ['rad', 'med'], snitanatomi: ['rad', 'med'], oevelser: ['fys', 'erg'], holdtraening: ['fys'], vaevgreb: ['fys', 'erg'], tunge: ['fys'], biomekanik: ['fys', 'erg'] };
 OB.KERNE = {
   fys: ['muskler', 'led', 'regioner', 'nerverkar', 'skelet', 'spinalnerver', 'tunge', 'testpraksis', 'vaevgreb', 'patientcases', 'biomekanik', 'traeningslaere', 'oevelser', 'holdtraening', 'undervisning', 'fysiologi', 'kredslob', 'nervesystem', 'patologi', 'baevsener', 'stamme', 'forflytning', 'ergonomi', 'psykologi', 'journalfoering'],
   syg: ['vitale', 'sygeplejepraksis', 'sygeplejepraksis2', 'sygeplejebilleder', 'hygiejne', 'akut', 'patientcases', 'testpraksis', 'kredslob', 'farmakologi', 'patologi', 'mikrobiologi', 'ernaering', 'nyrehormon', 'fordoejelse', 'psykologi', 'undervisning', 'etikjura', 'journalfoering'],

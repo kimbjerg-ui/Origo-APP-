@@ -10,7 +10,7 @@ let mid = 0, log = [], niveau = 'grundigt', kap = 'alt', ix = null, ixNøgle = '
 
 export function tutor(ctx) {
   const { app, S, OB, visKap, noteHref, $ } = ctx, filer = ctx.filer ? ctx.filer() : [];
-  const nøgle = (OB.EKS ? 'e' : '-') + (S.noter || []).length + ':' + (S.noter || []).map(n => (n.x || '').length).join(',') + ':' + OB.KAPITLER.filter(visKap).length + ':' + filer.map(f => f.id + f.antal).join(',');
+  const nøgle = (OB.EKS ? 'e' : '-') + (S.noter || []).length + ':' + (S.noter || []).map(n => (n.x || '').length).join(',') + ':' + (S.udd || '') + OB.KAPITLER.filter(visKap).length + ':' + filer.map(f => f.id + f.antal).join(',');
   if (!ix || ixNøgle !== nøgle) { ix = byggIndeks({ OB, S, visKap, noteHref, filer }); ixNøgle = nøgle; }
   const emner = [['alt', 'Alt materiale'], ...OB.KAPITLER.filter(k => k.klar && OB.LEKTIONER[k.id] && visKap(k)).map(k => [k.id, k.titel]), ...(OB.EKS ? [['eksamen', 'Eksamensspørgsmål']] : []), ...((S.noter || []).length ? [['noter', 'Mine noter']] : []), ...(filer.length ? [['filer', 'Mine filer']] : [])];
   if (ctx.start?.kap && emner.some(([id]) => id === ctx.start.kap)) kap = ctx.start.kap;

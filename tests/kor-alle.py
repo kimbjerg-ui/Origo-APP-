@@ -221,18 +221,37 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
                 if pg.evaluate("location.hash") != '#' + h.split('#')[1] or pg.locator('[role=dialog]:visible').count() or len(pg.inner_text('#app')) < 60: vf.append(h)
             vf += [] if len(H) == 10 else [f'{s} {len(H)} kort']; c.close()
         ok('Velkomstsidens kort åbner den rigtige øvelse med det samme', not vf, str(vf))
-        c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'syg'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
+        c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'andre'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
         x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle elleve øvelser på engelsk', pg.locator('.ovp a').count() == 11 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
         EGNE = {'fys': {'undersoeg', 'program'}, 'syg': {'medregn'}, 'sosu': {'medregn'}, 'erg': {'program', 'hjemmet'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
         for u, vil in EGNE.items():
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#oev'); pg.wait_for_selector('.ovp')
             har = pg.evaluate("Object.fromEntries([...document.querySelectorAll('.ovm')].filter(m=>m.querySelector('.ovp')).map(m=>[m.querySelector('h2').innerText,[...m.querySelectorAll('.ovp a')].map(a=>a.hash.slice(1))]))")
-            if set(har.get('Lavet til dit studie', [])) != vil or set(har.get('Fra andre studier', [])) & vil: pf.append((u, har))
+            if set(har.get('Lavet til dit studie', [])) != vil or set(har) - {'Lavet til dit studie', 'Til alle studier'}: pf.append((u, har))
             c.close()
         ok('Hvert studies egne øvelser står under det rigtige studie', not pf, str(pf)[:300])
         c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:'erg'}))}"); pg.goto(U + 'app.html#hjem'); pg.wait_for_timeout(900)
         c.set_offline(True); pg.evaluate("location.hash='lommekort/slag'"); pg.wait_for_timeout(700); n1 = pg.locator('.mglt').count(); c.set_offline(False); pg.wait_for_timeout(900)
         ok('Uden net bliver et manglende billede til en rolig besked og kommer igen med nettet', n1 >= 1 and pg.locator('.mglt').count() == 0 and pg.evaluate("[...document.querySelectorAll('#app img')].every(i=>!i.dataset.mgl)"), str(n1)); c.close()
+        # 3b. Det, der hører til et andet studie, må ikke kunne findes: hverken i menuer, lister eller søgning
+        fr = []; ALLE = {x for v in EGNE.values() for x in v}
+        for u, vil in EGNE.items():
+            c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#hjem'); pg.wait_for_timeout(900)
+            D = pg.evaluate("()=>({kun:OB.KUN,kerne:OB.KERNE,lommekort:Object.fromEntries(OB.LOMME[0].map(x=>[x.id,x.fag])),proeve:Object.fromEntries(OB.PROEVE[0].map(x=>[x.id,x.fag])),notat:Object.fromEntries(OB.NOTAT[0].map(x=>[x.id,x.fag]))})"); hs = {}
+            fr += [f'{k} er kernestof på {u}, men skjult' for k in D['kerne'][u] if u not in D['kun'].get(k, [u])]
+            for r in ['hjem', 'kapitler', 'oev', 'lommekort', 'proeve', 'notat', 'foelg', 'dagens', *sorted(vil), *D['kerne'][u]]:
+                pg.evaluate("r=>{location.hash=r}", r); pg.wait_for_timeout(110)
+                for h in pg.evaluate("[...document.querySelectorAll('#app a[href^=\"#\"]')].map(a=>a.getAttribute('href').slice(1))"): hs.setdefault(h, r)
+            for h, r in hs.items():
+                d = h.split('/'); f = D[d[0]].get(d[1]) if d[0] in ('lommekort', 'proeve', 'notat') and len(d) > 1 else None; kap = re.sub(r'-\d+$', '', d[0])
+                if (d[0] in ALLE and d[0] not in vil) or (f and f != 'alle' and u not in ([f] if isinstance(f, str) else f)) or u not in D['kun'].get(kap, [u]) or (d[0] == 'foelg' and len(d) > 1 and d[1] != u): fr.append(f'{u}: {h} på {r}')
+            for q in ('hjem', 'røntgen', 'prøve', 'dosis'):
+                pg.evaluate("location.hash='hjem'"); pg.wait_for_timeout(60); pg.keyboard.press('/'); pg.wait_for_selector('#sQ'); pg.fill('#sQ', q); pg.wait_for_timeout(120)
+                g3 = pg.evaluate("[...document.querySelectorAll('#sRes h3')].map(e=>e.innerText.replace(/\\s*\\d+$/,'').trim())"); fr += [f'{u}: søgning {q} viser {g}' for g, m in (('Ergoterapi', 'erg'), ('Radiografi', 'rad'), ('Bioanalytik', 'bio')) if g in g3 and u != m]; pg.click('[data-x]')
+            c.close()
+        A = open('app.js', encoding='utf-8').read(); gr = set(re.findall(r"a\.push\(\{ g: '([^']+)'", A)); vist = set(re.findall(r"'([^']+)'", re.search(r"\nconst GRP = \[(.*?)\];", A)[1]))
+        ok('Søgningen viser alle grupper, den leder i', len(gr) > 8 and not gr - vist, str(gr - vist))
+        ok('Et studie viser ikke andre studiers kapitler, øvelser, lommekort, cases eller notater', not fr, str(fr)[:400])
         # 4. Anatomi-quizzen er synlig, hvor anatomi er kernestof
         fs = []
         for u, vent in (('fys', 'stor'), ('erg', 'stor'), ('med', 'stor'), ('rad', 'stor'), ('syg', 'link'), ('sosu', 'link'), ('bio', '')):
