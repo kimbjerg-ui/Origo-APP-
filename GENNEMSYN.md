@@ -199,6 +199,6 @@ Siden `#hold` åbner stoffet fra betaen, når holdkoden passer: de syv anatomika
 
 Formen følger skolens eksamensopgave for 2. semester, del 2: den studerende trækker én af 17 regioner. Spørgsmål 1–5 handler om regionen, og der kan spørges uden for den. Spørgsmål 6–17 er generelle.
 - Listen "Det skal du kunne" bliver lavet ud fra regionens data i `data/eksamen.js`. Underviseren skal se, om noget mangler eller er for meget.
-- 10 minutters forberedelse er fra introduktionsforelæsningen. Taletiden vælger man selv, fordi den ikke står i eksamensopgaven.
-- "Kar og lymfe" findes kun til knæet indtil videre. Skrevet ud fra forelæsningen om UE kar og skal ses igennem.
+- Tiderne (40 minutters forberedelse, 10 minutters holdtræning, 10 minutters spørgsmål og 10 minutters anatomi) er oplyst af en studerende. Introduktionsforelæsningen siger cirka 10 minutters forberedelse. Tjek dem i prøvebeskrivelsen.
+- "Kar og lymfe" (`KAR`) og de uddybede svar (`UDDYB`) er skrevet til Origo, dels ud fra forelæsningerne, dels ud fra almindelig anatomisk viden. Hoved, hals, bug og bækken står kun lidt i slidesene. Alt skal ses igennem af underviseren.
 - "Nævnt på slide …" er den første slide, der nævner navnet. Det er en genvej, ikke en kildehenvisning.
