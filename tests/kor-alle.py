@@ -79,7 +79,7 @@ try:
             cov = pg.evaluate("[...document.querySelectorAll('img.th')].map(i=>i.getAttribute('src'))")
             ok(f'[{lang}] Kapitelbilleder findes', all(os.path.exists(x) for x in cov), str(cov))
             ok(f'[{lang}] Hvert studie har mindst 5 patienter med hovedrollen', pg.evaluate("Object.keys(OB.KERNE).every(u=>OB.DAGENS[0].filter(c=>c.hold[0][0]===u).length>=5)"))
-            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg','labsvar','billedtjek','hjemmet'].includes(h)||OB.KERNE[u].includes(h)]))")
+            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg','labsvar','billedtjek','hjemmet','anderledes'].includes(h)||OB.KERNE[u].includes(h)]))")
             fe = [x for x in fs if x[3] != 4 or x[4] != 4 or not x[5] or not os.path.exists(f'img/fl-{x[2]}.svg')]
             ok(f'[{lang}] Studiernes forsidefelter findes', len(fs) == 28 and not fe, str(fe))
             prg = pg.evaluate("OB.PROGRAM.flatMap(L=>L.map(x=>x.oev.length===6&&x.oev.filter(o=>o.p===2).length>=3&&[x.maal,x.dosis,x.just].every(a=>a.length===3&&a.filter(b=>b.p===2).length===1&&a.every(b=>b.t&&b.h))&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
@@ -92,6 +92,10 @@ try:
             ok(f'[{lang}] Gør hjemmet klar er hel', not hjm, str(hjm))
             hjl = pg.evaluate("OB.HJEM.map(L=>{const V=L.flatMap(x=>x.ting.filter(t=>t.vigtig));return V.filter(t=>t.valg.find(a=>a.p===2).t.length===Math.max(...t.valg.map(a=>a.t.length))).length/V.length})")
             ok(f'[{lang}] Gør hjemmet klar: det rigtige svar er sjældent det længste', max(hjl) <= .4, str(hjl))
+            adl = pg.evaluate("OB.ANDERLEDES.flatMap(L=>L.map(x=>x.ting.length===7&&x.ting.filter(t=>t.vigtig).length===4&&x.ting.every(t=>t.n&&t.h&&(OB.ANDSCENE[x.id].t[t.id]||[]).length===2&&t.f[0]+t.f[2]<=720&&t.f[1]+t.f[3]<=680)&&x.ting.filter(t=>t.vigtig&&t.id!=='piller').every(t=>OB.ANDSCENE[x.id].t[t.id][0]!==OB.ANDSCENE[x.id].t[t.id][1])&&x.haster>=0&&x.haster<3&&x.hv.length===3&&x.besked.length===3&&x.besked.filter(b=>b.p===2).length===1&&x.slut&&x.husk&&OB.ANSIGT.anderledes[x.id]&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
+            ok(f'[{lang}] Noget er anderledes er hel', not adl and pg.evaluate("new Set(OB.ANDERLEDES[0].map(x=>x.haster)).size===3"), str(adl))
+            anl = pg.evaluate("OB.ANDERLEDES.map(L=>L.filter(x=>x.besked.find(a=>a.p===2).t.length===Math.max(...x.besked.map(a=>a.t.length))).length/L.length)")
+            ok(f'[{lang}] Noget er anderledes: det rigtige svar er sjældent det længste', max(anl) <= .4, str(anl))
             btj = pg.evaluate("OB.BILLEDTJEK.flatMap(L=>L.map(x=>x.dom.length===3&&x.dom.filter(a=>a.p===2).length===1&&x.aarsag.length===4&&new Set(x.aarsag.map(a=>a.k)).size===4&&(x.valg==='ok')===(x.aarsag[0].k==='fin')&&x.gor.length===3&&x.gor.filter(a=>a.p===2).length===1&&x.ringe.length&&x.husk&&OB.ANSIGT.billedtjek[x.id]&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
             bmg = [x for x in pg.evaluate("OB.BILLEDTJEK[0].flatMap(x=>[x.b,x.god]).filter(Boolean)") if not os.path.exists(f'img/roe-{x}.webp')]
             ok(f'[{lang}] Er billedet godt nok? er hel', not btj and not bmg, str(btj + bmg))
@@ -116,7 +120,7 @@ try:
             dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===84?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
             ok(f'[{lang}] Dagens patient: 84 hele cases med gyldige lektioner', not dag, str(dag))
             nt = pg.evaluate("OB.NOTAT.flatMap(L=>L.map(x=>x.s.map(y=>y[0]).join('')==='SSOVMPUEX'&&x.s.every(y=>y[1])&&x.s[8][2]&&x.m.length===3&&x.mx&&x.navn&&x.hvem&&x.a?0:x.id)).filter(Boolean)")
-            ok(f'[{lang}] Byg et notat er helt', not nt and pg.evaluate("OB.NOTAT[0].length") == 7, str(nt))
+            ok(f'[{lang}] Byg et notat er helt', not nt and pg.evaluate("OB.NOTAT[0].length") == 21, str(nt))
             flg = pg.evaluate("OB.FOELG.flatMap(L=>L.flatMap(P=>[P.kl11.length===3&&P.kl15.length===3&&P.slut.length===4&&P.vagtvalg.filter(x=>x[1]).length===3?0:P.id,...Object.entries(P.fag).map(([f,x])=>x.job&&x.hvor&&x.s15&&x.ting.length===5&&x.ting.filter(t=>t[2]).length===2&&['valg11','valg15'].every(k=>x[k].map(v=>v[1]).join()==='2,1,0'&&x[k].every(v=>v.length===4&&v.every(y=>y!==undefined&&y!=='')))?0:f)])).filter(Boolean)")
             ok(f'[{lang}] Følg patienten er hel for alle fag', not flg and pg.evaluate("Object.keys(OB.FOELG[0][0].fag).length") == 7, str(flg))
             kil = pg.evaluate("Object.keys(OB.KILDE).filter(k=>!OB.KILDE[k].every(x=>x[0]&&x[1].startsWith('https://'))||![...OB.DAGENS[0],...OB.PROEVE[0]].some(c=>c.id===k))")
@@ -230,8 +234,8 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             vf += [] if len(H) == 10 else [f'{s} {len(H)} kort']; c.close()
         ok('Velkomstsidens kort åbner den rigtige øvelse med det samme', not vf, str(vf))
         c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'andre'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
-        x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle elleve øvelser på engelsk', pg.locator('.ovp a').count() == 11 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
-        EGNE = {'fys': {'undersoeg', 'program'}, 'syg': {'medregn'}, 'sosu': {'medregn'}, 'erg': {'program', 'hjemmet'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
+        x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle tolv øvelser på engelsk', pg.locator('.ovp a').count() == 12 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
+        EGNE = {'fys': {'undersoeg', 'program'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
         for u, vil in EGNE.items():
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#oev'); pg.wait_for_selector('.ovp')
             har = pg.evaluate("Object.fromEntries([...document.querySelectorAll('.ovm')].filter(m=>m.querySelector('.ovp')).map(m=>[m.querySelector('h2').innerText,[...m.querySelectorAll('.ovp a')].map(a=>a.hash.slice(1))]))")
@@ -255,7 +259,7 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
                 if (d[0] in ALLE and d[0] not in vil) or (f and f != 'alle' and u not in ([f] if isinstance(f, str) else f)) or u not in D['kun'].get(kap, [u]) or (d[0] == 'foelg' and len(d) > 1 and d[1] != u): fr.append(f'{u}: {h} på {r}')
             for q in ('hjem', 'røntgen', 'prøve', 'dosis'):
                 pg.evaluate("location.hash='hjem'"); pg.wait_for_timeout(60); pg.keyboard.press('/'); pg.wait_for_selector('#sQ'); pg.fill('#sQ', q); pg.wait_for_timeout(120)
-                g3 = pg.evaluate("[...document.querySelectorAll('#sRes h3')].map(e=>e.innerText.replace(/\\s*\\d+$/,'').trim())"); fr += [f'{u}: søgning {q} viser {g}' for g, m in (('Ergoterapi', 'erg'), ('Radiografi', 'rad'), ('Bioanalytik', 'bio')) if g in g3 and u != m]; pg.click('[data-x]')
+                g3 = pg.evaluate("[...document.querySelectorAll('#sRes h3')].map(e=>e.innerText.replace(/\\s*\\d+$/,'').trim())"); fr += [f'{u}: søgning {q} viser {g}' for g, m in (('Ergoterapi', 'erg'), ('Radiografi', 'rad'), ('Bioanalytik', 'bio'), ('SOSU', 'sosu')) if g in g3 and u != m]; pg.click('[data-x]')
             c.close()
         A = open('app.js', encoding='utf-8').read(); gr = set(re.findall(r"a\.push\(\{ g: '([^']+)'", A)); vist = set(re.findall(r"'([^']+)'", re.search(r"\nconst GRP = \[(.*?)\];", A)[1]))
         ok('Søgningen viser alle grupper, den leder i', len(gr) > 8 and not gr - vist, str(gr - vist))

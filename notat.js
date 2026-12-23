@@ -35,13 +35,13 @@ export function notat(c, id) {
     app.innerHTML = `<div class="sam not samslut"><div class="kick">${esc(x.navn)}</div><h1>${ok} af ${af} på plads</h1><p class="lead">Sådan ser det færdige notat ud.</p>${papir()}
       <h2>Fem ting, før du trykker gem</h2><ol class="kvliste"><li><b>Rigtig person?</b> Tjek navn og CPR-nummer.</li><li><b>Tid og navn.</b> Hvornår skete det, og hvem skriver?</li><li><b>Faresignaler.</b> Skriv, hvad du spurgte om og tjekkede, også når alt var normalt.</li><li><b>Samtykke.</b> Hvad fik personen at vide, og hvad sagde personen ja eller nej til?</li><li><b>Må personen læse det?</b> Skriv, så du kan stå ved det.</li></ol>
       <p class="mut small">${esc(x.navn)} er opdigtet. Skriv aldrig om rigtige patienter i Origo. Brug den skabelon, dit sted bruger.</p>
-      <div class="kvvalg">${y ? `<a class="btn acc" href="#notat/${y.id}">Byg et notat til: ${esc(y.navn)} · ${esc(c.fag(y.fag))}</a>` : ''}<button class="btn line" id="noR">Prøv igen</button>${c.laes('journalfoering-4')}<a class="btn ghost" href="#notat">Alle notater</a></div></div>`;
+      <div class="kvvalg">${y ? `<a class="btn acc" href="#notat/${y.id}">Byg et notat til: ${esc(y.navn)}${y.fag === x.fag ? '' : ` · ${esc(c.fag(y.fag))}`}</a>` : ''}<button class="btn line" id="noR">Prøv igen</button>${c.laes('journalfoering-4')}<a class="btn ghost" href="#notat">Alle notater</a></div></div>`;
     app.querySelector('#noR').onclick = () => notat(c, id); window.scrollTo(0, 0);
   }
   saetning();
   function liste() {
     const A = notatMine(L, S), k = A.filter(y => S.notat[y.id] !== undefined).length;
     app.innerHTML = `<div class="kick">For alle studier</div><h1>Byg et notat</h1><p class="lead" style="margin-bottom:20px">Læg sætningerne på den rigtige plads, og find det, der mangler. Det tager ca. 3 minutter.</p>${k && A.length > 1 ? `<p class="mut">${k} af ${A.length} notater bygget</p>` : ''}
-      <div class="lomg">${A.map(y => `<a class="lom lomr${S.notat[y.id] !== undefined ? ' ok' : ''}${y.fag === S.udd ? ' mit' : ''}" href="#notat/${y.id}"><img class="ans" src="img/a-${y.a}.svg" alt="" width="56" height="56" loading="lazy"><b>${esc(c.fag(y.fag))}</b><span>${esc(y.hvem)}</span></a>`).join('')}</div><p style="margin-top:22px">${c.laes('journalfoering-4')}</p>`; window.scrollTo(0, 0);
+      <div class="lomg">${A.map(y => `<a class="lom lomr${S.notat[y.id] !== undefined ? ' ok' : ''}${y.fag === S.udd ? ' mit' : ''}" href="#notat/${y.id}"><img class="ans" src="img/a-${y.a}.svg" alt="" width="56" height="56" loading="lazy"><b>${esc(A.every(z => z.fag === y.fag) ? y.navn : c.fag(y.fag))}</b><span>${esc(y.hvem)}</span></a>`).join('')}</div><p style="margin-top:22px">${c.laes('journalfoering-4')}</p>`; window.scrollTo(0, 0);
   }
 }

@@ -41,3 +41,7 @@ f('billedtjek', BLA, skaerm(74, 30, 176, 150, '<rect x="81" y="37" width="162" h
 # Gør hjemmet klar: badeværelset med greb, badebænk og toiletforhøjer (samme tegning som i øvelsen)
 import hjem
 f('hjemmet', BLA, f'<g transform="translate(0 -116) scale(.5556)">{hjem.bad_bg}{"".join(x[1] for x in hjem.bad.values())}</g>')
+# Noget er anderledes: samme stue før og nu, delt på midten
+import anderledes
+_b, _t = anderledes.A['boerge']
+f('opdag', GRO, ''.join(f'<clipPath id="an{i}"><path d="{d}"/></clipPath><g clip-path="url(#an{i})"><g transform="translate({dx} -108) scale(.54)">{_b}{"".join(x[i] for x in _t.values())}</g></g>' for i, d, dx in ((0, 'M0 0H196V250H0Z', -4), (1, 'M204 0H400V250H204Z', 200))) + '<path d="M200 0V250" stroke="#fff" stroke-width="8"/>')
