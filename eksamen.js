@@ -67,7 +67,7 @@ function load() {
 let BIN = null;
 async function unlock(code) {
   code = String(code || '').trim().toLowerCase(); if (!code || !KP()) return false;
-  const buf = new Uint8Array(BIN ||= await (await fetch('data/privat.bin?v=3', { cache: 'force-cache' })).arrayBuffer());
+  const buf = new Uint8Array(BIN ||= await (await fetch('data/privat.bin?v=4', { cache: 'force-cache' })).arrayBuffer());
   const sub = crypto.subtle, base = await sub.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
   const afled = salt => sub.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   let gz = null;

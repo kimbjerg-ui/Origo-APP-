@@ -192,4 +192,5 @@ Skal ses igennem af en fysioterapeut:
 
 Siden `#hold` åbner stoffet fra betaen, når holdkoden passer: de syv anatomikapitler, eksamensområdet (`data/eksamen.js`: 13 regioner, 12 generelle spørgsmål, 20 fysiologispørgsmål og prøveeksamener) og forelæsningerne (`data/privat.bin`, låst med samme holdkoder som i betaen).
 - Kun til dem, der går på holdet. I salgsversionen skal `data/privat.bin` og `data/eksamen.js` tages ud.
+- Taget ud 23. dec. 2026, fordi stoffet ikke er skolens: artiklen af Michael Kjær og de studerendes oplæg om brystkræft, prostatakræft og senfølger af kræft. Betaen er ikke ændret.
 - Modelbesvarelserne følger forelæsningerne og er ikke fagligt godkendt. De skal ses igennem af underviseren i anatomi.
