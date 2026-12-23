@@ -11,7 +11,7 @@ import { kortvis } from './kort.js?v=9';
 import { samtale, samtaleNaeste } from './samtale.js?v=3';
 import { proeve, proeveNaeste } from './proeve.js?v=2';
 import { program, progNaeste } from './program.js?v=2';
-import { medregn, medSikre } from './medregn.js?v=1';
+import { medregn, medSikre } from './medregn.js?v=2';
 import { undersoeg } from './undersoeg.js?v=1';
 import { krop } from './krop.js?v=2';
 import { plantekst } from './plantekst.js?v=1';
@@ -825,7 +825,7 @@ const KRPCTX = () => ({ app, S, esc, fakta, shuf, touch, save, track: TRACK, en:
 const kropKort = () => OB.KROP ? `<a class="krokort" href="#kroppen"><img src="img/kroppen.webp" alt="" width="1320" height="840"><span><b>Se kroppen i 3D</b><span>Skræl musklerne af, lag for lag</span></span></a>` : '';
 // ---------- medicinregning og undersøg en patient ----------
 const MEDR = () => OB.MEDREGN || [], MEDFAG = ['syg', 'sosu', 'rad', 'med', 'andre'];
-const MEDCTX = () => ({ ...SAMCTX(), en: LANG === 'en' });
+const MEDCTX = () => ({ ...SAMCTX(), en: LANG === 'en', ansigtImg: n => `<img class="ans" src="img/a-${n}.svg" alt="" width="56" height="56" loading="lazy">` });
 const UND = () => OB.UNDERSOEG ? OB.UNDERSOEG[LANG === 'en' ? 1 : 0] : [];
 const UNDCTX = () => ({ ...SAMCTX(), L: UND(), en: LANG === 'en' });
 // ---------- forsidens fire billedfelter (følger studiet, se OB.FORSIDE) ----------
@@ -850,7 +850,8 @@ function gennemsyn(fag) {
     ...NOT().map(k => ({ id: 'notat-' + k.id, f: [k.fag], t: `Notat: ${k.navn} · ${PRVCTX().fag(k.fag)}`, h: `<p>${esc(k.hvem)}</p><ul>${k.s.map(y => `<li><b>${y[0]}</b> ${esc(y[1])}${y[2] ? `<br><span class="mut">${esc(y[2])}</span>` : ''}</li>`).join('')}</ul><p><b>✓ ${esc(k.m[0])}</b><br>${esc(k.mx)}</p>` })),
     ...PRG().map(k => ({ id: 'program-' + k.id, f: ['fys'], t: 'Program: ' + k.navn + ' · ' + k.titel, h: `<p>${esc(k.sag)} <i>${esc(k.siger)}</i></p><p><b>Tjek først:</b> ${esc(k.tjek)}</p>${[['Mål', k.maal], ['Øvelser', k.oev], ['Mængde', k.dosis], ['Ugen efter: ' + k.uge, k.just]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o.p]} ${esc(o.t)}<br><span class="mut">${esc(o.h)}</span></li>`).join('')}</ul>`).join('')}<p>${esc(k.husk)}</p>` })),
     ...UND().map(k => ({ id: 'undersoeg-' + k.id, f: ['fys'], t: 'Undersøg: ' + k.navn + ' · ' + k.titel, h: `<p>${esc(k.sag)} <i>${esc(k.siger)}</i></p>${[['Spørgsmål', k.spm], [k.fare.q, k.fare.a], ['Undersøgelser', k.test], ['Konklusion', k.konk]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o.p]} ${esc(o.t)}${o.s ? `<br><i>${esc(o.s)}</i>` : ''}<br><span class="mut">${esc(o.h)}</span></li>`).join('')}</ul>`).join('')}<p><b>Et godt svar:</b> ${esc(k.grund)}</p><p><b>Husk:</b> ${esc(k.husk)}</p>` })),
-    ...MEDR().flatMap(k => [0, 1, 2, 3].map(nr => { const s = nr % 2; let fro = 7 + nr * 101; const p = x => x.split('|')[LANG === 'en' ? 1 : 0], o = OB.MEDLAV(k, s, (d, e) => LANG === 'en' ? e : d, x => (Math.round(x * 1e4) / 1e4).toLocaleString(LANG === 'en' ? 'en-GB' : 'da-DK', { maximumFractionDigits: 4 }), () => (fro = (fro * 16807) % 2147483647) / 2147483647); return { id: `medregn-${k.id}-${nr}`, f: ['syg', 'sosu', 'rad'], t: 'Medicinregning: ' + p(k.navn) + (s ? ' (svær)' : ''), h: `<p>${esc(p(k.metode))}</p><p><b>${esc(o.q)}</b></p><ul>${o.trin.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(o.tjek)}</p>` }; })),
+    ...MEDR().flatMap(k => [0, 1, 2, 3].map(nr => { const s = nr % 2; let fro = 7 + nr * 101; const p = x => x.split('|')[LANG === 'en' ? 1 : 0], o = OB.MEDLAV(k, s, (d, e) => LANG === 'en' ? e : d, x => (Math.round(x * 1e4) / 1e4).toLocaleString(LANG === 'en' ? 'en-GB' : 'da-DK', { maximumFractionDigits: 4 }), () => (fro = (fro * 16807) % 2147483647) / 2147483647); return { m: 1, id: `medregn-${k.id}-${nr}`, f: ['syg', 'sosu', 'rad'], t: 'Medicinregning: ' + p(k.navn) + (s ? ' (svær)' : ''), h: `<p>${esc(p(k.metode))}</p><p><b>${esc(o.q)}</b></p><ul>${o.trin.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(o.tjek)}</p>` }; })),
+    ...(OB.MEDFORLOEB || []).map((k, nr) => { let fro = 11 + nr * 97; const p = x => x.split('|')[LANG === 'en' ? 1 : 0], o = OB.MEDFORLAV(k, (d, e) => LANG === 'en' ? e : d, x => (Math.round(x * 1e4) / 1e4).toLocaleString(LANG === 'en' ? 'en-GB' : 'da-DK', { maximumFractionDigits: 4 }), () => (fro = (fro * 16807) % 2147483647) / 2147483647); return { m: 1, id: 'medforloeb-' + k.id, f: k.fag, t: 'Medicinregning: ' + p(k.navn) + ' · ' + p(k.titel), h: `<p>${esc(o.sag)}</p><ul>${o.ord.map(([a, b]) => `<li>${esc(a)}: <b>${esc(b)}</b></li>`).join('')}<li>${o.etiket.l.filter(Boolean).map(esc).join(', ')} (${esc(o.etiket.u)})</li></ul>${o.trin.map(t => `<p><b>${esc(t.q)}</b></p><ul>${t.trin.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(t.tjek)}</p>`).join('')}<p><b>Husk:</b> ${esc(o.husk)}</p>` }; }),
     ...PRV().map(k => ({ id: 'proeve-' + k.id, n: k.id, f: [k.fag], t: 'Eksamen: ' + k.titel + ' · ' + PRVCTX().fag(k.fag), h: `<p>${esc(k.sag)}</p><p>${esc(k.opg)}</p>${k.g.map(([h, p]) => `<p><b>${esc(h)}</b></p><ul>${p.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}${k.spm.map(([q, s]) => `<p><b>${esc(q)}</b><br>${esc(s)}</p>`).join('')}` })),
     ...SAMT().map(k => ({ id: 'samtale-' + k.id, t: 'Samtale: ' + k.titel, h: `<p>${esc(k.hvem)}. ${esc(k.hvor)}</p>${k.ture.map(t => `<p><b>${esc(t.siger)}</b></p><ul>${t.svar.map(a => `<li${a.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][a.p]} ${esc(a.t)}<br><i>${esc(a.r)}</i><br><span class="mut">${esc(a.h)}</span></li>`).join('')}</ul>`).join('')}<p>${k.raad.map(esc).join(' ')}</p><p>${esc(k.bag)}</p><p><b>Teorien bag:</b> ${esc(k.teori)} <i>${esc(k.sikker)}</i></p>` })),
     { id: 'setgaet', t: 'Set eller gættet?', h: SAMD().set.map(q => `<p>${q.s ? '👁' : '?'} <b>${esc(q.t)}</b>: ${esc(q.h)}</p>`).join('') },
@@ -858,11 +859,12 @@ function gennemsyn(fag) {
     ...LOMME().map(k => ({ id: 'lomme-' + k.id, t: 'Lommekort: ' + k.titel, h: `<p>${esc(k.naar)}</p><ul>${k.trin.map(t => `<li><b>${esc(t[0])}:</b> ${esc(t[1])}</li>`).join('')}</ul><p><b>Husk:</b> ${esc(k.husk)}</p>` }))];
   const FN = [...new Set(PRV().map(x => x.fag))];
   // Først det, hvor en fejl kan gøre mest skade, så resten af faget, til sidst det fælles.
-  const V = A.filter(x => !fag || !x.f || x.f.includes(fag)).map((x, i) => [x, (HAST.has(x.n) ? 0 : x.f ? 2 : 4) + (fag && x.f && x.f[0] !== fag ? 1 : 0), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0]);
-  A.length = 0; A.push(...V); const FOERST = 12;
+  const V = A.filter(x => fag === 'medregn' ? x.m : !fag || !x.f || x.f.includes(fag)).map((x, i) => [x, (HAST.has(x.n) ? 0 : x.f ? 2 : 4) + (fag && x.f && x.f[0] !== fag ? 1 : 0), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0]);
+  if (fag === 'medregn') { const o = x => x.id.startsWith('medforloeb') ? 0 : 1 + +x.id.slice(-1); V.sort((a, b) => o(a) - o(b)); } // forløbene først, så ét eksempel pr. type
+  A.length = 0; A.push(...V); const FOERST = fag === 'medregn' ? 20 : 12;
   app.innerHTML = `<div class="prose gen"><div class="kick">For fagpersoner</div><h1>Fagligt gennemsyn</h1><p class="lead">Tak, fordi du hjælper. Læs så mange, du har tid til. Tryk "Ok" eller "Ret det her", og skriv, hvad der er galt. Du kan holde pause, for dine svar bliver på din enhed, til du sender dem.</p>
-    <p><b>Hvad er dit fag?</b></p><div class="chips">${FN.map(f => `<a class="chip" href="#gennemsyn/${f}"${f === fag ? ' aria-current="true" aria-pressed="true"' : ''}>${esc(PRVCTX().fag(f))}</a>`).join('')}</div>
-    <p class="mut">De vigtigste står først. De første ${Math.min(FOERST, A.length)} tager cirka et kvarter, og det er allerede en stor hjælp.</p>
+    <p><b>Hvad er dit fag?</b></p><div class="chips">${FN.map(f => `<a class="chip" href="#gennemsyn/${f}"${f === fag ? ' aria-current="true" aria-pressed="true"' : ''}>${esc(PRVCTX().fag(f))}</a>`).join('')}<a class="chip" href="#gennemsyn/medregn"${fag === 'medregn' ? ' aria-current="true" aria-pressed="true"' : ''}>Medicinregning</a></div>
+    <p class="mut">De vigtigste står først. De første ${Math.min(FOERST, A.length)} tager cirka ${FOERST > 12 ? '25 minutter' : 'et kvarter'}, og det er allerede en stor hjælp.</p>
     <label>Dit navn og din titel <input class="anin" id="gN" maxlength="120" value="${esc(G.n || '')}" placeholder="fx Anna Jensen, læge"></label><p class="mut small">Navn og titel sendes sammen med dine svar, så Origo kan se, hvem der har gennemset hvad. Dit navn bliver ikke vist i appen, uden at du har sagt ja.</p>
     ${A.map((a, nr) => { const s = G.s[a.id] || {}; return `<details class="card" data-id="${a.id}"${nr >= FOERST ? ' hidden' : ''}><summary><b>${esc(a.t)}</b> <em>${s.v === 'ok' ? '✓' : s.v === 'ret' ? '✎' : ''}</em></summary>${a.h}${(OB.KILDE || {})[a.n] ? `<p class="mut small">Sammenlignet med: ${OB.KILDE[a.n].map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(', ')}</p>` : ''}<div class="row"><button type="button" class="btn line" data-v="ok" aria-pressed="${s.v === 'ok'}">Ok</button><button type="button" class="btn line" data-v="ret" aria-pressed="${s.v === 'ret'}">Ret det her</button></div><textarea class="anin" rows="3" maxlength="700" placeholder="Hvad skal rettes?" aria-label="Hvad skal rettes?"${s.v === 'ret' ? '' : ' hidden'}>${esc(s.k || '')}</textarea></details>`; }).join('')}
     ${A.length > FOERST ? `<button type="button" class="btn line" id="gM">Vis resten (${A.length - FOERST})</button>` : ''}
@@ -1877,6 +1879,7 @@ function fastIdx() {
   for (const P of FLG()) a.push({ g: 'Træning', t: P.titel, sub: P.navn, b: plain(P.intro + ' ' + P.husk.join(' ')), go: '#foelg' });
   for (const k of UND()) a.push({ g: 'Eksamen', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk + ' ' + k.test.map(o => o.t).join(' ')), go: '#undersoeg/' + k.id });
   for (const k of MEDR()) { const p = s => s.split('|')[LANG === 'en' ? 1 : 0]; a.push({ g: 'Medicinregning', t: p(k.navn), sub: p(k.kort), b: plain(p(k.metode)), go: '#medregn/' + k.id }); }
+  for (const k of OB.MEDFORLOEB || []) { const p = s => s.split('|')[LANG === 'en' ? 1 : 0]; a.push({ g: 'Medicinregning', t: p(k.titel), sub: p(k.navn), b: '', go: '#medregn/f-' + k.id }); }
   for (const k of PRV()) a.push({ g: 'Eksamen', t: k.titel, sub: PRVCTX().fag(k.fag), b: plain(k.sag + ' ' + k.opg + ' ' + k.g.flat(2).join(' ')), go: '#proeve/' + k.id });
   for (const k of SAMT()) a.push({ g: 'Samtaler', t: k.titel, sub: k.hvem, b: plain(k.hvor + ' ' + k.ture.map(t => t.siger).join(' ') + ' ' + k.raad.join(' ')), go: '#samtale/' + k.id });
   for (const [id, t, d] of [['lyt', 'Lyt bedre', 'lyt'], ['laes', 'Læs personen', 'laes'], ['konflikt', 'Løs en konflikt', 'trappe'], ['reaktioner', 'Sådan kan folk reagere', 'reak']]) a.push({ g: 'Samtaler', t, sub: '', b: plain(SAMD()[d].flat().join(' ')), go: '#samtale/' + id });
@@ -1996,7 +1999,7 @@ function route() {
   else if (h === 'undersoeg' || h.startsWith('undersoeg/')) undersoeg(UNDCTX(), h.slice(10));
   else if (h === 'proeve' || h.startsWith('proeve/')) proeve(PRVCTX(), h.slice(7));
   else if (h === 'samtale' || h.startsWith('samtale/')) samtale(SAMCTX(), h.slice(8));
-  else if (/^gennemsyn(\/\w+)?$/.test(h) && DAG()) gennemsyn(PRV().some(x => x.fag === h.split('/')[1]) ? h.split('/')[1] : '');
+  else if (/^gennemsyn(\/\w+)?$/.test(h) && DAG()) gennemsyn(h === 'gennemsyn/medregn' || PRV().some(x => x.fag === h.split('/')[1]) ? h.split('/')[1] : '');
   else if (FLG().length && (h === 'foelg' || h.startsWith('foelg/'))) foelg(FLGCTX(), h.slice(6));
   else if (NOT().length && (h === 'notat' || h.startsWith('notat/'))) notat(NOTCTX(), h.slice(6));
   else if (h === 'testuge') testuge({ app, toast, send: t => sendBesked('Testuge', t, 'testuge'), faerdig: () => { S.tuge = 1; save(); } });
