@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=83';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=84';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -11,7 +11,7 @@ import { kortvis } from './kort.js?v=9';
 import { samtale, samtaleNaeste } from './samtale.js?v=3';
 import { proeve, proeveNaeste } from './proeve.js?v=2';
 import { program, progNaeste } from './program.js?v=2';
-import { tutor } from './tutor.js?v=77';
+import { tutor } from './tutor.js?v=78';
 import { nyDag, dage, testKort, testuge } from './testuge.js?v=1';
 import { foelg } from './foelg.js?v=1';
 import { notat } from './notat.js?v=1';
@@ -942,7 +942,7 @@ function home() {
       <a class="btn line" href="#oev" id="goRep">Start</a>
     </div>` : Object.keys(S.done).length || dagKlar() || filNy() || S.mine.length ? planKort(kap, li, top === 'gentag' ? 0 : due, days, top) : ''}
   </div>
-  ${Object.keys(S.done).length || S.eksamen ? `<div class="strip" role="group" aria-label="Din status"><span><b class="acc">${videnAlt()} %</b> mestret</span><span class="lv" title="${niveau(S.xp).pct} % til næste niveau"><b>Niveau ${niveau(S.xp).n}</b> <em>${niveau(S.xp).navn}</em><i class="lvb"><i style="width:${niveau(S.xp).pct}%"></i></i></span>${days !== null && days > 0 ? `<span><b>${days}</b> ${days === 1 ? 'dag' : 'dage'} til eksamen · <button id="setEx">ændr</button></span>` : `<span><button id="setEx">Sæt eksamensdato</button></span>`}</div>` : ''}
+  ${Object.keys(S.done).length || S.eksamen ? `<div class="strip" role="group" aria-label="Din status"><span><b class="acc">${videnAlt()} %</b> mestret</span><span class="lv" title="${niveau(S.xp).pct} % til næste niveau"><b>Niveau ${niveau(S.xp).n}</b> <em>${niveau(S.xp).navn}</em><i class="lvb"><i style="width:${niveau(S.xp).pct}%"></i></i></span>${days !== null && days > 0 ? `<span><b>${days}</b> ${days === 1 ? 'dag' : 'dage'} til eksamen · <button id="setEx">ændr</button></span>` : started && S.days.length >= 3 && !S.exLuk ? '' : `<span><button id="setEx">Sæt eksamensdato</button></span>`}</div>` : ''}
   ${started && S.days.length >= 3 && !S.eksamen && !S.exLuk ? `<div class="exq card"><label for="exH">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exH" type="date"><button class="btn line" id="exHok">Gem</button><button class="btn ghost" id="exHno">Ikke nu</button></div></div>` : ''}
   <div id="exBox" hidden class="card" style="margin:-6px 0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   ${oevFelter()}

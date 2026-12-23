@@ -22,7 +22,7 @@ export function tutor(ctx) {
       <div class="modes" role="group" aria-label="Niveau" id="tN">${NIV.map(([id, t]) => `<button class="mode" data-n="${id}" aria-pressed="${id === niveau}">${t}</button>`).join('')}</div></div>
     <div id="tLog" class="tlog" aria-live="polite"></div>
     <form id="tF" class="tform"><input id="tQ" type="text" autocomplete="off" placeholder="Skriv et spørgsmål, fx: Hvordan virker hjertets pacemakerceller?" aria-label="Dit spørgsmål"><button class="btn acc" type="submit">Spørg</button></form>
-    <p class="mut tnote">${ix.N} tekststykker i indekset. Skriv, som du taler, eller brug fagord.</p></div>`;
+    <p class="mut tnote">Skriv, som du taler, eller brug fagord.</p></div>`;
 
   const L = $('#tLog');
   const tegn = () => {

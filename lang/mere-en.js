@@ -2284,6 +2284,7 @@ export const MERE = {
   "Ikke helt. Evaluering.": "Not quite. Evaluation.",
   "Rigtigt. Hører ikke til.": "Correct. Does not belong.",
   "Ikke helt. Hører ikke til.": "Not quite. Does not belong.",
+  "Skriv, som du taler, eller brug fagord.": "Write the way you talk, or use technical terms.",
   "børn": "children",
   "Unge": "Young people",
   "unge": "young people",
