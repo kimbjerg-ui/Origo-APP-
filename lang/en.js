@@ -1,6 +1,5 @@
 // Origo · English user interface.
-// Keys are the Danish texts exactly as the app shows them. Lessons, muscle descriptions and exam material
-// stay in Danish for now (step 2 of going international).
+// Keys are the Danish texts exactly as the app shows them. The rest of the dictionary is in mere-en.js.
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
   'Guld': 'Gold', 'Sølv': 'Silver', 'Bronze': 'Bronze', 'Ny medalje!': 'New medal!', 'Din bedste medalje i lektionen': 'Your best medal in this lesson', 'Alt rigtigt giver guld. Du kan tage testen igen.': 'All correct earns gold. You can retake the test.',
@@ -559,7 +558,7 @@ export const PATTERNS = [
   ['Læser slide {#} af {#} …', 'Reading slide {#} of {#} …'], ['Gemmer billeder {#} af {#} …', 'Saving pictures {#} of {#} …'], ['Læser side {#} af {#} …', 'Reading page {#} of {#} …'],
   ['Filen er over {#} MB. Gem den som PDF i mindre kvalitet, eller del den op.', 'The file is over {#} MB. Save it as a lower-quality PDF, or split it up.'],
   ['Dine filer fylder ca. {*} MB på denne enhed.', 'Your files take up about {*} MB on this device.'], ['Din profil: {*} af 25 MB brugt', 'Your profile: {*} of 25 MB used'],
-  ['{*}På profilen gemmes kun teksten. Billederne bliver på den enhed, hvor du lagde filen ind. Tip: på iPhone bliver filerne bedst gemt, når Origo er installeret på hjemmeskærmen.', '{*}Only the text is saved on your profile. The pictures stay on the device where you added the file. Tip: on iPhone, files are kept best when Origo is installed on the home screen.'],
+  ['Dine filer fylder ca. {#} MB på denne enhed. På profilen gemmes kun teksten. Billederne bliver på den enhed, hvor du lagde filen ind. Tip: på iPhone bliver filerne bedst gemt, når Origo er installeret på hjemmeskærmen.', 'Your files take up about {#} MB on this device. Only the text is saved on your profile. The pictures stay on the device where you added the file. Tip: on iPhone, files are kept best when Origo is installed on the home screen.'], ['{*}På profilen gemmes kun teksten. Billederne bliver på den enhed, hvor du lagde filen ind. Tip: på iPhone bliver filerne bedst gemt, når Origo er installeret på hjemmeskærmen.', '{*}Only the text is saved on your profile. The pictures stay on the device where you added the file. Tip: on iPhone, files are kept best when Origo is installed on the home screen.'],
   ['På profilen gemmes kun teksten. Billederne bliver på den enhed, hvor du lagde filen ind. Tip: på iPhone bliver filerne bedst gemt, når Origo er installeret på hjemmeskærmen.', 'Only the text is saved on your profile. The pictures stay on the device where you added the file. Tip: on iPhone, files are kept best when Origo is installed on the home screen.'],
   ['{#} sider · lagt ind {*}', '{#} pages · added {*}'], ['{#} slides · lagt ind {*}', '{#} slides · added {*}'],
   ['Side {#} af {#}', 'Page {#} of {#}'], ['Slide {#} af {#}', 'Slide {#} of {#}'], ['Vis side {#} i fuld størrelse', 'Show page {#} in full size'],

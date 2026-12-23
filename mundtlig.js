@@ -232,7 +232,7 @@ export function mundtlig(ctx, arg) {
   async function dybde(x) {
     const grp = ['skulder', 'albue', 'haandled', 'haand'].includes(x.id) ? 'oe' : ['hofte', 'knae', 'ankel', 'fod'].includes(x.id) ? 'ue' : 'st';
     let d;
-    try { d = (await import('./dybde-' + grp + '.js?v=1')).D[x.id]; } catch (e) { return; }
+    try { d = (await import('./dybde-' + grp + '.js?v=2')).D[x.id]; } catch (e) { return; }
     const box = app.querySelector('#mDyb');
     if (!d || !box || !location.hash.startsWith('#mundtlig/laes-')) return;
     const tbl = (head, rows, hid = []) => `<div style="overflow-x:auto"><table class="tbl" style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr>${head.map(h => `<th style="text-align:left;padding:6px 8px;border-bottom:2px solid var(--line,#ccc)">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${hid.includes(i) ? ' data-h="1"' : ''} style="padding:6px 8px;vertical-align:top;border-bottom:1px solid var(--line,#ddd)${i ? '' : ';font-weight:600'}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;

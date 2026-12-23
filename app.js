@@ -1,12 +1,12 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=76';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=77';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
 import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
-import { mundtlig } from './mundtlig.js?v=17';
+import { mundtlig } from './mundtlig.js?v=18';
 import { kortvis } from './kort.js?v=7';
 import { samtale, samtaleNaeste } from './samtale.js?v=3';
 import { proeve, proeveNaeste } from './proeve.js?v=2';
@@ -99,7 +99,7 @@ const profilKort = () => `<section class="profil card" aria-labelledby="pf"><h2 
   <div class="sembar" role="group" aria-label="Uddannelse">${UDD.map(([k, t]) => `<button type="button" class="chip semc${S.udd === k ? ' on' : ''}" data-udd="${k}" aria-pressed="${S.udd === k}">${t}</button>`).join('')}</div>
   ${S.udd === 'andre' ? `<input class="pfin" id="pfAndet" type="text" maxlength="60" value="${esc(S.uddAndet)}" placeholder="Hvilken uddannelse? Fx jordemoder eller tandpleje" aria-label="Din uddannelse">` : ''}
   <input class="pfin" id="pfMaal" type="text" maxlength="140" value="${esc(S.maal)}" placeholder="Dit mål, fx bestå anatomieksamen i januar" aria-label="Dit mål">
-  ${S.udd && S.udd !== 'fys' ? `<p class="mut small">De mest relevante kapitler for din uddannelse står først. Du kan også indsætte dine egne slides, PowerPoints og andet under Mit stof.${S.udd === 'syg' || S.udd === 'andre' ? ' Led- og regionsanatomien er skjult som fordybelse, og du kan slå den til under Kapitler.' : ''} Sygepleje- og andre uddannelsesspecifikke cases er ikke lavet endnu.</p>` : ''}</section>`;
+  ${S.udd && S.udd !== 'fys' ? `<p class="mut small">De mest relevante kapitler for din uddannelse står først. Du kan også indsætte dine egne slides, PowerPoints og andet under Mit stof.${S.udd === 'syg' || S.udd === 'andre' ? ' Led- og regionsanatomien er skjult som fordybelse, og du kan slå den til under Kapitler.' : ''}</p>` : ''}</section>`;
 function profilWire() {
   $$('[data-udd]').forEach(b => b.onclick = () => { S.udd = S.udd === b.dataset.udd ? '' : b.dataset.udd; SIDX = null; EIDX = null; save(); route(); });
   $$('[data-alle]').forEach(b => b.onclick = () => { S.alle = !S.alle; SIDX = null; EIDX = null; save(); route(); });
@@ -462,7 +462,7 @@ function flervalg(kap, n, j, q) {
 }
 for (const k of KAPS) LES(k.id).forEach((l, n) => l.quiz.forEach((q, j) => q.fig || CARDS.push(flervalg(k.id, n, j, q) || { id: `q:${k.id}-${n + 1}-${j}`, kaps: [k.id], q: esc(q.q), a: q.a[q.r], d: q.a.filter((_, x) => x !== q.r), x: q.x })));
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
-if (REN) import('./dybdekort.js?v=1').then(m => m.dybdeKort(CARDS, CARD)).catch(() => {});
+if (REN) import('./dybdekort.js?v=2').then(m => m.dybdeKort(CARDS, CARD)).catch(() => {});
 const INT = [0, 1, 2, 4, 8, 16];
 const inScope = (c, sc) => sc === 'alt' ? c.kaps.includes('egne') || c.kaps.some(id => kapSyn(KAP[id])) : c.kaps.includes(sc);
 // Egne kort: brugerens egne spørgsmål og svar. Gemmes i S.mine og følger med profilen. Øves som vendekort, man selv bedømmer.

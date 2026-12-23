@@ -70,6 +70,13 @@ try:
             ok(f'[{lang}] Samtaler er hele', not sam, str(sam))
             dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===56?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
             ok(f'[{lang}] Dagens patient: 56 hele cases med gyldige lektioner', not dag, str(dag))
+            if lang == 'en':
+                rest = {}
+                for side in ('hjem', 'opslag/plancher', 'filer', 'mundtlig', 'mundtlig/skulder', 'synopsis', 'overblik', 'tutor', 'privatliv', 'vilkaar', 'kreditering', 'kredslob-2'):
+                    pg.goto(U + 'app.html#' + side); pg.wait_for_timeout(600)
+                    r = pg.evaluate("""()=>{document.querySelectorAll('details').forEach(d=>d.open=true);const R=/[æøåÆØÅ]|\\b(og|ikke|til|som|hvad|eller|skal|hvis|fra|bliver|dig|med|af)\\b/,o=[],w=document.createTreeWalker(document.querySelector('#app'),4);let n;while(n=w.nextNode()){const t=n.data.trim();if(R.test(t)&&!n.parentElement.closest('style,script,[data-no-t]'))o.push(t.slice(0,60))}return o}""")
+                    if r: rest[side] = r[:3]
+                ok('[en] Ingen dansk tekst tilbage på de store sider', not rest, str(rest))
             an = pg.evaluate("""async()=>{const f=[],A=OB.ANSIGT||{};for(const c of OB.DAGENS[0])if(!(A.dagens||{})[c.id]&&!['skaevt','stuen'].includes(c.id))f.push('dagens '+c.id);for(const [t,l] of [['samtale',OB.SAMTALER],['program',OB.PROGRAM],['proeve',OB.PROEVE]])for(const x of l[0])if(!(A[t]||{})[x.id]&&x.id!=='b-vej'&&x.id!=='b-urin')f.push(t+' '+x.id);for(const u of new Set([...Object.values(A).flatMap(o=>Object.values(o)).map(n=>'img/a-'+n+'.svg'),...Object.values(OB.LOMMEB||{}).map(n=>'img/fl-'+n+'.svg')])){const r=await fetch(u);if(!r.ok)f.push(u)}return f}""")
             ok(f'[{lang}] Alle opdigtede personer har et ansigt, og billederne findes', not an, str(an[:6]))
             en = pg.evaluate("Object.entries(OB.LEKTIONER).filter(([id,l])=>Array.isArray(l)&&OB.LEKTIONER_EN&&OB.LEKTIONER_EN[id]&&OB.LEKTIONER_EN[id].length!==l.length).map(x=>x[0])")

@@ -5,7 +5,7 @@ const shufl = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { con
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NAVN = { skulder: 'Skulder', albue: 'Albue', haandled: 'Håndled', haand: 'Hånd', hofte: 'Hofte', knae: 'Knæ', ankel: 'Ankel', fod: 'Fod', 'ansigt-kaebe': 'Ansigt og kæbe', 'nakke-hals': 'Nakke og hals', 'columna-thorax': 'Columna og thorax', 'columna-bugvaeg': 'Columna og bugvæg', baekken: 'Bækken' };
 export async function dybdeKort(CARDS, CARD) {
-  const mods = await Promise.all([import('./dybde-oe.js?v=1'), import('./dybde-ue.js?v=1'), import('./dybde-st.js?v=1')]);
+  const mods = await Promise.all([import('./dybde-oe.js?v=2'), import('./dybde-ue.js?v=2'), import('./dybde-st.js?v=2')]);
   const D = Object.assign({}, ...mods.map(m => m.D));
   const allNerve = uniq(Object.values(D).flatMap(d => d.musk.map(m => m[4])).filter(n => n && !SKIP.test(n) && n.length < 70));
   const allType = uniq(Object.values(D).flatMap(d => d.led.map(l => l.type)).filter(t => t.length < 90));

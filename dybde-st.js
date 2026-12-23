@@ -44,7 +44,7 @@ export const D = {
 'nakke-hals': {
   ov: 'Nakke og hals rummer øvre del af rygsøjlen (cervikalcolumna), mange små stabiliserende muskler og vigtige kar og nerver. De to øverste halshvirvler (atlas og axis) har en særlig opbygning, som giver hovedet mulighed for at nikke og dreje.',
   bev: [
-    ['Fleksion (nakken frem)', 'Longus colli og capitis, scalenerne, sternocleidomastoideus (begge sider), suprahyoide og infrahyoide muskler', 'Koncentrisk. Excentrisk, når hovedet sænkes'],
+    ['Fleksion (nakken frem)', 'Longus colli og capitis, scalenerne, sternocleidomastoideus (begge sider), suprahyoide og infrahyoide muskler', 'Koncentrisk. Excentrisk, når hovedet sænkes bagover'],
     ['Ekstension (nakken tilbage)', 'Erector spinae i nakken (semispinalis capitis, splenius capitis og cervicis), trapezius (øvre), suboccipitale muskler', 'Koncentrisk. Statisk, når man sidder og kigger frem'],
     ['Sidebøjning', 'Sternocleidomastoideus, scalenerne, levator scapulae, splenius, erector spinae', 'Koncentrisk på samme side'],
     ['Rotation', 'Sternocleidomastoideus (modsat side), splenius cervicis og capitis (samme side), obliquus capitis inferior (atlas drejer om axis)', 'Koncentrisk. Cirka halvdelen af rotationen sker mellem atlas og axis (C1–C2)'],
@@ -85,7 +85,7 @@ export const D = {
     ['Plexus brachialis (C5–Th1)', 'Mellem scalenus anterior og medius, ned bag claviculaen', 'Hele overekstremiteten']
   ],
   trin: [
-    'Knoglerne: atlas (ingen hvirvellegeme), axis (dens), C3–C7 med lange processus spinosi (C7 kaldes vertebra prominens).',
+    'Knoglerne: atlas (ingen hvirvellegeme), axis (dens), C3–C7 (C7 har en lang processus spinosus og kaldes vertebra prominens).',
     'Leddene: C0–C1 (nik), C1–C2 (nej), derefter facetled og diskus. Atlas og axis er de to øverste hvirvler.',
     'Musklerne: dybe stabilisatorer (longus colli, suboccipitale), overfladiske (SCM, trapezius), scalener og hyoide muskler.',
     'Nerverne: plexus cervicalis, n. accessorius, n. phrenicus og plexus brachialis starter her.'
@@ -97,7 +97,7 @@ export const D = {
   bev: [
     ['Fleksion og ekstension af columna', 'Fleksion: rectus abdominis, obliqui (fra maven). Ekstension: erector spinae, multifidus, semispinalis', 'Koncentrisk. Thorakalt er bevægeligheden lille'],
     ['Sidebøjning', 'Erector spinae, quadratus lumborum, obliqui, intercostalmusklerne på samme side', 'Koncentrisk'],
-    ['Rotation', 'Multifidus og rotatores (samme side), obliquus externus (modsat side), obliquus internus (samme side)', 'Koncentrisk. Thorakalt er rotationen størst'],
+    ['Rotation', 'Multifidus og rotatores (modsat side), obliquus externus (modsat side), obliquus internus (samme side)', 'Koncentrisk. Thorakalt er rotationen stor'],
     ['Indånding (inspiration)', 'Diaphragma, mm. intercostales externi, scalenerne, serratus posterior superior. Ved dyb indånding også SCM og pectoralis minor', 'Koncentrisk. Diaphragma trækker sig sammen og flader ud, ribbenene løftes (pumpehåndtag og spandehåndtag)'],
     ['Udånding (ekspiration)', 'Stille: passivt (elastisk tilbagetræk). Forceret: mm. intercostales interni, abdominale muskler', 'Passivt ved rolig udånding, ellers koncentrisk']
   ],
@@ -106,7 +106,7 @@ export const D = {
     { n: 'Diskusforbindelsen (intervertebrale)', type: 'Ikke ægte led. Fiberbruskforbindelse (symfyse)', fl: 'Mellem hvirvellegemerne. Nucleus pulposus omgivet af annulus fibrosus', fr: 'Små bevægelser, der lægges sammen', ka: '', lig: 'Lig. longitudinale anterius og posterius', fi: 'Discus intervertebralis' },
     { n: 'Costovertebralled (caput costae og tuberculum costae)', type: 'Ægte led, planled', fl: 'Ribbenshovedet mod to hvirvellegemer (costovertebral) og ribbenets tuberculum mod processus transversus (costotransversal)', fr: 'Ribbenet roterer og løftes, som et håndtag', ka: 'Stram kapsel', lig: 'Lig. radiatum, lig. costotransversarium', fi: '' },
     { n: 'Sternokostale led', type: '1. ribben: synkondrose. 2.–7. ribben: ægte led, planled', fl: 'Ribbensbrusk mod sternum', fr: 'Små glidebevægelser', ka: 'Tynd', lig: 'Ligg. sternocostalia radiata', fi: 'Hyalin brusk' },
-    { n: 'Interkondrale led og kostokondrale led', type: 'Ægte led, planled (små)', fl: 'Mellem brusk og knogle samt mellem bruskene', fr: 'Små bevægelser, giver brystkassens fjedring', ka: '', lig: '', fi: '' }
+    { n: 'Interkondrale led og kostokondrale led', type: 'Små planled mellem bruskene. De kostokondrale led er bruskforbindelser', fl: 'Mellem brusk og knogle samt mellem bruskene', fr: 'Små bevægelser, giver brystkassens fjedring', ka: '', lig: '', fi: '' }
   ],
   musk: [
     ['Diaphragma', 'Lænderne (crura), nedre ribben, processus xiphoideus', 'Centrum tendineum', 'Vigtigste inspirationsmuskel', 'N. phrenicus (C3–C5)'],

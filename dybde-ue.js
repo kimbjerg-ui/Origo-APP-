@@ -143,7 +143,7 @@ ankel: {
     'Knoglerne: tibia og fibula (malleoler) som en gaffel, talus som "kuglen" i gaflen, calcaneus under.',
     'To led: øvre (hængsel, dorsal- og plantarfleksion) og nedre (inversion og eversion).',
     'Ledbånd: indersiden er stærk (deltoid), ydersiden har tre bånd, hvor ATFL oftest skades.',
-    'Senerne: de passerer under retinakler. Forsiden dorsalfleksion, bagsiden plantarfleksion, siderne eversion.',
+    'Senerne: de passerer under retinakler. Forsiden dorsalfleksion, bagsiden plantarfleksion, ydersiden eversion.',
     'Nerverne: tibialis (bag), fibularis profundus (for), fibularis superficialis (lateralt).'
   ],
   klin: 'Forvridning af ankel (inversionstraume) skader oftest lig. talofibulare anterius. Akillessenerupturer sker ved pludseligt afsæt. Syndesmoseskader ses ved høje forvridninger. Hævelse, kraftige smerter og manglende evne til at støtte på foden efter en skade bør vurderes af en læge.'
