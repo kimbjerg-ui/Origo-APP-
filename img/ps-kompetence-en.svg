@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">Health literacy</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">Four parts. If one breaks, the advice does not get through.</text>
+<defs><marker id="p" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="12" refY="9" orient="auto"><path d="M0,1 L17,9 L0,17 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="130" width="170" height="170" rx="14" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2.5"/>
+<text x="115" y="172" text-anchor="middle" font-size="24" fill="#3E5A9E" font-weight="bold">Find</text>
+<text x="115" y="216" text-anchor="middle" font-size="17" fill="#1C1A17">Where do I</text>
+<text x="115" y="238" text-anchor="middle" font-size="17" fill="#1C1A17">find out?</text>
+<path d="M202 215 L216 215" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<path d="M115 304 L115 372" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<rect x="30" y="380" width="170" height="110" rx="14" fill="#fff" stroke="#3E5A9E" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="115" y="430" text-anchor="middle" font-size="17" fill="#1C1A17">Show where to</text>
+<text x="115" y="452" text-anchor="middle" font-size="17" fill="#1C1A17">read more</text>
+<rect x="220" y="130" width="170" height="170" rx="14" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2.5"/>
+<text x="305" y="172" text-anchor="middle" font-size="24" fill="#2F7D74" font-weight="bold">Understand</text>
+<text x="305" y="216" text-anchor="middle" font-size="17" fill="#1C1A17">What do the</text>
+<text x="305" y="238" text-anchor="middle" font-size="17" fill="#1C1A17">words mean?</text>
+<path d="M392 215 L406 215" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<path d="M305 304 L305 372" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<rect x="220" y="380" width="170" height="110" rx="14" fill="#fff" stroke="#2F7D74" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="305" y="430" text-anchor="middle" font-size="17" fill="#1C1A17">Use everyday</text>
+<text x="305" y="452" text-anchor="middle" font-size="17" fill="#1C1A17">words</text>
+<rect x="410" y="130" width="170" height="170" rx="14" fill="#F6EBD0" stroke="#9A6B12" stroke-width="2.5"/>
+<text x="495" y="172" text-anchor="middle" font-size="24" fill="#9A6B12" font-weight="bold">Judge</text>
+<text x="495" y="216" text-anchor="middle" font-size="17" fill="#1C1A17">Can I</text>
+<text x="495" y="238" text-anchor="middle" font-size="17" fill="#1C1A17">trust it?</text>
+<path d="M582 215 L596 215" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<path d="M495 304 L495 372" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<rect x="410" y="380" width="170" height="110" rx="14" fill="#fff" stroke="#9A6B12" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="495" y="430" text-anchor="middle" font-size="17" fill="#1C1A17">Discuss what</text>
+<text x="495" y="452" text-anchor="middle" font-size="17" fill="#1C1A17">applies to them</text>
+<rect x="600" y="130" width="170" height="170" rx="14" fill="#F7E4DC" stroke="#B5432A" stroke-width="2.5"/>
+<text x="685" y="172" text-anchor="middle" font-size="24" fill="#B5432A" font-weight="bold">Use</text>
+<text x="685" y="216" text-anchor="middle" font-size="17" fill="#1C1A17">What do I do</text>
+<text x="685" y="238" text-anchor="middle" font-size="17" fill="#1C1A17">tomorrow?</text>
+<path d="M685 304 L685 372" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<rect x="600" y="380" width="170" height="110" rx="14" fill="#fff" stroke="#B5432A" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="685" y="430" text-anchor="middle" font-size="17" fill="#1C1A17">Agree on one</text>
+<text x="685" y="452" text-anchor="middle" font-size="17" fill="#1C1A17">first step</text>
+<text x="400" y="112" text-anchor="middle" font-size="17" fill="#6E675B" font-weight="bold">What the person needs to do</text>
+<text x="400" y="520" text-anchor="middle" font-size="17" fill="#6E675B" font-weight="bold">What you can do</text>
+<text x="400" y="565" text-anchor="middle" font-size="18" fill="#B5432A" font-weight="bold">Everyone finds it harder when ill, afraid or tired.</text>
+</svg>

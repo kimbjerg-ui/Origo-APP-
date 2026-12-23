@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">Over og under overfladen</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">Du ser kun toppen</text>
+<rect x="0" y="235" width="800" height="365" fill="#CFE3EE"/>
+<path d="M400 95 L470 160 L520 235 L280 235 L325 165 Z" fill="#fff" stroke="#3E5A9E" stroke-width="3"/>
+<path d="M280 235 L520 235 L640 330 L600 455 L480 555 L330 560 L200 460 L165 330 Z" fill="#EAF3F8" stroke="#3E5A9E" stroke-width="3"/>
+<path d="M0 235 H800" stroke="#3E5A9E" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="400" y="190" text-anchor="middle" font-size="22" fill="#3E5A9E" font-weight="bold">Adfærd</text>
+<text x="400" y="216" text-anchor="middle" font-size="15" fill="#1C1A17">råb, tavshed, et nej</text>
+<text x="400" y="290" text-anchor="middle" font-size="22" fill="#2F7D74" font-weight="bold">Tanker</text>
+<text x="400" y="314" text-anchor="middle" font-size="17" fill="#1C1A17">"Ingen lytter til mig"</text>
+<text x="400" y="362" text-anchor="middle" font-size="22" fill="#2F7D74" font-weight="bold">Følelser</text>
+<text x="400" y="386" text-anchor="middle" font-size="17" fill="#1C1A17">frygt, skam, sorg</text>
+<text x="400" y="434" text-anchor="middle" font-size="22" fill="#2F7D74" font-weight="bold">Erfaringer</text>
+<text x="400" y="458" text-anchor="middle" font-size="17" fill="#1C1A17">"Sidst gik det galt"</text>
+<text x="400" y="506" text-anchor="middle" font-size="22" fill="#2F7D74" font-weight="bold">Behov</text>
+<text x="400" y="530" text-anchor="middle" font-size="17" fill="#1C1A17">tryghed, kontrol</text>
+<text x="125" y="140" text-anchor="middle" font-size="19" fill="#B5432A" font-weight="bold">Det ser du</text>
+<text x="90" y="540" text-anchor="middle" font-size="19" fill="#B5432A" font-weight="bold">Det spørger</text>
+<text x="90" y="564" text-anchor="middle" font-size="19" fill="#B5432A" font-weight="bold">du til</text>
+</svg>

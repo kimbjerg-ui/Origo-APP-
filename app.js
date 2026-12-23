@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=69';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=70';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -8,7 +8,7 @@ import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTil
 import { synopsis } from './synopsis.js?v=70';
 import { mundtlig } from './mundtlig.js?v=17';
 import { kortvis } from './kort.js?v=5';
-import { samtale, samtaleNaeste } from './samtale.js?v=1';
+import { samtale, samtaleNaeste } from './samtale.js?v=2';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
@@ -24,7 +24,7 @@ const dayStr = (d = new Date()) => new Date(d - d.getTimezoneOffset() * 6e4).toI
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return dayStr(d); };
 const app = $('#app');
 // Egne tegninger har en engelsk udgave (-en.svg), som bruges, når sproget er engelsk.
-const ENSVG = new Set(['ca-blikke', 'ca-smil', 'te-balance', 'te-foer', 'te-gang', 'te-gcs', 'te-haand', 'te-rss', 'te-tobs', 'te-tug', 'ergo-analyse', 'ergo-belastning', 'ergo-graduering', 'ergo-greb', 'ergo-haand', 'ergo-nerver', 'ergo-neutral', 'ergo-siddende', 'ergo-venn', 'ht-instruktion', 'ht-pas', 'ht-tilpas', 'jf-fakta', 'jf-formaal', 'jf-tavshed', 'st-aktiv', 'st-glemmekurve', 'st-plan', 'straale-forloeb', 'straale-fraktion', 'straale-volumener', 'sy-injektionssteder', 'sy-lejring', 'sy-pulspunkter', 'sy-smerte', 'sy-tryksaar', 'sy-vener']);
+const ENSVG = new Set(['ps-moed', 'ps-kompetence', 'ps-isbjerg', 'ps-mestring', 'ca-blikke', 'ca-smil', 'te-balance', 'te-foer', 'te-gang', 'te-gcs', 'te-haand', 'te-rss', 'te-tobs', 'te-tug', 'ergo-analyse', 'ergo-belastning', 'ergo-graduering', 'ergo-greb', 'ergo-haand', 'ergo-nerver', 'ergo-neutral', 'ergo-siddende', 'ergo-venn', 'ht-instruktion', 'ht-pas', 'ht-tilpas', 'jf-fakta', 'jf-formaal', 'jf-tavshed', 'st-aktiv', 'st-glemmekurve', 'st-plan', 'straale-forloeb', 'straale-fraktion', 'straale-volumener', 'sy-injektionssteder', 'sy-lejring', 'sy-pulspunkter', 'sy-smerte', 'sy-tryksaar', 'sy-vener']);
 const src = id => { const s = OB.PLANCHER[id]?.src || `img/${id}.webp`, m = /^img\/([a-z-]+)\.svg$/.exec(s); return LANG === 'en' && m && ENSVG.has(m[1]) ? `img/${m[1]}-en.svg` : s; };
 const kilde = id => OB.PLANCHER[id]?.nci ? `Billede: ${OB.PLANCHER[id].cr}, National Cancer Institute (NCI Visuals Online, nr. ${OB.PLANCHER[id].nci}). Offentligt domæne.` : OB.PLANCHER[id]?.cb ? `Planche: R. C. Cabot, Physical Diagnosis (1912)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.py ? `Planche: W. Pye, Elementary Bandaging and Surgical Dressing (1886)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.wo ? `Planche: A. S. Woodwark, Medical Nursing (1914)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.sb ? `Planche: J. Sobotta, Atlas of Human Anatomy (1930), fig. ${OB.PLANCHER[id].sb}. Offentligt domæne.` : OB.PLANCHER[id]?.cu ? `Planche: D. J. Cunningham, Text-book of Anatomy (1909), fig. ${OB.PLANCHER[id].cu}. Offentligt domæne.` : OB.PLANCHER[id]?.sp ? `Planche: W. Spalteholz, Hand Atlas of Human Anatomy (1930), fig. ${OB.PLANCHER[id].sp}. Offentligt domæne.` : OB.PLANCHER[id]?.sv ? 'Illustration: Servier Medical Art, CC BY 4.0.' : OB.PLANCHER[id]?.os ? 'Figur: OpenStax, Anatomy and Physiology 2e, CC BY-NC-SA 4.0.' : OB.PLANCHER[id]?.src ? 'Diagram: Origo.' : `Gray's Anatomy, fig. ${id.slice(1).replace(/[a-z]+$/, '')}.`;
 
@@ -766,7 +766,7 @@ function gennemsyn() {
   const NK = 'origo-gennemsyn'; let G = {}; try { G = JSON.parse(localStorage.getItem(NK) || '{}'); } catch (e) { } G.s ||= {};
   const gem = () => { try { localStorage.setItem(NK, JSON.stringify(G)); } catch (e) { } };
   const A = [...DAG().map(c => ({ id: 'patient-' + c.id, t: c.titel, h: `<p>${esc(c.sker)}</p>${c.q.map(q => `<p><b>${esc(q.q)}</b></p><ul>${q.a.map((a, j) => `<li${j === q.r ? ' class="ja"' : ''}>${j === q.r ? '✓ ' : ''}${esc(a)}</li>`).join('')}</ul><p>${esc(q.x)}</p>`).join('')}<p><b>Husk:</b> ${esc(c.husk)}</p><ul>${c.hold.map(h => `<li><b>${esc(h[1])}:</b> ${esc(h[2])}</li>`).join('')}</ul>` })),
-    ...SAMT().map(k => ({ id: 'samtale-' + k.id, t: 'Samtale: ' + k.titel, h: `<p>${esc(k.hvem)}. ${esc(k.hvor)}</p>${k.ture.map(t => `<p><b>${esc(t.siger)}</b></p><ul>${t.svar.map(a => `<li${a.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][a.p]} ${esc(a.t)}<br><i>${esc(a.r)}</i><br><span class="mut">${esc(a.h)}</span></li>`).join('')}</ul>`).join('')}<p>${k.raad.map(esc).join(' ')}</p><p>${esc(k.bag)}</p>` })),
+    ...SAMT().map(k => ({ id: 'samtale-' + k.id, t: 'Samtale: ' + k.titel, h: `<p>${esc(k.hvem)}. ${esc(k.hvor)}</p>${k.ture.map(t => `<p><b>${esc(t.siger)}</b></p><ul>${t.svar.map(a => `<li${a.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][a.p]} ${esc(a.t)}<br><i>${esc(a.r)}</i><br><span class="mut">${esc(a.h)}</span></li>`).join('')}</ul>`).join('')}<p>${k.raad.map(esc).join(' ')}</p><p>${esc(k.bag)}</p><p><b>Teorien bag:</b> ${esc(k.teori)} <i>${esc(k.sikker)}</i></p>` })),
     { id: 'setgaet', t: 'Set eller gættet?', h: SAMD().set.map(q => `<p>${q.s ? '👁' : '?'} <b>${esc(q.t)}</b>: ${esc(q.h)}</p>`).join('') },
     ...[['lyt', 'Lyt bedre'], ['laes', 'Læs personen'], ['trappe', 'Løs en konflikt'], ['reak', 'Sådan kan folk reagere']].map(([id, t]) => ({ id: 'samtale-' + id, t, h: SAMD()[id].map(r => `<p><b>${esc(r[0])}</b>: ${r.slice(1).map(esc).join(' / ')}</p>`).join('') })),
     ...LOMME().map(k => ({ id: 'lomme-' + k.id, t: 'Lommekort: ' + k.titel, h: `<p>${esc(k.naar)}</p><ul>${k.trin.map(t => `<li><b>${esc(t[0])}:</b> ${esc(t[1])}</li>`).join('')}</ul><p><b>Husk:</b> ${esc(k.husk)}</p>` }))];
@@ -1063,7 +1063,7 @@ function lesson(kap, i) {
   function plates() {
     const pid = l.plancher[fig.p], p = OB.PLANCHER[pid]; if (!p) { body.innerHTML = '<p class="mut">Der er ingen figurer til denne lektion endnu.</p>'; return; }
     body.innerHTML = `<div class="plate"><button class="pimg" id="pBig" aria-label="Åbn ${esc(p.t)} i fuld størrelse"><img src="${src(pid)}" alt="${esc(p.t)}"></button>
-      <div class="pcap"><b>${p.sv ? 'Illustration' : p.os ? 'OpenStax' : p.src ? 'Diagram' : 'Fig. ' + esc(pid.slice(1).replace(/[a-z]+$/, ''))}</b> · ${esc(p.t)}. ${esc(p.d)}${p.os ? ' <span class="mut">CC BY-NC-SA 4.0</span>' : p.sv ? ' <span class="mut">CC BY 4.0</span>' : ''}</div>
+      <div class="pcap"><b>${p.sv ? 'Illustration' : p.os ? 'OpenStax' : p.src ? 'Diagram' : 'Fig. ' + esc(pid.slice(1).replace(/[a-z]+$/, ''))}</b> · <span>${esc(p.t)}</span>. <span>${esc(p.d)}</span>${p.os ? ' <span class="mut">CC BY-NC-SA 4.0</span>' : p.sv ? ' <span class="mut">CC BY 4.0</span>' : ''}</div>
       <div class="thumbs">${l.plancher.map((x, j) => `<button aria-pressed="${j === fig.p}" data-p="${j}" aria-label="${esc(OB.PLANCHER[x].t)}"><img src="${src(x)}" alt=""></button>`).join('')}</div></div>`;
     $('#pBig').onclick = () => openPlate(pid, l.plancher);
     if (l.plancher.length > 1) { $('#pBig').insertAdjacentHTML('afterend', `<button class="pnav pv" aria-label="Forrige planche"${fig.p ? '' : ' disabled'}>‹</button><button class="pnav nx" aria-label="Næste planche"${fig.p < l.plancher.length - 1 ? '' : ' disabled'}>›</button>`); body.querySelector('.pv').onclick = () => step(-1); body.querySelector('.nx').onclick = () => step(1); swipe($('#pBig'), step); }

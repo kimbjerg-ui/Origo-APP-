@@ -43,7 +43,7 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 | 14 (før XXI) | Nervesystem og sanser | 3 | 24 | 3 | Egen tegning 3 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
 | 15 (før XXII) | Vitale tegn og observation | 3 | 24 | 3 | Egen tegning 3 | Ja | Klinik: sygeplejerske (farmakologi og patologi også læge) |
 | 16 (før XXIII) | Nyre, væske og hormoner | 4 | 33 | 4 | Egen tegning 4 | Ja | Fysiologi: læge, biomedicinsk analytiker eller sygeplejerske |
-| 17 (før XXIV) | Psykologi og kommunikation | 4 | 32 | 4 | Egen tegning 4 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
+| 17 (før XXIV) | Psykologi og kommunikation | 6 | 48 | 6 | Egen tegning 8 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
 | 18 (før XXV) | Etik, jura og patientrettigheder | 3 | 27 | 3 | Egen tegning 3 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
 | 19 (før XXVI) | Videnskabelig metode og evidens | 3 | 27 | 3 | Egen tegning 3 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |
 | 20 (før XXVII) | Folkesundhed og forebyggelse | 3 | 25 | 3 | Egen tegning 3 | Ja | Fag og lovstof: underviser eller jurist/folkesundhedsfaglig (regler ændrer sig) |

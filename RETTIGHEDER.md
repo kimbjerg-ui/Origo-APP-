@@ -488,3 +488,7 @@ TOBS nævnes ved navn og princip. Selve pointskemaet er ikke gengivet. Rettighed
 ## Samtaletræning (23. dec. 2026)
 
 Tolv opdigtede samtaler i egne ord (`data/samtaler.js`) og to fælles lommekort. Intet er kopieret fra kommunikationsmodeller eller undervisningsmateriale. Slået op hos: Sundhedsstyrelsens lommekort om tolkning (maj 2025), Nationalt Videnscenter for Demens og sundhed.dk (råd om kommunikation ved demens) og AHRQ (teach-back), sundhed.dk og Røde Kors (krisereaktioner) og Barrett m.fl. 2019 (følelser kan ikke aflæses sikkert ud fra ansigtet alene). Siden om konflikter bruger Origos egen trappe med fire trin og ikke den kendte konflikttrappes trin, tekst eller tegning. En samtale om selvmordstanker er bevidst ikke med, før en fagperson har skrevet eller godkendt den.
+
+## Psykologi V og VI og "Teorien bag" (23. dec. 2026)
+
+Egne tekster og fire egne tegninger (`img/ps-moed`, `ps-kompetence`, `ps-isbjerg`, `ps-mestring`, dansk og engelsk). Teorierne er almen viden og gengivet med egne ord; ingen figurer, spørgeskemaer eller definitioner er kopieret (fx ikke Antonovskys skema eller sundhedskompetence-skemaer). Slået op hos: Howick m.fl. 2018 (empati), Sundhedsstyrelsen 2022 (sundhedskompetence), Lazarus og Folkman 1984, FitzGerald og Hurst 2017 (ubevidste fordomme), Maunder og Hunter 2016 (tilknytning), Talevski m.fl. 2020 og Vick m.fl. 2026 (teach-back), Cochrane 2018 og 2023 (nedtrapning og motiverende samtale).

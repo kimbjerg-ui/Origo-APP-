@@ -37,9 +37,10 @@ export function samtale(c, id) {
     const n = samtaleNaeste(L, S), navn = s.hvem.split(',')[0];
     app.querySelector('.sam').innerHTML = `<div class="samslut"><div class="kick">${esc(s.titel)}</div><h1>${p >= 84 ? (s.id === 'truer' ? 'Du passede på dig selv' : 'Personen føler sig hørt') : p >= 50 ? 'Godt på vej' : 'Prøv den igen'}</h1>
       <div class="card samo"><b>Hvad kan ligge bag?</b><p>${esc(s.bag)}</p></div>
+      <details class="card samteo"><summary><b>Teorien bag</b></summary><p>${esc(s.teori)}</p><p class="samned">Hvor sikkert er det?</p><p>${esc(s.sikker)}</p>${c.laes(s.lek)}</details>
       <h2>Tag det her med</h2><ol class="kvliste">${s.raad.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
       <div class="card samo"><b>Øv den højt med en anden</b><p>Den ene er ${esc(navn)}, og den anden er dig. Læs situationen, luk telefonen, og tag samtalen med jeres egne ord. Byt roller bagefter, og slut med at sige én ting, der virkede, og én ting, I ville prøve næste gang.</p></div>
-      <div class="kvvalg">${n ? `<a class="btn acc" href="#samtale/${n.id}">Næste: ${esc(n.titel)}</a>` : ''}<button class="btn line" id="samR">Tag samtalen igen</button><a class="btn ghost" href="#samtale/reaktioner">Sådan kan folk reagere</a><a class="btn ghost" href="#samtale">Alle samtaler</a>${c.laes(s.lek)}</div></div>`;
+      <div class="kvvalg">${n ? `<a class="btn acc" href="#samtale/${n.id}">Næste: ${esc(n.titel)}</a>` : ''}<button class="btn line" id="samR">Tag samtalen igen</button><a class="btn ghost" href="#samtale/reaktioner">Sådan kan folk reagere</a><a class="btn ghost" href="#samtale">Alle samtaler</a></div></div>`;
     app.querySelector('#samR').onclick = () => samtale(c, id); window.scrollTo(0, 0);
   }
   tur(); window.scrollTo(0, 0);

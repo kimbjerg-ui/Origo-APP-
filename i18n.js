@@ -4,7 +4,7 @@
 import * as EN from './lang/en.js';
 import { N, NAVNSPROG } from './navne.js?v=70';
 const NAVNEAKTIV = NAVNSPROG !== 'la';
-import { PLANCHER as PL_EN } from './lang/plancher-en.js?v=69';
+import { PLANCHER as PL_EN } from './lang/plancher-en.js?v=70';
 Object.assign(EN.EXACT, PL_EN);
 const ORDBOG = { en: EN };
 export const SPROG = [['da', 'Dansk'], ['en', 'English']];

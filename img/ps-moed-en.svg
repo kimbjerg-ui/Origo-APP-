@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">Meeting the person</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">Three attitudes that build trust (Carl Rogers)</text>
+<circle cx="400" cy="230" r="135" fill="#3E5A9E" fill-opacity=".16" stroke="#3E5A9E" stroke-width="3"/>
+<circle cx="300" cy="400" r="135" fill="#2F7D74" fill-opacity=".16" stroke="#2F7D74" stroke-width="3"/>
+<circle cx="500" cy="400" r="135" fill="#9A6B12" fill-opacity=".16" stroke="#9A6B12" stroke-width="3"/>
+<text x="400" y="160" text-anchor="middle" font-size="21" fill="#3E5A9E" font-weight="bold">Empathy</text>
+<text x="400" y="190" text-anchor="middle" font-size="17" fill="#1C1A17">I try to</text>
+<text x="400" y="212" text-anchor="middle" font-size="17" fill="#1C1A17">understand you</text>
+<text x="245" y="420" text-anchor="middle" font-size="21" fill="#2F7D74" font-weight="bold">Acceptance</text>
+<text x="245" y="450" text-anchor="middle" font-size="17" fill="#1C1A17">I do not</text>
+<text x="245" y="472" text-anchor="middle" font-size="17" fill="#1C1A17">judge you</text>
+<text x="555" y="420" text-anchor="middle" font-size="21" fill="#9A6B12" font-weight="bold">Genuineness</text>
+<text x="555" y="450" text-anchor="middle" font-size="17" fill="#1C1A17">I mean</text>
+<text x="555" y="472" text-anchor="middle" font-size="17" fill="#1C1A17">what I say</text>
+<circle cx="400" cy="343" r="48" fill="#1C1A17"/>
+<text x="400" y="350" text-anchor="middle" font-size="21" fill="#fff" font-weight="bold">Trust</text>
+<text x="400" y="575" text-anchor="middle" font-size="20" fill="#B5432A" font-weight="bold">Ask: "What matters to you?"</text>
+</svg>

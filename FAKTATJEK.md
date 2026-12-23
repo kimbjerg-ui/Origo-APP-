@@ -40,3 +40,8 @@ Førstehjælpens tre hovedpunkter (Falck 2025), Kostrådscirklens seks grupper (
 - Sundhedsstyrelsen 2023: Anbefalinger for fysisk aktivitet, voksne 18-64 år
 - Fødevarestyrelsen: Fakta om Kostrådscirklen
 - Sundhed.dk: Opfølgning på stikskader; Nordiske næringsstofanbefalinger
+
+## Rettet 23. dec. 2026: psykologi
+
+- "Folk lægger ofte mest mærke til kropssproget" er fjernet, da der ikke er fundet belæg. Ny tekst: kropssprog er et tegn, så spørg.
+- "Motiverende samtale er mere effektivt end formaninger" er ændret. Forskningen viser små og mest kortvarige effekter.
