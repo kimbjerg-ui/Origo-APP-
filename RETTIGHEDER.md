@@ -514,3 +514,7 @@ Elleve skemaer er tegnet om med Origos egen tegnemotor (`gen/scener.py`), med sa
 ## Anden runde scener og billedfelter (natten til 23. dec. 2026)
 
 Atten skemaer mere og forsidens fire billedfelter er tegnet med Origos egen tegnemotor (`gen/scener2.py`). Den faglige tekst er den samme som før, enkelte steder kortet ned. Velkomstsiderne laves nu af `gen/velkomst.py`. HLR-tegningen viser princippet og bør ses af en førstehjælpsinstruktør.
+
+## Forside efter studie (23. dec. 2026)
+
+Tyve nye billedfelter er tegnet med Origos egen tegnemotor (`gen/felter.py`). Hvilke fire felter hvert studie får, står i `OB.FORSIDE` i `data/faggrupper.js`. Udvalget er Origos eget bud og bør ses af en studerende eller fagperson fra hvert fag.

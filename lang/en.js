@@ -301,6 +301,7 @@ export const EXACT = {
   "Hvilke øvelser vælger du?": "Which exercises do you choose?",
   "Svar højt på tid": "Answer aloud against the clock",
   "Hurtig hjælp i praktikken": "Quick help on placement",
+  'Vigtigst på dit studie': 'Most important for your programme',
   'Dagens repetition': "Today's review", 'kort': 'cards', 'Start runden': 'Start the round', 'Eksamen · 2. semester': 'Exam · 2nd semester',
   'Regioner, generelle spørgsmål, fysiologi og prøveeksamen': 'Regions, general questions, physiology and mock exam',
   'Modelbesvarelser, stikord og mundtlig træning på tid.': 'Model answers, key points and timed oral practice.', 'Åbn eksamen →': 'Open exam →',
