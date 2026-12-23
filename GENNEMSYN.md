@@ -206,3 +206,7 @@ Formen følger skolens eksamensopgave for 2. semester, del 2: den studerende tr�
 ## Forsiden
 
 Forsiden viser ét vigtigt kort, kroppen i 3D, tre genveje og fire kapitler. Genvejene for hvert studie står i `OB.FORSIDE` i `data/faggrupper.js` og er Origos bud. Bed én fra hvert studie om at svare på: Er det de tre vigtigste? Har man åbnet holdets stof med holdkoden, står den mundtlige eksamen øverst, indtil eksamensdatoen er passeret.
+
+## Hyppige skader
+
+`data/skader.js` har 27 skader med situation, struktur, årsag, tegn, undersøgelse og faresignaler på dansk og engelsk. De er skrevet til Origo ud fra almindelig faglig viden og skal ses igennem af en fysioterapeut. Se især "Vær obs på". De vises under Øvelser, i 3D-modellerne og som "Klinisk relevans" på eksamensregionerne.

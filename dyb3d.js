@@ -33,7 +33,7 @@ export async function dybde(c, id, arg = '') {
   function start() {
     ro(); tema = null; valgt = null; spil = null; vis(ALLE().filter(k => typ(k) === 'm' || typ(k) === 'x' || R.foerst(k))); v.vaelg(null); se(R.sider[0][0]);
     inf.innerHTML = `<a class="krti" href="#kroppen">← ${D('Hele kroppen', 'The whole body')}</a><p class="krx">${D(`Vælg, hvad du vil se nærmere på. ${P(R.navn)} har ${ALLE().length} dele, du kan trykke på.`, `Choose what to look at. ${P(R.navn)} has ${ALLE().length} parts you can tap.`)}</p><div class="krtm">${TEMA.map(t => `<button type="button" data-t="${t.id}" style="--f:${t.f}">${P(t.n)}</button>`).join('')}</div>
-      <h2 class="krq">${D('Se det bevæge sig', 'See it move')}</h2><div class="krg">${R.start.map(([k, t]) => `<button class="chip" type="button" data-b="${k}">${P(t)}</button>`).join('')}</div>`;
+      <h2 class="krq">${D('Se det bevæge sig', 'See it move')}</h2><div class="krg">${R.start.map(([k, t]) => `<button class="chip" type="button" data-b="${k}">${P(t)}</button>`).join('')}</div>${OB.SKADER ? `<a class="btn line" style="margin-top:16px" href="#skader/omr/${R.id}">${D('Se hyppige skader', 'See common injuries')}</a>` : ''}`;
     inf.querySelectorAll('[data-t]').forEach(b => b.onclick = () => aabn(b.dataset.t)); inf.querySelectorAll('[data-b]').forEach(b => b.onclick = () => gang(b.dataset.b));
   }
   const nogler = t => (t.dele || []).flatMap(d => L(d[1])).filter(k => v.dele[k]);

@@ -136,6 +136,9 @@ export function krav(r, E, F) {
   G.push({ id: 'nerv', nr: 5, n: 'Nerver', sig: 'Dannelse, forløb og innervation.', p: r.nerv.map(n => ({ id: 'nerv:' + slug(n[0]), t: n[0], u: 'Rødder, forløb og hvad den forsyner', nerv: n, svar: dl([['Dannes af', n[1]], ['Forløb', n[2]], ['Forsyner', n[3]], ['Klinik', n[4]]]) })) });
   G.push({ id: 'demo', nr: '', n: 'Vis det på skelet, model eller dig selv', sig: 'Det er også en praktisk eksamen.', p: r.demo.map(d => ({ id: 'demo:' + slug(d), t: d, u: '', svar: '' })) });
   if (KAR[r.id]) G.push({ id: 'kar', nr: '', n: 'Kar og lymfe', ekstra: 1, sig: 'Hører ikke til de fem punkter, men er undervist, og censor må spørge uden for regionen.', p: KAR[r.id].map(([n, a, b, c]) => ({ id: 'kar:' + slug(n), t: n, u: 'Forløb og grene', svar: dl([['Forløb', a], ['Forsyner eller modtager', b], ['Husk', c]]) })) });
+  // Hyppige skader i regionen (data/skader.js)
+  const K = (window.OB?.SKADER?.[0] || []).filter(x => x.reg.includes(r.id));
+  if (K.length) G.push({ id: 'klin', nr: '', n: 'Klinisk relevans', ekstra: 1, sig: 'Hyppige skader i regionen. Hører ikke til de fem punkter, men giver gode eksempler, når du forklarer.', p: K.map(x => ({ id: 'klin:' + x.id, t: x.navn, u: 'Struktur, årsag, tegn og test', tred: x.tre, svar: dl([['Skadet', x.a[0]], ['Sådan sker det', x.mek], ['Tegn', x.tegn], ['Undersøgelse', x.test], ['Vær obs på', x.obs]]) })) });
   return uddyb(r, G);
 }
 
@@ -160,7 +163,7 @@ const HUSK = new Map();
 export function slide(p, r, F) {
   if (!F) return null; const noegle = r.id + p.id; if (HUSK.has(noegle)) return HUSK.get(noegle);
   let navn = p.t.replace(/\([^)]*\)/g, ' ').replace(/\b(mm?|nn?|ligg?|aa?|vv?|lnn|artt?|m)\.\s*/gi, ' ').split(/ og |,|:|\//)[0].trim().toLowerCase(), ud = null;
-  if (navn.length > 4 && !/^(bev|demo|fi)/.test(p.id)) ydre: for (const f of F.filer.filter(f => f.reg.includes(r.id))) for (const s of f.s) if (s.nr > 2 && s.l.join(' ').toLowerCase().replace(/\s+/g, ' ').includes(navn)) { ud = { f, nr: s.nr }; break ydre; }
+  if (navn.length > 4 && !/^(bev|demo|fi|klin)/.test(p.id)) ydre: for (const f of F.filer.filter(f => f.reg.includes(r.id))) for (const s of f.s) if (s.nr > 2 && s.l.join(' ').toLowerCase().replace(/\s+/g, ' ').includes(navn)) { ud = { f, nr: s.nr }; break ydre; }
   HUSK.set(noegle, ud); return ud;
 }
 export const svarHtml = (p, r, F) => { const s = slide(p, r, F); return `${p.svar || ''}${s || p.tred ? `<p class="kvl">${p.tred ? `<a href="#kroppen/${p.tred}">Vis i 3D</a>` : ''}${s ? `<a href="#eks/f-${s.f.id}/${s.nr}">Nævnt på slide ${s.nr} i ${esc(s.f.t)}</a>` : ''}</p>` : ''}`; };

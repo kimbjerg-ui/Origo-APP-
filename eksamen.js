@@ -1,4 +1,4 @@
-import { kravSek, kravWire, runde, igen, andel, roert, skal } from './eksamenkrav.js?v=2';
+import { kravSek, kravWire, runde, igen, andel, roert, skal } from './eksamenkrav.js?v=3';
 // Origo · Eksamen. Regioner, generelle spørgsmål, fysiologi, prøveeksamen og mundtlig træning.
 // Bygges til eksamen.js sammen med figur-hjælperne (se build).
 let X; // kontekst fra app.js
