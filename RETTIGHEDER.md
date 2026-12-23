@@ -390,6 +390,8 @@ Kilde: Johannes Sobotta (død 1945), Atlas of Human Anatomy, 4. engelske udgave 
 
 ## Sygeplejeplancher (18. dec. 2026): 57 figurer, `data/sygepleje.js`
 
+**Opdateret 23. dec. 2026:** Kapitlet "Sygepleje i billeder" bruger nu Origos egne tegninger (`img/sb-*.svg`, lavet med `gen/sygepleje.py`). De gamle figurer kan stadig findes under Opslag.
+
 Kilder, begge scannet af Wellcome Collection med Public Domain Mark: Walter Pye, Elementary Bandaging and Surgical Dressing (London 1886, b21778656; 25 figurer) og A. S. Woodwark, Medical Nursing (London 1914, b21165488; Woodwark døde 1945; 32 figurer inkl. 6 feberkurver). Begge frie i USA (udgivet før 1931) og i EU for Woodwarks vedkommende. Pye: udgivet 1886, så forfatteren skulle være død efter 1955 for at være beskyttet i EU, hvilket er usandsynligt, men dødsåret er ikke verificeret. Illustratørerne er ikke identificeret. Ikke brugt: Practical Nursing (Maxwell og Pope, 1914), da medforfatteren Amy Popes dødsår ikke kunne findes; Bowsers bandageringsbog og Humphrys Manual of Nursing (begge "In copyright" hos Wellcome). Figurnumre er aflæst fra siderne; feberkurvernes sygdomsnavne er udledt af teksten omkring dem. Ikke juridisk rådgivning; jurist bør bekræfte før salg.
 
 ## Kapitel LI "Sygepleje i billeder" (18. dec. 2026): `data/sygeplejebilleder.js`

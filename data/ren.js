@@ -23,7 +23,7 @@ OB.REN = {
     sygeplejepraksis2: true, // egne tekster og tre egne tegninger (vener, smerteskala, tryksår), ingen doser
     sygeplejepraksis: true, // egne tekster og tre egne tegninger (pulspunkter, injektionssteder, lejring), ingen doser
     klinundersoegelse: true, // egne tekster, Cabot 1912, ingen doser
-    sygeplejebilleder: true, // egne tekster, gamle rettighedsfrie tegninger (Pye 1886, Woodwark 1914), ingen doser, jf. RETTIGHEDER.md
+    sygeplejebilleder: true, // egne tekster og egne tegninger (gen/sygepleje.py), ingen doser, jf. RETTIGHEDER.md
     forflytning: true, // egne tekster og tre egne tegninger, faglig reference (Arbejdstilsynet), intet kopieret
     mikrobiologi: true, // egne tekster og tre egne tegninger, intet kopieret (OpenStax er CC BY-NC-SA og bruges ikke)
     nervesystem: true, // egne tekster og tre egne tegninger, intet kopieret

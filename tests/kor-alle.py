@@ -174,6 +174,10 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         except Exception: ok('Kroppen åbner uden fejl', 'WebGL' in str(pg.inner_text('#krS')) or 'kunne ikke' in pg.inner_text('#krS'), str(_f[:2]))
         c.close(); _m = re.search(r"const MOBIL = new Set\('([^']+)'", open(f'{ROD}/app.js', encoding='utf-8').read()).group(1).split()
         ok('Alle telefontegninger findes', all(os.path.exists(f'{ROD}/img/d-{x}{e}-m.svg') for x in _m for e in ('', '-en')))
+        # Teksten på skemaerne kan læses ud af alle svg-plancher, og telefonen viser den under tegningen
+        c = b.new_context(viewport={'width': 390, 'height': 780}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:'syg'}))}"); pg.goto(U + 'app.html#sygeplejebilleder-2'); pg.wait_for_selector('.ptx', timeout=9000)
+        r = pg.evaluate("async()=>{const {plantekst}=await import('./plantekst.js?v=1'),o=[];const u=[...new Set(Object.values(OB.LEKTIONER).flat().flatMap(l=>l.plancher||[]).map(i=>(OB.PLANCHER[i]||{}).src).filter(s=>/\\.svg$/.test(s||'')))];for(const x of u)if(!(await plantekst(x)).length)o.push(x);return o}")
+        ok('Teksten kan læses ud af alle skemaer', not r, str(r[:6])); pg.click('.ptx summary'); ok('Telefonen viser teksten på et skema', '112' in pg.inner_text('.ptx')); c.close()
         # 4. Anatomi-quizzen er synlig, hvor anatomi er kernestof
         fs = []
         for u, vent in (('fys', 'stor'), ('erg', 'stor'), ('med', 'stor'), ('rad', 'stor'), ('syg', 'link'), ('sosu', 'link'), ('bio', '')):
