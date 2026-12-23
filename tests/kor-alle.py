@@ -191,12 +191,21 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         ok('Kroppen står på forsiden', pg.locator('a.krokort').count() == 1); pg.goto(U + 'app.html#kroppen')
         try: pg.wait_for_selector('#krF', timeout=30000); ok('Kroppen åbner uden fejl', not _f, str(_f[:2]))
         except Exception: ok('Kroppen åbner uden fejl', 'WebGL' in str(pg.inner_text('#krS')) or 'kunne ikke' in pg.inner_text('#krS'), str(_f[:2]))
-        r = pg.evaluate("""async()=>{const m=await import('./bevaeg.js?v=1'),o=[],K=OB.KROP;for(const b in m.BEV)for(let t=0;t<1;t+=.02)if(/null/.test(JSON.stringify(m.BEV[b].f(t))))o.push('tal '+b);for(const k in m.VISER)if(!m.BEV[m.VISER[k]]||!(OB.MUSKLER[k]||K.ekstra[k]))o.push('viser '+k);for(const g of K.goer)if(!m.BEV[g[0]])o.push('mangler '+g[0]);
+        r = pg.evaluate("""async()=>{const m=await import('./bevaeg.js?v=2'),o=[],K=OB.KROP;for(const b in m.BEV)for(let t=0;t<1;t+=.02)if(/null/.test(JSON.stringify(m.BEV[b].f(t))))o.push('tal '+b);for(const b in m.BEV)if(!m.VIS[b]||m.VIS[b].some(l=>!m.LED[l]))o.push('led '+b);for(const b in m.ENKELT)if(!m.VIS[b]||m.udfoer(b).some(k=>!(OB.MUSKLER[k]||K.ekstra[k])))o.push('enkelt '+b);for(const k in m.VISER)if(!m.BEV[m.VISER[k]]||!(OB.MUSKLER[k]||K.ekstra[k]))o.push('viser '+k);for(const g of K.goer)if(!m.BEV[g[0]])o.push('mangler '+g[0]);
           for(const k in OB.MUSKLER)for(const p of [[-.1,1.2,0],[-.22,1.1,0],[-.08,.45,0],[-.08,.05,0],[-.02,1.5,0]]){const w=m.vaegt(k,p).v.reduce((n,x)=>n+x[1],0);if(Math.abs(w-1)>1e-6)o.push('vægt '+k)}return o}""")
         ok('Bevægelser: alle vinkler og vægte er gyldige', not r, str(r[:5]))
         if pg.locator('#krF').count():
-            for g in ('trappe', 'kasse', 'arm', 'taa', 'kig', 'aande'): pg.click(f'[data-g={g}]'); pg.wait_for_selector('#krPa'); pg.wait_for_timeout(120); pg.click('#krZ')
+            for g in ('trappe', 'kasse', 'arm', 'taa', 'loeft', 'greb', 'kig', 'aande'): pg.click(f'[data-g={g}]'); pg.wait_for_selector('#krPa'); pg.wait_for_timeout(120); pg.click('#krZ')
+            pg.click('[data-pl=s]'); pg.click('[data-en=knbuk]'); pg.wait_for_selector('#krPl dl'); ok('Kroppen: plan og akse vises til en bevægelse', 'Transversalakse' in pg.inner_text('#krPl') and pg.locator('.krla span').count() == 3, pg.inner_text('#krPl')[:80]); pg.click('#krZ')
             pg.evaluate("location.hash='#kroppen/b_ossacarpi'"); pg.wait_for_selector('[data-de]', timeout=30000); pg.locator('[data-de]').nth(4).click(); ok('Kroppen: man kan vælge en enkelt lille knogle', 'Os scaphoideum' in pg.inner_text('.krk h2'), pg.inner_text('.krk h2')); ok('Kroppen: bevægelser kører uden fejl', not _f, str(_f[:2]))
+        pg.goto(U + 'app.html#kroppen/fod'); pg.wait_for_timeout(1500)
+        if pg.locator('.kro').count(): 
+            r = pg.evaluate("""async()=>{const {FODTJEK:F}=await import('./fod3d.js?v=1'),T=await import('three'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'),{MeshoptDecoder}=await import('three/addons/libs/meshopt_decoder.module.js'),g=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('3d/fod.glb'),K=new Set(),o=[];g.scene.traverse(n=>{if(n.userData?.t)K.add(n.userData.k)});
+              const har=k=>F.X[k]||F.EKS[k]||OB.MUSKLER[k]||/^(k_|art_cart)/.test(k);for(const k of K)if(!har(k))o.push('uden tekst '+k);for(const k in F.X){if(!K.has(k))o.push('findes ikke '+k);if(F.X[k].slice(1,3).some(t=>t.split('|').length!==2))o.push('mangler sprog '+k)}for(const k in F.EKS)if(!K.has(k)||!OB.KROP.ekstra[F.EKS[k]])o.push('eks '+k);
+              const brugt=[...F.TEMA.flatMap(t=>(t.dele||[]).flatMap(d=>d[1].split(' ')).concat(t.med?t.med.split(' '):[])),...F.LEDDENE.flatMap(l=>(l.br+' '+l.li).split(' '))].filter(Boolean);for(const k of brugt)if(!K.has(k))o.push('tema '+k);
+              const i=new Set(brugt);for(const k of K)if(!i.has(k)&&!/^(k_|art_cart|capsule_of_talocrural)/.test(k))o.push('ikke i noget tema '+k);
+              const J=Array.from({length:51},()=>new T.Matrix4()),B=F.FODBEV;for(const b in B.BEV)for(let t=0;t<1;t+=.05){const q=B.BEV[b].f(t);B.stil(T,q,J);for(const l of B.VIS[b]){const u=B.maal(T,l,q,J);if(![u.p.x,u.a.y,u.e.z,u.v].every(isFinite))o.push('tal '+b)}}return [K.size,o]}""")
+            ok('Foden i dybden: alle dele har navn, tekst på to sprog og plads i et tema', not r[1], f'{r[0]} dele ' + str(r[1][:6]))
         c.close(); _m = re.search(r"const MOBIL = new Set\('([^']+)'", open(f'{ROD}/app.js', encoding='utf-8').read()).group(1).split()
         ok('Alle telefontegninger findes', all(os.path.exists(f'{ROD}/img/d-{x}{e}-m.svg') for x in _m for e in ('', '-en')))
         # Teksten på skemaerne kan læses ud af alle svg-plancher, og telefonen viser den under tegningen

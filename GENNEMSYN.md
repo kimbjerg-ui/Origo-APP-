@@ -157,8 +157,18 @@ På telefonen kan teksten på alle skemaer læses stort under tegningen (`plante
 
 ## Kroppen: bevægelser og dele (23. dec. 2026, aften)
 
-`bevaeg.js` giver kroppen 17 led. Bevægelserne er forenklede og skal ses igennem af en fysioterapeut:
+`bevaeg.js` giver kroppen 51 led. Bevægelserne er forenklede og skal ses igennem af en fysioterapeut:
 - De seks hverdagsbevægelser: trappe, kasse, armbøjning, tåstand, kig over skulderen og vejrtrækning (vist lidt større end i virkeligheden).
-- "Se den arbejde": passer bevægelsen til hver muskel? Listen står i `M` i `bevaeg.js`. Skulderbladet følger ikke med, når armen løftes, og fingrene bøjer ikke, så trapezius, rhomboideus, serratus, levator scapulae og de lange fingermuskler har ingen bevægelse.
+- "Se den arbejde": passer bevægelsen til hver muskel? Listen står i `M` i `bevaeg.js`, og hjælpemusklerne i `MED`.
 - De danske og latinske navne på 319 dele (`OB.KROPDEL` i `data/krop.js`).
 - Fibrene på musklerne er tegnet af appen og viser kun den omtrentlige retning.
+- Planer og akser: hvert led i `LED` i `bevaeg.js` har plan, akse, vinkel og navne på bevægelsen. Tjek især tommelen (bøjer i frontalplanet), fodens inversion og eversion (vist om en lige sagittalakse, men den rigtige akse er skrå) og skulderbladet.
+- Skulderrytmen: skulderbladet står stille de første 30 grader og drejer derefter cirka 1 grad for hver 2 i skulderleddet. Kravebenets del er forenklet.
+
+## Foden i dybden (`fod3d.js`)
+
+Skal ses igennem af en fysioterapeut:
+- Navne og tekster til ledbånd, retinakler, seneskeder, slimsække, sesamknogler, nerver og kar (`X`), og de syv led (`LEDDENE`).
+- Lig. talofibulare posterius findes ikke i kilden. Det står på siden.
+- Bevægelserne: ankelled -20 til 40 grader, subtalart led -10 til 20 grader om en skrå akse (42 grader op, cirka 20 grader indad), tæer op til 60 grader. Ledbåndene følger knoglerne, men modellen regner ikke på, hvor stramme de er.
+- Modellen kalder den forreste del af deltabåndet både tibiotalar og tibiospring. Hvilket navn skal bruges?
