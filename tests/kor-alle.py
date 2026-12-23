@@ -184,6 +184,17 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         c = b.new_context(viewport={'width': 390, 'height': 780}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:'syg'}))}"); pg.goto(U + 'app.html#sygeplejebilleder-2'); pg.wait_for_selector('.ptx', timeout=9000)
         r = pg.evaluate("async()=>{const {plantekst}=await import('./plantekst.js?v=1'),o=[];const u=[...new Set(Object.values(OB.LEKTIONER).flat().flatMap(l=>l.plancher||[]).map(i=>(OB.PLANCHER[i]||{}).src).filter(s=>/\\.svg$/.test(s||'')))];for(const x of u)if(!(await plantekst(x)).length)o.push(x);return o}")
         ok('Teksten kan læses ud af alle skemaer', not r, str(r[:6])); pg.click('.ptx summary'); ok('Telefonen viser teksten på et skema', '112' in pg.inner_text('.ptx')); c.close()
+        # Velkomstsidens kort går direkte til øvelsen på det rigtige sprog, og siden Øvelser viser alle øvelser
+        vf = []
+        for s in ('', 'en/'):
+            c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + s); H = pg.evaluate("[...document.querySelectorAll('#oev a')].map(a=>a.href)")
+            for h in H:
+                pg.goto('about:blank'); pg.goto(h); pg.wait_for_timeout(900)
+                if pg.evaluate("location.hash") != '#' + h.split('#')[1] or pg.locator('[role=dialog]:visible').count() or len(pg.inner_text('#app')) < 60: vf.append(h)
+            vf += [] if len(H) == 7 else [f'{s} {len(H)} kort']; c.close()
+        ok('Velkomstsidens kort åbner den rigtige øvelse med det samme', not vf, str(vf))
+        c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'syg'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
+        x = pg.locator('.ovp').inner_text(); ok('Øvelser viser alle otte øvelser på engelsk', pg.locator('.ovp a').count() == 8 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
         # 4. Anatomi-quizzen er synlig, hvor anatomi er kernestof
         fs = []
         for u, vent in (('fys', 'stor'), ('erg', 'stor'), ('med', 'stor'), ('rad', 'stor'), ('syg', 'link'), ('sosu', 'link'), ('bio', '')):
