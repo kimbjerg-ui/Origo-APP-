@@ -496,3 +496,7 @@ Egne tekster og fire egne tegninger (`img/ps-moed`, `ps-kompetence`, `ps-isbjerg
 ## At lære fra sig (LW) og engelske billedtekster (23. dec. 2026)
 
 Egne tekster og fem egne tegninger (`img/un-zone`, `un-faser`, `un-tiltro`, `un-hold`, `un-plan`, dansk og engelsk). Teorierne (Vygotsky, Fitts og Posner, Bandura, Hiim og Hippe) er gengivet med egne ord og egne tegninger; modellernes originale figurer er ikke kopieret. Slået op hos: Pashler m.fl. 2008 (læringsstile), McKay m.fl. 2024 (ydre fokus), O'Keeffe m.fl. 2017 (hold og individuel træning), Essery m.fl. 2016 og Bachmann m.fl. 2018 (hjemmeøvelser), en samlet oversigt i Systematic Reviews 2024 (tiltag for at følge fysioterapi). To nye opdigtede samtaler og ét lommekort. De engelske billedtekster er Origos egne oversættelser.
+
+## Eksamenscases og otte nye daglige patienter (23. dec. 2026)
+
+21 opdigtede mundtlige cases (`data/proeve.js`) og otte nye korte cases til radiografi og bioanalyse (`data/dagens.js`). Egne tekster ud fra almindelig faglig viden. Ingen tidligere eksamensopgaver, modelbesvarelser eller skolemateriale er brugt. Ingen doser eller grænseværdier.

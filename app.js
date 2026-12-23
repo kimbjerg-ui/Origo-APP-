@@ -9,6 +9,7 @@ import { synopsis } from './synopsis.js?v=70';
 import { mundtlig } from './mundtlig.js?v=17';
 import { kortvis } from './kort.js?v=5';
 import { samtale, samtaleNaeste } from './samtale.js?v=2';
+import { proeve, proeveNaeste } from './proeve.js?v=1';
 import { tutor } from './tutor.js?v=77';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
@@ -128,7 +129,7 @@ const lessonDone = kap => LES(kap).filter((_, i) => S.done[`${kap}-${i + 1}`]).l
 
 // ---------- fremgang ----------
 const KEY = 'oevebord2';
-const DEF = { sem: null, done: {}, quiz: {}, xp: 0, days: [], cards: {}, stats: {}, mine: [], noter: [], fnavn: {}, eksamen: '', fejl: {}, udd: '', uddAndet: '', maal: '', sidst: '', dagens: {}, sager: {}, samt: {}, scope: 'alt', scope3d: 'skulder' };
+const DEF = { sem: null, done: {}, quiz: {}, xp: 0, days: [], cards: {}, stats: {}, mine: [], noter: [], fnavn: {}, eksamen: '', fejl: {}, udd: '', uddAndet: '', maal: '', sidst: '', dagens: {}, sager: {}, samt: {}, proeve: {}, scope: 'alt', scope3d: 'skulder' };
 let S = { ...DEF };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 if (S.scope3d !== 'alle' && (!KAP[S.scope3d] || !KAP[S.scope3d].r3d)) S.scope3d = KAPS.find(k => k.r3d)?.id || 'alle';
@@ -142,6 +143,7 @@ S.uddAndet = String(S.uddAndet || '').slice(0, 60); S.maal = String(S.maal || ''
 if (!Array.isArray(S.noter)) S.noter = [];
 if (!S.dagens || typeof S.dagens !== 'object') S.dagens = {};
 if (!S.samt || typeof S.samt !== 'object') S.samt = {};
+if (!S.proeve || typeof S.proeve !== 'object') S.proeve = {};
 if (!S.sager || typeof S.sager !== 'object') S.sager = {};
 if (!S.fnavn || typeof S.fnavn !== 'object') S.fnavn = {};
 if (S.scope !== 'alt' && S.scope !== 'egne' && !KAP[S.scope]) S.scope = 'alt';
@@ -761,11 +763,17 @@ const SAMT = () => OB.SAMTALER ? OB.SAMTALER[LANG === 'en' ? 1 : 0] : [];
 const SAMD = () => { const i = LANG === 'en' ? 1 : 0; return { lyt: OB.LYT[i], laes: OB.LAESPERSON[i], set: OB.SETGAET[i], trappe: OB.TRAPPE[i], reak: OB.REAKTIONER[i] }; };
 const SAMCTX = () => ({ app, L: SAMT(), D: SAMD(), S, esc, shuf, src, touch, save, track: TRACK, meld: (nr, h) => feedback({ nr, h }), laes: lek => { const [k, n] = parseLesson(lek) || []; return k ? `<a class="btn ghost" href="#${lek}">Læs mere: ${esc(LES(k)[n].titel)}</a>` : ''; } });
 const samHjem = () => { const L = SAMT(); if (!L.length) return ''; const n = samtaleNaeste(L, S) || L[Math.floor(Date.parse(dayStr()) / 864e5) % L.length]; return `<section class="lomh" aria-labelledby="samt"><h2 id="samt">Øv en samtale</h2><a class="lom samk" href="#samtale/${n.id}"><b>${esc(n.titel)}</b><span class="bob de">${esc(n.ture[0].siger)}</span><span>Hvad ville du svare?</span></a><a class="btn line" href="#samtale">Se alle samtaler</a></section>`; };
+// ---------- eksamenstræning med cases ----------
+const PRV = () => OB.PROEVE ? OB.PROEVE[LANG === 'en' ? 1 : 0] : [];
+const FAGN = { fys: ['Fysioterapi', 'Physiotherapy'], syg: ['Sygepleje', 'Nursing'], sosu: ['SOSU', 'Care studies'], erg: ['Ergoterapi', 'Occupational therapy'], med: ['Medicin', 'Medicine'], rad: ['Radiografi', 'Radiography'], bio: ['Bioanalytik', 'Biomedical laboratory science'] };
+const PRVCTX = () => ({ ...SAMCTX(), L: PRV(), fag: f => (FAGN[f] || [f, f])[LANG === 'en' ? 1 : 0], anatomi: REN && ['fys', 'erg', 'med', ''].includes(S.udd) });
+const proeveHjem = () => { const L = PRV(); if (!L.length) return ''; const n = proeveNaeste(L, S); return `<section class="lomh" aria-labelledby="prvh"><h2 id="prvh">Øv dig til eksamen</h2><a class="lom samk" href="#proeve/${n.id}"><b>${esc(n.titel)}</b><span>To minutter til at forberede dig, fem til at svare højt.</span></a><a class="btn line" href="#proeve">Se alle cases</a></section>`; };
 // ---------- gennemsyn for fagpersoner (#gennemsyn, ikke i menuen) ----------
 function gennemsyn() {
   const NK = 'origo-gennemsyn'; let G = {}; try { G = JSON.parse(localStorage.getItem(NK) || '{}'); } catch (e) { } G.s ||= {};
   const gem = () => { try { localStorage.setItem(NK, JSON.stringify(G)); } catch (e) { } };
   const A = [...DAG().map(c => ({ id: 'patient-' + c.id, t: c.titel, h: `<p>${esc(c.sker)}</p>${c.q.map(q => `<p><b>${esc(q.q)}</b></p><ul>${q.a.map((a, j) => `<li${j === q.r ? ' class="ja"' : ''}>${j === q.r ? '✓ ' : ''}${esc(a)}</li>`).join('')}</ul><p>${esc(q.x)}</p>`).join('')}<p><b>Husk:</b> ${esc(c.husk)}</p><ul>${c.hold.map(h => `<li><b>${esc(h[1])}:</b> ${esc(h[2])}</li>`).join('')}</ul>` })),
+    ...PRV().map(k => ({ id: 'proeve-' + k.id, t: 'Eksamen: ' + k.titel + ' · ' + PRVCTX().fag(k.fag), h: `<p>${esc(k.sag)}</p><p>${esc(k.opg)}</p>${k.g.map(([h, p]) => `<p><b>${esc(h)}</b></p><ul>${p.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}${k.spm.map(([q, s]) => `<p><b>${esc(q)}</b><br>${esc(s)}</p>`).join('')}` })),
     ...SAMT().map(k => ({ id: 'samtale-' + k.id, t: 'Samtale: ' + k.titel, h: `<p>${esc(k.hvem)}. ${esc(k.hvor)}</p>${k.ture.map(t => `<p><b>${esc(t.siger)}</b></p><ul>${t.svar.map(a => `<li${a.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][a.p]} ${esc(a.t)}<br><i>${esc(a.r)}</i><br><span class="mut">${esc(a.h)}</span></li>`).join('')}</ul>`).join('')}<p>${k.raad.map(esc).join(' ')}</p><p>${esc(k.bag)}</p><p><b>Teorien bag:</b> ${esc(k.teori)} <i>${esc(k.sikker)}</i></p>` })),
     { id: 'setgaet', t: 'Set eller gættet?', h: SAMD().set.map(q => `<p>${q.s ? '👁' : '?'} <b>${esc(q.t)}</b>: ${esc(q.h)}</p>`).join('') },
     ...[['lyt', 'Lyt bedre'], ['laes', 'Læs personen'], ['trappe', 'Løs en konflikt'], ['reak', 'Sådan kan folk reagere']].map(([id, t]) => ({ id: 'samtale-' + id, t, h: SAMD()[id].map(r => `<p><b>${esc(r[0])}</b>: ${r.slice(1).map(esc).join(' / ')}</p>`).join('') })),
@@ -884,6 +892,7 @@ function home() {
   <div id="exBox" hidden class="card" style="margin:-6px 0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   ${samHjem()}
   ${lommeHjem()}
+  ${proeveHjem()}
   <section aria-labelledby="kh" class="dk"><h2 id="kh">Dine kapitler</h2><div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<button type="button" class="btn line" id="visAlle" style="margin:14px 0 18px">${VISALLE ? 'Vis færre kapitler' : `Se alle kapitler (${kapListe().length})`}</button>` : ''}
   ${kapTvaer().length ? `<details class="mere tv"><summary>Mere, der kan være relevant · ${kapTvaer().length} kapitler</summary><p class="mut small">Stof fra andre fag, som også er relevant for dit studie.</p><div class="kgrid">${kapTvaer().map(kapCard).join('')}</div></details>` : ''}
   ${kapAndre().length ? `<a class="btn line" href="#fag" style="margin-top:6px">Udforsk andre fag</a>` : ''}</section>
@@ -1008,7 +1017,7 @@ function feedback(fejl) {
 function velkomst(tving) {
   let set = false; try { set = localStorage.getItem('origo-velkommen') === '1'; } catch (e) { }
   if (tving) { studieDialog(false); return; }
-  if (set || S.udd || /^#(gennemsyn|lommekort|samtale|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
+  if (set || S.udd || /^#(gennemsyn|lommekort|samtale|proeve|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
   studieDialog(true);
 }
 
@@ -1246,7 +1255,7 @@ function practice() {
   const cur = pmode === 'kort' ? S.scope : pmode === 'eks' ? S.scopeEks : S.scope3d;
   app.innerHTML = `<div class="prac"><div class="kick">Øvelser</div><h1>Øv dig</h1>
     <div class="ovk"><div id="pBody"></div>
-    <div class="ovm"><h2>Andre måder at øve på</h2><div class="modes" role="group" aria-label="Vælg øvelse"><button class="mode" data-m="kort" aria-pressed="${pmode === 'kort'}">Dagens repetition</button><button class="mode" data-m="3d" aria-pressed="${pmode === '3d'}">Find i 3D</button><button class="mode" data-m="anat" aria-pressed="${pmode === 'anat'}">Anatomi-quiz</button><button class="mode" data-m="eks" aria-pressed="${pmode === 'eks'}">Eksamenstilstand</button><button class="mode" data-m="egne" aria-pressed="${pmode === 'egne'}">Egne kort</button><a class="mode" href="#samtale">Samtaler</a></div>
+    <div class="ovm"><h2>Andre måder at øve på</h2><div class="modes" role="group" aria-label="Vælg øvelse"><button class="mode" data-m="kort" aria-pressed="${pmode === 'kort'}">Dagens repetition</button><button class="mode" data-m="3d" aria-pressed="${pmode === '3d'}">Find i 3D</button><button class="mode" data-m="anat" aria-pressed="${pmode === 'anat'}">Anatomi-quiz</button><button class="mode" data-m="eks" aria-pressed="${pmode === 'eks'}">Eksamenstilstand</button><button class="mode" data-m="egne" aria-pressed="${pmode === 'egne'}">Egne kort</button><a class="mode" href="#samtale">Samtaler</a><a class="mode" href="#proeve">Eksamen</a></div>
     <div class="scopew" style="margin:-8px 0 20px"${scopes.length ? '' : ' hidden'}><label class="mut small" for="scopeSel">Kapitel</label><select id="scopeSel" class="scopesel" aria-label="Vælg kapitel">${scopes.map(([id, t]) => `<option value="${id}"${id === cur ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
     </div></div></div>`;
   $('.modes').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { pmode = b.dataset.m; practice(); } };
@@ -1712,6 +1721,7 @@ let SIDX = null;
 function fastIdx() {
   if (SIDX) return SIDX;
   const a = [];
+  for (const k of PRV()) a.push({ g: 'Eksamen', t: k.titel, sub: PRVCTX().fag(k.fag), b: plain(k.sag + ' ' + k.opg + ' ' + k.g.flat(2).join(' ')), go: '#proeve/' + k.id });
   for (const k of SAMT()) a.push({ g: 'Samtaler', t: k.titel, sub: k.hvem, b: plain(k.hvor + ' ' + k.ture.map(t => t.siger).join(' ') + ' ' + k.raad.join(' ')), go: '#samtale/' + k.id });
   for (const [id, t, d] of [['lyt', 'Lyt bedre', 'lyt'], ['laes', 'Læs personen', 'laes'], ['konflikt', 'Løs en konflikt', 'trappe'], ['reaktioner', 'Sådan kan folk reagere', 'reak']]) a.push({ g: 'Samtaler', t, sub: '', b: plain(SAMD()[d].flat().join(' ')), go: '#samtale/' + id });
   for (const k of LOMME()) a.push({ g: 'Lommekort', t: k.titel, sub: k.naar, b: plain(k.trin.map(t => t.join(': ')).join(' ') + ' ' + k.husk), go: '#lommekort/' + k.id });
@@ -1817,13 +1827,14 @@ function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
   const kv = h.endsWith('/kort'), les = parseLesson(kv ? h.slice(0, -5) : h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
-  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h.startsWith('samtale') || h === 'gennemsyn' ? 'hjem' : h;
+  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h.startsWith('samtale') || h.startsWith('proeve') || h === 'gennemsyn' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) (kv ? lessonKort : lesson)(les[0], les[1]);
   else if (kap) { TRACK('kapitel_aabnet', h); chapter(h); }
   else if (REN && (h === 'eksamen' || h.startsWith('eks/'))) location.hash = '#mundtlig';
   else if (DAG() && (h === 'dagens' || h.startsWith('dagens/'))) { const ven = DAG().find(c => c.id === h.slice(7)); dagens(h === 'dagens/ekstra', ven); }
   else if (h === 'lommekort' || h.startsWith('lommekort/')) lommekort(h.slice(10));
+  else if (h === 'proeve' || h.startsWith('proeve/')) proeve(PRVCTX(), h.slice(7));
   else if (h === 'samtale' || h.startsWith('samtale/')) samtale(SAMCTX(), h.slice(8));
   else if (h === 'gennemsyn' && DAG()) gennemsyn();
   else if (h === 'laer') chapters();
