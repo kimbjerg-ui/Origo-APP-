@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">Smerte som trafiklys</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">Spørg under træningen og igen næste dag</text>
+<rect x="60" y="105" width="130" height="400" rx="30" fill="#1C1A17"/>
+<circle cx="125" cy="172" r="48" fill="#D9512E"/>
+<rect x="225" y="112" width="535" height="120" rx="14" fill="#F7E4DC" stroke="#B5432A" stroke-width="2.5"/>
+<text x="245" y="144" text-anchor="start" font-size="23" fill="#B5432A" font-weight="bold">Stop</text>
+<text x="740" y="144" text-anchor="end" font-size="17" fill="#B5432A" font-weight="bold">Få det vurderet</text>
+<text x="245" y="176" text-anchor="start" font-size="17" fill="#1C1A17">stærk, skarp eller ny smerte, hævelse,</text>
+<text x="245" y="198" text-anchor="start" font-size="17" fill="#1C1A17">følelsesløshed, feber, eller det svigter</text>
+<circle cx="125" cy="305" r="48" fill="#E8B32C"/>
+<rect x="225" y="245" width="535" height="120" rx="14" fill="#F6EBD0" stroke="#9A6B12" stroke-width="2.5"/>
+<text x="245" y="277" text-anchor="start" font-size="23" fill="#9A6B12" font-weight="bold">Juster</text>
+<text x="740" y="277" text-anchor="end" font-size="17" fill="#9A6B12" font-weight="bold">Skru én knap ned</text>
+<text x="245" y="309" text-anchor="start" font-size="17" fill="#1C1A17">tydelig smerte, eller den er der</text>
+<text x="245" y="331" text-anchor="start" font-size="17" fill="#1C1A17">stadig dagen efter</text>
+<circle cx="125" cy="438" r="48" fill="#4FA35B"/>
+<rect x="225" y="378" width="535" height="120" rx="14" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2.5"/>
+<text x="245" y="410" text-anchor="start" font-size="23" fill="#2F7D74" font-weight="bold">Fortsæt</text>
+<text x="740" y="410" text-anchor="end" font-size="17" fill="#2F7D74" font-weight="bold">Byg roligt op</text>
+<text x="245" y="442" text-anchor="start" font-size="17" fill="#1C1A17">let smerte, der er til at leve med</text>
+<text x="245" y="464" text-anchor="start" font-size="17" fill="#1C1A17">og væk dagen efter</text>
+<text x="400" y="555" text-anchor="middle" font-size="18" fill="#1C1A17" font-weight="bold">Et værktøj til at tale sammen, ikke en test.</text>
+<text x="400" y="583" text-anchor="middle" font-size="15" fill="#6E675B">Efter operation eller brud gælder stedets plan.</text>
+</svg>

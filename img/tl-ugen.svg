@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">En uge efter anbefalingerne</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">Mindst så meget anbefales raske mennesker</text>
+<text x="40" y="120" text-anchor="start" font-size="22" fill="#1C1A17" font-weight="bold">18-64 år</text>
+<text x="285" y="120" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">M</text>
+<text x="357" y="120" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">T</text>
+<text x="429" y="120" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">O</text>
+<text x="501" y="120" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">T</text>
+<text x="573" y="120" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">F</text>
+<text x="645" y="120" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">L</text>
+<text x="717" y="120" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">S</text>
+<text x="40" y="163" text-anchor="start" font-size="18" fill="#3E5A9E" font-weight="bold">30 min aktiv</text>
+<rect x="255" y="140" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="327" y="140" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="399" y="140" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="471" y="140" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="543" y="140" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="615" y="140" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="687" y="140" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<text x="40" y="207" text-anchor="start" font-size="18" fill="#B5432A" font-weight="bold">Styrke</text>
+<rect x="255" y="184" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="327" y="184" width="60" height="34" rx="9" fill="#B5432A"/>
+<rect x="399" y="184" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="471" y="184" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="543" y="184" width="60" height="34" rx="9" fill="#B5432A"/>
+<rect x="615" y="184" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="687" y="184" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<text x="40" y="315" text-anchor="start" font-size="22" fill="#1C1A17" font-weight="bold">Fra 65 år</text>
+<text x="285" y="315" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">M</text>
+<text x="357" y="315" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">T</text>
+<text x="429" y="315" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">O</text>
+<text x="501" y="315" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">T</text>
+<text x="573" y="315" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">F</text>
+<text x="645" y="315" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">L</text>
+<text x="717" y="315" text-anchor="middle" font-size="18" fill="#6E675B" font-weight="bold">S</text>
+<text x="40" y="358" text-anchor="start" font-size="18" fill="#3E5A9E" font-weight="bold">30 min aktiv</text>
+<rect x="255" y="335" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="327" y="335" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="399" y="335" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="471" y="335" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="543" y="335" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="615" y="335" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<rect x="687" y="335" width="60" height="34" rx="9" fill="#3E5A9E"/>
+<text x="40" y="402" text-anchor="start" font-size="18" fill="#B5432A" font-weight="bold">Styrke</text>
+<rect x="255" y="379" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="327" y="379" width="60" height="34" rx="9" fill="#B5432A"/>
+<rect x="399" y="379" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="471" y="379" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="543" y="379" width="60" height="34" rx="9" fill="#B5432A"/>
+<rect x="615" y="379" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="687" y="379" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<text x="40" y="446" text-anchor="start" font-size="18" fill="#2F7D74" font-weight="bold">Balance</text>
+<rect x="255" y="423" width="60" height="34" rx="9" fill="#2F7D74"/>
+<rect x="327" y="423" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="399" y="423" width="60" height="34" rx="9" fill="#2F7D74"/>
+<rect x="471" y="423" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="543" y="423" width="60" height="34" rx="9" fill="#2F7D74"/>
+<rect x="615" y="423" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<rect x="687" y="423" width="60" height="34" rx="9" fill="#EFE9DD"/>
+<text x="400" y="525" text-anchor="middle" font-size="18" fill="#1C1A17" font-weight="bold">Styrke og balance må gerne være en del af de 30 minutter.</text>
+<text x="400" y="556" text-anchor="middle" font-size="17" fill="#1C1A17">Et eksempel. Lidt er bedre end ingenting.</text>
+<text x="400" y="584" text-anchor="middle" font-size="14" fill="#6E675B">Kilde: Sundhedsstyrelsen 2023</text>
+</svg>

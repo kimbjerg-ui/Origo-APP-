@@ -45,3 +45,8 @@ Førstehjælpens tre hovedpunkter (Falck 2025), Kostrådscirklens seks grupper (
 
 - "Folk lægger ofte mest mærke til kropssproget" er fjernet, da der ikke er fundet belæg. Ny tekst: kropssprog er et tegn, så spørg.
 - "Motiverende samtale er mere effektivt end formaninger" er ændret. Forskningen viser små og mest kortvarige effekter.
+
+## Træning (23. dec. 2026)
+
+- Tegningen af armstrækning skrev "baglår af overarmen". Rettet til "bagsiden af overarmen".
+- Den engelske bundtekst havde danske ord i billedkrediteringen. Rettet.

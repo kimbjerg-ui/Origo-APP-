@@ -15,6 +15,7 @@ OB.REN = {
     studieteknik: true, // egne tekster og tegninger, intet kopieret
     testpraksis: true, // kendte test i egne ord, egne tegninger; ingen beskyttede skemaer; bør gennemses af fagpersoner
     patientcases: true, // opdigtede cases, egne tekster; bør gennemses af en fagperson fra hvert fag
+    traeningslaere: true, // egne tekster og tegninger; tal er offentlige anbefalinger med kilde (Sundhedsstyrelsen, WHO, ACSM, Cochrane); bør gennemses af fysioterapeut
     undervisning: true, // egne tekster og tegninger, kendte teorier i egne ord, ingen doser; bør gennemses af fysioterapeut og underviser
     holdtraening: true, // egne tekster og tegninger, ingen tal eller doser; bør gennemses af fysioterapeut
     journalfoering: true, // egne tekster og tegninger, intet kopieret; regler bør tjekkes af fagperson

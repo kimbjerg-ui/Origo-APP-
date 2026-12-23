@@ -2,21 +2,23 @@
 <rect width="800" height="600" fill="#FBF8F2"/>
 <text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">Above and below the surface</text>
 <text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">You only see the tip</text>
-<rect x="0" y="235" width="800" height="365" fill="#CFE3EE"/>
-<path d="M400 95 L470 160 L520 235 L280 235 L325 165 Z" fill="#fff" stroke="#3E5A9E" stroke-width="3"/>
-<path d="M280 235 L520 235 L640 330 L600 455 L480 555 L330 560 L200 460 L165 330 Z" fill="#EAF3F8" stroke="#3E5A9E" stroke-width="3"/>
-<path d="M0 235 H800" stroke="#3E5A9E" stroke-width="3" stroke-dasharray="10 7"/>
-<text x="400" y="190" text-anchor="middle" font-size="22" fill="#3E5A9E" font-weight="bold">Behaviour</text>
-<text x="400" y="216" text-anchor="middle" font-size="15" fill="#1C1A17">shouting, silence, a no</text>
-<text x="400" y="290" text-anchor="middle" font-size="22" fill="#2F7D74" font-weight="bold">Thoughts</text>
-<text x="400" y="314" text-anchor="middle" font-size="17" fill="#1C1A17">"Nobody listens to me"</text>
-<text x="400" y="362" text-anchor="middle" font-size="22" fill="#2F7D74" font-weight="bold">Feelings</text>
-<text x="400" y="386" text-anchor="middle" font-size="17" fill="#1C1A17">fear, shame, grief</text>
-<text x="400" y="434" text-anchor="middle" font-size="22" fill="#2F7D74" font-weight="bold">Experiences</text>
-<text x="400" y="458" text-anchor="middle" font-size="17" fill="#1C1A17">"Last time it went wrong"</text>
-<text x="400" y="506" text-anchor="middle" font-size="22" fill="#2F7D74" font-weight="bold">Needs</text>
-<text x="400" y="530" text-anchor="middle" font-size="17" fill="#1C1A17">safety, control</text>
-<text x="125" y="140" text-anchor="middle" font-size="19" fill="#B5432A" font-weight="bold">You see this</text>
-<text x="90" y="540" text-anchor="middle" font-size="19" fill="#B5432A" font-weight="bold">You ask</text>
-<text x="90" y="564" text-anchor="middle" font-size="19" fill="#B5432A" font-weight="bold">about this</text>
+<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D3E3"/><stop offset="1" stop-color="#3F7FA3"/></linearGradient><linearGradient id="is" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FBFD"/><stop offset="1" stop-color="#BFE0EA"/></linearGradient></defs>
+<circle cx="668" cy="140" r="34" fill="#F3CE7A"/><path d="M96 128q18 -22 40 -8q14 -20 36 -4q24 -4 22 18h-104q-10 0 6 -6z" fill="#fff"/>
+<path d="M0 238q50 -14 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0V600H0Z" fill="url(#v)"/>
+<path d="M268.0 240.0C229.0 232.7 291.0 211.0 300.0 196.0C309.0 181.0 311.7 161.3 322.0 150.0C332.3 138.7 350.3 137.7 362.0 128.0C373.7 118.3 381.7 96.0 392.0 92.0C402.3 88.0 414.0 95.0 424.0 104.0C434.0 113.0 441.7 134.7 452.0 146.0C462.3 157.3 474.7 160.7 486.0 172.0C497.3 183.3 512.0 202.7 520.0 214.0C528.0 225.3 576.0 235.7 534.0 240.0C492.0 244.3 307.0 247.3 268.0 240.0Z" fill="#fff"/><path d="M392.0 92.0C395.3 86.0 414.0 95.0 424.0 104.0C434.0 113.0 441.7 134.7 452.0 146.0C462.3 157.3 472.3 156.3 486.0 172.0C499.7 187.7 541.7 228.7 534.0 240.0C526.3 251.3 459.3 250.0 440.0 240.0C420.7 230.0 424.0 196.7 418.0 180.0C412.0 163.3 408.3 154.7 404.0 140.0C399.7 125.3 388.7 98.0 392.0 92.0Z" fill="#DCEEF4"/>
+<path d="M230.0 244.0C268.0 232.0 344.0 240.0 400.0 240.0C456.0 240.0 526.7 234.0 566.0 244.0C605.3 254.0 623.7 278.7 636.0 300.0C648.3 321.3 646.7 348.7 640.0 372.0C633.3 395.3 609.3 417.3 596.0 440.0C582.7 462.7 581.0 487.0 560.0 508.0C539.0 529.0 498.7 554.0 470.0 566.0C441.3 578.0 416.3 583.0 388.0 580.0C359.7 577.0 327.0 563.7 300.0 548.0C273.0 532.3 246.3 510.0 226.0 486.0C205.7 462.0 187.0 433.0 178.0 404.0C169.0 375.0 163.3 338.7 172.0 312.0C180.7 285.3 192.0 256.0 230.0 244.0Z" fill="url(#is)" opacity=".95"/><path d="M566.0 244.0C575.3 244.0 623.7 278.7 636.0 300.0C648.3 321.3 646.7 348.7 640.0 372.0C633.3 395.3 609.3 417.3 596.0 440.0C582.7 462.7 581.0 487.0 560.0 508.0C539.0 529.0 476.7 572.3 470.0 566.0C463.3 559.7 503.3 501.0 520.0 470.0C536.7 439.0 560.0 408.3 570.0 380.0C580.0 351.7 580.7 322.7 580.0 300.0C579.3 277.3 556.7 244.0 566.0 244.0Z" fill="#8FC3D6" opacity=".45"/>
+<path d="M0 238q50 -14 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+<text x="402" y="190" text-anchor="middle" font-size="22" fill="#3E5A9E" font-weight="bold">Behaviour</text>
+<text x="402" y="216" text-anchor="middle" font-size="15" fill="#1C1A17">shouting, silence, a no</text>
+<text x="400" y="298" text-anchor="middle" font-size="22" fill="#1F5F58" font-weight="bold">Thoughts</text>
+<text x="400" y="322" text-anchor="middle" font-size="17" fill="#1C1A17">"Nobody listens to me"</text>
+<text x="400" y="368" text-anchor="middle" font-size="22" fill="#1F5F58" font-weight="bold">Feelings</text>
+<text x="400" y="392" text-anchor="middle" font-size="17" fill="#1C1A17">fear, shame, grief</text>
+<text x="400" y="438" text-anchor="middle" font-size="22" fill="#1F5F58" font-weight="bold">Experiences</text>
+<text x="400" y="462" text-anchor="middle" font-size="17" fill="#1C1A17">"Last time it went wrong"</text>
+<text x="400" y="508" text-anchor="middle" font-size="22" fill="#1F5F58" font-weight="bold">Needs</text>
+<text x="400" y="532" text-anchor="middle" font-size="17" fill="#1C1A17">safety, control</text>
+<text x="150" y="200" text-anchor="middle" font-size="19" fill="#B5432A" font-weight="bold">You see this</text>
+<text x="84" y="548" text-anchor="middle" font-size="19" fill="#fff" font-weight="bold">You ask</text>
+<text x="84" y="572" text-anchor="middle" font-size="19" fill="#fff" font-weight="bold">about this</text>
 </svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">Belastning og restitution</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">Du bliver stærkere i pausen</text>
+<path d="M80 480 H740 M80 480 V110" stroke="#8A8479" stroke-width="3" fill="none"/>
+<text x="410" y="520" text-anchor="middle" font-size="18" fill="#6E675B">Tid</text>
+<g transform="rotate(-90 52 300)"><text x="52" y="300" text-anchor="middle" font-size="18" fill="#6E675B">Form</text>
+</g><path d="M80 340 H740" stroke="#C9C1B2" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M90 340 Q115.2 397.8 140.4 374 Q176.8 321.6 230 294 Q255.2 351.8 280.4 328 Q316.8 275.6 370 248 Q395.2 305.8 420.4 282 Q456.8 229.6 510 202 Q535.2 259.8 560.4 236 Q596.8 183.6 650 156" fill="none" stroke="#2F7D74" stroke-width="5" stroke-linejoin="round"/>
+<path d="M90 340 Q115.2 357.0 140.4 350 Q176.8 340.0 230 340 Q255.2 357.0 280.4 350 Q316.8 340.0 370 340 Q395.2 357.0 420.4 350 Q456.8 340.0 510 340 Q535.2 357.0 560.4 350 Q596.8 340.0 650 340" fill="none" stroke="#9A6B12" stroke-width="5" stroke-linejoin="round"/>
+<path d="M90 340 Q115.2 414.8 140.4 384 Q176.8 351.2 230 368 Q255.2 442.8 280.4 412 Q316.8 379.2 370 396 Q395.2 470.8 420.4 440 Q456.8 407.2 510 424 Q535.2 498.8 560.4 468 Q596.8 435.2 650 452" fill="none" stroke="#B5432A" stroke-width="5" stroke-linejoin="round"/>
+<text x="655" y="132" text-anchor="middle" font-size="21" fill="#2F7D74" font-weight="bold">Passende</text>
+<text x="655" y="302" text-anchor="middle" font-size="19" fill="#9A6B12" font-weight="bold">For lidt</text>
+<text x="655" y="470" text-anchor="middle" font-size="19" fill="#B5432A" font-weight="bold">For meget</text>
+<text x="195" y="150" text-anchor="middle" font-size="16" fill="#1C1A17">Hvert dyk er et pas.</text>
+<text x="195" y="171" text-anchor="middle" font-size="16" fill="#1C1A17"></text>
+<text x="195" y="192" text-anchor="middle" font-size="16" fill="#1C1A17">Du stiger, når du hviler.</text>
+<text x="400" y="570" text-anchor="middle" font-size="15" fill="#6E675B">Principskitse. Kroppen er mere rodet end stregen.</text>
+</svg>

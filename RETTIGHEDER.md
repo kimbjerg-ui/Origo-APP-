@@ -500,3 +500,9 @@ Egne tekster og fem egne tegninger (`img/un-zone`, `un-faser`, `un-tiltro`, `un-
 ## Eksamenscases og otte nye daglige patienter (23. dec. 2026)
 
 21 opdigtede mundtlige cases (`data/proeve.js`) og otte nye korte cases til radiografi og bioanalyse (`data/dagens.js`). Egne tekster ud fra almindelig faglig viden. Ingen tidligere eksamensopgaver, modelbesvarelser eller skolemateriale er brugt. Ingen doser eller grænseværdier.
+
+## Træningslære, Byg et program og ny tegnestil (23. dec. 2026)
+
+Egne tekster. Tal er offentlige anbefalinger eller fund fra oversigter, gengivet med egne ord og kilde i filen `data/traeningslaere.js`: Sundhedsstyrelsen 2023, WHO 2020, ACSM 2026, Cochrane 2011, 2019 og 2024 og Smith m.fl. 2017. ACSM-teksten kunne ikke åbnes i fuld længde; tallene er læst i omtaler af den og bør tjekkes i originalen.
+
+De 16 øvelsestegninger, taletesten, "Alene eller på hold" og isbjerget er tegnet med Origos egen tegnemotor (`gen/figur.py`, `gen/oevelser.py`, `gen/mennesker.py`). Ingen skabeloner, fotos, modeller eller AI-billeder er brugt, og personerne er opdigtede.
