@@ -60,6 +60,7 @@ try:
             ok(f'[{lang}] Eksamenscases er hele', not prv, str(prv))
             cov = pg.evaluate("[...document.querySelectorAll('img.th')].map(i=>i.getAttribute('src'))")
             ok(f'[{lang}] Kapitelbilleder findes', all(os.path.exists(x) for x in cov), str(cov))
+            ok(f'[{lang}] Hvert studie har mindst 5 patienter med hovedrollen', pg.evaluate("Object.keys(OB.KERNE).every(u=>OB.DAGENS[0].filter(c=>c.hold[0][0]===u).length>=5)"))
             fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve'].includes(h)||OB.KERNE[u].includes(h)]))")
             fe = [x for x in fs if x[3] != 4 or x[4] != 4 or not x[5] or not os.path.exists(f'img/fl-{x[2]}.svg')]
             ok(f'[{lang}] Studiernes forsidefelter findes', len(fs) == 28 and not fe, str(fe))
@@ -67,8 +68,8 @@ try:
             ok(f'[{lang}] Byg et program er helt', not prg, str(prg))
             sam = pg.evaluate("OB.SAMTALER.flatMap(L=>L.map(s=>{const m=/^(.+)-(\\d+)$/.exec(s.lek);return s.titel&&s.hvem&&s.hvor&&s.raad.length===3&&s.bag&&s.teori&&s.sikker&&s.ture.length===3&&s.ture.every(t=>t.siger&&t.svar.length===3&&t.svar.some(a=>a.p===2)&&t.svar.every(a=>a.t&&a.r&&a.h))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:s.id})).filter(Boolean)")
             ok(f'[{lang}] Samtaler er hele', not sam, str(sam))
-            dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===38?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
-            ok(f'[{lang}] Dagens patient: 38 hele cases med gyldige lektioner', not dag, str(dag))
+            dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===56?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
+            ok(f'[{lang}] Dagens patient: 56 hele cases med gyldige lektioner', not dag, str(dag))
             en = pg.evaluate("Object.entries(OB.LEKTIONER).filter(([id,l])=>Array.isArray(l)&&OB.LEKTIONER_EN&&OB.LEKTIONER_EN[id]&&OB.LEKTIONER_EN[id].length!==l.length).map(x=>x[0])")
             ok(f'[{lang}] Engelske lektioner har samme antal som danske', not en, str(en))
             urls = pg.evaluate("[...new Set(Object.keys(OB.PLANCHER).map(id=>{const p=OB.PLANCHER[id];return p.src||('img/'+id+'.webp')}))]")

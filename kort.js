@@ -19,7 +19,7 @@ export function kortvis(c) {
     app.querySelector('#kvn').textContent = i < K.length ? `${i + 1}/${K.length}` : '';
     const s = K[i], a = svar[i];
     if (!s) return slut();
-    if (s.k === 'info') box.innerHTML = `<article class="kvkort${s.farve ? ' kvf kvf-' + s.farve : ''}">${s.pl ? `<img class="kvimg${/\.svg$/.test(src(s.pl)) ? ' lys' : ''}" src="${src(s.pl)}" alt="${esc(c.titel(s.pl))}">` : ''}${s.fag ? `<span class="kvfag">${esc(s.fag)}</span>` : ''}<h1>${esc(s.h)}</h1>${s.p ? `<p>${s.p}</p>` : ''}${s.html ? `<div class="kvtx">${s.html}</div>` : ''}${s.liste ? `<ul class="kvliste">${s.liste.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</article>${bund(false)}`;
+    if (s.k === 'info') box.innerHTML = `<article class="kvkort${s.farve ? ' kvf kvf-' + s.farve : ''}">${s.pl ? `<button type="button" class="kvforst" data-forst="${s.pl}"><img class="kvimg${/\.svg$/.test(src(s.pl)) ? ' lys' : ''}" src="${src(s.pl)}" alt="${esc(c.titel(s.pl))}"><span>Gør større</span></button>` : ''}${s.fag ? `<span class="kvfag">${esc(s.fag)}</span>` : ''}<h1>${esc(s.h)}</h1>${s.p ? `<p>${s.p}</p>` : ''}${s.html ? `<div class="kvtx">${s.html}</div>` : ''}${s.liste ? `<ul class="kvliste">${s.liste.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</article>${bund(false)}`;
     if (s.k === 'tryk') box.innerHTML = `<article class="kvkort"><div class="kick">Tryk på tegningen</div><h1>${esc(s.q)}</h1><div class="kvtryk"><img src="${s.img}" alt="">${s.m.map((m, j) => `<button data-m="${j}" class="${a ? (j === s.r ? 'ja' : j === a.valgt ? 'nej' : '') : ''}" style="left:${m[0] * 100}%;top:${m[1] * 100}%" aria-label="${a ? esc(m[2]) : 'Punkt ' + (j + 1)}"${a ? ' aria-disabled="true"' : ''}></button>${a && (j === s.r || j === a.valgt) ? `<span class="kvnavn ${j === s.r ? 'ja' : 'nej'}" style="left:${m[0] * 100}%;top:${m[1] * 100}%">${esc(m[2])}</span>` : ''}`).join('')}</div>${a ? forkl(a.ok, s.x) : ''}</article>${bund(!a)}`;
     if (s.k === 'quiz') {
       const q = l.quiz[s.n]; s.o ||= q.fast ? q.a.map((t, j) => ({ t, r: j === q.r })) : c.shuf(q.a.map((t, j) => ({ t, r: j === q.r })));
@@ -63,6 +63,7 @@ export function kortvis(c) {
   }
   const tast = e => {
     if (!box.isConnected) return document.removeEventListener('keydown', tast);
+    if (document.querySelector('#lb:not([hidden])')) return; // et billede er åbent
     if (e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'ArrowRight') gaa(1); if (e.key === 'ArrowLeft') gaa(-1);
   };

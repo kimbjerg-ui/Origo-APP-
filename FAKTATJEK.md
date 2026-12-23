@@ -52,3 +52,5 @@ Førstehjælpens tre hovedpunkter (Falck 2025), Kostrådscirklens seks grupper (
 - Den engelske bundtekst havde danske ord i billedkrediteringen. Rettet.
 - "Stræk, snak, smil": ansigtet tegnes med begge øjne åbne. Ved blodprop i hjernen er det typisk den nederste del af ansigtet, der hænger.
 - Førstehjælpens tre hovedpunkter er tjekket: Falck bruger tre punkter (2025). Røde Kors bruger fire, hvor "Vurder personen" er sit eget punkt. Vi beholder tre.
+- Tegninger med tekst var svære at læse på telefon (6-7 px). De åbner nu i dobbelt størrelse, og billeder på kort kan forstørres.
+- 18 nye korte patienter (SOSU, ergoterapi, sygepleje) er skrevet uden doser og grænseværdier. De er ikke fagligt gennemset endnu.

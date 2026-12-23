@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=74';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=75';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -7,7 +7,7 @@ import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
 import { mundtlig } from './mundtlig.js?v=17';
-import { kortvis } from './kort.js?v=5';
+import { kortvis } from './kort.js?v=6';
 import { samtale, samtaleNaeste } from './samtale.js?v=2';
 import { proeve, proeveNaeste } from './proeve.js?v=1';
 import { program, progNaeste } from './program.js?v=1';
@@ -523,7 +523,7 @@ function openPlate(id, list) {
   if (!OB.PLANCHER[id]) return;
   if (!list) list = [...new Set($$('[data-pl]').map(b => b.dataset.pl))];
   list = list.filter(x => OB.PLANCHER[x]); if (!list.includes(id)) list = [id];
-  LB.list = list; LB.i = list.indexOf(id); const was = lb.hidden; showPlate(); lb.hidden = false; zFit(); if (was) $('#lbX').focus();
+  LB.list = list; LB.i = list.indexOf(id); const was = lb.hidden; showPlate(); lb.hidden = false; zStart(); if (was) $('#lbX').focus();
 }
 // Mærkede illustrationer: prikker med navne oven på billedet. 'Skjul navne' = test dig selv (tryk på en prik for at se svaret).
 let lbHide = false;
@@ -552,6 +552,13 @@ function zFit() {
   const f = Math.min(sw / nw, sh / nh); Z.w = nw * f; Z.h = nh * f; Z.k = 1;
   const z = $('#lbZ'); z.style.width = Z.w + 'px'; z.style.height = Z.h + 'px'; zApply();
 }
+// Tegninger med tekst åbner i dobbelt størrelse på en telefon, så teksten kan læses med det samme. 'Hele' viser hele billedet.
+function zStart() {
+  zFit(); const tlf = innerWidth < 560 && innerHeight > innerWidth && /\.svg(\?|$)/.test($('#lbI').src) && Z.w > 0;
+  if (tlf) { Z.k = 2; Z.x = 0; Z.y = 0; zApply(); }
+  $('#lbH').textContent = (tlf ? 'Træk for at se resten' : 'Knib for at zoome');
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-forst]'); if (b) openPlate(b.dataset.forst, [b.dataset.forst]); });
 function zAt(k2, cx, cy) {
   k2 = Math.min(ZMAX, Math.max(1, k2)); const r = k2 / Z.k;
   Z.x = cx - (cx - Z.x) * r; Z.y = cy - (cy - Z.y) * r; Z.k = k2; zApply();
@@ -562,7 +569,7 @@ function showPlate() {
   $('#lbT').textContent = p.t; $('#lbC').textContent = p.d + ' ' + kilde(id);
   $('#lbI').src = src(id); $('#lbI').alt = p.t; $('#lbI').classList.toggle('sv', !!p.sv); lb.classList.remove('z'); $('#lbH').hidden = false; Z.w = 0;
   lbPins(p);
-  { const im = $('#lbI'); if (im.complete && im.naturalWidth) zFit(); else im.onload = zFit; }
+  { const im = $('#lbI'); if (im.complete && im.naturalWidth) zStart(); else im.onload = zStart; }
   $('#lbN').textContent = n > 1 ? `${LB.i + 1} af ${n}` : '';
   $('#lbP').hidden = $('#lbF').hidden = n < 2; $('#lbP').disabled = LB.i === 0; $('#lbF').disabled = LB.i === n - 1;
 }
@@ -602,8 +609,8 @@ $('#lbL').onclick = () => { lbHide = !lbHide; showPlate(); };
   s.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = rel(e); zAt(Z.k * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0025)), x, y); }, { passive: false });
   $('#lbZp').onclick = () => { const [x, y] = zMid(); zAt(Z.k * 1.6, x, y); };
   $('#lbZm').onclick = () => { const [x, y] = zMid(); zAt(Z.k / 1.6, x, y); };
-  $('#lbZ0').onclick = zFit;
-  addEventListener('resize', () => { if (!lb.hidden) zFit(); });
+  $('#lbZ0').onclick = () => { zFit(); $('#lbH').textContent = 'Knib for at zoome'; };
+  let zb = innerWidth; addEventListener('resize', () => { if (lb.hidden) return; if (innerWidth !== zb) zFit(); else zApply(); zb = innerWidth; });
 }
 lb.addEventListener('click', e => { if (e.target === lb) lb.hidden = true; });
 document.addEventListener('keydown', e => {
