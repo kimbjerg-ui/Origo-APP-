@@ -86,6 +86,7 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 | 57 (ny) | At lære fra sig | 5 | 30 | 5 | Egen tegning 5 | Ja | Fysioterapeut, der underviser, eller pædagogisk underviser |
 | 58 (ny) | Træningslære | 5 | 30 | 5 | Egen tegning 5 | Ja | Fysioterapeut eller idrætsfysiolog. Tjek tal mod kilderne |
 | 59 (ny) | Væv og greb | 5 | 26 | 5 | Egen tegning 5, Woodwark 1914 2 | Ja | Fysioterapeut med erfaring i manuel behandling. Se især lektion III (begreberne) og V (hvornår man ikke må) |
+| Byg et notat | 7 opdigtede personer, én pr. studie (`data/notat.js`) | 7 | 70 | 0 | Origos ansigter | Ja | En fagperson fra hvert fag: Ligger sætningerne rigtigt, og ligner det et notat hos jer? |
 | Byg et program | 6 personer (`data/program.js`) | 6 | 24 | 0 | Egne tegninger | Ja | Fysioterapeut |
 | Dagens patient | 78 korte cases (`data/dagens.js`) | 78 | 156 | 0 | Ingen | Ja | Læge, og den fagperson hver linje handler om |
 | Eksamenscases | 42 mundtlige cases, seks pr. studie (`data/proeve.js`) | 42 | 84 | 0 | Ingen | Ja | En fagperson eller censor fra hvert af de syv fag |

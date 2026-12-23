@@ -90,9 +90,9 @@ gem('vg-tonus', 800, 430, tonus)
 def notat(t):
     R = (('Subjektivt|Subjective', 'Det, personen fortæller|What the person tells you', '"Det trækker ned i låret, når jeg sidder."|"It pulls down my thigh when I sit."', '#F3E7DC', '#96590f'), ('Objektivt|Objective', 'Det, du ser, mærker og måler|What you see, feel and measure', 'Øm over lænden. Kan gå på tæer og hæle.|Tender over the low back. Can walk on toes and heels.', '#E6EFE9', '#2f7a53'),
          ('Vurdering|Assessment', 'Det, du tror, det betyder|What you think it means', 'Lændesmerter uden faresignaler i dag.|Low back pain with no warning signs today.', '#EAE6F2', '#674E91'), ('Mål|Goal', 'Det, personen vil kunne|What the person wants to do', 'Sidde en hel film uden pause.|Sit through a whole film without a break.', '#F3E6C4', '#8a6a00'),
-         ('Plan|Plan', 'Det, I aftaler|What you agree on', 'Gåture og to øvelser. Ses igen om en uge.|Walks and two exercises. See again in a week.', '#DDE6F3', '#2b6cb0'), ('Evaluering|Evaluation', 'Virkede det?|Did it work?', 'Så en halv film. Fortsætter og øger lidt.|Watched half a film. Continue and increase a little.', '#F3DDD6', '#b5362a'))
-    o = linje('M40 60V640', '#D8D0C0', 5)
+         ('Plan|Plan', 'Det, I aftaler|What you agree on', 'Gåture og to øvelser. Ses igen om en uge.|Walks and two exercises. See again in a week.', '#DDE6F3', '#2b6cb0'), ('Udført|Done', 'Det, du gjorde|What you did', 'Øvede begge. Ingen ekstra smerte bagefter.|Practised both. No extra pain afterwards.', '#DCEBE8', '#256760'), ('Evaluering|Evaluation', 'Virkede det?|Did it work?', 'Så en halv film. Fortsætter og øger lidt.|Watched half a film. Continue and increase a little.', '#F3DDD6', '#b5362a'))
+    o = linje('M40 60V750', '#D8D0C0', 5)
     for i, (a, b, c, bg, f) in enumerate(R):
         y = 14 + i * 112; o += f'<rect x="78" y="{y}" width="452" height="100" rx="18" fill="{bg}"/><circle cx="40" cy="{y+50}" r="26" fill="{f}"/>' + T(40, y + 59, t(a)[0], 26, c='#fff') + T(96, y + 40, t(a), 23, 1, 'start') + T(232, y + 40, t(b), 18, 0, 'start', '#4A463E') + T(96, y + 76, t(c), 18.5, 0, 'start')
     return o
-gem('jf-notat', 544, 690, notat)
+gem('jf-notat', 544, 802, notat)

@@ -15,7 +15,7 @@ export const PLANCHER = {
 "Er det ene ben anderledes?": "Is one leg different?",
 "Et ben, der er hævet, varmt, rødt eller ømt, skal ses af en læge og ikke masseres.": "A leg that is swollen, warm, red or sore must be seen by a doctor and not massaged.",
 "Fra samtale til plan": "From conversation to plan",
-"Subjektivt, objektivt, vurdering, mål, plan og evaluering med et eksempel.": "Subjective, objective, assessment, goal, plan and evaluation with an example.",
+"Subjektivt, objektivt, vurdering, mål, plan, udført og evaluering med et eksempel.": "Subjective, objective, assessment, goal, plan, done and evaluation with an example.",
 "Rejse-sætte sig": "Sit-to-stand",
 "Fra stol til stående. Styrker ben til hverdagen.": "From chair to standing. Strengthens the legs for daily life.",
 "Gang, rolig og rask": "Walking, easy and brisk",

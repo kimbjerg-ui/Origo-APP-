@@ -88,6 +88,8 @@ try:
             ok(f'[{lang}] Samtaler er hele', not sam, str(sam))
             dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===84?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
             ok(f'[{lang}] Dagens patient: 84 hele cases med gyldige lektioner', not dag, str(dag))
+            nt = pg.evaluate("OB.NOTAT.flatMap(L=>L.map(x=>x.s.map(y=>y[0]).join('')==='SSOVMPUEX'&&x.s.every(y=>y[1])&&x.s[8][2]&&x.m.length===3&&x.mx&&x.navn&&x.hvem&&x.a?0:x.id)).filter(Boolean)")
+            ok(f'[{lang}] Byg et notat er helt', not nt and pg.evaluate("OB.NOTAT[0].length") == 7, str(nt))
             flg = pg.evaluate("OB.FOELG.flatMap(L=>L.flatMap(P=>[P.kl11.length===3&&P.kl15.length===3&&P.slut.length===4&&P.vagtvalg.filter(x=>x[1]).length===3?0:P.id,...Object.entries(P.fag).map(([f,x])=>x.job&&x.hvor&&x.s15&&x.ting.length===5&&x.ting.filter(t=>t[2]).length===2&&['valg11','valg15'].every(k=>x[k].map(v=>v[1]).join()==='2,1,0'&&x[k].every(v=>v.length===4&&v.every(y=>y!==undefined&&y!=='')))?0:f)])).filter(Boolean)")
             ok(f'[{lang}] Følg patienten er hel for alle fag', not flg and pg.evaluate("Object.keys(OB.FOELG[0][0].fag).length") == 7, str(flg))
             kil = pg.evaluate("Object.keys(OB.KILDE).filter(k=>!OB.KILDE[k].every(x=>x[0]&&x[1].startsWith('https://'))||![...OB.DAGENS[0],...OB.PROEVE[0]].some(c=>c.id===k))")
