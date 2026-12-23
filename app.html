@@ -23,9 +23,9 @@
 <meta name="apple-mobile-web-app-title" content="Origo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- Alle moduler hentes samtidig i stedet for ét led ad gangen. Numrene skal være de samme som i app.js (testes). -->
-<link rel="modulepreload" href="app.js?v=222">
+<link rel="modulepreload" href="app.js?v=223">
 <link rel="modulepreload" href="navne.js?v=70">
-<link rel="modulepreload" href="i18n.js?v=81">
+<link rel="modulepreload" href="i18n.js?v=82">
 <link rel="modulepreload" href="viewer3d.js">
 <link rel="modulepreload" href="eksamen.js">
 <link rel="modulepreload" href="grupper.js?v=72">
@@ -37,12 +37,14 @@
 <link rel="modulepreload" href="samtale.js?v=3">
 <link rel="modulepreload" href="proeve.js?v=2">
 <link rel="modulepreload" href="program.js?v=2">
+<link rel="modulepreload" href="medregn.js?v=1">
+<link rel="modulepreload" href="undersoeg.js?v=1">
 <link rel="modulepreload" href="tutor.js?v=77">
 <link rel="modulepreload" href="testuge.js?v=1">
 <link rel="modulepreload" href="foelg.js?v=1">
 <link rel="modulepreload" href="foelg-scene.js?v=1">
 <link rel="modulepreload" href="ordliste.js?v=1">
-<link rel="stylesheet" href="vendor/fonts/fonts.css?v=222">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=223">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <style>
 /* VOICE: en rolig, lidt højtidelig studiekammerat. Klinisk præcis, aldrig barnlig.
@@ -709,7 +711,7 @@ main.wrap{padding-bottom:96px;min-height:100vh;min-height:100svh}footer{padding-
 @media (max-width:640px){.kvtx .blok,.kvtx .blok tbody,.kvtx .blok tr,.kvtx .blok td{display:block}.kvtx .blok thead{display:none}.kvtx .blok tr{padding:12px 14px;border-radius:12px;background:var(--s2);margin-bottom:10px}.kvtx .blok td{border:0;padding:0 0 6px}.kvtx .blok td:first-child{font-size:18px;font-weight:600}.kvtx .blok td[data-th]::before{content:attr(data-th);display:block;font-size:13px;color:var(--mut)}}
 .kvtx table.rom td:first-child{color:var(--ink);font-weight:500}
 .kvmeld{align-self:center;background:none;border:0;color:var(--mut);font:14px var(--sans);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 12px;cursor:pointer;display:block;margin:4px auto 0}
-.lomk .row,.gen .row,.dagq .row,.dag .row{display:flex;flex-wrap:wrap;gap:10px}.dagq textarea{width:100%;margin-bottom:10px}.lomh{margin:0 0 30px}.flm{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.flm .chip{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.flg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);color:var(--ink);text-decoration:none;padding-bottom:13px;transition:border-color .15s}.fl:hover,.fl:focus-visible{border-color:var(--acc)}.fl img{display:block;width:100%;height:auto}.fl b{font:600 18px/1.2 var(--serif);padding:12px 14px 3px}.fl span{padding:0 14px;color:var(--ink2);font-size:14.5px;line-height:1.35}.ulige .fl:last-child{grid-column:1/-1}.ulige .fl:last-child{display:grid;grid-template-columns:44% 1fr;padding:0}.ulige .fl:last-child img{grid-row:1/3}.ulige .fl:last-child b{align-self:end}@media(min-width:760px){.flg{grid-template-columns:repeat(4,1fr)}.flg.ulige{grid-template-columns:repeat(3,1fr)}.ulige .fl:last-child{grid-column:auto;display:flex;padding-bottom:13px}.ulige .fl:last-child b{align-self:auto}}.lomh h2{margin-bottom:12px}.ans{border-radius:50%;display:block;flex:none;width:52px;height:52px}.ans.stor{width:72px;height:72px}.ans.hj{float:right;margin:0 0 8px 14px;width:60px;height:60px}.samp{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}.samp .samh{margin:0}.dagp{display:flex;gap:16px;align-items:center}.dagp h2{flex:1;min-width:0}.kvkort>.ans{margin-bottom:-2px}.lomr{display:grid!important;grid-template-columns:auto 1fr 22px;column-gap:14px;align-items:center}.lomr>.ans,.lomr>.lombi{grid-row:1/3;grid-column:1}.lombi{width:84px;height:64px;object-fit:cover;border-radius:10px;display:block}.lomr>b{grid-column:2;align-self:end}.lomr>span{grid-column:2;align-self:start}.lomr>b:only-of-type{min-width:0}.lomr::after{content:'›';grid-column:3;grid-row:1/3;font-size:24px;line-height:1;color:var(--mut);text-align:right}.lomr.ok::after{content:'✓';font-size:18px;color:var(--acc-ink)}.lres.start{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;background:none;max-height:none;overflow:visible}.lres .lst{padding:0 0 13px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);display:flex;flex-direction:column}.lres .lst:hover,.lres .lst:focus-visible{border-color:var(--acc)}.lst img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:var(--paper)}.lst b{font:600 18px/1.2 var(--serif);padding:12px 14px 3px}.lst span{padding:0 14px;color:var(--ink2);font-size:14.5px;line-height:1.35}@media(max-width:700px){.pimg{height:clamp(240px,38vh,330px)!important;padding:8px}}@media(min-width:760px){.ans.stor{width:96px;height:96px}}.lomg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px;margin-bottom:14px}
+.lomk .row,.gen .row,.dagq .row,.dag .row{display:flex;flex-wrap:wrap;gap:10px}.dagq textarea{width:100%;margin-bottom:10px}.lomh{margin:0 0 30px}.flm{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.flm .chip{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.flg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);color:var(--ink);text-decoration:none;padding-bottom:13px;transition:border-color .15s}.fl:hover,.fl:focus-visible{border-color:var(--acc)}.fl img{display:block;width:100%;height:auto}.fl b{font:600 18px/1.2 var(--serif);padding:12px 14px 3px}.fl span{padding:0 14px;color:var(--ink2);font-size:14.5px;line-height:1.35}.prac .lvls+.lvls{margin-top:-6px}.prac .fig{scroll-margin-top:10px}@media(max-width:759px){.prac .v3{height:clamp(210px,34vh,360px)}.fq3{margin-top:10px!important;padding:14px;gap:10px}.fq3 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fq3 .opt{margin:0;padding:10px 12px;min-height:56px;overflow-wrap:anywhere;hyphens:auto}}.fl.stor{grid-column:1/-1;display:grid;grid-template-columns:44% 1fr;padding:0}.fl.stor img{grid-row:1/3}.fl.stor b{align-self:end;font-size:21px}.anslut{display:flex;flex-direction:column;gap:14px;align-items:flex-start}.anslut h2{margin:0}.anslut .row{display:flex;flex-wrap:wrap;gap:10px}@media(min-width:760px){.fl.stor{grid-template-columns:30% 1fr}.fl.stor b{font-size:26px;padding:12px 22px 4px}.fl.stor span{padding:0 22px;font-size:16px}}.ulige .fl:last-child{grid-column:1/-1}.ulige .fl:last-child{display:grid;grid-template-columns:44% 1fr;padding:0}.ulige .fl:last-child img{grid-row:1/3}.ulige .fl:last-child b{align-self:end}@media(min-width:760px){.flg{grid-template-columns:repeat(4,1fr)}.flg.ulige{grid-template-columns:repeat(3,1fr)}.ulige .fl:last-child{grid-column:auto;display:flex;padding-bottom:13px}.ulige .fl:last-child b{align-self:auto}}.lomh h2{margin-bottom:12px}.ans{border-radius:50%;display:block;flex:none;width:52px;height:52px}.ans.stor{width:72px;height:72px}.ans.hj{float:right;margin:0 0 8px 14px;width:60px;height:60px}.samp{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}.samp .samh{margin:0}.dagp{display:flex;gap:16px;align-items:center}.dagp h2{flex:1;min-width:0}.kvkort>.ans{margin-bottom:-2px}.lomr{display:grid!important;grid-template-columns:auto 1fr 22px;column-gap:14px;align-items:center}.lomr>.ans,.lomr>.lombi{grid-row:1/3;grid-column:1}.lombi{width:84px;height:64px;object-fit:cover;border-radius:10px;display:block}.lomr>b{grid-column:2;align-self:end}.lomr>span{grid-column:2;align-self:start}.lomr>b:only-of-type{min-width:0}.lomr::after{content:'›';grid-column:3;grid-row:1/3;font-size:24px;line-height:1;color:var(--mut);text-align:right}.lomr.ok::after{content:'✓';font-size:18px;color:var(--acc-ink)}.lres.start{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;background:none;max-height:none;overflow:visible}.lres .lst{padding:0 0 13px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);display:flex;flex-direction:column}.lres .lst:hover,.lres .lst:focus-visible{border-color:var(--acc)}.lst img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:var(--paper)}.lst b{font:600 18px/1.2 var(--serif);padding:12px 14px 3px}.lst span{padding:0 14px;color:var(--ink2);font-size:14.5px;line-height:1.35}@media(max-width:700px){.pimg{height:clamp(240px,38vh,330px)!important;padding:8px}}@media(min-width:760px){.ans.stor{width:96px;height:96px}}.lomg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px;margin-bottom:14px}
 .lom{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--ink);text-decoration:none}.lom.lomr{column-gap:16px}.samp{margin-top:12px}.tutbar{margin-top:16px}.tutbar label{display:flex;align-items:center;gap:8px;max-width:100%}.tutbar select{min-width:0;flex:1}.lom:hover{border-color:var(--acc)}.lom b{font-size:17px;font-weight:600}.lom span{color:var(--ink2);font-size:15px}
 .lomk{max-width:620px;margin:0 auto}.lomb{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none}.lomk h1{margin:4px 0 6px}.lomk .lead{margin-bottom:18px}
 .lomt{display:flex;flex-direction:column;gap:10px}.lomt button{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:flex-start;width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--s1);cursor:pointer}
@@ -729,6 +731,13 @@ main.wrap{padding-bottom:96px;min-height:100vh;min-height:100svh}footer{padding-
 .prv .kvbund .btn.line{flex:1}.prvm{margin:8px 0 0;padding-left:20px;line-height:1.5}.prvm li{margin-bottom:4px}
 .samu{font:600 24px/1.25 var(--serif);margin:4px 0 16px}.samg2 .samx{margin-bottom:12px}.samg2 .mut{margin:0}
 .reak{display:flex;flex-direction:column;gap:10px;margin:18px 0}.reak details{padding:0}.reak summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;flex-direction:column;gap:3px}.reak summary::-webkit-details-marker{display:none}.reak summary b{font:600 22px/1.2 var(--serif)}.reak summary span{color:var(--ink2)}.reak dl{margin:0;padding:0 18px 16px;font-size:17px;line-height:1.45}.reak dt{color:var(--mut);font-size:14px;margin-top:8px}.reak dd{margin:2px 0 0}.lomn.fare{border-color:var(--warn)}
+.mdq{font-size:clamp(22px,5.6vw,28px)!important;line-height:1.25!important;margin:4px 0 16px!important}.mdved{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.mdved>div{flex:1 1 120px;padding:10px 14px;border-radius:12px;background:var(--s2)}.mdved dt{font-size:14px;color:var(--mut)}.mdved dd{margin:0;font:600 20px/1.3 var(--sans)}
+.mdhj{margin:0 0 16px;padding:0 14px;border:1px solid var(--line);border-radius:12px}.mdhj summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:600}.mdhj p{margin:0 0 14px;color:var(--ink2)}.mdhj ul{margin:0 0 14px}
+.mdl{display:block;font-weight:600;margin-bottom:6px}.mdsvar{display:flex;flex-wrap:wrap;gap:8px}.mdsvar .anin{flex:1 1 110px;min-width:0;max-width:170px;min-height:52px;font-size:20px;font-weight:600}.mdenh{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}.mdenh button{all:unset;box-sizing:border-box;cursor:pointer;min-height:52px;padding:0 14px;display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--s1)}.mdenh button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.mdenh button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}.mdfejl{min-height:24px;margin:6px 0 0;color:var(--warn);font-size:15px}
+.mdud{margin-top:14px}.mdud ol{margin:8px 0 12px;padding-left:22px;font-size:17px;line-height:1.6}.mdud p{margin:10px 0 0;color:var(--ink2)}.mdud p b{color:var(--ink)}.mdfig{display:block;width:100%;height:auto;margin:14px 0}.mdfig text{font:14px var(--sans);fill:var(--ink2)}.mdblok{display:flex;gap:4px;margin:14px 0}.mdblok span{flex:1;padding:12px 2px;text-align:center;border-radius:8px;background:color-mix(in srgb,var(--acc) 22%,var(--s1));font-size:14px;overflow-wrap:anywhere}
+.mdnote{margin-top:22px}.mdstart{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}.mdf{margin-bottom:10px}.mdf .mut{margin:6px 0 0}.mdalle{border-top:1px solid var(--line)}.mdalle summary{cursor:pointer;padding:12px 0;line-height:1.4}.mdalle small{display:block;color:var(--mut);font-size:14px;padding-left:2px}.mdalle[open]{padding-bottom:16px}
+.unv{display:flex;flex-direction:column;gap:8px}.unv button{all:unset;box-sizing:border-box;cursor:pointer;min-height:54px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--s1);line-height:1.35}.unv button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.unv button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--s1));font-weight:600}
+.unf{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--s1);margin-bottom:12px}.unf .bob{margin:10px 0}.unf p{margin:10px 0 0;color:var(--ink2);line-height:1.5}.uns{color:var(--ink)!important;font-size:17px}.uns span{display:block;font-size:14px;color:var(--mut)}.unf.p2 .und1{color:var(--acc-ink)}.unf.p0 .und1{color:var(--warn)}
 .sam,.samslut{max-width:620px;margin:0 auto}.sam h1{font-size:clamp(26px,7vw,36px);margin:0 0 8px}.samh{color:var(--ink2);margin:0 0 18px}.samh b{color:var(--ink)}
 .samm{flex:1;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}.samm .bar{flex:1}.samm .bar i{transition:width .5s cubic-bezier(.2,.7,.3,1)}
 .samc{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}.bob{max-width:86%;padding:12px 16px;border-radius:18px;font-size:17px;line-height:1.45}
@@ -763,94 +772,96 @@ main.wrap{padding-bottom:96px;min-height:100vh;min-height:100svh}footer{padding-
   <div class="lbs" id="lbS"><div class="lbz" id="lbZ"><img id="lbI" alt="" draggable="false"></div><div class="lbh" id="lbH">Knib for at zoome</div><div class="lbzm"><button id="lbZm" aria-label="Zoom ud">−</button><button id="lbZ0" aria-label="Vis hele billedet">Hele</button><button id="lbZp" aria-label="Zoom ind">+</button></div></div>
   <div class="lbc" id="lbC"></div>
 </div>
-<script src="data/skulder.js?v=222"></script>
-<script src="data/albue.js?v=222"></script>
-<script src="data/hofte.js?v=222"></script>
-<script src="data/fod.js?v=222"></script>
-<script src="data/ryg.js?v=222"></script>
-<script src="data/kredslob.js?v=222"></script>
-<script src="data/fysiologi.js?v=222"></script>
-<script>/* Engelske oversættelser hentes kun, når sproget er engelsk */(function(){var en=false;try{var q=new URLSearchParams(location.search).get('lang');en=q?q==='en':localStorage.getItem('origo-sprog')==='en';}catch(e){}if(en)['data/fysiologi-en.js','data/patologi-en.js','data/fordoejelse-en.js','data/grundlag-en.js','data/ben-ryg-en.js','data/arm-en.js','data/kredslob-en.js'].forEach(function(f){document.write('<script src="'+f+'?v=222"><\/script>');});})();</script>
-<script src="data/patologi.js?v=222"></script>
-<script src="data/farmakologi.js?v=222"></script>
-<script src="data/cellebiologi.js?v=222"></script>
-<script src="data/klinfys.js?v=222"></script>
-<script src="data/biomekanik.js?v=222"></script>
-<script src="data/oevelser.js?v=222"></script>
-<script src="data/biokemi.js?v=222"></script>
-<script src="data/hygiejne.js?v=222"></script>
-<script src="data/forflytning.js?v=222"></script>
-<script src="data/mikrobiologi.js?v=222"></script>
-<script src="data/nervesystem.js?v=222"></script>
-<script src="data/vitale.js?v=222"></script>
-<script src="data/nyrehormon.js?v=222"></script>
-<script src="data/psykologi.js?v=222"></script>
-<script src="data/etikjura.js?v=222"></script>
-<script src="data/evidens.js?v=222"></script>
-<script src="data/folkesundhed.js?v=222"></script>
-<script src="data/genetik.js?v=222"></script>
-<script src="data/akut.js?v=222"></script>
-<script src="data/ernaering.js?v=222"></script>
-<script src="data/blodimmun.js?v=222"></script>
-<script src="data/kemi.js?v=222"></script>
-<script src="data/labteknik.js?v=222"></script>
-<script src="data/haemostase.js?v=222"></script>
-<script src="data/skelet.js?v=222"></script>
-<script src="data/led.js?v=222"></script>
-<script src="data/muskler.js?v=222"></script>
-<script src="data/nerverkar.js?v=222"></script>
-<script src="data/regioner.js?v=222"></script>
-<script src="data/stamme.js?v=222"></script>
-<script src="data/hjertelunge.js?v=222"></script>
-<script src="data/organer.js?v=222"></script>
-<script src="data/spinalnerver.js?v=222"></script>
-<script src="data/baevsener.js?v=222"></script>
-<script src="data/sprog.js?v=222"></script>
-<script src="data/tunge.js?v=222"></script>
-<script src="data/spalteholz.js?v=222"></script>
-<script src="data/cunningham.js?v=222"></script>
-<script src="data/sobotta.js?v=222"></script>
-<script src="data/sygepleje.js?v=222"></script>
-<script src="data/cabot.js?v=222"></script>
-<script src="data/nci.js?v=222"></script>
-<script src="data/sygepleje-praksis.js?v=222"></script>
-<script src="data/sygepleje-praksis2.js?v=222"></script>
-<script src="data/ergo-haand.js?v=222"></script>
-<script src="data/ergo-ergonomi.js?v=222"></script>
-<script src="data/ergo-aktivitet.js?v=222"></script>
-<script src="data/straale-behandling.js?v=222"></script>
-<script src="data/studieteknik.js?v=222"></script>
-<script src="data/journalfoering.js?v=222"></script>
-<script src="data/holdtraening.js?v=222"></script>
-<script src="data/sygeplejebilleder.js?v=222"></script>
-<script src="data/klinisk-undersoegelse.js?v=222"></script>
-<script src="data/straaling.js?v=222"></script>
-<script src="data/billeddiag.js?v=222"></script>
-<script src="data/snitanatomi.js?v=222"></script>
-<script src="data/nuklear.js?v=222"></script>
-<script src="data/testpraksis.js?v=222"></script>
-<script src="data/patientcases.js?v=222"></script>
-<script src="data/undervisning.js?v=222"></script>
-<script src="data/traeningslaere.js?v=222"></script>
-<script src="data/dagens.js?v=222"></script>
-<script src="data/lommekort.js?v=222"></script>
-<script src="data/samtaler.js?v=222"></script>
-<script src="data/proeve.js?v=222"></script>
-<script src="data/program.js?v=222"></script>
-<script src="data/ansigter.js?v=222"></script>
-<script src="data/kilder.js?v=222"></script>
-<script src="data/foelg.js?v=222"></script>
-<script src="data/fordoejelse.js?v=222"></script>
-<script src="data/grundlag.js?v=222"></script>
-<script src="data/openstax.js?v=222"></script>
-<script src="data/tjek.js?v=222"></script>
-<script src="config.js?v=222"></script>
-<script src="data/servier.js?v=222"></script>
-<script src="data/credits.js?v=222"></script>
-<script src="data/figurer.js?v=222"></script>
-<script src="data/faggrupper.js?v=222"></script>
-<script src="data/ren.js?v=222"></script>
-<script type="module" src="app.js?v=222"></script>
+<script src="data/skulder.js?v=223"></script>
+<script src="data/albue.js?v=223"></script>
+<script src="data/hofte.js?v=223"></script>
+<script src="data/fod.js?v=223"></script>
+<script src="data/ryg.js?v=223"></script>
+<script src="data/kredslob.js?v=223"></script>
+<script src="data/fysiologi.js?v=223"></script>
+<script>/* Engelske oversættelser hentes kun, når sproget er engelsk */(function(){var en=false;try{var q=new URLSearchParams(location.search).get('lang');en=q?q==='en':localStorage.getItem('origo-sprog')==='en';}catch(e){}if(en)['data/fysiologi-en.js','data/patologi-en.js','data/fordoejelse-en.js','data/grundlag-en.js','data/ben-ryg-en.js','data/arm-en.js','data/kredslob-en.js'].forEach(function(f){document.write('<script src="'+f+'?v=223"><\/script>');});})();</script>
+<script src="data/patologi.js?v=223"></script>
+<script src="data/farmakologi.js?v=223"></script>
+<script src="data/cellebiologi.js?v=223"></script>
+<script src="data/klinfys.js?v=223"></script>
+<script src="data/biomekanik.js?v=223"></script>
+<script src="data/oevelser.js?v=223"></script>
+<script src="data/biokemi.js?v=223"></script>
+<script src="data/hygiejne.js?v=223"></script>
+<script src="data/forflytning.js?v=223"></script>
+<script src="data/mikrobiologi.js?v=223"></script>
+<script src="data/nervesystem.js?v=223"></script>
+<script src="data/vitale.js?v=223"></script>
+<script src="data/nyrehormon.js?v=223"></script>
+<script src="data/psykologi.js?v=223"></script>
+<script src="data/etikjura.js?v=223"></script>
+<script src="data/evidens.js?v=223"></script>
+<script src="data/folkesundhed.js?v=223"></script>
+<script src="data/genetik.js?v=223"></script>
+<script src="data/akut.js?v=223"></script>
+<script src="data/ernaering.js?v=223"></script>
+<script src="data/blodimmun.js?v=223"></script>
+<script src="data/kemi.js?v=223"></script>
+<script src="data/labteknik.js?v=223"></script>
+<script src="data/haemostase.js?v=223"></script>
+<script src="data/skelet.js?v=223"></script>
+<script src="data/led.js?v=223"></script>
+<script src="data/muskler.js?v=223"></script>
+<script src="data/nerverkar.js?v=223"></script>
+<script src="data/regioner.js?v=223"></script>
+<script src="data/stamme.js?v=223"></script>
+<script src="data/hjertelunge.js?v=223"></script>
+<script src="data/organer.js?v=223"></script>
+<script src="data/spinalnerver.js?v=223"></script>
+<script src="data/baevsener.js?v=223"></script>
+<script src="data/sprog.js?v=223"></script>
+<script src="data/tunge.js?v=223"></script>
+<script src="data/spalteholz.js?v=223"></script>
+<script src="data/cunningham.js?v=223"></script>
+<script src="data/sobotta.js?v=223"></script>
+<script src="data/sygepleje.js?v=223"></script>
+<script src="data/cabot.js?v=223"></script>
+<script src="data/nci.js?v=223"></script>
+<script src="data/sygepleje-praksis.js?v=223"></script>
+<script src="data/sygepleje-praksis2.js?v=223"></script>
+<script src="data/ergo-haand.js?v=223"></script>
+<script src="data/ergo-ergonomi.js?v=223"></script>
+<script src="data/ergo-aktivitet.js?v=223"></script>
+<script src="data/straale-behandling.js?v=223"></script>
+<script src="data/studieteknik.js?v=223"></script>
+<script src="data/journalfoering.js?v=223"></script>
+<script src="data/holdtraening.js?v=223"></script>
+<script src="data/sygeplejebilleder.js?v=223"></script>
+<script src="data/klinisk-undersoegelse.js?v=223"></script>
+<script src="data/straaling.js?v=223"></script>
+<script src="data/billeddiag.js?v=223"></script>
+<script src="data/snitanatomi.js?v=223"></script>
+<script src="data/nuklear.js?v=223"></script>
+<script src="data/testpraksis.js?v=223"></script>
+<script src="data/patientcases.js?v=223"></script>
+<script src="data/undervisning.js?v=223"></script>
+<script src="data/traeningslaere.js?v=223"></script>
+<script src="data/dagens.js?v=223"></script>
+<script src="data/lommekort.js?v=223"></script>
+<script src="data/samtaler.js?v=223"></script>
+<script src="data/proeve.js?v=223"></script>
+<script src="data/program.js?v=223"></script>
+<script src="data/medregn.js?v=223"></script>
+<script src="data/undersoeg.js?v=223"></script>
+<script src="data/ansigter.js?v=223"></script>
+<script src="data/kilder.js?v=223"></script>
+<script src="data/foelg.js?v=223"></script>
+<script src="data/fordoejelse.js?v=223"></script>
+<script src="data/grundlag.js?v=223"></script>
+<script src="data/openstax.js?v=223"></script>
+<script src="data/tjek.js?v=223"></script>
+<script src="config.js?v=223"></script>
+<script src="data/servier.js?v=223"></script>
+<script src="data/credits.js?v=223"></script>
+<script src="data/figurer.js?v=223"></script>
+<script src="data/faggrupper.js?v=223"></script>
+<script src="data/ren.js?v=223"></script>
+<script type="module" src="app.js?v=223"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); if (!(navigator.connection || {}).saveData) setTimeout(() => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('resten')), 12000); });</script>
 </body>
 </html>

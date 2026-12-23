@@ -79,11 +79,19 @@ try:
             cov = pg.evaluate("[...document.querySelectorAll('img.th')].map(i=>i.getAttribute('src'))")
             ok(f'[{lang}] Kapitelbilleder findes', all(os.path.exists(x) for x in cov), str(cov))
             ok(f'[{lang}] Hvert studie har mindst 5 patienter med hovedrollen', pg.evaluate("Object.keys(OB.KERNE).every(u=>OB.DAGENS[0].filter(c=>c.hold[0][0]===u).length>=5)"))
-            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve'].includes(h)||OB.KERNE[u].includes(h)]))")
+            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg'].includes(h)||OB.KERNE[u].includes(h)]))")
             fe = [x for x in fs if x[3] != 4 or x[4] != 4 or not x[5] or not os.path.exists(f'img/fl-{x[2]}.svg')]
             ok(f'[{lang}] Studiernes forsidefelter findes', len(fs) == 28 and not fe, str(fe))
             prg = pg.evaluate("OB.PROGRAM.flatMap(L=>L.map(x=>x.oev.length===6&&x.oev.filter(o=>o.p===2).length>=3&&[x.maal,x.dosis,x.just].every(a=>a.length===3&&a.filter(b=>b.p===2).length===1&&a.every(b=>b.t&&b.h))&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
             ok(f'[{lang}] Byg et program er helt', not prg, str(prg))
+            und = pg.evaluate("OB.UNDERSOEG.flatMap((L,i)=>L.map(x=>[x.spm,x.test].every(A=>A.length===6&&A.filter(a=>a.p===2).length>=3&&A.every(a=>a.t&&a.s&&a.h))&&[x.fare.a,x.konk].every(A=>A.length===3&&A.filter(a=>a.p===2).length===1&&A.every(a=>a.t&&a.h))&&x.grund&&x.husk&&(!x.proeve||OB.PROEVE[i].some(p=>p.id===x.proeve))&&OB.ANSIGT.undersoeg[x.id]&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
+            ok(f'[{lang}] Undersøg en patient er hel', not und, str(und))
+            laengst = pg.evaluate("OB.UNDERSOEG.map(L=>{const A=L.flatMap(x=>[x.fare.a,x.konk]);return A.filter(o=>o.find(a=>a.p===2).t.length===Math.max(...o.map(a=>a.t.length))).length/A.length})")
+            ok(f'[{lang}] Undersøg en patient: det rigtige svar er sjældent det længste', max(laengst) <= .4, str(laengst))
+            med = pg.evaluate("OB.MEDREGN.flatMap(t=>[0,1].flatMap(s=>Array.from({length:200},()=>{const en=document.documentElement.lang==='en',f=x=>x.toLocaleString(en?'en-GB':'da-DK',{maximumFractionDigits:4}),o=OB.MEDLAV(t,s,(d,e)=>en?e:d,f);return o.svar>0&&OB.MEDTJEK(o,OB.MEDTAL(f(o.svar),en),o.enh[0])===''&&o.fejl.every(([x,k])=>OB.MEDFEJL[k]&&OB.MEDTJEK(o,x,o.enh[0]))&&!/undefined|NaN/.test(JSON.stringify(o))?0:t.id+s}))).filter(Boolean)")
+            igen = pg.evaluate("OB.MEDREGN.flatMap(t=>[0,1].flatMap(s=>{const set={},H=[];for(let i=0;i<300;i++){const q=OB.MEDNY(t,s,(d,e)=>d,x=>String(x),set).q,p=H.lastIndexOf(q);if(p>=0&&i-p<=OB.MEDHUSK)return t.id+s;H.push(q)}return []}))")
+            ok(f'[{lang}] Medicinregning: samme opgave kommer ikke igen før efter mindst 40 andre', not igen, str(igen))
+            ok(f'[{lang}] Medicinregning: facit godtages, og fejlsvar afvises', not med, str(med[:4]))
             sam = pg.evaluate("OB.SAMTALER.flatMap(L=>L.map(s=>{const m=/^(.+)-(\\d+)$/.exec(s.lek);return s.titel&&s.hvem&&s.hvor&&s.raad.length===3&&s.bag&&s.teori&&s.sikker&&s.ture.length===3&&s.ture.every(t=>t.siger&&t.svar.length===3&&t.svar.some(a=>a.p===2)&&t.svar.every(a=>a.t&&a.r&&a.h))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:s.id})).filter(Boolean)")
             ok(f'[{lang}] Samtaler er hele', not sam, str(sam))
             dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===84?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
@@ -130,6 +138,29 @@ try:
                 pg.goto(U + 'app.html#' + i); pg.wait_for_timeout(250)
             ok(f'[{lang}] {len(ids)} synlige kapitler åbner uden fejl', not errs and not fire, str(errs[:2]) + str(sorted(fire)[:3]))
             c.close()
+        # 3. Login: en ny enhed må aldrig slette den fremgang, der ligger på profilen (falsk server, rigtige profiler røres ikke)
+        FALSK = """export function createClient(){const g=k=>JSON.parse(localStorage.getItem(k)||'null'),p=(k,v)=>localStorage.setItem(k,JSON.stringify(v));let cb=[];const ses=()=>{const u=g('fk-user');return u?{user:u}:null};
+const q=t=>{const o={select:()=>o,eq:()=>o,order:()=>o,limit:()=>o,in:()=>o,delete:()=>o,insert:()=>o,update:()=>o,maybeSingle:async()=>({data:t==='fremgang'&&g('fk-sky-'+ses().user.id)?{data:g('fk-sky-'+ses().user.id)}:null,error:null}),upsert:async r=>{if(t==='fremgang')p('fk-sky-'+r.user_id,r.data);return{error:null}},then:f=>f({data:[],error:null})};return o};
+return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{session:ses()}}),signInWithPassword:async({email})=>{const u={id:email.split('@')[0],email};p('fk-user',u);cb.forEach(f=>f('SIGNED_IN',{user:u}));return{data:{session:{user:u},user:u},error:null}},signOut:async()=>{localStorage.removeItem('fk-user')}},from:q,rpc:async()=>({data:[],error:null}),storage:{from:()=>({list:async()=>({data:[],error:null})})},channel:()=>({on(){return this},subscribe(){return this}})}}"""
+        nu = int(time.time() * 1000)
+        def enhed(her, sky, mere, login):
+            c = b.new_context(viewport={'width': 430, 'height': 900}, service_workers='block'); pg = c.new_page()
+            pg.route('**/vendor/supabase/**', lambda r: r.fulfill(body=FALSK, content_type='text/javascript')); pg.route('**/*.supabase.co/**', lambda r: r.fulfill(json=[]))
+            pg.goto(U + 'sw.js'); pg.evaluate("([h,s,m])=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify(h));if(s)localStorage.setItem('fk-sky-kim',JSON.stringify(s));for(const k in m)localStorage.setItem(k,m[k])}", [her, sky, mere])
+            pg.goto(U + 'app.html'); pg.wait_for_timeout(1200)
+            if login:
+                pg.locator('#chips .cloud').first.click(); pg.locator('#acc [data-sw=ind]').click(); pg.fill('#acc input[type=email]', login + '@x.dk'); pg.fill('#acc input[type=password]', 'test1234'); pg.press('#acc input[type=password]', 'Enter'); pg.wait_for_timeout(1800)
+            r = json.loads(pg.evaluate("n=>localStorage.getItem('fk-sky-'+n)||'{}'", login or 'kim')); c.close(); return r
+        SKY = {'_t': nu - 864e5, 'udd': 'fys', 'xp': 900, 'days': ['2026-12-20'], 'done': {'skulder-1': 1}, 'mine': [{'id': 'a', 'q': 'x', 'a': 'y'}]}; HER = {'_t': nu, 'udd': 'fys', 'xp': 20, 'days': ['2026-12-23'], 'done': {'hofte-1': 1}, 'mine': []}
+        k = enhed(HER, SKY, {}, 'kim'); ok('Login på ny enhed: gammel og ny fremgang lægges sammen', k.get('xp') == 900 and set(k['done']) == {'skulder-1', 'hofte-1'} and len(k['days']) >= 2 and len(k['mine']) == 1, str(k)[:200])
+        k = enhed(HER, {**SKY, '_t': nu - 5000}, {'origo-synk': 'kim', 'fk-user': '{"id":"kim","email":"kim@x.dk"}'}, ''); ok('Kendt enhed: det nyeste vinder, og slettede kort kommer ikke igen', k.get('mine') == [] and k.get('xp') == 20, str(k)[:200])
+        k = enhed(HER, None, {'origo-synk': 'kim'}, 'bo'); ok('En anden person på samme enhed får ikke den førstes fremgang', not k.get('done'), str(k)[:200])
+        # 4. Anatomi-quizzen er synlig, hvor anatomi er kernestof
+        fs = []
+        for u, vent in (('fys', 'stor'), ('erg', 'stor'), ('med', 'stor'), ('rad', 'stor'), ('syg', 'link'), ('sosu', 'link'), ('bio', '')):
+            c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html'); pg.wait_for_timeout(700)
+            fik = pg.evaluate("(()=>{const a=document.querySelector('.lomh a[href=\"#oev/anat\"]');return a?a.classList.contains('stor')?'stor':'link':''})()"); fs += [] if fik == vent else [f'{u}: {fik}']; c.close()
+        ok('Anatomi-quizzen står på forsiden for de rigtige studier', not fs, str(fs))
         b.close()
 finally:
     srv.send_signal(signal.SIGTERM)

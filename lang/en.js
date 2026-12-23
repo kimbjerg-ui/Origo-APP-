@@ -2,6 +2,7 @@
 // Keys are the Danish texts exactly as the app shows them. The rest of the dictionary is in mere-en.js.
 // Patterns: {#} = a number, {*} = any text. The same markers in the English text are filled in the same order.
 export const EXACT = {
+  'Medicinregning': 'Medication calculation', 'Undersøg en patient': 'Examine a patient', 'Find din fejl, og øv den': 'Find your mistake and practise it', 'Hvad spørger og tester du?': 'What do you ask and test?',
   'Guld': 'Gold', 'Sølv': 'Silver', 'Bronze': 'Bronze', 'Ny medalje!': 'New medal!', 'Din bedste medalje i lektionen': 'Your best medal in this lesson', 'Alt rigtigt giver guld. Du kan tage testen igen.': 'All correct earns gold. You can retake the test.',
   'dag i træk': 'day in a row', 'dage i træk': 'days in a row',
   'mestret': 'mastered', 'Nybegynder': 'Beginner', 'Opdager': 'Explorer', 'Studerende': 'Student', 'Øvet': 'Practised', 'Sikker': 'Confident', 'Dygtig': 'Skilled', 'Ekspert': 'Expert', 'Mester': 'Master', 'Professor': 'Professor', 'Legende': 'Legend',
@@ -300,6 +301,7 @@ export const EXACT = {
   "Hvilke øvelser vælger du?": "Which exercises do you choose?",
   "Svar højt på tid": "Answer aloud against the clock",
   "Hurtig hjælp i praktikken": "Quick help on placement",
+  'Kan du navnene? 10 spørgsmål i 3D': 'Do you know the names? 10 questions in 3D', 'Muskler og knogler': 'Muscles and bones', 'Nerver og blodkar': 'Nerves and blood vessels', 'Hvad vil du øve?': 'What do you want to practise?', 'Dem her skal du se på igen': 'Look at these again', 'Øv dem, du missede': 'Practise the ones you missed', 'Alle sad. Flot!': 'All correct. Well done!',
   'Vigtigst på dit studie': 'Most important for your programme',
   'Gør større': 'Enlarge',
   'Træk for at se resten': 'Drag to see the rest',
@@ -526,6 +528,8 @@ export const EXACT = {
 
 // {#} = a number, {*} = any text
 export const PATTERNS = [
+  ['{#} strukturer sidder fast', '{#} structures mastered'],
+  ['{#} af {#} sidder fast', '{#} of {#} mastered'],
   ['Niveau {#}: {*}!', 'Level {#}: {*}!'], ['Niveau {#}', 'Level {#}'], ['{#} %', '{#}%'],
   ['{#} dage i træk. Flot!', '{#} days in a row. Nice!'],
   ['Del anonym brug: til', 'Share anonymous usage: on'], ['Del anonym brug: fra', 'Share anonymous usage: off'],

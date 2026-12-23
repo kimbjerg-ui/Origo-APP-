@@ -123,3 +123,14 @@ Hvor mange der kommer igen, kan ses i `brug_taeller`: `app_start` med `kap` = `d
 ## Følg patienten
 
 `#foelg` følger Agnete gennem en dag, set fra syv fag (`data/foelg.js`). Hvert fag har sit eget kort på gennemsynssiden, og det står først. Bed især om svar på: Ville du gøre det samme? Er rækkefølgen rigtig? Er der noget, dit fag ikke må eller plejer at gøre?
+
+## Nye øvelser, som skal godkendes først (23. dec. 2026)
+
+- **Medicinregning** (`data/medregn.js`): ti opgavetyper. Facit regnes ud af kode, men metode, formuleringer, fejlforklaringer og niveau skal godkendes af en sygeplejerske eller underviser i medicinregning.
+- **Undersøg en patient** (`data/undersoeg.js`): otte patienter til fysioterapi. Valg, fund og begrundelser skal godkendes af en fysioterapeut.
+
+Begge vises i `#gennemsyn` med svar.
+
+## Anatomi-quizzen (23. dec. 2026)
+
+Runder på ti spørgsmål. Som standard muskler og knogler. Nerver og blodkar vælges til og bruger kun strukturer med et fagnavn, fordi 3D-modellens rå engelske navne er for detaljerede og har stavefejl. På engelsk er navnene på nerver og blodkar stadig en blanding af latin og engelsk.
