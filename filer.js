@@ -76,10 +76,11 @@ export async function filSync() {
       }
       for (const f of lokale) {
         const r = R.get(f.id);
-        if (f.sky && f.uid === uid && !r) await fjern(f.id); // slettet på en anden enhed
+        if (f.sky && f.uid === uid && !r && Date.now() - (f.u || 0) > 360 * 864e5) { f.sky = false; f.udl = true; await gem(f); } // profilens tekst er udløbet efter 12 måneder: filen på enheden bliver
+        else if (f.sky && f.uid === uid && !r) await fjern(f.id); // slettet på en anden enhed
         else if (r && f.navn !== r.navn) { f.navn = r.navn; await gem(f); }
       }
-      for (const f of lokale) if (!f.sky && !f.kunTekst && (await op(f)) === 'fuld') break;
+      for (const f of lokale) if (!f.sky && !f.udl && !f.kunTekst && (await op(f)) === 'fuld') break;
       await brugt();
     } catch (e) { /* uden net: filerne på enheden virker stadig */ }
     finally { filSync.p = null; await filIndlaes(); }

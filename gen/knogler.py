@@ -1,4 +1,4 @@
-"""Knogler i høj opløsning til 3d/krop3.glb og 3d/fod.glb.
+"""Knogler i høj opløsning til 3d/krop3.glb og 3d/fod2.glb.
 
 Kilde: BodyParts3D (The Database Center for Life Science, CC BY-SA 2.1 JP), hentet fra
 https://github.com/Kevin-Mattheus-Moerman/BodyParts3D
