@@ -178,11 +178,12 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         ok('Kroppen står på forsiden', pg.locator('a.krokort').count() == 1); pg.goto(U + 'app.html#kroppen')
         try: pg.wait_for_selector('#krF', timeout=30000); ok('Kroppen åbner uden fejl', not _f, str(_f[:2]))
         except Exception: ok('Kroppen åbner uden fejl', 'WebGL' in str(pg.inner_text('#krS')) or 'kunne ikke' in pg.inner_text('#krS'), str(_f[:2]))
-        r = pg.evaluate("""async()=>{const m=await import('./bevaeg.js?v=1'),o=[],K=OB.KROP;for(const b in m.BEV)for(let t=0;t<1;t+=.02)if(/null/.test(JSON.stringify(m.BEV[b].f(t))))o.push('tal '+b);for(const k in m.VISER)if(!m.BEV[m.VISER[k]]||!(OB.MUSKLER[k]||K.ekstra[k]))o.push('viser '+k);for(const g of K.goer)if(!m.BEV[g[0]])o.push('mangler '+g[0]);
+        r = pg.evaluate("""async()=>{const m=await import('./bevaeg.js?v=2'),o=[],K=OB.KROP;for(const b in m.BEV)for(let t=0;t<1;t+=.02)if(/null/.test(JSON.stringify(m.BEV[b].f(t))))o.push('tal '+b);for(const b in m.BEV)if(!m.VIS[b]||m.VIS[b].some(l=>!m.LED[l]))o.push('led '+b);for(const b in m.ENKELT)if(!m.VIS[b]||m.udfoer(b).some(k=>!(OB.MUSKLER[k]||K.ekstra[k])))o.push('enkelt '+b);for(const k in m.VISER)if(!m.BEV[m.VISER[k]]||!(OB.MUSKLER[k]||K.ekstra[k]))o.push('viser '+k);for(const g of K.goer)if(!m.BEV[g[0]])o.push('mangler '+g[0]);
           for(const k in OB.MUSKLER)for(const p of [[-.1,1.2,0],[-.22,1.1,0],[-.08,.45,0],[-.08,.05,0],[-.02,1.5,0]]){const w=m.vaegt(k,p).v.reduce((n,x)=>n+x[1],0);if(Math.abs(w-1)>1e-6)o.push('vægt '+k)}return o}""")
         ok('Bevægelser: alle vinkler og vægte er gyldige', not r, str(r[:5]))
         if pg.locator('#krF').count():
-            for g in ('trappe', 'kasse', 'arm', 'taa', 'kig', 'aande'): pg.click(f'[data-g={g}]'); pg.wait_for_selector('#krPa'); pg.wait_for_timeout(120); pg.click('#krZ')
+            for g in ('trappe', 'kasse', 'arm', 'taa', 'loeft', 'greb', 'kig', 'aande'): pg.click(f'[data-g={g}]'); pg.wait_for_selector('#krPa'); pg.wait_for_timeout(120); pg.click('#krZ')
+            pg.click('[data-pl=s]'); pg.click('[data-en=knbuk]'); pg.wait_for_selector('#krPl dl'); ok('Kroppen: plan og akse vises til en bevægelse', 'Transversalakse' in pg.inner_text('#krPl') and pg.locator('.krla span').count() == 3, pg.inner_text('#krPl')[:80]); pg.click('#krZ')
             pg.evaluate("location.hash='#kroppen/b_ossacarpi'"); pg.wait_for_selector('[data-de]', timeout=30000); pg.locator('[data-de]').nth(4).click(); ok('Kroppen: man kan vælge en enkelt lille knogle', 'Os scaphoideum' in pg.inner_text('.krk h2'), pg.inner_text('.krk h2')); ok('Kroppen: bevægelser kører uden fejl', not _f, str(_f[:2]))
         c.close(); _m = re.search(r"const MOBIL = new Set\('([^']+)'", open(f'{ROD}/app.js', encoding='utf-8').read()).group(1).split()
         ok('Alle telefontegninger findes', all(os.path.exists(f'{ROD}/img/d-{x}{e}-m.svg') for x in _m for e in ('', '-en')))
