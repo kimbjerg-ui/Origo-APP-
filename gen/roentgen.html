@@ -1,6 +1,6 @@
 <!DOCTYPE html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"../vendor/three/three.module.js"}}</script>
 <script type="module">
-// Regner røntgenbilleder ud fra 3d/krop.glb: for hvert punkt lægges strålens vej gennem knogle og bløddele sammen. Bruges af gen/roentgen.py.
+// Regner røntgenbilleder ud fra 3d/krop.glb (den tidligere kropsmodel, se git 256cf68; img/roe-*.webp er lavet med den): for hvert punkt lægges strålens vej gennem knogle og bløddele sammen. Bruges af gen/roentgen.py.
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../vendor/three/addons/libs/meshopt_decoder.module.js';

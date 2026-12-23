@@ -6,6 +6,7 @@
       hede:kg3 synke:mg4 mave:mg2 bump:mg3 kateter:mg1 pung:kg1 kaffe:mg4 energi:km2 mus:mu1 bad:kg2 haenger:mu2 larm:b1 venflon:km4 forbinding:mm3 vaek:mg1 ryster:km3 sprit:mg4 nej:kg3
       tinding:kg4 gul:mm3 nakke:mu1 toerst:ku3 galop:km1 svimmel:km2 stille:mu3 baadben:mu2 kvarter:kg2 roer:mm1 solskoldet:km3 side:mg1 nat:mg3 tarm:kg4 fodsaar:mm3 pakning:mg4 mund:kg3 doer:kg1 vaeske:mg2 loeft:mg1 skinne:km4 bil:mg4 glider:mg3 stroemper:b2 fyldt:kg2 droparm:mm2 rejse:mm4`),
     samtale: m('bange:ku4 vred:mm3 nikker:mg2 nejtak:kg3 hjem:kg1 doede:mm1 vaner:km3 tolk:km4 nysgerrig:kg4 oevelser:kg2 holdet:mg1 truer:mm4 uenige:ku1 gensvar:mu3'),
+    hjem: m('edith:kg1 viggo:mg1 nadia:km1 kurt:mg3 sofie:ku2'),
     billedtjek: m('maja:ku1 hans:mg2 aase:km3 nikolaj:mm1 fatima:km1 emil:mu2 signe:km4 bo:mm2 oliver:b1 karla:kg3 leila:ku3'),
     labsvar: m('ole:mm3 sofie:b2 boerge:mg1 gerda:kg1 amir:mu1 lis:km2 poul:mg3 kontrol:ku2 torben:mm4 ruth:kg4'),
     undersoeg: m('mads:mu2 inge:kg1 thomas:mm2 lene:km4 jonas:mu3 kirsten:kg2 hans:mg4 grethe:kg3'),
