@@ -165,7 +165,20 @@ På telefonen kan teksten på alle skemaer læses stort under tegningen (`plante
 - Planer og akser: hvert led i `LED` i `bevaeg.js` har plan, akse, vinkel og navne på bevægelsen. Tjek især tommelen (bøjer i frontalplanet), fodens inversion og eversion (vist om en lige sagittalakse, men den rigtige akse er skrå) og skulderbladet.
 - Skulderrytmen: skulderbladet står stille de første 30 grader og drejer derefter cirka 1 grad for hver 2 i skulderleddet. Kravebenets del er forenklet.
 
-## Foden i dybden (`fod3d.js`)
+## Punctum fixum og punctum mobile (`OMVENDT` i `bevaeg.js`)
+
+Hver muskels almindelige bevægelse kan byttes om, så enderne skifter rolle. Skal ses igennem af en fysioterapeut:
+- Er den omvendte bevægelse rigtig for musklen, og er hverdagseksemplet godt? De viste: hæve sig i armene, rejse overkroppen, rette sig op, stå på ét ben, rejse sig fra stol, læne sig frem, armbøjning med skulderbladet og hængende benløft.
+- Markørerne "P. fixum" og "P. mobile" sidder ved musklens ender og er tilnærmede.
+
+## Knæ, skulder, albue og hånd i dybden (`dyb-knae.js`, `dyb-skulder.js`, `dyb-albue.js`, `dyb-haand.js`)
+
+Alle navne og tekster (dansk og engelsk) er skrevet til Origo og skal ses igennem af en fagperson:
+- Temaerne: led, ledbånd, kapsel, sener, slimsække, nerver og kar, og hvad der er med i hvert tema.
+- Bevægelserne og deres grader. Knoglerne følger enkle akser, og modellen regner ikke på, hvor stramme ledbåndene er.
+- Mangler i kilden: lig. collaterale tibiale i knæet. Det står på siden.
+
+## Foden i dybden (`dyb-fod.js`)
 
 Skal ses igennem af en fysioterapeut:
 - Navne og tekster til ledbånd, retinakler, seneskeder, slimsække, sesamknogler, nerver og kar (`X`), og de syv led (`LEDDENE`).

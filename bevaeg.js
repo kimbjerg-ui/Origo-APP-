@@ -85,6 +85,31 @@ Object.assign(BEV, {
   rygstr: enkel([-1, .08, -.6], [0, 1.2, .1], 1.15, () => ({}), { krop: q => ({ tilt: 0, ryg: [42 * (1 - q), 0, 0] }) }), rygbuk: enkel([-1, .08, .6], [0, 1.2, .1], 1.15, () => ({}), { krop: q => ({ ryg: [40 * q, 0, 0] }) }), rygside: enkel(BAG, [0, 1.2, 0], 1.15, () => ({}), { krop: q => ({ ryg: [0, 0, 24 * q] }) }), rygdrej: enkel([-.3, .6, 1], [0, 1.25, 0], 1.15, () => ({}), { krop: q => ({ ryg: [0, 30 * q, 0] }) }),
   halsbuk: enkel([-1, .08, .5], [0, 1.5, 0], .6, () => ({}), { krop: q => ({ hals: [32 * q, 0, 0] }) }), halsstr: enkel([-1, .08, -.5], [0, 1.5, 0], .6, () => ({}), { krop: q => ({ hals: [28 - 46 * q, 0, 0] }) })
 });
+// Omvendt: den ende, der plejer at bevæge sig, står fast, og kroppen flytter sig i stedet. fast: [led, stillingen fra start, hele kroppen vippet, om punktet]
+const beg = x => ({ R: x, L: x }), omv = (sek, syn, midt, afst, j, f, x = {}) => ({ sek, syn, midt, afst, halv: true, ...x.b, f: t => { const g = u => { const q = f(u); return { ...q, R: { ...q.R }, L: { ...q.L } }; }; return { ...g(frem(t)), akt: op(t) ? 1 : .5, fast: [j, g(0), x.vip || 0, x.om || P] }; } });
+Object.assign(BEV, {
+  o_traek: omv(4.2, [-.75, .06, -1], [0, 1.42, 0], 1.95, 7, q => beg({ s: [-172 + 122 * q, 8, 0], e: -122 * q, sk: rytme(172 - 122 * q), f: { m: 60, p: 70, d: 30 } }), { b: { stang: true } }),
+  o_rejsop: omv(4.4, SIDE, [0, .98, .3], 1.75, 3, q => ({ ...beg(ben(-82 * q, 0, 0)), ryg: [26 * q, 0, 0], hals: [8 * q, 0, 0] }), { vip: -90, om: H }),
+  o_ret: omv(4.2, SIDE, [0, .95, .15], 1.95, 3, q => ({ ...beg(ben(-78 * (1 - q), 4, 0)) })),
+  o_etben: omv(4, BAG, [0, .75, 0], 1.6, 3, q => ({ R: ben([0, -11 * (1 - q), 0], 0, 0), L: ben([-18, 11 * (1 - q), 0], 42, 0) })),
+  o_stol: omv(4.2, SIDE, [0, .72, -.12], 1.85, 4, q => beg(ben(-82 * (1 - q), 82 * (1 - q), 0))),
+  o_laen: omv(4, SIDE, [0, .6, .1], 1.9, 5, q => beg(ben(0, 0, -15 * q))),
+  o_plus: omv(4, [-1, .12, .25], [0, 1.2, .3], 1.7, 7, q => beg({ sk: { u: 6 * q, e: 0, f: -9 + 24 * q }, s: [-86, 6, 0], e: -3, p: 165, w: -82 }), { vip: 78 }),
+  o_haeng: omv(4.2, SIDE, [0, .95, .1], 1.9, 1, q => ({ ...beg({ ...ben(-42 * q, 20 * q, 0), s: [-172, 8, 0], sk: rytme(172), f: { m: 60, p: 70, d: 30 } }), ryg: [36 * q, 0, 0] }))
+});
+// Almindelig bevægelse → den omvendte og et eksempel fra hverdagen
+const TR = 'Når du trækker dig op: Hænderne holder fast i stangen, og kroppen løftes.|When you do a pull-up: the hands hold the bar and the body is lifted.';
+export const OMVENDT = {
+  albbuk: ['o_traek', TR], sbag: ['o_traek', TR], sadd: ['o_traek', TR],
+  albstr: ['arm', 'I en armbøjning: Hænderne står fast på gulvet, og kroppen skubbes op.|In a push-up: the hands are fixed on the floor and the body is pushed up.'],
+  skfrem: ['o_plus', 'Øverst i en armbøjning: Hænder og skulderblade holder, og brystkassen skubbes væk fra gulvet.|At the top of a push-up: hands and shoulder blades hold still and the rib cage is pushed away from the floor.'],
+  hofop: ['o_rejsop', 'Når du sætter dig op fra liggende: Benene ligger fast, og overkroppen bøjer frem over hoften.|When you sit up from lying down: the legs stay still and the trunk bends forward over the hip.'],
+  hofbag: ['o_ret', 'Når du retter dig op fra foroverbøjet: Benene står fast, og bækkenet drejer bagud.|When you straighten up from bending forward: the legs stay still and the pelvis turns backwards.'],
+  hofud: ['o_etben', 'Når du står på ét ben: Lårbenet står fast, og musklen holder bækkenet vandret. Er den svag, falder den modsatte side ned (Trendelenburg).|When you stand on one leg: the femur stays still and the muscle keeps the pelvis level. If it is weak, the opposite side drops (Trendelenburg).'],
+  knstr: ['o_stol', 'Når du rejser dig fra en stol: Skinnebenet står fast, og lårbenet bevæger sig.|When you stand up from a chair: the shin stays still and the thigh moves.'],
+  fodop: ['o_laen', 'Når du læner dig frem på hele foden: Foden står fast, og skinnebenet trækkes frem.|When you lean forward on a flat foot: the foot stays still and the shin is pulled forwards.'],
+  rygbuk: ['o_haeng', 'Når du hænger og løfter benene: Brystkassen er fast, og bækkenet tipper op.|When you hang and lift your legs: the rib cage is fixed and the pelvis tips up.']
+};
 // Hvilken bevægelse viser, hvad musklen gør?
 const M = { albbuk: 'bic brach brrad', albstr: 'tri anc', pro: 'prt prq', supi: 'sup', hbuk: 'fcr pl fcu', hstr: 'ecrl ecrb ecu', sud: 'delt supra', sfrem: 'corb', skop: 'trap levsc', skned: 'subcl', sktil: 'rhomb', skfrem: 'serr pecmin', fbuk: 'fds', fbukd: 'fdp', fstr: 'ed', flum: 'lumb', fspred: 'inteross', lille: 'hypo', tbuk: 'fpl', tstr: 'epl epb', tud: 'apl', tind: 'addp', topp: 'thenar', taabuk: 'fdl fhl fdb', sbag: 'lat tmaj', sind: 'subsc', sudr: 'infra tmin', sadd: 'pecmaj', hofop: 'ilio', hofbag: 'gmax', hofud: 'gmed gmin tfl', hofind: 'addl addb addm grac pect', hofdrej: 'pir gem obtint obtext qf', knstr: 'rf vasti', knbuk: 'bf st sm pop sart', taa: 'gas sol', fodop: 'ta edl ehl', fodind: 'tp', fodud: 'perl perb', rygstr: 'es', rygbuk: 'ra', rygside: 'ql obe obi', rygdrej: 'multi rot', halsbuk: 'longcol', halsstr: 'splen subocc', kig: 'scm', aande: 'x:Diaphragma x:Mm._intercostales_externi scal' };
 export const VISER = {}; for (const b in M) for (const k of M[b].split(' ')) VISER[k.startsWith('x:') ? k.replaceAll('_', ' ') : k] = b;
@@ -107,6 +132,7 @@ export function stil(T3, pose, J) {
     FI.forEach((b, i) => { const m1 = om(I, b[0], -tal(F.m, i), 0, (F.ab || 0) * SPRED[i]), m2 = om(m1, b[1], -tal(F.p, i), 0, 0), m3 = om(m2, b[2], -tal(F.d, i), 0, 0); [m1, m2, m3].forEach((m, j) => g(12 + i * 3 + j, haand(m))); });
     const t = F.t || [[0, 0, 0], 0, 0], t1 = om(I, TO[0], t[0][0], t[0][2], t[0][1]), t2 = t1.clone().multiply(akse(TO[1], TN, t[1])), t3 = t2.clone().multiply(akse(TO[2], TN, t[2])); [t1, t2, t3].forEach((m, j) => g(24 + j, haand(m)));
   }
+  if (pose.fast) { const [j, p0, vip, om0] = pose.fast, J0 = J.map(() => new T3.Matrix4()); stil(T3, p0, J0); const M = om(I, om0, vip, 0, 0).multiply(J0[j]).multiply(J[j].clone().invert()); J.forEach(m => m.premultiply(M)); }
   return { aand: pose.aand || 0, pro: [((pose.R || {}).p || 0) * G, ((pose.L || {}).p || 0) * G], akt: pose.akt ?? 0 };
 }
 const SPRED = [-13, -1, 9, 17], TN = [.25, .1, .95], SKN = [.67, 0, .74];
@@ -139,8 +165,10 @@ export const LED = {
   nf: { n: 'Hals|Neck', p: 's', r: FE, o: N, j: 1, a: X1, v: q => i0(q.hals, 0), e: [0, 1.62, -.045], ej: 2, m: [[0, 1.56, .095], 2, 0, 'næsen|the nose'] }, nr: { n: 'Hals|Neck', p: 't', r: ['Rotation mod venstre|Rotation to the left', 'Rotation mod højre|Rotation to the right'], o: [0, 1.56, -.03], j: 1, a: Y1, v: q => i0(q.hals, 1), e: [0, 1.56, .095], ej: 2, m: [[0, 1.56, .095], 2, 0, 'næsen|the nose'] },
   bs: { n: 'Brystben|Breastbone', p: 's', aand: 1, glid: 1, r: ['Op og frem|Up and forwards', 'Ned og tilbage|Down and back'], o: [0, 1.25, 0], j: 1, a: X1, v: q => (q.aand || 0) * 10, m: [[0, 1.25, .115], 1, 0, 'brystbenet|the breastbone'], x: 'Brystbenet løfter sig som et pumpehåndtag. Det gør brystkassen dybere.|The breastbone rises like a pump handle. This makes the chest deeper.' }, bl: { n: 'Nederste ribben|Lower ribs', p: 'f', aand: 1, glid: 1, r: ['Op og ud|Up and outwards', 'Ned og ind|Down and inwards'], o: [0, 1.17, .02], j: 1, a: Z1, v: q => (q.aand || 0) * 10, m: [[-.14, 1.17, .02], 1, 0, 'siden af brystkassen|the side of the rib cage'], x: 'De nederste ribben svinger ud som hanken på en spand. Det gør brystkassen bredere.|The lower ribs swing out like a bucket handle. This makes the chest wider.' }, bd: { n: 'Mellemgulv|Diaphragm', p: '', aand: 2, glid: 1, r: ['Ned|Down', 'Op|Up'], o: [0, 1.2, .02], j: 1, v: q => (q.aand || 0) * 10, m: [[-.03, 1.2, .03], 1, 0, 'toppen af mellemgulvet|the top of the diaphragm'], x: 'Mellemgulvet trækker sig sammen og flytter sig ned, så lungerne får plads.|The diaphragm contracts and moves down, making room for the lungs.' }
 };
+// Hvor langt ude på kroppen sidder leddet? Bruges til at finde den ende af musklen, der er nærmest kroppens midte.
+export const DYBDE = j => ({ 0: 0, 1: .5, 2: 1, 3: 1, 4: 2, 5: 3, 9: 4, 10: 1.2, 11: 1.3, 6: 2, 7: 3, 8: 4 }[j] ?? 5);
 // Hvilke led viser vi i hver bevægelse? Det første er valgt fra start.
-const VI = { trappe: 'hf kf af', kasse: 'hf kf rf ef', arm: 'ef sf', taa: 'af tf', loeft: 'sa sku', greb: 'ff fp fd', kig: 'nr', aande: 'bs bl bd', albbuk: 'ef', albstr: 'ef', pro: 'pp', supi: 'pp', hbuk: 'wf', hstr: 'wf', sud: 'sa sku', sfrem: 'sf sku', sbag: 'sf', sind: 'sr', sudr: 'sr', sadd: 'sa', hofop: 'hf kf', hofbag: 'hf', hofud: 'ha', hofind: 'ha', hofdrej: 'hr', knstr: 'kf', knbuk: 'kf', skop: 'ske', skned: 'ske', sktil: 'skp', skfrem: 'skp sku', fbuk: 'fp ff', fbukd: 'fd fp ff', fstr: 'ff fp', flum: 'ff fp', fspred: 'fa', lille: 'lf', tbuk: 'tm', tstr: 'tm', tud: 'tc', tind: 'tc', topp: 'to', taabuk: 'tf', fodop: 'af', fodind: 'av', fodud: 'av', rygstr: 'rf', rygbuk: 'rf', rygside: 'rs', rygdrej: 'rr', halsbuk: 'nf', halsstr: 'nf' };
+const VI = { o_traek: 'ef sf', o_rejsop: 'hf rf', o_ret: 'hf', o_etben: 'ha', o_stol: 'kf hf', o_laen: 'af', o_plus: 'skp', o_haeng: 'rf hf', trappe: 'hf kf af', kasse: 'hf kf rf ef', arm: 'ef sf', taa: 'af tf', loeft: 'sa sku', greb: 'ff fp fd', kig: 'nr', aande: 'bs bl bd', albbuk: 'ef', albstr: 'ef', pro: 'pp', supi: 'pp', hbuk: 'wf', hstr: 'wf', sud: 'sa sku', sfrem: 'sf sku', sbag: 'sf', sind: 'sr', sudr: 'sr', sadd: 'sa', hofop: 'hf kf', hofbag: 'hf', hofud: 'ha', hofind: 'ha', hofdrej: 'hr', knstr: 'kf', knbuk: 'kf', skop: 'ske', skned: 'ske', sktil: 'skp', skfrem: 'skp sku', fbuk: 'fp ff', fbukd: 'fd fp ff', fstr: 'ff fp', flum: 'ff fp', fspred: 'fa', lille: 'lf', tbuk: 'tm', tstr: 'tm', tud: 'tc', tind: 'tc', topp: 'to', taabuk: 'tf', fodop: 'af', fodind: 'av', fodud: 'av', rygstr: 'rf', rygbuk: 'rf', rygside: 'rs', rygdrej: 'rr', halsbuk: 'nf', halsstr: 'nf' };
 export const VIS = Object.fromEntries(Object.entries(VI).map(([b, l]) => [b, l.split(' ')]));
 // De enkelte bevægelser: navn, plan og de muskler, der laver dem
 const MED = { hofop: 'rf tfl sart pect', hofbag: 'bf st sm addm', hofud: 'sart', hofdrej: 'gmax sart', sfrem: 'delt pecmaj bic', sbag: 'delt tri', sadd: 'lat tmaj corb', sind: 'pecmaj lat tmaj', sudr: 'delt', knbuk: 'gas grac', hbuk: 'fds fdp', hstr: 'ed', supi: 'bic', fodind: 'ta', taabuk: '', sktil: 'trap', rygbuk: 'obe obi', rygstr: 'multi', rygside: 'es', rygdrej: 'obe obi', halsbuk: 'scm', halsstr: 'trap', fbukd: 'fds', flum: 'inteross', tbuk: 'thenar', skned: 'pecmin trap' };
@@ -158,3 +186,5 @@ export function maal(T3, id, pose, J) {
   if (l.a) ud.a = new T3.Vector3(...l.a).transformDirection(M4(l.foer ?? l.j, l.h));
   if (l.e) ud.e = pt(l.e, l.ej, l.eh); const [m, mj, mh] = l.m; ud.p = pt(l.aand ? aandet(m, pose.aand || 0, l.aand) : m, mj, mh && mj >= 8); return ud;
 }
+// Leddenes steder i kroppen, til områderne i dybden
+export const STED = { K, S, E, W, SC, AC, AI, FI, TO, TN, SPRED, SKN };
