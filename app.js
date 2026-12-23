@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=71';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=86';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=87';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -839,6 +839,11 @@ const oevFelter = () => { const al = (L, o) => { const n = L.filter(x => o[x.id]
   const stor = harAnat && lag === 'K' ? `<a class="fl stor" href="#oev/anat"><img src="img/fl-anatomi.svg" alt="" width="400" height="250"><b>Anatomi-quiz</b><span>${fast ? `${fast} strukturer sidder fast` : 'Kan du navnene? 10 spørgsmål i 3D'}</span></a>` : '';
   if (harAnat && lag === 'T') mere.push(['oev/anat', '', 'Anatomi-quiz']);
   return `<section class="lomh" aria-labelledby="oevh"><h2 id="oevh">${eget.length ? 'Vigtigst på dit studie' : 'Øv dig'}</h2><div class="flg${F.length % 2 ? ' ulige' : ''}">${stor}${F.map(([h, b, t, u]) => `<a class="fl" href="#${h}"><img src="img/fl-${b}.svg" alt="" width="400" height="250"><b>${esc(t)}</b><span>${esc(naaet(h) || u)}</span></a>`).join('')}</div>${mere.length ? `<div class="flm">${mere.map(([h, , t]) => `<a class="chip" href="#${h}">${t}</a>`).join('')}</div>` : ''}</section>`; };
+// Alle øvelser med patienter og opgaver på siden Øvelser. Det, der passer til studiet, står først.
+const oevPatienter = () => {
+  const u = S.udd, L = [['medregn', 'img/fl-medregn.svg', 'Medicinregning', 'Regn en patient fra ordination til dosis', ['syg', 'sosu', 'med', 'rad'], MEDR()], ['undersoeg', 'img/fl-undersoeg.svg', 'Undersøg en patient', 'Hvad spørger og tester du?', ['fys'], UND()], ['samtale', 'img/fl-samtale.svg', 'Øv en samtale', 'Hvad ville du sige?', ['fys', 'syg', 'sosu', 'erg', 'med', 'rad', 'bio'], SAMT()], ['program', 'img/fl-program.svg', 'Byg et program', 'Hvilke øvelser vælger du?', ['fys', 'erg'], PRG()], ['proeve', 'img/fl-eksamen.svg', 'Øv dig til eksamen', 'Svar højt på tid', ['fys', 'syg', 'sosu', 'erg', 'med', 'rad', 'bio'], PRV()], ['notat', 'img/fl-svar.svg', 'Byg et notat', 'Hvad hører til hvor?', ['fys', 'syg', 'sosu', 'erg', 'med', 'rad', 'bio'], NOT()], ['foelg', 'img/foelg-agnete.svg', esc(FLG()[0]?.titel || ''), esc(FLG()[0]?.kort || ''), [], FLG()], ['kroppen', 'img/kroppen.webp', 'Kroppen i 3D', 'Skræl musklerne af, lag for lag', ['fys', 'erg', 'med', 'rad'], OB.KROP ? [1] : []]].filter(x => x[5].length);
+  return `<div class="ovm"><h2>Øv dig på patienter og opgaver</h2><div class="flg ovp">${[...L.filter(x => x[4].includes(u)), ...L.filter(x => !x[4].includes(u))].map(([h, b, t, k]) => `<a class="fl" href="#${h}"><img src="${b}" alt="" width="400" height="250" loading="lazy"><b>${t}</b><span>${k}</span></a>`).join('')}</div></div>`;
+};
 // ---------- gennemsyn for fagpersoner (#gennemsyn, ikke i menuen) ----------
 // #gennemsyn viser det vigtigste først. #gennemsyn/med (eller fys, syg, sosu, erg, rad, bio) viser kun det, der hører til faget.
 function gennemsyn(fag) {
@@ -1130,7 +1135,7 @@ function feedback(fejl) {
 function velkomst(tving) {
   let set = false; try { set = localStorage.getItem('origo-velkommen') === '1'; } catch (e) { }
   if (tving) { studieDialog(false); return; }
-  if (set || S.udd || /^#(gennemsyn|kroppen|lommekort|samtale|proeve|program|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
+  if (set || S.udd || /^#(gennemsyn|kroppen|medregn|undersoeg|foelg|lommekort|samtale|proeve|program|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
   studieDialog(true);
 }
 
@@ -1379,9 +1384,9 @@ function practice() {
   const er3 = pmode === '3d' || pmode === 'anat', vaelg = `<div class="scopew" style="margin:${er3 ? '14px 0 0' : '-8px 0 20px'}"${scopes.length ? '' : ' hidden'}><label class="mut small" for="scopeSel">Kapitel</label><select id="scopeSel" class="scopesel" aria-label="Vælg kapitel">${scopes.map(([id, t]) => `<option value="${id}"${id === cur ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
   app.innerHTML = `<div class="prac"><div class="kick">Øvelser</div><h1>${pmode === 'anat' ? 'Anatomi-quiz' : pmode === '3d' ? 'Find i 3D' : 'Øv dig'}</h1>${er3 ? vaelg : ''}
     <div class="ovk"><div id="pBody"></div>
-    <div class="ovm"><h2>Andre måder at øve på</h2><div class="modes" role="group" aria-label="Vælg øvelse"><button class="mode" data-m="kort" aria-pressed="${pmode === 'kort'}">Dagens repetition</button><button class="mode" data-m="3d" aria-pressed="${pmode === '3d'}">Find i 3D</button><button class="mode" data-m="anat" aria-pressed="${pmode === 'anat'}">Anatomi-quiz</button><button class="mode" data-m="eks" aria-pressed="${pmode === 'eks'}">Eksamenstilstand</button><button class="mode" data-m="egne" aria-pressed="${pmode === 'egne'}">Egne kort</button><a class="mode" href="#samtale">Samtaler</a><a class="mode" href="#proeve">Eksamen</a><a class="mode" href="#program">Program</a><a class="mode" href="#kroppen">Kroppen i 3D</a><a class="mode" href="#medregn">Medicinregning</a><a class="mode" href="#undersoeg">Undersøg en patient</a></div>
+    <div class="ovm"><h2>Kort og quiz</h2><div class="modes" role="group" aria-label="Vælg øvelse"><button class="mode" data-m="kort" aria-pressed="${pmode === 'kort'}">Dagens repetition</button><button class="mode" data-m="anat" aria-pressed="${pmode === 'anat'}">Anatomi-quiz</button><button class="mode" data-m="3d" aria-pressed="${pmode === '3d'}">Find i 3D</button><button class="mode" data-m="eks" aria-pressed="${pmode === 'eks'}">Eksamenstilstand</button><button class="mode" data-m="egne" aria-pressed="${pmode === 'egne'}">Egne kort</button></div>
     ${er3 ? '' : vaelg}
-    </div></div></div>`;
+    </div>${oevPatienter()}</div></div>`;
   $('.modes').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { pmode = b.dataset.m; history.replaceState(null, '', pmode === 'anat' ? '#oev/anat' : '#oev'); practice(); scrollTo(0, 0); } };
   $('#scopeSel').onchange = e => { const v = e.target.value; if (pmode === 'kort') S.scope = v; else if (pmode === 'eks') S.scopeEks = v; else S.scope3d = v; save(); practice(); };
   pmode === 'kort' ? cardRound() : pmode === 'eks' ? eksTilstand(S.scopeEks) : pmode === 'egne' ? mine() : pmode === 'anat' ? anatQuiz(S.scope3d) : find3d(S.scope3d);
