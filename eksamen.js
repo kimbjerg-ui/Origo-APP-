@@ -188,7 +188,7 @@ function hub() {
   <div class="ehero">
     <div><div class="kick">Eksamen · 2. semester</div><h1>Bliv klar til <i style="font-weight:500">eksamen</i></h1>
     <p class="lead">Du trækker én af 17 regioner og forklarer bevægelser, led, muskler, bindevæv og nerver. Du kan også få spørgsmål uden for regionen. Her ser du præcis, hvad du skal kunne, og øver dig i at sige det højt.</p></div>
-    <div class="estat">${ring(tot, 92)}<span>samlet klar<br>${days !== null && days >= 0 ? `<b>${days}</b> dage til eksamen` : '<a href="#hjem">Sæt eksamensdato</a>'}</span></div>
+    <div class="estat">${ring(tot, 92)}<span>samlet klar<br>${days !== null && days >= 0 ? `<b>${days}</b> dage til eksamen` : '<label class="edato">Eksamensdato<input type="date" id="eDato"></label>'}</span></div>
   </div>
   <details class="card eplan"><summary><b>Sådan foregår eksamen</b></summary><ol class="esteps"><li><b>40 minutter før</b> trækker du din region og forbereder dig.</li><li><b>Holdtræning:</b> cirka 10 minutter. <a href="#synopsis">Få hjælp til synopsis</a>.</li><li><b>Spørgsmål til holdtræningen:</b> cirka 10 minutter.</li><li><b>Anatomi:</b> cirka 10 minutter om din region.</li></ol><p class="mut small">Tiderne er oplyst af en studerende. Tjek dem i jeres egen prøvebeskrivelse.</p></details>
   <div class="edraw card" id="eDraw">
@@ -211,6 +211,7 @@ function hub() {
       <ol class="esteps"><li><b>Find regionen frem</b> på skelet og model, så du har noget at pege på.</li><li><b>Funktionel anatomi:</b> ét led ad gangen: bevægelse → akse og plan → udslag → muskler. Giv et eksempel på koncentrisk, excentrisk og statisk arbejde.</li><li><b>Leddene:</b> ledtype → ledflader → frihedsgrader → kapsel → ligamenter (og hvad de hindrer) → fibrobrusk.</li><li><b>Musklerne:</b> gruppér dem efter funktion eller loge, og nævn udspring, hæfte, funktion og nerve for de vigtigste.</li><li><b>Bindevæv:</b> fascier, retinakler, seneskeder, bursae, aponeuroser og tunneler.</li><li><b>Nerverne:</b> plexus og segmenter → forløb → innervation → en typisk skade.</li></ol></details>
   </section></div>`;
   lockWire();
+  if ($('#eDato')) $('#eDato').onchange = ev => { if (ev.target.value) { X.S.eksamen = ev.target.value; X.save(); hub(); } };
   $('#eDrawB').onclick = () => {
     const alle = E.REG.flatMap(r => r.nr.map(n => [n, r])), [nr, r] = alle[Math.random() * alle.length | 0];
     const o = $('#eDrawOut'); o.hidden = false; o.classList.remove('in'); void o.offsetWidth; o.classList.add('in');
@@ -456,6 +457,7 @@ async function eksamenInd(ctx, path) {
   if (KP() && !PRIVAT && X.S.holdkode) { try { await unlock(X.S.holdkode); } catch (e) {} }
   X.E = OB.EKS;
   if (!path) return hub();
+  if (path === 'traek') { hub(); $('#eDrawB').click(); setTimeout(() => $('#eDraw')?.scrollIntoView({ block: 'center' }), 60); return; }
   if (path === 'igen' || path.startsWith('igen/')) return igen(X.app, { E: X.E, F: FOR(), ek: st(), gem: X.save, kun: path.slice(5) });
   if (path === 'prove') return mock();
   if (path === 'fys') return fysHub();

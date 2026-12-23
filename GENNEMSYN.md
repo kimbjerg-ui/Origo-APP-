@@ -202,3 +202,7 @@ Formen følger skolens eksamensopgave for 2. semester, del 2: den studerende tr�
 - Tiderne (40 minutters forberedelse, 10 minutters holdtræning, 10 minutters spørgsmål og 10 minutters anatomi) er oplyst af en studerende. Introduktionsforelæsningen siger cirka 10 minutters forberedelse. Tjek dem i prøvebeskrivelsen.
 - "Kar og lymfe" (`KAR`) og de uddybede svar (`UDDYB`) er skrevet til Origo, dels ud fra forelæsningerne, dels ud fra almindelig anatomisk viden. Hoved, hals, bug og bækken står kun lidt i slidesene. Alt skal ses igennem af underviseren.
 - "Nævnt på slide …" er den første slide, der nævner navnet. Det er en genvej, ikke en kildehenvisning.
+
+## Forsiden
+
+Forsiden viser ét vigtigt kort, kroppen i 3D, tre genveje og fire kapitler. Genvejene for hvert studie står i `OB.FORSIDE` i `data/faggrupper.js` og er Origos bud. Bed én fra hvert studie om at svare på: Er det de tre vigtigste? Har man åbnet holdets stof med holdkoden, står den mundtlige eksamen øverst, indtil eksamensdatoen er passeret.

@@ -597,6 +597,7 @@ export const PATTERNS = [
     'Din fremgang og profil': 'Your progress and profile', 'Mere i Origo': 'More in Origo', 'Start': 'Start',
     'Velkommen til Origo': 'Welcome to Origo', 'Din uddannelse': 'Your programme', 'Spring over': 'Skip', 'Luk': 'Close',
     'Stof fra andre fag, som også er relevant for dit studie.': 'Material from other subjects that is also relevant to your programme.',
+    'Se alle øvelser': 'See all exercises', 'Din mundtlige eksamen': 'Your oral exam', 'Træk en region': 'Draw a region', '1 punkt at øve i dag': '1 point to practise today', 'Det, du glemte sidst, og det, der er tid til at gentage.': 'What you forgot last time, and what is due for review.', 'Kan du forklare en hel region?': 'Can you explain a whole region?', 'Forbered dig, sig det højt, og se præcis, hvad du mangler.': 'Prepare, say it aloud, and see exactly what you are missing.', 'Øv nu': 'Practise now', 'Du kan stoppe, når du vil.': 'You can stop whenever you like.', 'Som til eksamen. Du vælger selv, hvor lang tid du har.': 'Like the real exam. You choose how much time you have.',
     'Se alle kapitler': 'See all chapters', 'Vis færre kapitler': 'Show fewer chapters', 'Tilbage til forsiden': 'Back to the home page',
     'Der er ikke noget skjult på dit studie. Alt ligger under Kapitler.': 'Nothing is hidden for your programme. Everything is under Chapters.',
     'SOSU': 'Social and healthcare assistant', 'Radiografi': 'Radiography', 'Bioanalytik': 'Biomedical laboratory science',
@@ -609,7 +610,7 @@ export const PATTERNS = [
   };
   for (const [k, v] of Object.entries(NY)) if (!(k in EXACT)) EXACT[k] = v;
   PATTERNS.push(
-    ['Tværfagligt · {#} kapitler', 'Cross-disciplinary · {#} chapters'], ['Se alle kapitler ({#})', 'See all chapters ({#})'],
+    ['Tværfagligt · {#} kapitler', 'Cross-disciplinary · {#} chapters'], ['Se alle kapitler ({#})', 'See all chapters ({#})'], ['{#} punkter at øve i dag', '{#} points to practise today'],
     ['· ca. {#} min', '· about {#} min'],
     ['Det her er ikke kernestof på {*}, men du er velkommen til at læse med. Din fremgang bliver gemt.', 'This is not core material for {*}, but you are welcome to read along. Your progress is saved.']
   );

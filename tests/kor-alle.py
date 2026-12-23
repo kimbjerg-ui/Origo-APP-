@@ -79,9 +79,9 @@ try:
             cov = pg.evaluate("[...document.querySelectorAll('img.th')].map(i=>i.getAttribute('src'))")
             ok(f'[{lang}] Kapitelbilleder findes', all(os.path.exists(x) for x in cov), str(cov))
             ok(f'[{lang}] Hvert studie har mindst 5 patienter med hovedrollen', pg.evaluate("Object.keys(OB.KERNE).every(u=>OB.DAGENS[0].filter(c=>c.hold[0][0]===u).length>=5)"))
-            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg','labsvar','billedtjek','hjemmet','anderledes'].includes(h)||OB.KERNE[u].includes(h)]))")
-            fe = [x for x in fs if x[3] != 4 or x[4] != 4 or not x[5] or not os.path.exists(f'img/fl-{x[2]}.svg')]
-            ok(f'[{lang}] Studiernes forsidefelter findes', len(fs) == 28 and not fe, str(fe))
+            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg','labsvar','billedtjek','hjemmet','anderledes'].includes(h)||['oev/anat','lommekort'].includes(h)||OB.KERNE[u]?.includes(h)]))")
+            fe = [x for x in fs if x[3] != 3 or x[4] != 4 or not x[5] or not os.path.exists(f'img/fl-{x[2]}.svg')]
+            ok(f'[{lang}] Studiernes forsidefelter findes', len(fs) == 24 and not fe, str(fe))
             prg = pg.evaluate("OB.PROGRAM.flatMap(L=>L.map(x=>x.oev.length===6&&x.oev.filter(o=>o.p===2).length>=3&&[x.maal,x.dosis,x.just].every(a=>a.length===3&&a.filter(b=>b.p===2).length===1&&a.every(b=>b.t&&b.h))&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
             ok(f'[{lang}] Byg et program er helt', not prg, str(prg))
             und = pg.evaluate("OB.UNDERSOEG.flatMap((L,i)=>L.map(x=>[x.spm,x.test].every(A=>A.length===6&&A.filter(a=>a.p===2).length>=3&&A.every(a=>a.t&&a.s&&a.h))&&[x.fare.a,x.konk].every(A=>A.length===3&&A.filter(a=>a.p===2).length===1&&A.every(a=>a.t&&a.h))&&x.grund&&x.husk&&(!x.proeve||OB.PROEVE[i].some(p=>p.id===x.proeve))&&OB.ANSIGT.undersoeg[x.id]&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
@@ -250,7 +250,7 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             vf += [] if len(H) == 10 else [f'{s} {len(H)} kort']; c.close()
         ok('Velkomstsidens kort åbner den rigtige øvelse med det samme', not vf, str(vf))
         c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'andre'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
-        x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle tolv øvelser på engelsk', pg.locator('.ovp a').count() == 12 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
+        x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle tretten øvelser på engelsk', pg.locator('.ovp a').count() == 13 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
         EGNE = {'fys': {'undersoeg', 'program'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
         for u, vil in EGNE.items():
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#oev'); pg.wait_for_selector('.ovp')
@@ -282,9 +282,9 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         ok('Et studie viser ikke andre studiers kapitler, øvelser, lommekort, cases eller notater', not fr, str(fr)[:400])
         # 4. Anatomi-quizzen er synlig, hvor anatomi er kernestof
         fs = []
-        for u, vent in (('fys', 'stor'), ('erg', 'stor'), ('med', 'stor'), ('rad', 'stor'), ('syg', 'link'), ('sosu', 'link'), ('bio', '')):
+        for u, vent in (('fys', 'ja'), ('erg', 'ja'), ('med', 'ja'), ('rad', 'ja'), ('andre', 'ja'), ('syg', ''), ('sosu', ''), ('bio', '')):
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html'); pg.wait_for_timeout(700)
-            fik = pg.evaluate("(()=>{const a=document.querySelector('.lomh a[href=\"#oev/anat\"]');return a?a.classList.contains('stor')?'stor':'link':''})()"); fs += [] if fik == vent else [f'{u}: {fik}']; c.close()
+            fik = pg.evaluate("(()=>{const a=document.querySelector('.lomh a[href=\"#oev/anat\"]');return document.querySelectorAll('.lomh .fl').length!==3?'ikke tre':a?'ja':''})()"); fs += [] if fik == vent else [f'{u}: {fik}']; c.close()
         ok('Anatomi-quizzen står på forsiden for de rigtige studier', not fs, str(fs))
         b.close()
 finally:

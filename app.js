@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=71';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=94';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=95';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt, tjekKode } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -738,13 +738,12 @@ function tur(i = 0) {
   S.tur = 1; save();
   const n = $('#turN'); if (n) n.onclick = () => tur(i + 1);
 }
-let VISALLE = false;
 const uddNavn = () => S.udd === 'andre' && S.uddAndet ? S.uddAndet : (UDD.find(u => u[0] === S.udd) || [0, ''])[1];
 const uddChips = () => `<div class="sembar" role="group" aria-label="Uddannelse">${UDD.map(([k, t]) => `<button type="button" class="chip semc${S.udd === k ? ' on' : ''}" data-vu="${k}" aria-pressed="${S.udd === k}">${t}</button>`).join('')}</div>`;
 const sprogChips = () => `<div class="sembar" role="group" aria-label="Sprog"><span class="mut">Sprog · Language</span>${SPROG.map(([k, n]) => `<button type="button" class="chip semc${k === LANG ? ' on' : ''}" data-sprog="${k}" aria-pressed="${k === LANG}" data-no-t>${n}</button>`).join('')}</div>`;
 const sprogWire = root => root.querySelectorAll('[data-sprog]').forEach(b => b.onclick = () => { if (b.dataset.sprog !== LANG) saetSprog(b.dataset.sprog); });
 const studieKort = () => `<section class="card studiek" aria-labelledby="sk"><h2 id="sk">Hvad læser du?</h2><p class="mut">Så ser du det, der hører til dit studie. Du kan altid skifte.</p>${uddChips()}</section>`;
-function vaelgStudie(k) { if (S.udd !== k) { VISALLE = false; if (!S.dagens.ok) S.dagens.d = ''; } S.udd = k; SIDX = null; EIDX = null; save(); route(); }
+function vaelgStudie(k) { if (S.udd !== k) { if (!S.dagens.ok) S.dagens.d = ''; } S.udd = k; SIDX = null; EIDX = null; save(); route(); }
 function studieDialog(velkomst) {
   const { d, close } = dialog(`<div class="eyebrow">${velkomst ? 'Velkommen til Origo' : 'Din uddannelse'}</div><h2>Hvad læser du?</h2>
     ${velkomst ? sprogChips() : ''}<p class="mut">${velkomst ? 'Vælg dit studie, så får du din første patient. Det tager to minutter.' : 'Så ser du det, der hører til dit studie. Du kan altid skifte.'}</p>${uddChips()}
@@ -754,8 +753,9 @@ function studieDialog(velkomst) {
   d.querySelectorAll('[data-vu]').forEach(b => b.onclick = () => { set(); close(); vaelgStudie(b.dataset.vu); if (velkomst && DAG() && !Object.keys(S.done).length && ['', '#', '#hjem'].includes(location.hash)) location.hash = '#dagens'; });
   d.querySelector('[data-spring]').onclick = () => { set(); close(); if (velkomst && !S.udd) vaelgStudie('andre'); };
 }
-// Forsiden viser kun det kapitel, man er i gang med, og de næste tre. Resten ligger under "Se alle kapitler".
-function kapVis() { const l = kapListe(); if (VISALLE || l.length <= 4) return l; const [k] = parseLesson(S.sidst) || ['']; const i = Math.max(0, l.findIndex(x => x.id === k)); return l.slice(i, i + 4).concat(l.slice(0, Math.max(0, i + 4 - l.length))).slice(0, 4); }
+// Forsiden viser kun det kapitel, man er i gang med, og de næste tre. Resten ligger under Lær.
+function kapVis() { const [k] = parseLesson(S.sidst) || [''], G = ((OB.FORSIDE || {})[S.udd] || []).map(x => x[0]), l = kapListe().filter(x => x.id === k || !G.includes(x.id)); if (l.length <= 4) return l; // genvejene står allerede højere oppe
+  const i = Math.max(0, l.findIndex(x => x.id === k)); return l.slice(i, i + 4).concat(l.slice(0, Math.max(0, i + 4 - l.length))).slice(0, 4); }
 // Slides og lektioner: finder lektioner, der handler om det samme som et slide, og omvendt (søgning på ord, uden AI).
 let RIX = null, RNOEGLE = '';
 function relIx() {
@@ -779,6 +779,7 @@ function relSlides(l) {
 }
 const filNy = () => filMeta().find(f => !f.bil && f.antal > 1 && !(S.filKort && S.filKort[f.id]) && Date.now() - f.u < 14 * 864e5);
 // Dagens plan: op til tre skridt (repetition, næste lektion, dit svageste kapitel), som kan krydses af i dag.
+const dag7 = d => (new Date(dayStr() + 'T12:00:00') - new Date(d + 'T12:00:00')) / 864e5 <= 7;
 function planKort(kap, li, due, days, top) {
   const t = dayStr(), L = LES(kap);
   const svar = Object.entries(S.stats).filter(([id, x]) => CARD[id] && x.t === t);
@@ -791,7 +792,7 @@ function planKort(kap, li, due, days, top) {
   const skridt = [];
   if (due && (!DAG() || dagKlar())) skridt.push({ pt: 'plan_rep', ikon: '↻', titel: dueNu ? 'Repetition' : 'Første kort', tekst: dueNu ? `Klar til gentagelse: ${dueNu}` : `${due} nye kort at prøve`, min: Math.max(1, Math.round(due * 0.4)), href: '#oev', id: 'goRep', ok: dueNu === 0 && svar.length > 0 });
   const nyF = filNy(); if (nyF) skridt.push({ pt: 'plan_slides', ikon: '⧉', titel: 'Dine slides', tekst: `${nyF.navn}: lav kort`, min: 3, href: `#filer/${nyF.id}`, ok: false });
-  if (les && !(top === 'lektion' && S.midt.id === `${kap}-${nl + 1}`)) skridt.push({ pt: 'plan_lektion', ikon: '▤', titel: 'Næste lektion', tekst: `${les.nr}. ${les.titel}`, min: les.min || Math.round(4 + (les.quiz || []).length * .5), href: `#${kap}-${nl + 1}/kort`, ok: !!S.done[`${kap}-${nl + 1}`] });
+  if (les && !(S.midt?.id && dag7(S.midt.d) && S.midt.id === `${kap}-${nl + 1}`)) skridt.push({ pt: 'plan_lektion', ikon: '▤', titel: 'Næste lektion', tekst: `${les.nr}. ${les.titel}`, min: les.min || Math.round(4 + (les.quiz || []).length * .5), href: `#${kap}-${nl + 1}/kort`, ok: !!S.done[`${kap}-${nl + 1}`] });
   if (svag) skridt.push({ pt: 'plan_svag', ikon: '◎', titel: 'Det der driller', tekst: `${KAP[svag[0]].titel}: ${Math.round(svag[1].w / (svag[1].r + svag[1].w) * 100)} % forkerte`, min: 5, href: '#oev', scope: svag[0], ok: svar.some(([id]) => CARD[id].kaps[0] === svag[0] && S.stats[id].w === 0) && svar.filter(([id]) => CARD[id].kaps[0] === svag[0]).length >= 5 });
   const klar = skridt.filter(x => x.ok).length, min = skridt.filter(x => !x.ok).reduce((a, x) => a + x.min, 0);
   if (!skridt.length) return '';
@@ -848,7 +849,6 @@ const NOTCTX = () => ({ ...PRVCTX(), L: NOT() });
 // ---------- følg patienten ----------
 const FLG = () => OB.FOELG ? OB.FOELG[LANG === 'en' ? 1 : 0] : [];
 const FLGCTX = () => ({ ...PRVCTX(), L: FLG() });
-const foelgKort = () => { const P = FLG()[0]; if (!P) return ''; const F = Object.keys(P.fag), n = F.filter(f => (S.foelg[P.id] || {})[f] !== undefined).length, eget = P.fag[S.udd] && !(n && S.foelg[P.id][S.udd] !== undefined) ? '/' + S.udd : ''; return `<a class="card fokt" href="#foelg${eget}"><img src="img/foelg-agnete.svg" alt="" width="132" height="88" loading="lazy"><span><b>${esc(P.titel)}</b><span>${n ? FAGN[S.udd] && P.fag[S.udd] ? `${S.foelg[P.id][S.udd] ?? 0} %` : `${n} af ${F.length} fag prøvet` : esc(P.kort)}</span></span></a>`; };
 // ---------- kroppen i 3D ----------
 const KRPCTX = () => ({ app, S, esc, fakta, shuf, touch, save, track: TRACK, en: LANG === 'en', navn: k => N(nameOf(k)), dansk: k => LANG === 'en' ? '' : OB.KNOGLER[k]?.da || window.BONE_NAMES?.[k]?.[1] || '', funktion: k => OB.MUSKLER[k]?.f || '',
   lektion: k => { for (const id of kapsOf(k)) { if (!mitKap(KAP[id])) continue; const i = LES(id).findIndex(l => (l.strukturer || []).includes(k) || (l.tredje && (l.tredje.fokus || []).includes(k))); if (i >= 0) return `${id}-${i + 1}`; } // ellers den lektion, der handler om området
@@ -869,20 +869,16 @@ const ANDCTX = () => ({ ...SAMCTX(), L: AND(), en: LANG === 'en', ansigt: id => 
 const BT = () => OB.BILLEDTJEK ? OB.BILLEDTJEK[LANG === 'en' ? 1 : 0] : [];
 const BTCTX = () => ({ ...SAMCTX(), L: BT(), en: LANG === 'en', ansigt: id => `<img class="ans" src="img/a-${OB.ANSIGT.billedtjek[id]}.svg" alt="" width="56" height="56" loading="lazy">` });
 const UNDCTX = () => ({ ...SAMCTX(), L: UND(), en: LANG === 'en' });
-// ---------- forsidens fire billedfelter (følger studiet, se OB.FORSIDE) ----------
+// ---------- forsidens tre genveje (følger studiet, se OB.FORSIDE). Alt andet ligger under Øvelser. ----------
 const oevFelter = () => { const al = (L, o) => { const n = L.filter(x => o[x.id] !== undefined).length; return n ? `${n} af ${L.length} prøvet` : ''; }, pk = x => { const p = x.split('|'); return p[LANG === 'en' ? 1 : 0] || p[0]; };
-  const alle = [['samtale', 'samtale', 'Øv en samtale', 'Hvad ville du sige?'], ...(['fys', 'erg'].includes(S.udd) ? [['program', 'program', 'Byg et program', 'Hvilke øvelser vælger du?']] : []), ...(MEDFAG.includes(S.udd) ? [['medregn', 'medregn', 'Medicinregning', 'Find din fejl, og øv den']] : []), ...(S.udd === 'fys' ? [['undersoeg', 'undersoeg', 'Undersøg en patient', 'Hvad spørger og tester du?']] : []), ['proeve', 'eksamen', 'Øv dig til eksamen', 'Svar højt på tid'], ['notat', 'svar', 'Byg et notat', 'Hvad hører til hvor?'], ['lommekort', 'lommekort', 'Lommekort', 'Hurtig hjælp i praktikken']].filter(x => ({ medregn: MEDR, undersoeg: UND, samtale: SAMT, program: PRG, proeve: PRV, notat: NOT, lommekort: LOMME })[x[0]]().length);
-  const naaet = h => h === 'samtale' ? al(SAMT(), S.samt) : h === 'program' ? al(PRG(), S.prog) : h === 'proeve' ? al(PRV(), S.proeve) : h === 'notat' ? al(NOT(), S.notat) : h === 'undersoeg' ? al(UND(), S.under) : h === 'labsvar' ? al(LAB(), S.lab) : h === 'billedtjek' ? al(BT(), S.bt) : h === 'hjemmet' ? al(HJM(), S.hjem) : h === 'anderledes' ? al(AND(), S.andet) : h === 'medregn' ? (S.medr.s || S.medr.t ? `${medSikre(S, MEDR())} af ${MEDR().length} sidder fast` : '') : KAP[h] && lessonDone(h) ? `${lessonDone(h)} af ${LES(h).length} lektioner` : '';
-  const eget = ((OB.FORSIDE || {})[S.udd] || []).filter(([h]) => !h.includes('/') && !['samtale', 'program', 'proeve', 'medregn', 'undersoeg', 'labsvar', 'billedtjek', 'hjemmet', 'anderledes'].includes(h) ? KAP[h] && kapSyn(KAP[h]) : true).map(([h, b, t, u]) => [h, b, pk(t), pk(u)]);
-  const F = eget.length ? eget : alle, mere = eget.length ? alle.filter(x => !eget.some(y => y[0] === x[0])) : [];
-  // Anatomi-quizzen står øverst på de studier, hvor anatomi er kernestof, og i rækken nedenunder på de andre.
-  const harAnat = KAPS.some(k => k.r3d && kapSyn3(k)), lag = (OB.LAG[S.udd] || OB.LAG.andre).anat, fast = anatFast();
-  const stor = harAnat && lag === 'K' ? `<a class="fl stor" href="#oev/anat"><img src="img/fl-anatomi.svg" alt="" width="400" height="250"><b>Anatomi-quiz</b><span>${fast ? `${fast} strukturer sidder fast` : 'Kan du navnene? 10 spørgsmål i 3D'}</span></a>` : '';
-  if (harAnat && lag === 'T') mere.push(['oev/anat', '', 'Anatomi-quiz']);
-  return `<section class="lomh" aria-labelledby="oevh"><h2 id="oevh">${eget.length ? 'Vigtigst på dit studie' : 'Øv dig'}</h2><div class="flg${F.length % 2 ? ' ulige' : ''}">${stor}${F.map(([h, b, t, u]) => `<a class="fl" href="#${h}"><img src="img/fl-${b}.svg" alt="" width="400" height="250"><b>${esc(t)}</b><span>${esc(naaet(h) || u)}</span></a>`).join('')}</div>${mere.length ? `<div class="flm">${mere.map(([h, , t]) => `<a class="chip" href="#${h}">${t}</a>`).join('')}</div>` : ''}</section>`; };
+  const fast = anatFast(), O = { samtale: [SAMT, 'samt'], program: [PRG, 'prog'], proeve: [PRV, 'proeve'], notat: [NOT, 'notat'], undersoeg: [UND, 'under'], labsvar: [LAB, 'lab'], billedtjek: [BT, 'bt'], hjemmet: [HJM, 'hjem'], anderledes: [AND, 'andet'] };
+  const naaet = h => h === 'oev/anat' ? fast ? `${fast} strukturer sidder fast` : '' : O[h] ? al(O[h][0](), S[O[h][1]]) : h === 'medregn' ? (S.medr.s || S.medr.t ? `${medSikre(S, MEDR())} af ${MEDR().length} sidder fast` : '') : KAP[h] && lessonDone(h) ? `${lessonDone(h)} af ${LES(h).length} lektioner` : '';
+  const findes = h => h === 'oev/anat' ? KAPS.some(k => k.r3d && kapSyn3(k)) : O[h] ? O[h][0]().length : h === 'medregn' ? MEDR().length : h.startsWith('lommekort') ? LOMME().length : KAP[h] && kapSyn(KAP[h]);
+  const eget = (OB.FORSIDE || {})[S.udd], F = (eget || OB.FORSIDE?.andre || []).filter(([h]) => findes(h));
+  return F.length ? `<section class="lomh" aria-labelledby="oevh"><h2 id="oevh">${eget && S.udd !== 'andre' ? 'Vigtigst på dit studie' : 'Øv dig'}</h2><div class="flg tre">${F.map(([h, b, t, u]) => `<a class="fl" href="#${h}"><img src="img/fl-${b}.svg" alt="" width="400" height="250"><b>${esc(pk(t))}</b><span>${esc(naaet(h) || pk(u))}</span></a>`).join('')}</div><a class="btn line" href="#oev">Se alle øvelser</a></section>` : ''; };
 // Alle øvelser med patienter og opgaver: [adresse, billede, navn, tekst, studier den er lavet til (tom = alle), kapitler den hører til, antal].
 const OEV = () => [['anderledes', 'img/fl-opdag.svg', 'Noget er anderledes', 'Se det, før det bliver alvorligt', ['sosu'], ['vitale', 'sygeplejepraksis2'], AND()], ['hjemmet', 'img/fl-hjemmet.svg', 'Gør hjemmet klar', 'Find det, der spænder ben', ['erg'], ['aktivitetsanalyse', 'ergonomi', 'ergohaand'], HJM()], ['billedtjek', 'img/fl-billedtjek.svg', 'Er billedet godt nok?', 'Godkend det, eller tag det om', ['rad'], ['straaling', 'billeddiag'], BT()], ['labsvar', 'img/fl-labsvar.svg', 'Find fejlen i prøvesvaret', 'Prøven, apparatet eller patienten?', ['bio'], ['labteknik', 'haemostase'], LAB()], ['medregn', 'img/fl-medregn.svg', 'Medicinregning', 'Regn en patient fra ordination til dosis', ['syg', 'sosu', 'med'], ['farmakologi', 'sygeplejepraksis'], MEDR()], ['undersoeg', 'img/fl-undersoeg.svg', 'Undersøg en patient', 'Hvad spørger og tester du?', ['fys'], ['testpraksis'], UND()], ['program', 'img/fl-program.svg', 'Byg et program', 'Hvilke øvelser vælger du?', ['fys', 'erg'], ['traeningslaere', 'oevelser'], PRG()],
-  ['samtale', 'img/fl-samtale.svg', 'Øv en samtale', 'Hvad ville du sige?', [], ['psykologi'], SAMT()], ['proeve', 'img/fl-eksamen.svg', 'Øv dig til eksamen', 'Svar højt på tid', [], [], PRV()], ['notat', 'img/fl-svar.svg', 'Byg et notat', 'Hvad hører til hvor?', [], ['journalfoering'], NOT()], ['foelg', 'img/foelg-agnete.svg', esc(FLG()[0]?.titel || ''), esc(FLG()[0]?.kort || ''), [], [], FLG()], ['kroppen', 'img/kroppen.webp', 'Kroppen i 3D', 'Skræl musklerne af, lag for lag', [], ['muskler', 'skelet', 'led'], OB.KROP ? [1] : []]].filter(x => x[6].length);
+  ['samtale', 'img/fl-samtale.svg', 'Øv en samtale', 'Hvad ville du sige?', [], ['psykologi'], SAMT()], ['proeve', 'img/fl-eksamen.svg', 'Øv dig til eksamen', 'Svar højt på tid', [], [], PRV()], ['notat', 'img/fl-svar.svg', 'Byg et notat', 'Hvad hører til hvor?', [], ['journalfoering'], NOT()], ['foelg', 'img/foelg-agnete.svg', esc(FLG()[0]?.titel || ''), esc(FLG()[0]?.kort || ''), [], [], FLG()], ['lommekort', 'img/fl-lommekort.svg', 'Lommekort', 'Hurtig hjælp i praktikken', [], [], LOMME()], ['kroppen', 'img/kroppen.webp', 'Kroppen i 3D', 'Skræl musklerne af, lag for lag', [], ['muskler', 'skelet', 'led'], OB.KROP ? [1] : []]].filter(x => x[6].length);
 const oevKort = ([h, b, t, k, f], fag) => `<a class="fl" href="#${h}"><img src="${b}" alt="" width="400" height="250" loading="lazy"><b>${t}</b><span>${fag ? `<i class="flf">${f.map(x => FAGN[x][LANG === 'en' ? 1 : 0]).join(', ')}</i>` : ''}${k}</span></a>`;
 // Siden Øvelser: først det, der er lavet til ens eget studie, så det fælles. Andre studiers øvelser vises kun, hvis man ikke har valgt et af de syv studier.
 const oevPatienter = () => {
@@ -967,14 +963,19 @@ function forsideValg() {
     const m = PRV().filter(x => x.fag === S.udd), x = m.find(y => S.proeve[y.id] === undefined) || [...m].sort((q, w) => S.proeve[q.id] - S.proeve[w.id])[0];
     if (x) E = { type: 'eksamen', ey: `${eks} ${eks === 1 ? 'dag' : 'dage'} til eksamen`, bil: ansigt('proeve', x.id, 'stor'), h: x.titel, p: x.sag, knap: 'Øv en eksamenscase', href: `#proeve/${x.id}`, note: 'Ca. 8 minutter. Du svarer højt på tid.' };
   }
+  // Holdet (holdkode): den mundtlige anatomi er det vigtigste frem til eksamen. Punkterne tælles ud fra S.ek.krav, se eksamenkrav.js.
+  let A = null; if (HOLD && ['fys', 'andre', ''].includes(S.udd || '') && !(eks < 0)) {
+    const q = Object.values(S.ek?.krav || {}).flatMap(r => Object.entries(r)).filter(([k, v]) => !k.startsWith('demo:') && v[1] <= idag).length;
+    A = { type: 'anatomi', ey: eks ? `${eks} ${eks === 1 ? 'dag' : 'dage'} til eksamen` : 'Din mundtlige eksamen', h: q ? q === 1 ? '1 punkt at øve i dag' : `${q} punkter at øve i dag` : 'Kan du forklare en hel region?', p: q ? 'Det, du glemte sidst, og det, der er tid til at gentage.' : 'Forbered dig, sig det højt, og se præcis, hvad du mangler.', knap: q ? 'Øv nu' : 'Træk en region', href: q ? '#eks/igen' : '#eks/traek', note: q ? 'Du kan stoppe, når du vil.' : 'Som til eksamen. Du vælger selv, hvor lang tid du har.' };
+  }
   let M = null; const m = S.midt, [mk, mn] = m && m.id && !S.done[m.id] && dg(m.d) <= 7 && parseLesson(m.id) || [];
   if (mk && KAP[mk] && mitKap(KAP[mk])) { const l = LES(mk)[mn]; M = { type: 'lektion', ey: 'Fortsæt, hvor du slap', h: l.titel, p: KAP[mk].titel, bar: Math.round(m.i / m.n * 100), knap: 'Fortsæt lektionen', href: `#${m.id}/kort`, note: `Kort ${m.i + 1} af ${m.n}` }; }
   const rep = dueList('alt').filter(k => S.cards[k.id] && S.cards[k.id].due <= idag).length;
   const R = rep ? { type: 'gentag', ey: 'Lige ved at glide ud', h: rep === 1 ? '1 kort, du er ved at glemme' : `${rep} kort, du er ved at glemme`, p: 'Tager du dem nu, husker du dem meget længere.', knap: 'Øv dem nu', href: '#oev', rep: 1, note: `Ca. ${Math.max(1, Math.round(rep * .4))} min` } : null;
   const ss = SAMT().find(x => S.samt[x.id] === undefined), T = ss ? { type: 'samtale', ey: 'Øv en samtale', bil: ansigt('samtale', ss.id, 'stor'), h: ss.titel, p: `${ss.hvem}. ${ss.hvor}`, knap: 'Start samtalen', href: `#samtale/${ss.id}`, note: 'Hvad ville du sige?' } : null;
   const X = dagAntal() < DAG().length ? { ...P, type: 'ekstra', ey: 'Én patient til', h: 'Mød en patient mere', p: `Du har mødt ${dagAntal()} af ${DAG().length} patienter.`, kort: `Du har mødt ${dagAntal()} af ${DAG().length} patienter.`, bil: '', href: '#dagens/ekstra', note: 'Ca. 2 minutter.' } : null;
-  const L = (klar ? [E, M, R, T, X] : vaek >= 3 ? [E, { ...P, note: 'Bare 2 minutter i dag. Det, du har lært, er her stadig.' }, M] : [E, M, P]).filter(Boolean);
-  const h1 = eks === 0 ? 'Held og lykke i dag' : ny ? 'Velkommen til Origo' : klar ? 'Godt klaret i dag' : vaek >= 3 ? 'Godt at se dig igen' : L[0]?.type === 'eksamen' ? 'Klar til at øve?' : 'Klar til 5 minutter?';
+  const L = (klar ? [A || E, M, R, T, X] : vaek >= 3 ? [A || E, { ...P, note: 'Bare 2 minutter i dag. Det, du har lært, er her stadig.' }, M] : [A || E, M, P]).filter(Boolean);
+  const h1 = eks === 0 ? 'Held og lykke i dag' : ny ? 'Velkommen til Origo' : klar ? 'Godt klaret i dag' : vaek >= 3 ? 'Godt at se dig igen' : ['eksamen', 'anatomi'].includes(L[0]?.type) ? 'Klar til at øve?' : 'Klar til 5 minutter?';
   return { h1, klar, L };
 }
 const flamme = st => st > 1 ? `<span class="dagf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg>${st} dage i træk</span>` : '';
@@ -1036,9 +1037,7 @@ function home() {
   <div class="hero">
     <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>${V ? V.h1 : `Hvad vil du lære i <i style="font-weight:500">${tid}</i>?`}</h1></div>
   </div>
-  ${dagKort(uge, V)}
-  ${kropKort()}
-  ${foelgKort()}
+  <div class="topg"><div>${dagKort(uge, V)}</div>${kropKort()}</div>
   ${dage() >= 4 && started && !S.tuge && !S.savn ? testKort() : ''}
   ${S.udd ? '' : studieKort()}
   <div class="duo">
@@ -1054,13 +1053,12 @@ function home() {
       <a class="btn line" href="#oev" id="goRep">Start</a>
     </div>` : Object.keys(S.done).length || dagKlar() || filNy() || S.mine.length ? planKort(kap, li, top === 'gentag' ? 0 : due, days, top) : ''}
   </div>
+  ${oevFelter()}
+  <section aria-labelledby="kh" class="dk"><h2 id="kh">Dine kapitler</h2><div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<a class="btn line" href="#laer" style="margin:14px 0 18px">Se alle kapitler (${kapListe().length})</a>` : ''}
+  </section>
   ${Object.keys(S.done).length || S.eksamen ? `<div class="strip" role="group" aria-label="Din status"><span><b class="acc">${videnAlt()} %</b> mestret</span><span class="lv" title="${niveau(S.xp).pct} % til næste niveau"><b>Niveau ${niveau(S.xp).n}</b> <em>${niveau(S.xp).navn}</em><i class="lvb"><i style="width:${niveau(S.xp).pct}%"></i></i></span>${days !== null && days > 0 ? `<span><b>${days}</b> ${days === 1 ? 'dag' : 'dage'} til eksamen · <button id="setEx">ændr</button></span>` : started && S.days.length >= 3 && !S.exLuk ? '' : `<span><button id="setEx">Sæt eksamensdato</button></span>`}</div>` : ''}
   ${started && S.days.length >= 3 && !S.eksamen && !S.exLuk ? `<div class="exq card"><label for="exH">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exH" type="date"><button class="btn line" id="exHok">Gem</button><button class="btn ghost" id="exHno">Ikke nu</button></div></div>` : ''}
   <div id="exBox" hidden class="card" style="margin:-6px 0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
-  ${oevFelter()}
-  <section aria-labelledby="kh" class="dk"><h2 id="kh">Dine kapitler</h2><div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<button type="button" class="btn line" id="visAlle" style="margin:14px 0 18px">${VISALLE ? 'Vis færre kapitler' : `Se alle kapitler (${kapListe().length})`}</button>` : ''}
-  ${kapTvaer().length ? `<details class="mere tv"><summary>Mere, der kan være relevant · ${kapTvaer().length} kapitler</summary><p class="mut small">Stof fra andre fag, som også er relevant for dit studie.</p><div class="kgrid">${kapTvaer().map(kapCard).join('')}</div></details>` : ''}
-  </section>
   ${S.days.length >= 2 ? installKort() : ''}
   <details class="mere"><summary>Din fremgang og profil</summary>
   <div class="stats" style="margin:14px 0">
@@ -1097,7 +1095,6 @@ ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><
   $('#tuNej') && ($('#tuNej').onclick = () => { S.tuge = 1; save(); $('#tuK').remove(); });
   $('#skiftStudie') && ($('#skiftStudie').onclick = () => studieDialog(false));
   $('#instLuk') && ($('#instLuk').onclick = () => { S.instLuk = 1; save(); home(); });
-  $('#visAlle') && ($('#visAlle').onclick = () => { VISALLE = !VISALLE; home(); });
   $$('[data-nv]').forEach(b => b.onclick = () => saetNavne(b.dataset.nv));
   $('#setEx') && ($('#setEx').onclick = () => { const b = $('#exBox'); b.hidden = !b.hidden; if (!b.hidden) $('#exD').focus(); });
   $('#turStart') && ($('#turStart').onclick = () => tur(0));

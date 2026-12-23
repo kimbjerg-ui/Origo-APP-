@@ -23,9 +23,9 @@
 <meta name="apple-mobile-web-app-title" content="Origo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- Alle moduler hentes samtidig i stedet for ét led ad gangen. Numrene skal være de samme som i app.js (testes). -->
-<link rel="modulepreload" href="app.js?v=240">
+<link rel="modulepreload" href="app.js?v=241">
 <link rel="modulepreload" href="navne.js?v=71">
-<link rel="modulepreload" href="i18n.js?v=94">
+<link rel="modulepreload" href="i18n.js?v=95">
 <link rel="modulepreload" href="viewer3d.js">
 <link rel="modulepreload" href="eksamen.js">
 <link rel="modulepreload" href="eksamenkrav.js?v=2">
@@ -53,7 +53,7 @@
 <link rel="modulepreload" href="foelg-scene.js?v=1">
 <link rel="modulepreload" href="notat.js?v=3">
 <link rel="modulepreload" href="ordliste.js?v=1">
-<link rel="stylesheet" href="vendor/fonts/fonts.css?v=240">
+<link rel="stylesheet" href="vendor/fonts/fonts.css?v=241">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <style>
 /* VOICE: en rolig, lidt højtidelig studiekammerat. Klinisk præcis, aldrig barnlig.
@@ -499,6 +499,7 @@ details.mere{margin:0 0 18px;border:1px solid var(--line);border-radius:14px;pad
 .kq{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.kq summary{cursor:pointer;color:var(--acc-ink);padding:8px 0}.kq small{display:block}
 .ktg{display:grid;gap:8px}.kth{display:flex;justify-content:space-between;align-items:center;gap:12px}.ktb{position:sticky;bottom:-26px;background:var(--s1);padding:12px 0 26px;display:flex;gap:14px;align-items:center}.ktb .btn{flex:1}.ktb span{white-space:nowrap;color:var(--mut)}
 .kres{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:15px}.kres .ebar{grid-column:1/-1;margin:0}
+.edato{display:flex;flex-direction:column;gap:4px;margin-top:6px}.edato input{font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink);color-scheme:inherit}.flg.tre{margin-bottom:14px}@media(max-width:759px){.tre .fl:first-child:nth-last-child(3){grid-column:1/-1;display:grid;grid-template-columns:44% 1fr;padding:0}.tre .fl:first-child:nth-last-child(3) img{grid-row:1/3}.tre .fl:first-child:nth-last-child(3) b{align-self:end}.tre .fl:first-child:nth-last-child(3) span{padding-bottom:10px}}@media(min-width:760px){.flg.tre{grid-template-columns:repeat(3,1fr)}}@media(min-width:1000px){.topg{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:stretch;margin-bottom:26px}.topg>div{display:flex;flex-direction:column}.topg .dag{flex:1}.topg .krokort,.topg>div>:last-child{margin-bottom:0}.topg .krokort{height:100%}.topg .krokort img{height:100%;object-fit:cover}}
 .eplan{padding:16px 20px;margin:0 0 16px}.eplan summary,.kplan summary{cursor:pointer;padding:6px 0}.eplan ol{margin:10px 0}.kplan dl{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}.kplan dt{color:var(--mut)}.kplan dd{margin:0}
 .kkort{padding:24px;display:grid;gap:14px}.kkort h2{overflow-wrap:anywhere}.kto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#kVis{width:100%;justify-content:center}.eslide.her{border-color:var(--acc)}
 .eoral{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);display:grid;place-items:center;padding:16px;overflow:auto;animation:eoIn .25s ease both}
@@ -809,107 +810,107 @@ main.wrap{padding-bottom:96px;min-height:100vh;min-height:100svh}footer{padding-
   <div class="lbs" id="lbS"><div class="lbz" id="lbZ"><img id="lbI" alt="" draggable="false"></div><div class="lbh" id="lbH">Knib for at zoome</div><div class="lbzm"><button id="lbZm" aria-label="Zoom ud">−</button><button id="lbZ0" aria-label="Vis hele billedet">Hele</button><button id="lbZp" aria-label="Zoom ind">+</button></div></div>
   <div class="lbc" id="lbC"></div>
 </div>
-<script src="data/skulder.js?v=240"></script>
-<script src="data/albue.js?v=240"></script>
-<script src="data/hofte.js?v=240"></script>
-<script src="data/fod.js?v=240"></script>
-<script src="data/ryg.js?v=240"></script>
-<script src="data/kredslob.js?v=240"></script>
-<script src="data/fysiologi.js?v=240"></script>
-<script>/* Engelske oversættelser hentes kun, når sproget er engelsk */(function(){var en=false;try{var q=new URLSearchParams(location.search).get('lang');en=q?q==='en':localStorage.getItem('origo-sprog')==='en';}catch(e){}if(en)['data/fysiologi-en.js','data/patologi-en.js','data/fordoejelse-en.js','data/grundlag-en.js','data/ben-ryg-en.js','data/arm-en.js','data/kredslob-en.js'].forEach(function(f){document.write('<script src="'+f+'?v=240"><\/script>');});})();</script>
-<script src="data/patologi.js?v=240"></script>
-<script src="data/farmakologi.js?v=240"></script>
-<script src="data/cellebiologi.js?v=240"></script>
-<script src="data/klinfys.js?v=240"></script>
-<script src="data/biomekanik.js?v=240"></script>
-<script src="data/oevelser.js?v=240"></script>
-<script src="data/biokemi.js?v=240"></script>
-<script src="data/hygiejne.js?v=240"></script>
-<script src="data/forflytning.js?v=240"></script>
-<script src="data/mikrobiologi.js?v=240"></script>
-<script src="data/nervesystem.js?v=240"></script>
-<script src="data/vitale.js?v=240"></script>
-<script src="data/nyrehormon.js?v=240"></script>
-<script src="data/psykologi.js?v=240"></script>
-<script src="data/etikjura.js?v=240"></script>
-<script src="data/evidens.js?v=240"></script>
-<script src="data/folkesundhed.js?v=240"></script>
-<script src="data/genetik.js?v=240"></script>
-<script src="data/akut.js?v=240"></script>
-<script src="data/ernaering.js?v=240"></script>
-<script src="data/blodimmun.js?v=240"></script>
-<script src="data/kemi.js?v=240"></script>
-<script src="data/labteknik.js?v=240"></script>
-<script src="data/haemostase.js?v=240"></script>
-<script src="data/skelet.js?v=240"></script>
-<script src="data/led.js?v=240"></script>
-<script src="data/muskler.js?v=240"></script>
-<script src="data/nerverkar.js?v=240"></script>
-<script src="data/regioner.js?v=240"></script>
-<script src="data/stamme.js?v=240"></script>
-<script src="data/hjertelunge.js?v=240"></script>
-<script src="data/organer.js?v=240"></script>
-<script src="data/spinalnerver.js?v=240"></script>
-<script src="data/baevsener.js?v=240"></script>
-<script src="data/sprog.js?v=240"></script>
-<script src="data/tunge.js?v=240"></script>
-<script src="data/spalteholz.js?v=240"></script>
-<script src="data/cunningham.js?v=240"></script>
-<script src="data/sobotta.js?v=240"></script>
-<script src="data/sygepleje.js?v=240"></script>
-<script src="data/cabot.js?v=240"></script>
-<script src="data/nci.js?v=240"></script>
-<script src="data/sygepleje-praksis.js?v=240"></script>
-<script src="data/sygepleje-praksis2.js?v=240"></script>
-<script src="data/ergo-haand.js?v=240"></script>
-<script src="data/ergo-ergonomi.js?v=240"></script>
-<script src="data/ergo-aktivitet.js?v=240"></script>
-<script src="data/straale-behandling.js?v=240"></script>
-<script src="data/studieteknik.js?v=240"></script>
-<script src="data/journalfoering.js?v=240"></script>
-<script src="data/holdtraening.js?v=240"></script>
-<script src="data/sygeplejebilleder.js?v=240"></script>
-<script src="data/klinisk-undersoegelse.js?v=240"></script>
-<script src="data/straaling.js?v=240"></script>
-<script src="data/billeddiag.js?v=240"></script>
-<script src="data/snitanatomi.js?v=240"></script>
-<script src="data/nuklear.js?v=240"></script>
-<script src="data/testpraksis.js?v=240"></script>
-<script src="data/patientcases.js?v=240"></script>
-<script src="data/undervisning.js?v=240"></script>
-<script src="data/vaevgreb.js?v=240"></script>
-<script src="data/traeningslaere.js?v=240"></script>
-<script src="data/dagens.js?v=240"></script>
-<script src="data/lommekort.js?v=240"></script>
-<script src="data/samtaler.js?v=240"></script>
-<script src="data/proeve.js?v=240"></script>
-<script src="data/program.js?v=240"></script>
-<script src="data/medregn.js?v=240"></script>
-<script src="data/medforloeb.js?v=240"></script>
-<script src="data/undersoeg.js?v=240"></script>
-<script src="data/labsvar.js?v=240"></script>
-<script src="data/billedtjek.js?v=240"></script>
-<script src="data/hjem.js?v=240"></script>
-<script src="data/hjemscener.js?v=240"></script>
-<script src="data/anderledes.js?v=240"></script>
-<script src="data/anderledesscener.js?v=240"></script>
-<script src="data/krop.js?v=240"></script>
-<script src="data/ansigter.js?v=240"></script>
-<script src="data/kilder.js?v=240"></script>
-<script src="data/foelg.js?v=240"></script>
-<script src="data/notat.js?v=240"></script>
-<script src="data/notat2.js?v=240"></script>
-<script src="data/fordoejelse.js?v=240"></script>
-<script src="data/grundlag.js?v=240"></script>
-<script src="data/openstax.js?v=240"></script>
-<script src="data/tjek.js?v=240"></script>
-<script src="config.js?v=240"></script>
-<script src="data/servier.js?v=240"></script>
-<script src="data/credits.js?v=240"></script>
-<script src="data/figurer.js?v=240"></script>
-<script src="data/faggrupper.js?v=240"></script>
-<script src="data/ren.js?v=240"></script>
-<script type="module" src="app.js?v=240"></script>
+<script src="data/skulder.js?v=241"></script>
+<script src="data/albue.js?v=241"></script>
+<script src="data/hofte.js?v=241"></script>
+<script src="data/fod.js?v=241"></script>
+<script src="data/ryg.js?v=241"></script>
+<script src="data/kredslob.js?v=241"></script>
+<script src="data/fysiologi.js?v=241"></script>
+<script>/* Engelske oversættelser hentes kun, når sproget er engelsk */(function(){var en=false;try{var q=new URLSearchParams(location.search).get('lang');en=q?q==='en':localStorage.getItem('origo-sprog')==='en';}catch(e){}if(en)['data/fysiologi-en.js','data/patologi-en.js','data/fordoejelse-en.js','data/grundlag-en.js','data/ben-ryg-en.js','data/arm-en.js','data/kredslob-en.js'].forEach(function(f){document.write('<script src="'+f+'?v=241"><\/script>');});})();</script>
+<script src="data/patologi.js?v=241"></script>
+<script src="data/farmakologi.js?v=241"></script>
+<script src="data/cellebiologi.js?v=241"></script>
+<script src="data/klinfys.js?v=241"></script>
+<script src="data/biomekanik.js?v=241"></script>
+<script src="data/oevelser.js?v=241"></script>
+<script src="data/biokemi.js?v=241"></script>
+<script src="data/hygiejne.js?v=241"></script>
+<script src="data/forflytning.js?v=241"></script>
+<script src="data/mikrobiologi.js?v=241"></script>
+<script src="data/nervesystem.js?v=241"></script>
+<script src="data/vitale.js?v=241"></script>
+<script src="data/nyrehormon.js?v=241"></script>
+<script src="data/psykologi.js?v=241"></script>
+<script src="data/etikjura.js?v=241"></script>
+<script src="data/evidens.js?v=241"></script>
+<script src="data/folkesundhed.js?v=241"></script>
+<script src="data/genetik.js?v=241"></script>
+<script src="data/akut.js?v=241"></script>
+<script src="data/ernaering.js?v=241"></script>
+<script src="data/blodimmun.js?v=241"></script>
+<script src="data/kemi.js?v=241"></script>
+<script src="data/labteknik.js?v=241"></script>
+<script src="data/haemostase.js?v=241"></script>
+<script src="data/skelet.js?v=241"></script>
+<script src="data/led.js?v=241"></script>
+<script src="data/muskler.js?v=241"></script>
+<script src="data/nerverkar.js?v=241"></script>
+<script src="data/regioner.js?v=241"></script>
+<script src="data/stamme.js?v=241"></script>
+<script src="data/hjertelunge.js?v=241"></script>
+<script src="data/organer.js?v=241"></script>
+<script src="data/spinalnerver.js?v=241"></script>
+<script src="data/baevsener.js?v=241"></script>
+<script src="data/sprog.js?v=241"></script>
+<script src="data/tunge.js?v=241"></script>
+<script src="data/spalteholz.js?v=241"></script>
+<script src="data/cunningham.js?v=241"></script>
+<script src="data/sobotta.js?v=241"></script>
+<script src="data/sygepleje.js?v=241"></script>
+<script src="data/cabot.js?v=241"></script>
+<script src="data/nci.js?v=241"></script>
+<script src="data/sygepleje-praksis.js?v=241"></script>
+<script src="data/sygepleje-praksis2.js?v=241"></script>
+<script src="data/ergo-haand.js?v=241"></script>
+<script src="data/ergo-ergonomi.js?v=241"></script>
+<script src="data/ergo-aktivitet.js?v=241"></script>
+<script src="data/straale-behandling.js?v=241"></script>
+<script src="data/studieteknik.js?v=241"></script>
+<script src="data/journalfoering.js?v=241"></script>
+<script src="data/holdtraening.js?v=241"></script>
+<script src="data/sygeplejebilleder.js?v=241"></script>
+<script src="data/klinisk-undersoegelse.js?v=241"></script>
+<script src="data/straaling.js?v=241"></script>
+<script src="data/billeddiag.js?v=241"></script>
+<script src="data/snitanatomi.js?v=241"></script>
+<script src="data/nuklear.js?v=241"></script>
+<script src="data/testpraksis.js?v=241"></script>
+<script src="data/patientcases.js?v=241"></script>
+<script src="data/undervisning.js?v=241"></script>
+<script src="data/vaevgreb.js?v=241"></script>
+<script src="data/traeningslaere.js?v=241"></script>
+<script src="data/dagens.js?v=241"></script>
+<script src="data/lommekort.js?v=241"></script>
+<script src="data/samtaler.js?v=241"></script>
+<script src="data/proeve.js?v=241"></script>
+<script src="data/program.js?v=241"></script>
+<script src="data/medregn.js?v=241"></script>
+<script src="data/medforloeb.js?v=241"></script>
+<script src="data/undersoeg.js?v=241"></script>
+<script src="data/labsvar.js?v=241"></script>
+<script src="data/billedtjek.js?v=241"></script>
+<script src="data/hjem.js?v=241"></script>
+<script src="data/hjemscener.js?v=241"></script>
+<script src="data/anderledes.js?v=241"></script>
+<script src="data/anderledesscener.js?v=241"></script>
+<script src="data/krop.js?v=241"></script>
+<script src="data/ansigter.js?v=241"></script>
+<script src="data/kilder.js?v=241"></script>
+<script src="data/foelg.js?v=241"></script>
+<script src="data/notat.js?v=241"></script>
+<script src="data/notat2.js?v=241"></script>
+<script src="data/fordoejelse.js?v=241"></script>
+<script src="data/grundlag.js?v=241"></script>
+<script src="data/openstax.js?v=241"></script>
+<script src="data/tjek.js?v=241"></script>
+<script src="config.js?v=241"></script>
+<script src="data/servier.js?v=241"></script>
+<script src="data/credits.js?v=241"></script>
+<script src="data/figurer.js?v=241"></script>
+<script src="data/faggrupper.js?v=241"></script>
+<script src="data/ren.js?v=241"></script>
+<script type="module" src="app.js?v=241"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); if (!(navigator.connection || {}).saveData) setTimeout(() => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('resten')), 12000); });</script>
 </body>
 </html>
