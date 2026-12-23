@@ -9,7 +9,7 @@ OB.FAGOMR = [
   { id: 'kem', navn: 'Kemi og biokemi', kaps: ['kemi', 'biokemi'] },
   { id: 'blod', navn: 'Blod og laboratorie', kaps: ['blodimmun', 'haemostase', 'labteknik'] },
   { id: 'straal', navn: 'Stråling og billeder', kaps: ['straaling', 'billeddiag', 'nuklear', 'straalebehandling'] },
-  { id: 'klin', navn: 'Klinisk praksis', kaps: ['patientcases', 'testpraksis', 'vitale', 'hygiejne', 'forflytning', 'sygeplejebilleder', 'sygeplejepraksis', 'sygeplejepraksis2', 'ergonomi', 'aktivitetsanalyse', 'klinundersoegelse', 'biomekanik', 'oevelser', 'ernaering', 'traeningslaere', 'holdtraening', 'undervisning'] },
+  { id: 'klin', navn: 'Klinisk praksis', kaps: ['patientcases', 'testpraksis', 'vitale', 'hygiejne', 'forflytning', 'sygeplejebilleder', 'sygeplejepraksis', 'sygeplejepraksis2', 'ergonomi', 'aktivitetsanalyse', 'klinundersoegelse', 'biomekanik', 'oevelser', 'ernaering', 'traeningslaere', 'holdtraening', 'undervisning', 'vaevgreb'] },
   { id: 'samf', navn: 'Fag og samfund', kaps: ['psykologi', 'etikjura', 'evidens', 'folkesundhed', 'journalfoering', 'studieteknik'] }
 ];
 OB.LAG = {
@@ -39,10 +39,10 @@ OB.FORSIDE = {
 // De samtaler, der ligner hverdagen på studiet mest, står først. Resten følger efter.
 OB.SAMFAG = { fys: ['oevelser', 'holdet', 'vaner', 'gensvar'], syg: ['bange', 'doede', 'vred', 'tolk'], sosu: ['nejtak', 'hjem', 'nysgerrig', 'truer'], erg: ['oevelser', 'nejtak', 'nikker', 'holdet'], med: ['nikker', 'doede', 'vaner', 'tolk'], rad: ['bange', 'nikker', 'tolk', 'uenige'], bio: ['bange', 'vred', 'uenige', 'gensvar'] };
 OB.KERNE = {
-  fys: ['muskler', 'led', 'regioner', 'nerverkar', 'skelet', 'spinalnerver', 'tunge', 'testpraksis', 'patientcases', 'biomekanik', 'traeningslaere', 'oevelser', 'holdtraening', 'undervisning', 'fysiologi', 'kredslob', 'nervesystem', 'patologi', 'baevsener', 'stamme', 'forflytning', 'ergonomi', 'psykologi'],
+  fys: ['muskler', 'led', 'regioner', 'nerverkar', 'skelet', 'spinalnerver', 'tunge', 'testpraksis', 'vaevgreb', 'patientcases', 'biomekanik', 'traeningslaere', 'oevelser', 'holdtraening', 'undervisning', 'fysiologi', 'kredslob', 'nervesystem', 'patologi', 'baevsener', 'stamme', 'forflytning', 'ergonomi', 'psykologi', 'journalfoering'],
   syg: ['vitale', 'sygeplejepraksis', 'sygeplejepraksis2', 'sygeplejebilleder', 'hygiejne', 'akut', 'patientcases', 'testpraksis', 'kredslob', 'farmakologi', 'patologi', 'mikrobiologi', 'ernaering', 'nyrehormon', 'fordoejelse', 'psykologi', 'undervisning', 'etikjura', 'journalfoering'],
   sosu: ['vitale', 'hygiejne', 'forflytning', 'traeningslaere', 'sygeplejepraksis2', 'sygeplejebilleder', 'ernaering', 'akut', 'patientcases', 'testpraksis', 'psykologi', 'undervisning', 'etikjura', 'journalfoering', 'folkesundhed', 'ergonomi', 'kredslob', 'fordoejelse'],
-  erg: ['ergohaand', 'aktivitetsanalyse', 'ergonomi', 'patientcases', 'testpraksis', 'undervisning', 'traeningslaere', 'muskler', 'led', 'nerverkar', 'nervesystem', 'skelet', 'regioner', 'biomekanik', 'forflytning', 'psykologi', 'patologi', 'journalfoering'],
+  erg: ['ergohaand', 'aktivitetsanalyse', 'ergonomi', 'patientcases', 'testpraksis', 'vaevgreb', 'undervisning', 'traeningslaere', 'muskler', 'led', 'nerverkar', 'nervesystem', 'skelet', 'regioner', 'biomekanik', 'forflytning', 'psykologi', 'patologi', 'journalfoering'],
   med: ['klinundersoegelse', 'patientcases', 'testpraksis', 'kredslob', 'hjertelunge', 'nyrehormon', 'nervesystem', 'patologi', 'farmakologi', 'mikrobiologi', 'blodimmun', 'haemostase', 'biokemi', 'cellebiologi', 'genetik', 'organer', 'stamme', 'regioner', 'nerverkar', 'spinalnerver', 'akut', 'psykologi'],
   rad: ['straaling', 'billeddiag', 'snitanatomi', 'nuklear', 'straalebehandling', 'skelet', 'led', 'regioner', 'stamme', 'hjertelunge', 'organer', 'kredslob', 'hygiejne', 'akut', 'etikjura', 'psykologi'],
   bio: ['labteknik', 'blodimmun', 'haemostase', 'kemi', 'biokemi', 'cellebiologi', 'mikrobiologi', 'genetik', 'hygiejne', 'nyrehormon', 'patologi', 'patientcases', 'evidens', 'etikjura', 'psykologi']

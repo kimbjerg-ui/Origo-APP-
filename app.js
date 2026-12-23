@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=82';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=84';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -7,7 +7,7 @@ import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=72';
 import { synopsis } from './synopsis.js?v=70';
 import { mundtlig } from './mundtlig.js?v=18';
-import { kortvis } from './kort.js?v=8';
+import { kortvis } from './kort.js?v=9';
 import { samtale, samtaleNaeste } from './samtale.js?v=3';
 import { proeve, proeveNaeste } from './proeve.js?v=2';
 import { program, progNaeste } from './program.js?v=2';
@@ -17,6 +17,7 @@ import { krop } from './krop.js?v=1';
 import { tutor } from './tutor.js?v=77';
 import { nyDag, dage, testKort, testuge } from './testuge.js?v=1';
 import { foelg } from './foelg.js?v=1';
+import { notat } from './notat.js?v=1';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
 startSprog();
@@ -31,7 +32,7 @@ const dayStr = (d = new Date()) => new Date(d - d.getTimezoneOffset() * 6e4).toI
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return dayStr(d); };
 const app = $('#app');
 // Egne tegninger har en engelsk udgave (-en.svg), som bruges, når sproget er engelsk.
-const ENSVG = new Set(['ca-blikke', 'ca-smil', 'd-albue', 'd-arv', 'd-atomer', 'd-atp', 'd-baroreflex', 'd-beskyttelse', 'd-bestemmere', 'd-bevidstloes', 'd-blodceller', 'd-blodets-vej', 'd-blodsukker', 'd-blodtype', 'd-bugvaeg', 'd-celle', 'd-celleskade', 'd-ct', 'd-dna', 'd-dosis', 'd-energi', 'd-energi-naering', 'd-etik', 'd-evidens', 'd-farmakokinetik', 'd-feedback', 'd-fem-oejeblikke', 'd-foerstehjaelp', 'd-forandring', 'd-forbraending', 'd-fordojelse', 'd-forebyg', 'd-forebyggelse', 'd-forflytning-valg', 'd-forsoeg', 'd-forsvar', 'd-gastransport', 'd-genkend', 'd-genklinik', 'd-glukose', 'd-graatoner', 'd-haemostase', 'd-heling', 'd-hjerte', 'd-hlr', 'd-hofte', 'd-hovedhals', 'd-immun', 'd-inflammation', 'd-kar-lemmer', 'd-kirtler', 'd-knae', 'd-knae-ledbaand', 'd-knogle', 'd-koag', 'd-kommunikation', 'd-kostraad', 'd-kram', 'd-kredslob', 'd-kritisk', 'd-kvalitet', 'd-lab', 'd-led', 'd-ledning', 'd-loft-arm', 'd-loftestang', 'd-lunger', 'd-madtraening', 'd-membrantransport', 'd-metode', 'd-mikrober', 'd-moment', 'd-mr', 'd-muskler-bag', 'd-muskler-for', 'd-myotomer', 'd-nefron', 'd-nervecelle', 'd-nerver-arm', 'd-nerver-ben', 'd-nervesystem', 'd-nuklear', 'd-nyrekem', 'd-optagelse', 'd-organer', 'd-organisk', 'd-ov-balance', 'd-ov-birddog', 'd-ov-bridge', 'd-ov-calf', 'd-ov-cykel', 'd-ov-deadbug', 'd-ov-gang', 'd-ov-hamstring', 'd-ov-lunge', 'd-ov-plank', 'd-ov-press', 'd-ov-pushup', 'd-ov-row', 'd-ov-squat', 'd-ov-stol', 'd-ov-trappe', 'd-ph', 'd-planer', 'd-plexus-brachialis', 'd-proevensvej', 'd-puls-tryk', 'd-refleksbue', 'd-resistens', 'd-retninger', 'd-rygsoejle', 'd-rygsoejle2', 'd-samtale', 'd-samtykke', 'd-sarkomer', 'd-sbar', 'd-skelet', 'd-skulder', 'd-smittekaede', 'd-smittevej', 'd-snit', 'd-spaending', 'd-spinalnerve', 'd-spirometri', 'd-statisk', 'd-straaleterapi', 'd-straaletyper', 'd-straaling', 'd-stress', 'd-thorax', 'd-tre-tegn', 'd-tyngdepunkt', 'd-uheld', 'd-undernaering', 'd-vaeskerum', 'ergo-analyse', 'ergo-belastning', 'ergo-graduering', 'ergo-greb', 'ergo-haand', 'ergo-nerver', 'ergo-neutral', 'ergo-siddende', 'ergo-venn', 'ht-instruktion', 'ht-pas', 'ht-tilpas', 'jf-fakta', 'jf-formaal', 'jf-tavshed', 'ps-isbjerg', 'ps-kompetence', 'ps-mestring', 'ps-moed', 'st-aktiv', 'st-glemmekurve', 'st-plan', 'straale-forloeb', 'straale-fraktion', 'straale-volumener', 'sy-injektionssteder', 'sy-lejring', 'sy-pulspunkter', 'sy-smerte', 'sy-tryksaar', 'sy-vener', 'te-balance', 'te-foer', 'te-gang', 'te-gcs', 'te-haand', 'te-rss', 'te-tobs', 'te-tug', 'tl-kurve', 'tl-smerte', 'tl-styrke', 'tl-tale', 'tl-ugen', 'un-faser', 'un-hold', 'un-plan', 'un-tiltro', 'un-zone']);
+const ENSVG = new Set(['vg-lag', 'vg-haand', 'vg-tonus', 'vg-greb', 'vg-ben', 'jf-notat', 'ca-blikke', 'ca-smil', 'd-albue', 'd-arv', 'd-atomer', 'd-atp', 'd-baroreflex', 'd-beskyttelse', 'd-bestemmere', 'd-bevidstloes', 'd-blodceller', 'd-blodets-vej', 'd-blodsukker', 'd-blodtype', 'd-bugvaeg', 'd-celle', 'd-celleskade', 'd-ct', 'd-dna', 'd-dosis', 'd-energi', 'd-energi-naering', 'd-etik', 'd-evidens', 'd-farmakokinetik', 'd-feedback', 'd-fem-oejeblikke', 'd-foerstehjaelp', 'd-forandring', 'd-forbraending', 'd-fordojelse', 'd-forebyg', 'd-forebyggelse', 'd-forflytning-valg', 'd-forsoeg', 'd-forsvar', 'd-gastransport', 'd-genkend', 'd-genklinik', 'd-glukose', 'd-graatoner', 'd-haemostase', 'd-heling', 'd-hjerte', 'd-hlr', 'd-hofte', 'd-hovedhals', 'd-immun', 'd-inflammation', 'd-kar-lemmer', 'd-kirtler', 'd-knae', 'd-knae-ledbaand', 'd-knogle', 'd-koag', 'd-kommunikation', 'd-kostraad', 'd-kram', 'd-kredslob', 'd-kritisk', 'd-kvalitet', 'd-lab', 'd-led', 'd-ledning', 'd-loft-arm', 'd-loftestang', 'd-lunger', 'd-madtraening', 'd-membrantransport', 'd-metode', 'd-mikrober', 'd-moment', 'd-mr', 'd-muskler-bag', 'd-muskler-for', 'd-myotomer', 'd-nefron', 'd-nervecelle', 'd-nerver-arm', 'd-nerver-ben', 'd-nervesystem', 'd-nuklear', 'd-nyrekem', 'd-optagelse', 'd-organer', 'd-organisk', 'd-ov-balance', 'd-ov-birddog', 'd-ov-bridge', 'd-ov-calf', 'd-ov-cykel', 'd-ov-deadbug', 'd-ov-gang', 'd-ov-hamstring', 'd-ov-lunge', 'd-ov-plank', 'd-ov-press', 'd-ov-pushup', 'd-ov-row', 'd-ov-squat', 'd-ov-stol', 'd-ov-trappe', 'd-ph', 'd-planer', 'd-plexus-brachialis', 'd-proevensvej', 'd-puls-tryk', 'd-refleksbue', 'd-resistens', 'd-retninger', 'd-rygsoejle', 'd-rygsoejle2', 'd-samtale', 'd-samtykke', 'd-sarkomer', 'd-sbar', 'd-skelet', 'd-skulder', 'd-smittekaede', 'd-smittevej', 'd-snit', 'd-spaending', 'd-spinalnerve', 'd-spirometri', 'd-statisk', 'd-straaleterapi', 'd-straaletyper', 'd-straaling', 'd-stress', 'd-thorax', 'd-tre-tegn', 'd-tyngdepunkt', 'd-uheld', 'd-undernaering', 'd-vaeskerum', 'ergo-analyse', 'ergo-belastning', 'ergo-graduering', 'ergo-greb', 'ergo-haand', 'ergo-nerver', 'ergo-neutral', 'ergo-siddende', 'ergo-venn', 'ht-instruktion', 'ht-pas', 'ht-tilpas', 'jf-fakta', 'jf-formaal', 'jf-tavshed', 'ps-isbjerg', 'ps-kompetence', 'ps-mestring', 'ps-moed', 'st-aktiv', 'st-glemmekurve', 'st-plan', 'straale-forloeb', 'straale-fraktion', 'straale-volumener', 'sy-injektionssteder', 'sy-lejring', 'sy-pulspunkter', 'sy-smerte', 'sy-tryksaar', 'sy-vener', 'te-balance', 'te-foer', 'te-gang', 'te-gcs', 'te-haand', 'te-rss', 'te-tobs', 'te-tug', 'tl-kurve', 'tl-smerte', 'tl-styrke', 'tl-tale', 'tl-ugen', 'un-faser', 'un-hold', 'un-plan', 'un-tiltro', 'un-zone']);
 // Anatomiske tegninger har en telefonudgave med tal og store navne (gen/mobil.py)
 const MOBIL = new Set('albue bugvaeg hjerte hofte hovedhals kar-lemmer knae knogle led lunger muskler-bag muskler-for nerver-arm nerver-ben organer rygsoejle rygsoejle2 skelet skulder spinalnerve thorax'.split(' ').map(x => 'd-' + x));
 const src = id => { const s = OB.PLANCHER[id]?.src || `img/${id}.webp`, m = /^img\/([a-z0-9-]+)\.svg$/.exec(s), en = LANG === 'en' && m && ENSVG.has(m[1]) ? '-en' : ''; return m && innerWidth < 700 && MOBIL.has(m[1]) ? `img/${m[1]}${en}-m.svg` : en ? `img/${m[1]}-en.svg` : s; };
@@ -123,7 +124,7 @@ const lessonDone = kap => LES(kap).filter((_, i) => S.done[`${kap}-${i + 1}`]).l
 
 // ---------- fremgang ----------
 const KEY = 'oevebord2';
-const DEF = { sem: null, done: {}, quiz: {}, xp: 0, days: [], cards: {}, stats: {}, mine: [], noter: [], fnavn: {}, eksamen: '', fejl: {}, udd: '', uddAndet: '', maal: '', sidst: '', midt: {}, dagens: {}, sager: {}, samt: {}, proeve: {}, prog: {}, foelg: {}, medr: {}, under: {}, anat: {}, scope: 'alt', scope3d: 'skulder' };
+const DEF = { sem: null, done: {}, quiz: {}, xp: 0, days: [], cards: {}, stats: {}, mine: [], noter: [], fnavn: {}, eksamen: '', fejl: {}, udd: '', uddAndet: '', maal: '', sidst: '', midt: {}, dagens: {}, sager: {}, samt: {}, proeve: {}, prog: {}, foelg: {}, notat: {}, medr: {}, under: {}, anat: {}, scope: 'alt', scope3d: 'skulder' };
 let S = { ...DEF };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 if (S.scope3d !== 'alle' && (!KAP[S.scope3d] || !KAP[S.scope3d].r3d)) S.scope3d = KAPS.find(k => k.r3d)?.id || 'alle';
@@ -143,6 +144,7 @@ if (!S.foelg || typeof S.foelg !== 'object') S.foelg = {};
 if (!S.medr || typeof S.medr !== 'object') S.medr = {};
 if (!S.under || typeof S.under !== 'object') S.under = {};
 if (!S.anat || typeof S.anat !== 'object') S.anat = {};
+if (!S.notat || typeof S.notat !== 'object') S.notat = {};
 if (!S.sager || typeof S.sager !== 'object') S.sager = {};
 if (!S.fnavn || typeof S.fnavn !== 'object') S.fnavn = {};
 if (S.scope !== 'alt' && S.scope !== 'egne' && !KAP[S.scope]) S.scope = 'alt';
@@ -643,7 +645,7 @@ document.addEventListener('keydown', e => {
 // ---------- visninger ----------
 // Kapitler med eget forsidebillede i img/cover. De andre viser første planche.
 const COVER = new Set('akut albue bevaegelser billeddiag biokemi biomekanik blodimmun cellebiologi ernaering etikjura evidens farmakologi fod folkesundhed fordoejelse forflytning fysiologi genetik haemostase hofte hygiejne kemi klinfys knogler kredslob labteknik mikrobiologi nervesystem nuklear nyrehormon oevelser patologi psykologi ryg skulder snitanatomi straaling vitale'.split(' '));
-const COVERF = { klinundersoegelse: 'undersoeg', testpraksis: 'test', sygeplejepraksis: 'seng', aktivitetsanalyse: 'koekken', ergohaand: 'haand', ergonomi: 'skrivebord', patientcases: 'ring', undervisning: 'samtale', traeningslaere: 'program', holdtraening: 'eksamen', journalfoering: 'svar', sygeplejepraksis2: 'blod' };
+const COVERF = { vaevgreb: 'greb', klinundersoegelse: 'undersoeg', testpraksis: 'test', sygeplejepraksis: 'seng', aktivitetsanalyse: 'koekken', ergohaand: 'haand', ergonomi: 'skrivebord', patientcases: 'ring', undervisning: 'samtale', traeningslaere: 'program', holdtraening: 'eksamen', journalfoering: 'svar', sygeplejepraksis2: 'blod' };
 const kapCard = k => {
   if (!k.klar || !KAP[k.id]) return `<div class="kap off"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:0"></i></span><small>Bygges om til det nye format</small></div>`;
   const n = lessonDone(k.id), L = LES(k.id), pl = k.id === 'tunge' ? 'sp-rotatorcuff-bag' : (L[0] && L[0].plancher || [])[0];
@@ -801,6 +803,9 @@ const PRVCTX = () => ({ ...SAMCTX(), L: PRV(), fag: f => (FAGN[f] || [f, f])[LAN
 // ---------- byg et program ----------
 const PRG = () => OB.PROGRAM ? OB.PROGRAM[LANG === 'en' ? 1 : 0] : [];
 const PRGCTX = () => ({ ...SAMCTX(), L: PRG() });
+// ---------- byg et notat ----------
+const NOT = () => OB.NOTAT ? OB.NOTAT[LANG === 'en' ? 1 : 0] : [];
+const NOTCTX = () => ({ ...PRVCTX(), L: NOT() });
 // ---------- følg patienten ----------
 const FLG = () => OB.FOELG ? OB.FOELG[LANG === 'en' ? 1 : 0] : [];
 const FLGCTX = () => ({ ...PRVCTX(), L: FLG() });
@@ -819,8 +824,8 @@ const UND = () => OB.UNDERSOEG ? OB.UNDERSOEG[LANG === 'en' ? 1 : 0] : [];
 const UNDCTX = () => ({ ...SAMCTX(), L: UND(), en: LANG === 'en' });
 // ---------- forsidens fire billedfelter (følger studiet, se OB.FORSIDE) ----------
 const oevFelter = () => { const al = (L, o) => { const n = L.filter(x => o[x.id] !== undefined).length; return n ? `${n} af ${L.length} prøvet` : ''; }, pk = x => { const p = x.split('|'); return p[LANG === 'en' ? 1 : 0] || p[0]; };
-  const alle = [['samtale', 'samtale', 'Øv en samtale', 'Hvad ville du sige?'], ...(['fys', 'erg', 'sosu', 'syg'].includes(S.udd) ? [['program', 'program', 'Byg et program', 'Hvilke øvelser vælger du?']] : []), ...(MEDFAG.includes(S.udd) ? [['medregn', 'medregn', 'Medicinregning', 'Find din fejl, og øv den']] : []), ...(S.udd === 'fys' ? [['undersoeg', 'undersoeg', 'Undersøg en patient', 'Hvad spørger og tester du?']] : []), ['proeve', 'eksamen', 'Øv dig til eksamen', 'Svar højt på tid'], ['lommekort', 'lommekort', 'Lommekort', 'Hurtig hjælp i praktikken']].filter(x => ({ medregn: MEDR, undersoeg: UND, samtale: SAMT, program: PRG, proeve: PRV, lommekort: LOMME })[x[0]]().length);
-  const naaet = h => h === 'samtale' ? al(SAMT(), S.samt) : h === 'program' ? al(PRG(), S.prog) : h === 'proeve' ? al(PRV(), S.proeve) : h === 'undersoeg' ? al(UND(), S.under) : h === 'medregn' ? (S.medr.s || S.medr.t ? `${medSikre(S, MEDR())} af ${MEDR().length} sidder fast` : '') : KAP[h] && lessonDone(h) ? `${lessonDone(h)} af ${LES(h).length} lektioner` : '';
+  const alle = [['samtale', 'samtale', 'Øv en samtale', 'Hvad ville du sige?'], ...(['fys', 'erg', 'sosu', 'syg'].includes(S.udd) ? [['program', 'program', 'Byg et program', 'Hvilke øvelser vælger du?']] : []), ...(MEDFAG.includes(S.udd) ? [['medregn', 'medregn', 'Medicinregning', 'Find din fejl, og øv den']] : []), ...(S.udd === 'fys' ? [['undersoeg', 'undersoeg', 'Undersøg en patient', 'Hvad spørger og tester du?']] : []), ['proeve', 'eksamen', 'Øv dig til eksamen', 'Svar højt på tid'], ['notat', 'svar', 'Byg et notat', 'Hvad hører til hvor?'], ['lommekort', 'lommekort', 'Lommekort', 'Hurtig hjælp i praktikken']].filter(x => ({ medregn: MEDR, undersoeg: UND, samtale: SAMT, program: PRG, proeve: PRV, notat: NOT, lommekort: LOMME })[x[0]]().length);
+  const naaet = h => h === 'samtale' ? al(SAMT(), S.samt) : h === 'program' ? al(PRG(), S.prog) : h === 'proeve' ? al(PRV(), S.proeve) : h === 'notat' ? al(NOT(), S.notat) : h === 'undersoeg' ? al(UND(), S.under) : h === 'medregn' ? (S.medr.s || S.medr.t ? `${medSikre(S, MEDR())} af ${MEDR().length} sidder fast` : '') : KAP[h] && lessonDone(h) ? `${lessonDone(h)} af ${LES(h).length} lektioner` : '';
   const eget = ((OB.FORSIDE || {})[S.udd] || []).filter(([h]) => !h.includes('/') && !['samtale', 'program', 'proeve', 'medregn', 'undersoeg'].includes(h) ? KAP[h] && kapSyn(KAP[h]) : true).map(([h, b, t, u]) => [h, b, pk(t), pk(u)]);
   const F = eget.length ? eget : alle, mere = eget.length ? alle.filter(x => !eget.some(y => y[0] === x[0])) : [];
   // Anatomi-quizzen står øverst på de studier, hvor anatomi er kernestof, og i rækken nedenunder på de andre.
@@ -836,6 +841,7 @@ function gennemsyn(fag) {
   const gem = () => { try { localStorage.setItem(NK, JSON.stringify(G)); } catch (e) { } };
   const A = [...DAG().map(c => ({ id: 'patient-' + c.id, n: c.id, f: c.hold.map(h => h[0]), t: c.titel, h: `<p>${esc(c.sker)}</p>${c.q.map(q => `<p><b>${esc(q.q)}</b></p><ul>${q.a.map((a, j) => `<li${j === q.r ? ' class="ja"' : ''}>${j === q.r ? '✓ ' : ''}${esc(a)}</li>`).join('')}</ul><p>${esc(q.x)}</p>`).join('')}<p><b>Husk:</b> ${esc(c.husk)}</p><ul>${c.hold.map(h => `<li><b>${esc(h[1])}:</b> ${esc(h[2])}</li>`).join('')}</ul>` })),
     ...FLG().flatMap(P => Object.entries(P.fag).map(([f, x]) => ({ id: `foelg-${P.id}-${f}`, n: 'foelg', f: [f], t: `${P.titel} · ${PRVCTX().fag(f)}`, h: `<p>${esc(P.intro)}</p><p><b>${esc(x.hvor)}</b></p><ul>${x.ting.map(t => `<li${t[2] ? ' class="ja"' : ''}>${t[2] ? '✓' : '✗'} ${esc(t[0])}<br><span class="mut">${esc(t[1])}</span></li>`).join('')}</ul>${[[P.kl11[2] + ' ' + (x.s11 || ''), x.valg11], [(x.kl15 || P.kl15)[2] + ' ' + x.s15, x.valg15]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o[1] === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o[1]]} ${esc(o[0])}<br><span class="mut">${esc(o[2])} ${esc(o[3])}</span></li>`).join('')}</ul>`).join('')}<p><b>${esc(P.vagt)}</b></p><ul>${P.vagtvalg.map(t => `<li>${t[1] ? '✓' : '✗'} ${esc(t[0])}</li>`).join('')}</ul><p>${P.husk.map(esc).join(' ')}</p>` }))),
+    ...NOT().map(k => ({ id: 'notat-' + k.id, f: [k.fag], t: `Notat: ${k.navn} · ${PRVCTX().fag(k.fag)}`, h: `<p>${esc(k.hvem)}</p><ul>${k.s.map(y => `<li><b>${y[0]}</b> ${esc(y[1])}${y[2] ? `<br><span class="mut">${esc(y[2])}</span>` : ''}</li>`).join('')}</ul><p><b>✓ ${esc(k.m[0])}</b><br>${esc(k.mx)}</p>` })),
     ...PRG().map(k => ({ id: 'program-' + k.id, f: ['fys'], t: 'Program: ' + k.navn + ' · ' + k.titel, h: `<p>${esc(k.sag)} <i>${esc(k.siger)}</i></p><p><b>Tjek først:</b> ${esc(k.tjek)}</p>${[['Mål', k.maal], ['Øvelser', k.oev], ['Mængde', k.dosis], ['Ugen efter: ' + k.uge, k.just]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o.p]} ${esc(o.t)}<br><span class="mut">${esc(o.h)}</span></li>`).join('')}</ul>`).join('')}<p>${esc(k.husk)}</p>` })),
     ...UND().map(k => ({ id: 'undersoeg-' + k.id, f: ['fys'], t: 'Undersøg: ' + k.navn + ' · ' + k.titel, h: `<p>${esc(k.sag)} <i>${esc(k.siger)}</i></p>${[['Spørgsmål', k.spm], [k.fare.q, k.fare.a], ['Undersøgelser', k.test], ['Konklusion', k.konk]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o.p]} ${esc(o.t)}${o.s ? `<br><i>${esc(o.s)}</i>` : ''}<br><span class="mut">${esc(o.h)}</span></li>`).join('')}</ul>`).join('')}<p><b>Et godt svar:</b> ${esc(k.grund)}</p><p><b>Husk:</b> ${esc(k.husk)}</p>` })),
     ...MEDR().flatMap(k => [0, 1, 2, 3].map(nr => { const s = nr % 2; let fro = 7 + nr * 101; const p = x => x.split('|')[LANG === 'en' ? 1 : 0], o = OB.MEDLAV(k, s, (d, e) => LANG === 'en' ? e : d, x => (Math.round(x * 1e4) / 1e4).toLocaleString(LANG === 'en' ? 'en-GB' : 'da-DK', { maximumFractionDigits: 4 }), () => (fro = (fro * 16807) % 2147483647) / 2147483647); return { id: `medregn-${k.id}-${nr}`, f: ['syg', 'sosu', 'rad'], t: 'Medicinregning: ' + p(k.navn) + (s ? ' (svær)' : ''), h: `<p>${esc(p(k.metode))}</p><p><b>${esc(o.q)}</b></p><ul>${o.trin.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(o.tjek)}</p>` }; })),
@@ -1223,7 +1229,7 @@ function lesson(kap, i) {
   }
   async function anim() {
     body.innerHTML = '';
-    $('#fHint').textContent = 'Træk i grafen for at spole';
+    $('#fHint').textContent = l.anim === 'hjerte' ? 'Træk i grafen for at spole' : 'Træk i fingeren eller skyderen';
     const m = await import(`./anim/${l.anim}.js`);
     if (fig.tab === 'an' && body.isConnected) m.mount(body);
   }
@@ -1852,6 +1858,7 @@ function fastIdx() {
   if (SIDX) return SIDX;
   const a = [];
   for (const k of PRG()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk + ' ' + k.oev.map(o => o.t).join(' ')), go: '#program/' + k.id });
+  for (const x of NOT()) a.push({ g: 'Træning', t: `${LANG === 'en' ? 'Build a note' : 'Byg et notat'}: ${x.navn}`, sub: PRVCTX().fag(x.fag), b: plain(x.hvem), go: '#notat/' + x.id });
   for (const P of FLG()) a.push({ g: 'Træning', t: P.titel, sub: P.navn, b: plain(P.intro + ' ' + P.husk.join(' ')), go: '#foelg' });
   for (const k of UND()) a.push({ g: 'Eksamen', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk + ' ' + k.test.map(o => o.t).join(' ')), go: '#undersoeg/' + k.id });
   for (const k of MEDR()) { const p = s => s.split('|')[LANG === 'en' ? 1 : 0]; a.push({ g: 'Medicinregning', t: p(k.navn), sub: p(k.kort), b: plain(p(k.metode)), go: '#medregn/' + k.id }); }
@@ -1961,7 +1968,7 @@ function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
   const kv = h.endsWith('/kort'), les = parseLesson(kv ? h.slice(0, -5) : h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
-  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h.startsWith('samtale') || h.startsWith('foelg') || h.startsWith('proeve') || h.startsWith('program') || h.startsWith('kroppen') || h.startsWith('medregn') || h.startsWith('undersoeg') || h === 'gennemsyn' ? 'hjem' : h;
+  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h.startsWith('samtale') || h.startsWith('foelg') || h.startsWith('notat') || h.startsWith('proeve') || h.startsWith('program') || h.startsWith('kroppen') || h.startsWith('medregn') || h.startsWith('undersoeg') || h === 'gennemsyn' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) (kv ? lessonKort : lesson)(les[0], les[1]);
   else if (kap) { TRACK('kapitel_aabnet', h); chapter(h); }
@@ -1976,6 +1983,7 @@ function route() {
   else if (h === 'samtale' || h.startsWith('samtale/')) samtale(SAMCTX(), h.slice(8));
   else if (/^gennemsyn(\/\w+)?$/.test(h) && DAG()) gennemsyn(PRV().some(x => x.fag === h.split('/')[1]) ? h.split('/')[1] : '');
   else if (FLG().length && (h === 'foelg' || h.startsWith('foelg/'))) foelg(FLGCTX(), h.slice(6));
+  else if (NOT().length && (h === 'notat' || h.startsWith('notat/'))) notat(NOTCTX(), h.slice(6));
   else if (h === 'testuge') testuge({ app, toast, send: t => sendBesked('Testuge', t, 'testuge'), faerdig: () => { S.tuge = 1; save(); } });
   else if (h === 'laer') chapters();
   else if (h === 'fag') fagSide();
