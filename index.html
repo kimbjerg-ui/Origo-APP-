@@ -117,6 +117,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
 .stp h3{font-size:26px;margin-bottom:14px}.stp ul{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 24px;color:var(--ink2)}.stp li{padding:7px 0;border-bottom:1px solid var(--line)}
 .tre{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.tre figure{margin:0}.tre img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}.tre h3{font-size:22px;margin:16px 0 6px}.tre p{margin:0;color:var(--ink2);font-size:16px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding-top:34px;padding-bottom:44px}section{padding:52px 0}.tre{grid-template-columns:1fr}.tre img{max-width:300px;margin:0 auto}.tre figcaption{text-align:center}.prov{padding:20px}}
+
+/* felter */
+.flg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}.flg div{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);padding-bottom:16px}.flg img{display:block;width:100%;height:auto}.flg h3{font-size:20px;margin:14px 16px 4px}.flg p{margin:0 16px;color:var(--ink2);font-size:15px}
+.visa{display:none}
+@media (max-width:900px){.flg{grid-template-columns:1fr 1fr;gap:12px}}
+@media (max-width:760px){#stL.faa li:nth-child(n+9){display:none}#stL{margin-bottom:12px}.faa+.visa{display:inline-flex;margin:0 10px 12px 0}}
 </style>
 </head>
 <body id="top">
@@ -144,14 +150,15 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
 <section id="studie"><div class="wrap">
   <h2>Det, dit studie har brug for</h2><p class="sub">Vælg dit studie. Så står det vigtigste for dig først, og resten kan du stadig finde.</p>
   <div class="stv" role="group" aria-label="Dit studie"><button type="button" data-u="fys" aria-pressed="true">Fysioterapi</button><button type="button" data-u="syg" aria-pressed="false">Sygepleje</button><button type="button" data-u="sosu" aria-pressed="false">SOSU</button><button type="button" data-u="erg" aria-pressed="false">Ergoterapi</button><button type="button" data-u="med" aria-pressed="false">Medicin</button><button type="button" data-u="rad" aria-pressed="false">Radiografi</button><button type="button" data-u="bio" aria-pressed="false">Bioanalytik</button></div>
-  <div class="card stp" aria-live="polite"><h3 id="stH">23 kapitler til Fysioterapi</h3><ul id="stL"><li>Musklerne i krop og lemmer</li><li>Led og muskler</li><li>Skulder, albue, hofte og knæ</li><li>Nerver og kar i lemmerne</li><li>Skelettet og knoglerne</li><li>Rygmarv, spinalnerver og plexus</li><li>De tunge emner, trin for trin</li><li>Test i praksis</li><li>Én borger, flere faglige blikke</li><li>Biomekanik</li><li>Træningslære</li><li>Øvelsesbibliotek</li><li>Holdtræning: opbyg og led et pas</li><li>At lære fra sig</li><li>Fysiologi under arbejde</li><li>Hjerte, lunger og kredsløb</li><li>Nervesystem og sanser</li><li>Patologi og farmakologi</li><li>Brusk, led og sener</li><li>Hoved, hals og stamme</li><li>Forflytning og løft</li><li>Ergonomi og arbejdsstillinger</li><li>Psykologi og kommunikation</li></ul><a class="btn acc" id="stG" href="app.html?studie=fys#dagens">Start med Fysioterapi</a></div>
+  <div class="card stp" aria-live="polite"><h3 id="stH">23 kapitler til Fysioterapi</h3><ul id="stL" class="faa"><li>Musklerne i krop og lemmer</li><li>Led og muskler</li><li>Skulder, albue, hofte og knæ</li><li>Nerver og kar i lemmerne</li><li>Skelettet og knoglerne</li><li>Rygmarv, spinalnerver og plexus</li><li>De tunge emner, trin for trin</li><li>Test i praksis</li><li>Én borger, flere faglige blikke</li><li>Biomekanik</li><li>Træningslære</li><li>Øvelsesbibliotek</li><li>Holdtræning: opbyg og led et pas</li><li>At lære fra sig</li><li>Fysiologi under arbejde</li><li>Hjerte, lunger og kredsløb</li><li>Nervesystem og sanser</li><li>Patologi og farmakologi</li><li>Brusk, led og sener</li><li>Hoved, hals og stamme</li><li>Forflytning og løft</li><li>Ergonomi og arbejdsstillinger</li><li>Psykologi og kommunikation</li></ul><button type="button" class="btn visa" id="stA">Se alle</button><a class="btn acc" id="stG" href="app.html?studie=fys#dagens">Start med Fysioterapi</a></div>
   <p class="mut" style="margin:18px 0 0">Andet sundhedsfag? <a href="app.html#dagens">Start her</a>, og skriv til os, hvad du mangler.</p>
 </div></section>
 
 <section id="saadan"><div class="wrap">
   <h2>Sådan virker det</h2><div style="height:26px"></div>
   <div class="tre"><figure><img src="img/skaerm/forside.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Mød dagens patient</h3><p>Der er én ny patient hver dag. Læs, hvad der sker, og gæt, hvad det kan være.</p></figcaption></figure><figure><img src="img/skaerm/hold.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Se det med flere faglige øjne</h3><p>Hvad gør fysioterapeuten, lægen eller sygeplejersken? Dit eget fag står øverst, når det er med.</p></figcaption></figure><figure><img src="img/skaerm/kort.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Gå i dybden, når du har tid</h3><p>Hver lektion findes som små kort med billeder og spørgsmål. Det, du glemmer, kommer igen.</p></figcaption></figure></div>
-  <div class="minis" style="margin-top:44px"><div><b>3D-modeller</b><span>Drej kroppen, og skræl musklerne af lag for lag.</span></div><div><b>Dine egne slides</b><span>Læg en PowerPoint eller PDF ind, og lav kort ud fra den.</span></div><div><b>Lommekort til praktikken</b><span>Korte tjeklister, fx når du skal ringe til lægen. Virker også uden net.</span></div><div><b>Øv svære samtaler</b><span>Vælg dit svar, og se, hvordan patienten reagerer. For alle studier.</span></div></div>
+  <div class="flg"><div><img src="img/fl-samtale.svg" alt="" width="400" height="250" loading="lazy"><h3>Øv en samtale</h3><p>Vælg dit svar, og se, hvordan patienten reagerer.</p></div><div><img src="img/fl-program.svg" alt="" width="400" height="250" loading="lazy"><h3>Byg et program</h3><p>Vælg øvelser til en person, og se, om det holder ugen efter.</p></div><div><img src="img/fl-eksamen.svg" alt="" width="400" height="250" loading="lazy"><h3>Øv dig til eksamen</h3><p>Få en case, og svar højt på tid.</p></div><div><img src="img/fl-lommekort.svg" alt="" width="400" height="250" loading="lazy"><h3>Lommekort</h3><p>Korte tjeklister til praktikken. Virker også uden net.</p></div></div>
+  <div class="minis" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div><b>3D-modeller</b><span>Drej kroppen, og skræl musklerne af lag for lag.</span></div><div><b>Dine egne slides</b><span>Læg en PowerPoint eller PDF ind, og lav kort ud fra den.</span></div></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -183,8 +190,10 @@ document.querySelectorAll('.stv button').forEach(b => b.onclick = () => {
   const u = b.dataset.u, s = ST[u]; document.querySelectorAll('.stv button').forEach(x => x.setAttribute('aria-pressed', x === b));
   document.getElementById('stH').textContent = "{} kapitler til {}".replace('{}', s.k.length).replace('{}', s.n);
   document.getElementById('stL').replaceChildren(...s.k.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+  document.getElementById('stL').className = 'faa';
   const g = document.getElementById('stG'); g.href = 'app.html?studie=' + u + '#dagens'; g.textContent = "Start med {}".replace('{}', s.n);
 });
+document.getElementById('stA').onclick = () => document.getElementById('stL').className = '';
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 // Betatilmelding: gemmes i tabellen beta_tilmelding i Supabase.
 const T = ["Skriv en gyldig e-mail.", "Vælg din uddannelse.", "Sæt flueben, så vi må skrive til dig.", "Tilmeldingen er ikke sat op endnu. Prøv igen senere.", "Sender …", "Tak! Du er tilmeldt.", "Det lykkedes ikke at sende. Prøv igen om lidt."], form = document.getElementById('betaForm'), msg = document.getElementById('betaMsg');

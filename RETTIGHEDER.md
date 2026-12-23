@@ -510,3 +510,7 @@ De 16 øvelsestegninger, gangens faser, rejse-sætte-sig, gribestyrke, Timed Up 
 ## Skemaer som scener og engelske skemaer (23. dec. 2026)
 
 Elleve skemaer er tegnet om med Origos egen tegnemotor (`gen/scener.py`), med samme faglige tekst som før. Resten af skemaerne har fået en engelsk version (`-en.svg`). Oversættelsen er vores egen, og billederne i dem er de samme som i den danske version med samme licens.
+
+## Anden runde scener og billedfelter (natten til 23. dec. 2026)
+
+Atten skemaer mere og forsidens fire billedfelter er tegnet med Origos egen tegnemotor (`gen/scener2.py`). Den faglige tekst er den samme som før, enkelte steder kortet ned. Velkomstsiderne laves nu af `gen/velkomst.py`. HLR-tegningen viser princippet og bør ses af en førstehjælpsinstruktør.

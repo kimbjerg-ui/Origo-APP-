@@ -1,32 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
-<rect width="800" height="420" fill="#FBF8F2"/>
-<text x="400.0" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">How a bone fracture heals</text>
-<text x="400.0" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Four phases. It takes weeks to months.</text>
-<rect x="30" y="100" width="170" height="270" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
-<text x="115" y="130" text-anchor="middle" font-size="15" font-weight="bold">1. Haematoma</text>
-<text x="115" y="345" text-anchor="middle" font-size="13" fill="#6E675B">First days</text>
-<text x="115" y="322" text-anchor="middle" font-size="12.4">Blood collects in the fracture</text>
-<rect x="90" y="150" width="50" height="53" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="2"/><rect x="90" y="247" width="50" height="53" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="2"/>
-<ellipse cx="115" cy="225" rx="42" ry="22" fill="#B5432A" opacity=".55"/>
-<path d="M204,235 L244,235" stroke="#8A8479" stroke-width="3"/><path d="M238,228 L246,235 L238,242 z" fill="#8A8479"/>
-<rect x="220" y="100" width="170" height="270" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
-<text x="305" y="130" text-anchor="middle" font-size="15" font-weight="bold">2. Soft callus</text>
-<text x="305" y="345" text-anchor="middle" font-size="13" fill="#6E675B">Week 1-3</text>
-<text x="305" y="322" text-anchor="middle" font-size="11.1">Connective tissue and cartilage</text>
-<rect x="280" y="150" width="50" height="57" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="2"/><rect x="280" y="243" width="50" height="57" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="2"/>
-<ellipse cx="305" cy="225" rx="46" ry="26" fill="#7C94C8" opacity=".6"/>
-<path d="M394,235 L434,235" stroke="#8A8479" stroke-width="3"/><path d="M428,228 L436,235 L428,242 z" fill="#8A8479"/>
-<rect x="410" y="100" width="170" height="270" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
-<text x="495" y="130" text-anchor="middle" font-size="15" font-weight="bold">3. Hard callus</text>
-<text x="495" y="345" text-anchor="middle" font-size="13" fill="#6E675B">Week 3-12</text>
-<text x="495" y="322" text-anchor="middle" font-size="13">New bone in the fracture</text>
-<rect x="470" y="150" width="50" height="65" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="2"/><rect x="470" y="235" width="50" height="65" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="2"/>
-<ellipse cx="495" cy="225" rx="44" ry="24" fill="#C9B07A" opacity=".8"/>
-<path d="M584,235 L624,235" stroke="#8A8479" stroke-width="3"/><path d="M618,228 L626,235 L618,242 z" fill="#8A8479"/>
-<rect x="600" y="100" width="170" height="270" rx="10" fill="#F6EBC2" stroke="#C9A227" stroke-width="2"/>
-<text x="685" y="130" text-anchor="middle" font-size="15" font-weight="bold">4. Remodelling</text>
-<text x="685" y="345" text-anchor="middle" font-size="13" fill="#6E675B">Months</text>
-<text x="685" y="322" text-anchor="middle" font-size="10.9">Shape and strength are restored</text>
-<rect x="660" y="150" width="50" height="70" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="2"/><rect x="660" y="230" width="50" height="70" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="2"/>
-<rect x="660" y="150" width="50" height="150" fill="#EFE3C8" stroke="#8A6D3B" stroke-width="2"/><path d="M660,225 L710,225" stroke="#8A6D3B" stroke-width="1" stroke-dasharray="3 3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 482" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="482" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">How a bone fracture heals</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">Four phases. It takes weeks to months.</text>
+<path d="M18 350C12 162.5 36.400000000000006 100 84.24 107.5C119.2 115.0 146.79999999999998 90.0 174.4 120.0C205.68 155.0 203.84 275.0 202 350Z" fill="#F7E4DC"/>
+<path d="M64.0 230.0C64.4 220.5 70.1 205.2 77.8 200.0C85.5 194.8 98.9 198.0 110.0 198.5C121.1 199.0 136.8 197.4 144.5 203.0C152.2 208.6 156.4 222.5 156.0 232.0C155.6 241.5 150.5 255.1 142.2 260.0C133.9 264.9 117.1 262.0 106.0 261.5C94.9 261.0 82.5 262.2 75.5 257.0C68.5 251.8 63.6 239.5 64.0 230.0Z" fill="#B5333A" opacity="0.9"/><path d="M86 118Q92 170 88 214l11 10l9 -12l12 14l11 -10Q128 170 134 118Z" fill="#F1E2C4" stroke="#C9B083" stroke-width="3" stroke-linejoin="round"/><path d="M102 121h16v82h-16z" fill="#E8B9A6" opacity=".75"/><path d="M87 246l12 -11l10 13l12 -14l11 9Q128 292 134 342H86Q92 292 87 246Z" fill="#F1E2C4" stroke="#C9B083" stroke-width="3" stroke-linejoin="round"/><path d="M102 256h16v84h-16z" fill="#E8B9A6" opacity=".75"/><path d="M86.0 230.0C86.2 226.2 89.2 220.1 93.2 218.0C97.2 215.9 104.2 217.2 110.0 217.4C115.8 217.6 124.0 216.8 128.0 219.2C132.0 221.6 134.2 228.2 134.0 232.0C133.8 235.8 131.5 240.2 126.8 242.0C122.1 243.8 111.8 242.8 106.0 242.6C100.2 242.4 95.3 242.9 92.0 240.8C88.7 238.7 85.8 233.8 86.0 230.0Z" fill="#B5333A" opacity="0.75"/><circle cx="38" cy="112" r="19" fill="#FBF8F2"/><circle cx="38" cy="112" r="16" fill="#B5432A"/><text x="38" y="119" text-anchor="middle" font-size="19" fill="#fff" font-weight="bold">1</text>
+<text x="110" y="384" text-anchor="middle" font-size="21" fill="#B5432A" font-weight="bold">Haematoma</text>
+<text x="110" y="408" text-anchor="middle" font-size="16" fill="#6E675B">First days</text>
+<text x="110" y="436" text-anchor="middle" font-size="16" fill="#1C1A17">Blood collects</text>
+<text x="110" y="457" text-anchor="middle" font-size="16" fill="#1C1A17">in the fracture</text>
+<path d="M211 350C205 162.5 229.4 100 277.24 107.5C312.2 115.0 339.79999999999995 90.0 367.4 120.0C398.68 155.0 396.84000000000003 275.0 395 350Z" fill="#E3EAF6"/>
+<path d="M279 118Q285 170 281 214l11 10l9 -12l12 14l11 -10Q321 170 327 118Z" fill="#F1E2C4" stroke="#C9B083" stroke-width="3" stroke-linejoin="round"/><path d="M295 121h16v82h-16z" fill="#E8B9A6" opacity=".75"/><path d="M280 246l12 -11l10 13l12 -14l11 9Q321 292 327 342H279Q285 292 280 246Z" fill="#F1E2C4" stroke="#C9B083" stroke-width="3" stroke-linejoin="round"/><path d="M295 256h16v84h-16z" fill="#E8B9A6" opacity=".75"/><path d="M258.0 230.0C258.4 217.3 264.0 197.0 271.5 190.0C279.0 183.0 292.1 187.3 303.0 188.0C313.9 188.7 329.2 186.7 336.8 194.0C344.2 201.3 348.4 219.3 348.0 232.0C347.6 244.7 342.7 263.3 334.5 270.0C326.3 276.7 309.9 272.7 299.0 272.0C288.1 271.3 276.1 273.0 269.2 266.0C262.4 259.0 257.6 242.7 258.0 230.0Z" fill="#9CC3DB" opacity="0.92"/><path d="M273 212q8 14 0 34" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/><path d="M285 218q8 14 0 34" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/><path d="M297 212q8 14 0 34" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/><path d="M309 218q8 14 0 34" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/><path d="M321 212q8 14 0 34" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/><path d="M333 218q8 14 0 34" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/><circle cx="231" cy="112" r="19" fill="#FBF8F2"/><circle cx="231" cy="112" r="16" fill="#3E5A9E"/><text x="231" y="119" text-anchor="middle" font-size="19" fill="#fff" font-weight="bold">2</text>
+<text x="303" y="384" text-anchor="middle" font-size="21" fill="#3E5A9E" font-weight="bold">Soft callus</text>
+<text x="303" y="408" text-anchor="middle" font-size="16" fill="#6E675B">Week 1-3</text>
+<text x="303" y="436" text-anchor="middle" font-size="16" fill="#1C1A17">Connective tissue</text>
+<text x="303" y="457" text-anchor="middle" font-size="16" fill="#1C1A17">and cartilage</text>
+<path d="M404 350C398 162.5 422.4 100 470.24 107.5C505.2 115.0 532.8 90.0 560.4 120.0C591.6800000000001 155.0 589.84 275.0 588 350Z" fill="#E1F0EC"/>
+<path d="M472 118Q478 170 474 214l11 10l9 -12l12 14l11 -10Q514 170 520 118Z" fill="#F1E2C4" stroke="#C9B083" stroke-width="3" stroke-linejoin="round"/><path d="M488 121h16v82h-16z" fill="#E8B9A6" opacity=".75"/><path d="M473 246l12 -11l10 13l12 -14l11 9Q514 292 520 342H472Q478 292 473 246Z" fill="#F1E2C4" stroke="#C9B083" stroke-width="3" stroke-linejoin="round"/><path d="M488 256h16v84h-16z" fill="#E8B9A6" opacity=".75"/><path d="M454.0 230.0C454.4 218.0 459.6 198.7 466.6 192.0C473.6 185.3 485.9 189.5 496.0 190.1C506.1 190.7 520.5 188.8 527.5 195.8C534.5 202.8 538.4 220.0 538.0 232.0C537.6 244.0 533.1 261.7 525.4 268.0C517.7 274.3 502.1 270.5 492.0 269.9C481.9 269.3 470.8 270.8 464.5 264.2C458.2 257.6 453.6 242.0 454.0 230.0Z" fill="#E3C78F" opacity="1"/><path d="M468 206l10 14l-8 14l10 16" stroke="#C09A55" stroke-width="2.5" fill="none"/><path d="M482 206l10 14l-8 14l10 16" stroke="#C09A55" stroke-width="2.5" fill="none"/><path d="M496 206l10 14l-8 14l10 16" stroke="#C09A55" stroke-width="2.5" fill="none"/><path d="M510 206l10 14l-8 14l10 16" stroke="#C09A55" stroke-width="2.5" fill="none"/><path d="M524 206l10 14l-8 14l10 16" stroke="#C09A55" stroke-width="2.5" fill="none"/><circle cx="424" cy="112" r="19" fill="#FBF8F2"/><circle cx="424" cy="112" r="16" fill="#2F7D74"/><text x="424" y="119" text-anchor="middle" font-size="19" fill="#fff" font-weight="bold">3</text>
+<text x="496" y="384" text-anchor="middle" font-size="21" fill="#2F7D74" font-weight="bold">Hard callus</text>
+<text x="496" y="408" text-anchor="middle" font-size="16" fill="#6E675B">Week 3-12</text>
+<text x="496" y="436" text-anchor="middle" font-size="16" fill="#1C1A17">New bone</text>
+<text x="496" y="457" text-anchor="middle" font-size="16" fill="#1C1A17">in the fracture</text>
+<path d="M597 350C591 162.5 615.4 100 663.24 107.5C698.2 115.0 725.8 90.0 753.4 120.0C784.6800000000001 155.0 782.84 275.0 781 350Z" fill="#F6EBD0"/>
+<path d="M665 118Q671 176 664 230Q671 290 665 342H713Q707 290 714 230Q707 176 713 118Z" fill="#F1E2C4" stroke="#C9B083" stroke-width="3"/><path d="M681 121h16v218h-16z" fill="#E8B9A6" opacity=".75"/><path d="M666 230h46" stroke="#C9B083" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="617" cy="112" r="19" fill="#FBF8F2"/><circle cx="617" cy="112" r="16" fill="#9A6B12"/><text x="617" y="119" text-anchor="middle" font-size="19" fill="#fff" font-weight="bold">4</text>
+<text x="689" y="384" text-anchor="middle" font-size="21" fill="#9A6B12" font-weight="bold">Remodelling</text>
+<text x="689" y="408" text-anchor="middle" font-size="16" fill="#6E675B">Months</text>
+<text x="689" y="436" text-anchor="middle" font-size="16" fill="#1C1A17">Shape and strength</text>
+<text x="689" y="457" text-anchor="middle" font-size="16" fill="#1C1A17">are restored</text>
 </svg>
