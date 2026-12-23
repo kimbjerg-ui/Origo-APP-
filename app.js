@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=78';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=79';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -776,25 +776,35 @@ const oevFelter = () => { const al = (L, o) => { const n = L.filter(x => o[x.id]
   const F = eget.length ? eget : alle, mere = eget.length ? alle.filter(x => !eget.some(y => y[0] === x[0])) : [];
   return `<section class="lomh" aria-labelledby="oevh"><h2 id="oevh">${eget.length ? 'Vigtigst på dit studie' : 'Øv dig'}</h2><div class="flg${F.length % 2 ? ' ulige' : ''}">${F.map(([h, b, t, u]) => `<a class="fl" href="#${h}"><img src="img/fl-${b}.svg" alt="" width="400" height="250"><b>${esc(t)}</b><span>${esc(naaet(h) || u)}</span></a>`).join('')}</div>${mere.length ? `<div class="flm">${mere.map(([h, , t]) => `<a class="chip" href="#${h}">${t}</a>`).join('')}</div>` : ''}</section>`; };
 // ---------- gennemsyn for fagpersoner (#gennemsyn, ikke i menuen) ----------
-function gennemsyn() {
+// #gennemsyn viser det vigtigste først. #gennemsyn/med (eller fys, syg, sosu, erg, rad, bio) viser kun det, der hører til faget.
+function gennemsyn(fag) {
+  const HAST = new Set('anafylaksi mi foeling toerst nakke tinding stille svimmel kvarter skaevt rejse cauda dvt reaktion vaek ryster synke bump droparm pakning nat tarm astma hoved pung vaeske baadben gravid m-aande m-bevidst m-hoved m-bryst m-mave s-sepsis s-sidste o-gulv o-ensom e-traet r-traume r-kontrast b-blod b-dyrk f-fald'.split(' '));
   const NK = 'origo-gennemsyn'; let G = {}; try { G = JSON.parse(localStorage.getItem(NK) || '{}'); } catch (e) { } G.s ||= {};
   const gem = () => { try { localStorage.setItem(NK, JSON.stringify(G)); } catch (e) { } };
-  const A = [...DAG().map(c => ({ id: 'patient-' + c.id, t: c.titel, h: `<p>${esc(c.sker)}</p>${c.q.map(q => `<p><b>${esc(q.q)}</b></p><ul>${q.a.map((a, j) => `<li${j === q.r ? ' class="ja"' : ''}>${j === q.r ? '✓ ' : ''}${esc(a)}</li>`).join('')}</ul><p>${esc(q.x)}</p>`).join('')}<p><b>Husk:</b> ${esc(c.husk)}</p><ul>${c.hold.map(h => `<li><b>${esc(h[1])}:</b> ${esc(h[2])}</li>`).join('')}</ul>` })),
-    ...PRG().map(k => ({ id: 'program-' + k.id, t: 'Program: ' + k.navn + ' · ' + k.titel, h: `<p>${esc(k.sag)} <i>${esc(k.siger)}</i></p><p><b>Tjek først:</b> ${esc(k.tjek)}</p>${[['Mål', k.maal], ['Øvelser', k.oev], ['Mængde', k.dosis], ['Ugen efter: ' + k.uge, k.just]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o.p]} ${esc(o.t)}<br><span class="mut">${esc(o.h)}</span></li>`).join('')}</ul>`).join('')}<p>${esc(k.husk)}</p>` })),
-    ...PRV().map(k => ({ id: 'proeve-' + k.id, t: 'Eksamen: ' + k.titel + ' · ' + PRVCTX().fag(k.fag), h: `<p>${esc(k.sag)}</p><p>${esc(k.opg)}</p>${k.g.map(([h, p]) => `<p><b>${esc(h)}</b></p><ul>${p.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}${k.spm.map(([q, s]) => `<p><b>${esc(q)}</b><br>${esc(s)}</p>`).join('')}` })),
+  const A = [...DAG().map(c => ({ id: 'patient-' + c.id, n: c.id, f: c.hold.map(h => h[0]), t: c.titel, h: `<p>${esc(c.sker)}</p>${c.q.map(q => `<p><b>${esc(q.q)}</b></p><ul>${q.a.map((a, j) => `<li${j === q.r ? ' class="ja"' : ''}>${j === q.r ? '✓ ' : ''}${esc(a)}</li>`).join('')}</ul><p>${esc(q.x)}</p>`).join('')}<p><b>Husk:</b> ${esc(c.husk)}</p><ul>${c.hold.map(h => `<li><b>${esc(h[1])}:</b> ${esc(h[2])}</li>`).join('')}</ul>` })),
+    ...PRG().map(k => ({ id: 'program-' + k.id, f: ['fys'], t: 'Program: ' + k.navn + ' · ' + k.titel, h: `<p>${esc(k.sag)} <i>${esc(k.siger)}</i></p><p><b>Tjek først:</b> ${esc(k.tjek)}</p>${[['Mål', k.maal], ['Øvelser', k.oev], ['Mængde', k.dosis], ['Ugen efter: ' + k.uge, k.just]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o.p]} ${esc(o.t)}<br><span class="mut">${esc(o.h)}</span></li>`).join('')}</ul>`).join('')}<p>${esc(k.husk)}</p>` })),
+    ...PRV().map(k => ({ id: 'proeve-' + k.id, n: k.id, f: [k.fag], t: 'Eksamen: ' + k.titel + ' · ' + PRVCTX().fag(k.fag), h: `<p>${esc(k.sag)}</p><p>${esc(k.opg)}</p>${k.g.map(([h, p]) => `<p><b>${esc(h)}</b></p><ul>${p.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}${k.spm.map(([q, s]) => `<p><b>${esc(q)}</b><br>${esc(s)}</p>`).join('')}` })),
     ...SAMT().map(k => ({ id: 'samtale-' + k.id, t: 'Samtale: ' + k.titel, h: `<p>${esc(k.hvem)}. ${esc(k.hvor)}</p>${k.ture.map(t => `<p><b>${esc(t.siger)}</b></p><ul>${t.svar.map(a => `<li${a.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][a.p]} ${esc(a.t)}<br><i>${esc(a.r)}</i><br><span class="mut">${esc(a.h)}</span></li>`).join('')}</ul>`).join('')}<p>${k.raad.map(esc).join(' ')}</p><p>${esc(k.bag)}</p><p><b>Teorien bag:</b> ${esc(k.teori)} <i>${esc(k.sikker)}</i></p>` })),
     { id: 'setgaet', t: 'Set eller gættet?', h: SAMD().set.map(q => `<p>${q.s ? '👁' : '?'} <b>${esc(q.t)}</b>: ${esc(q.h)}</p>`).join('') },
     ...[['lyt', 'Lyt bedre'], ['laes', 'Læs personen'], ['trappe', 'Løs en konflikt'], ['reak', 'Sådan kan folk reagere']].map(([id, t]) => ({ id: 'samtale-' + id, t, h: SAMD()[id].map(r => `<p><b>${esc(r[0])}</b>: ${r.slice(1).map(esc).join(' / ')}</p>`).join('') })),
     ...LOMME().map(k => ({ id: 'lomme-' + k.id, t: 'Lommekort: ' + k.titel, h: `<p>${esc(k.naar)}</p><ul>${k.trin.map(t => `<li><b>${esc(t[0])}:</b> ${esc(t[1])}</li>`).join('')}</ul><p><b>Husk:</b> ${esc(k.husk)}</p>` }))];
+  const FN = [...new Set(PRV().map(x => x.fag))];
+  // Først det, hvor en fejl kan gøre mest skade, så resten af faget, til sidst det fælles.
+  const V = A.filter(x => !fag || !x.f || x.f.includes(fag)).map((x, i) => [x, (HAST.has(x.n) ? 0 : x.f ? 2 : 4) + (fag && x.f && x.f[0] !== fag ? 1 : 0), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0]);
+  A.length = 0; A.push(...V); const FOERST = 12;
   app.innerHTML = `<div class="prose gen"><div class="kick">For fagpersoner</div><h1>Fagligt gennemsyn</h1><p class="lead">Tak, fordi du hjælper. Læs så mange, du har tid til. Tryk "Ok" eller "Ret det her", og skriv, hvad der er galt. Du kan holde pause, for dine svar bliver på din enhed, til du sender dem.</p>
+    <p><b>Hvad er dit fag?</b></p><div class="chips">${FN.map(f => `<a class="chip" href="#gennemsyn/${f}"${f === fag ? ' aria-current="true" aria-pressed="true"' : ''}>${esc(PRVCTX().fag(f))}</a>`).join('')}</div>
+    <p class="mut">De vigtigste står først. De første ${Math.min(FOERST, A.length)} tager cirka et kvarter, og det er allerede en stor hjælp.</p>
     <label>Dit navn og din titel <input class="anin" id="gN" maxlength="120" value="${esc(G.n || '')}" placeholder="fx Anna Jensen, læge"></label><p class="mut small">Navn og titel sendes sammen med dine svar, så Origo kan se, hvem der har gennemset hvad. Dit navn bliver ikke vist i appen, uden at du har sagt ja.</p>
-    ${A.map(a => { const s = G.s[a.id] || {}; return `<details class="card" data-id="${a.id}"><summary><b>${esc(a.t)}</b> <em>${s.v === 'ok' ? '✓' : s.v === 'ret' ? '✎' : ''}</em></summary>${a.h}<div class="row"><button type="button" class="btn line" data-v="ok" aria-pressed="${s.v === 'ok'}">Ok</button><button type="button" class="btn line" data-v="ret" aria-pressed="${s.v === 'ret'}">Ret det her</button></div><textarea class="anin" rows="3" maxlength="700" placeholder="Hvad skal rettes?" aria-label="Hvad skal rettes?"${s.v === 'ret' ? '' : ' hidden'}>${esc(s.k || '')}</textarea></details>`; }).join('')}
+    ${A.map((a, nr) => { const s = G.s[a.id] || {}; return `<details class="card" data-id="${a.id}"${nr >= FOERST ? ' hidden' : ''}><summary><b>${esc(a.t)}</b> <em>${s.v === 'ok' ? '✓' : s.v === 'ret' ? '✎' : ''}</em></summary>${a.h}${(OB.KILDE || {})[a.n] ? `<p class="mut small">Sammenlignet med: ${OB.KILDE[a.n].map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(', ')}</p>` : ''}<div class="row"><button type="button" class="btn line" data-v="ok" aria-pressed="${s.v === 'ok'}">Ok</button><button type="button" class="btn line" data-v="ret" aria-pressed="${s.v === 'ret'}">Ret det her</button></div><textarea class="anin" rows="3" maxlength="700" placeholder="Hvad skal rettes?" aria-label="Hvad skal rettes?"${s.v === 'ret' ? '' : ' hidden'}>${esc(s.k || '')}</textarea></details>`; }).join('')}
+    ${A.length > FOERST ? `<button type="button" class="btn line" id="gM">Vis resten (${A.length - FOERST})</button>` : ''}
     <div class="gens"><span id="gT"></span><button class="btn acc" id="gS">Send svarene</button></div></div>`;
-  const tael = () => { const n = Object.values(G.s).filter(s => s.v).length; $('#gT').textContent = `${n} / ${A.length}`; }; tael();
+  const tael = () => { const n = A.filter(x => G.s[x.id]?.v).length, i = app.querySelectorAll('.gen details:not([hidden])').length; $('#gT').textContent = `${n} / ${Math.max(n, i)}`; }; tael();
   $('#gN').oninput = e => { G.n = e.target.value; gem(); };
+  if ($('#gM')) $('#gM').onclick = e => { app.querySelectorAll('.gen details[hidden]').forEach(d => d.hidden = false); e.target.remove(); tael(); };
   app.querySelectorAll('.gen details').forEach(d => {
     const id = d.dataset.id, tx = d.querySelector('textarea');
-    d.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const s = G.s[id] ||= {}; s.v = b.dataset.v; s.sendt = 0; d.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); tx.hidden = s.v !== 'ret'; d.querySelector('em').textContent = s.v === 'ok' ? '✓' : '✎'; gem(); tael(); if (s.v === 'ret') tx.focus(); else { d.open = false; const n = d.nextElementSibling; if (n?.tagName === 'DETAILS') { n.open = true; n.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } });
+    d.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const s = G.s[id] ||= {}; s.v = b.dataset.v; s.sendt = 0; d.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); tx.hidden = s.v !== 'ret'; d.querySelector('em').textContent = s.v === 'ok' ? '✓' : '✎'; gem(); tael(); if (s.v === 'ret') tx.focus(); else { d.open = false; const n = d.nextElementSibling; if (n?.tagName === 'DETAILS' && !n.hidden) { n.open = true; n.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } });
     tx.oninput = () => { G.s[id].k = tx.value; G.s[id].sendt = 0; gem(); };
   });
   $('#gS').onclick = async e => {
@@ -1877,7 +1887,7 @@ function route() {
   else if (h === 'program' || h.startsWith('program/')) program(PRGCTX(), h.slice(8));
   else if (h === 'proeve' || h.startsWith('proeve/')) proeve(PRVCTX(), h.slice(7));
   else if (h === 'samtale' || h.startsWith('samtale/')) samtale(SAMCTX(), h.slice(8));
-  else if (h === 'gennemsyn' && DAG()) gennemsyn();
+  else if (/^gennemsyn(\/\w+)?$/.test(h) && DAG()) gennemsyn(PRV().some(x => x.fag === h.split('/')[1]) ? h.split('/')[1] : '');
   else if (h === 'laer') chapters();
   else if (h === 'fag') fagSide();
   else if (h === 'oev') { TRACK('oev_start', S.scope); practice(); }

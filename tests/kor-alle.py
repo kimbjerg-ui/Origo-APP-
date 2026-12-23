@@ -70,6 +70,16 @@ try:
             ok(f'[{lang}] Samtaler er hele', not sam, str(sam))
             dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===84?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
             ok(f'[{lang}] Dagens patient: 84 hele cases med gyldige lektioner', not dag, str(dag))
+            kil = pg.evaluate("Object.keys(OB.KILDE).filter(k=>!OB.KILDE[k].every(x=>x[0]&&x[1].startsWith('https://'))||![...OB.DAGENS[0],...OB.PROEVE[0]].some(c=>c.id===k))")
+            ok(f'[{lang}] Kilder hører til en rigtig case', not kil, str(kil))
+            gf = []
+            for fag in ('', '/med', '/bio'):
+                pg.goto(U + 'app.html#gennemsyn' + fag); pg.wait_for_timeout(500)
+                n = pg.locator('.gen details').count(); foer = pg.locator('.gen details:not([hidden])').count(); pg.click('#gM')
+                if foer != 12 or n < 40 or pg.locator('.gen details:not([hidden])').count() != n: gf.append((fag, n, foer))
+            ok(f'[{lang}] Gennemsyn viser 12 først og resten bagefter', not gf, str(gf))
+            ordb = pg.evaluate("performance.getEntriesByType('resource').some(r=>/lang\\/mere-en/.test(r.name))")
+            ok(f'[{lang}] Engelsk ordbog hentes kun på engelsk', ordb == (lang == 'en'))
             if lang == 'en':
                 rest = {}
                 for side in ('hjem', 'opslag/plancher', 'filer', 'mundtlig', 'mundtlig/skulder', 'synopsis', 'overblik', 'tutor', 'privatliv', 'vilkaar', 'kreditering', 'kredslob-2'):

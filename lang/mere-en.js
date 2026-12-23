@@ -2148,6 +2148,8 @@ export const MERE = {
   "Mød en patient mere": "Meet one more patient",
   "Eller vælg noget andet": "Or choose something else",
   "Klar til at øve?": "Ready to practise?",
+  "Hvad er dit fag?": "What is your profession?",
+  "Sammenlignet med:": "Compared with:",
   "børn": "children",
   "Unge": "Young people",
   "unge": "young people",
@@ -2268,6 +2270,7 @@ export const MERE = {
 };
 export const MERE_M = [
   ["Origo foreslår {#} kort ud fra overskrifter og tekst. Fjern flueben ved dem, du ikke vil have. Du kan rette kortene bagefter under Egne kort.", "Origo suggests {#} cards from headings and text. Untick the ones you do not want. You can edit the cards afterwards under Own cards."],
+  ["De vigtigste står først. De første {#} tager cirka et kvarter, og det er allerede en stor hjælp.", "The most important ones come first. The first {#} take about fifteen minutes, and that is already a big help."],
   ["Forberedelse ({#} min). Brug den til at skrive stikord og planlægge dit svar.", "Preparation ({#} min). Use it to write key points and plan your answer."],
   ["{#} kort er gemt under Egne kort og kommer med i din repetition.", "{#} cards are saved under Own cards and included in your review."],
   ["Du kan lave AI-kort ud fra {#} forelæsninger mere i denne måned.", "You can make AI cards from {#} more lectures this month."],
@@ -2297,6 +2300,7 @@ export const MERE_M = [
   ["Læser tekst: {#} %", "Reading text: {#}%"],
   ["Repeter {#} kort", "Review {#} cards"],
   ["{#} dage tilbage", "{#} days left"],
+  ["Vis resten ({#})", "Show the rest ({#})"],
   ["{#} dag tilbage", "{#} day left"],
   ["{#} kort sidder", "{#} cards learned"],
   ["Kort {#} af {#}", "Card {#} of {#}"],

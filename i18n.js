@@ -1,15 +1,9 @@
 // Origo · sprog. Appen er skrevet på dansk. På andre sprog oversættes brugerfladen, mens den vises:
 // hver tekst på siden slås op i sprogets ordbog (lang/<sprog>.js), og det, der ikke står i ordbogen, forbliver dansk.
 // Lektionerne, muskelbeskrivelserne og eksamensstoffet er endnu kun på dansk (trin 2).
-import * as EN from './lang/en.js?v=78';
 import { N, NAVNSPROG } from './navne.js?v=70';
 const NAVNEAKTIV = NAVNSPROG !== 'la';
-import { MERE, MERE_M } from './lang/mere-en.js?v=78';
-import { PLANCHER as PL_EN } from './lang/plancher-en.js?v=78';
-for (const k in MERE) if (EN.EXACT[k] === undefined) EN.EXACT[k] = MERE[k];
-EN.PATTERNS.push(...MERE_M);
-Object.assign(EN.EXACT, PL_EN);
-const ORDBOG = { en: EN };
+const FINDES = ['da', 'en'];
 export const SPROG = [['da', 'Dansk'], ['en', 'English']];
 const NOEGLE = 'origo-sprog';
 
@@ -17,8 +11,8 @@ const NOEGLE = 'origo-sprog';
 export const LANG = (() => {
   try {
     const q = new URLSearchParams(location.search).get('lang');
-    if (q && (q === 'da' || ORDBOG[q])) { localStorage.setItem(NOEGLE, q); return q; }
-    const s = localStorage.getItem(NOEGLE); if (s === 'da' || ORDBOG[s]) return s;
+    if (q && FINDES.includes(q)) { localStorage.setItem(NOEGLE, q); return q; }
+    const s = localStorage.getItem(NOEGLE); if (FINDES.includes(s)) return s;
   } catch (e) { }
   return 'da';
 })();
@@ -27,7 +21,12 @@ export function saetSprog(l) {
   const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.href);
 }
 
-const D = ORDBOG[LANG];
+// Ordbogen fylder meget, så den hentes kun, når der er valgt engelsk.
+let D = null;
+if (LANG === 'en') {
+  const [EN, { MERE, MERE_M }, { PLANCHER }] = await Promise.all([import('./lang/en.js?v=79'), import('./lang/mere-en.js?v=79'), import('./lang/plancher-en.js?v=79')]);
+  D = { EXACT: { ...MERE, ...EN.EXACT, ...PLANCHER }, PATTERNS: [...EN.PATTERNS, ...MERE_M] };
+}
 const NUM = '(\\d[\\d.,]*)', ALT = '(.+?)';
 const RX = D ? D.PATTERNS.map(([da, en]) => {
   const dele = da.split(/(\{#\}|\{\*\})/), typer = [];
