@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=70';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=80';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=81';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -13,6 +13,7 @@ import { proeve, proeveNaeste } from './proeve.js?v=2';
 import { program, progNaeste } from './program.js?v=2';
 import { tutor } from './tutor.js?v=77';
 import { nyDag, dage, testKort, testuge } from './testuge.js?v=1';
+import { foelg } from './foelg.js?v=1';
 // Dialoger får et navn til skærmlæsere ud fra deres første overskrift
 new MutationObserver(() => { const d = document.getElementById('acc'); if (d && !d.getAttribute('aria-label')) { const h = d.querySelector('h1,h2,h3,.eyebrow'); d.setAttribute('aria-label', (h && h.textContent.trim()) || 'Dialog'); } }).observe(document.body, { childList: true });
 startSprog();
@@ -116,7 +117,7 @@ const lessonDone = kap => LES(kap).filter((_, i) => S.done[`${kap}-${i + 1}`]).l
 
 // ---------- fremgang ----------
 const KEY = 'oevebord2';
-const DEF = { sem: null, done: {}, quiz: {}, xp: 0, days: [], cards: {}, stats: {}, mine: [], noter: [], fnavn: {}, eksamen: '', fejl: {}, udd: '', uddAndet: '', maal: '', sidst: '', midt: {}, dagens: {}, sager: {}, samt: {}, proeve: {}, prog: {}, scope: 'alt', scope3d: 'skulder' };
+const DEF = { sem: null, done: {}, quiz: {}, xp: 0, days: [], cards: {}, stats: {}, mine: [], noter: [], fnavn: {}, eksamen: '', fejl: {}, udd: '', uddAndet: '', maal: '', sidst: '', midt: {}, dagens: {}, sager: {}, samt: {}, proeve: {}, prog: {}, foelg: {}, scope: 'alt', scope3d: 'skulder' };
 let S = { ...DEF };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 if (S.scope3d !== 'alle' && (!KAP[S.scope3d] || !KAP[S.scope3d].r3d)) S.scope3d = KAPS.find(k => k.r3d)?.id || 'alle';
@@ -132,6 +133,7 @@ if (!S.dagens || typeof S.dagens !== 'object') S.dagens = {};
 if (!S.samt || typeof S.samt !== 'object') S.samt = {};
 if (!S.proeve || typeof S.proeve !== 'object') S.proeve = {};
 if (!S.prog || typeof S.prog !== 'object') S.prog = {};
+if (!S.foelg || typeof S.foelg !== 'object') S.foelg = {};
 if (!S.sager || typeof S.sager !== 'object') S.sager = {};
 if (!S.fnavn || typeof S.fnavn !== 'object') S.fnavn = {};
 if (S.scope !== 'alt' && S.scope !== 'egne' && !KAP[S.scope]) S.scope = 'alt';
@@ -769,6 +771,10 @@ const PRVCTX = () => ({ ...SAMCTX(), L: PRV(), fag: f => (FAGN[f] || [f, f])[LAN
 // ---------- byg et program ----------
 const PRG = () => OB.PROGRAM ? OB.PROGRAM[LANG === 'en' ? 1 : 0] : [];
 const PRGCTX = () => ({ ...SAMCTX(), L: PRG() });
+// ---------- følg patienten ----------
+const FLG = () => OB.FOELG ? OB.FOELG[LANG === 'en' ? 1 : 0] : [];
+const FLGCTX = () => ({ ...PRVCTX(), L: FLG() });
+const foelgKort = () => { const P = FLG()[0]; if (!P) return ''; const F = Object.keys(P.fag), n = F.filter(f => (S.foelg[P.id] || {})[f] !== undefined).length, eget = P.fag[S.udd] && !(n && S.foelg[P.id][S.udd] !== undefined) ? '/' + S.udd : ''; return `<a class="card fokt" href="#foelg${eget}"><img src="img/foelg-agnete.svg" alt="" width="132" height="88" loading="lazy"><span><b>${esc(P.titel)}</b><span>${n ? `${n} af ${F.length} fag prøvet` : esc(P.kort)}</span></span></a>`; };
 // ---------- forsidens fire billedfelter (følger studiet, se OB.FORSIDE) ----------
 const oevFelter = () => { const al = (L, o) => { const n = L.filter(x => o[x.id] !== undefined).length; return n ? `${n} af ${L.length} prøvet` : ''; }, pk = x => { const p = x.split('|'); return p[LANG === 'en' ? 1 : 0] || p[0]; };
   const alle = [['samtale', 'samtale', 'Øv en samtale', 'Hvad ville du sige?'], ...(['fys', 'erg', 'sosu', 'syg'].includes(S.udd) ? [['program', 'program', 'Byg et program', 'Hvilke øvelser vælger du?']] : []), ['proeve', 'eksamen', 'Øv dig til eksamen', 'Svar højt på tid'], ['lommekort', 'lommekort', 'Lommekort', 'Hurtig hjælp i praktikken']].filter(x => ({ samtale: SAMT, program: PRG, proeve: PRV, lommekort: LOMME })[x[0]]().length);
@@ -779,10 +785,11 @@ const oevFelter = () => { const al = (L, o) => { const n = L.filter(x => o[x.id]
 // ---------- gennemsyn for fagpersoner (#gennemsyn, ikke i menuen) ----------
 // #gennemsyn viser det vigtigste først. #gennemsyn/med (eller fys, syg, sosu, erg, rad, bio) viser kun det, der hører til faget.
 function gennemsyn(fag) {
-  const HAST = new Set('anafylaksi mi foeling toerst nakke tinding stille svimmel kvarter skaevt rejse cauda dvt reaktion vaek ryster synke bump droparm pakning nat tarm astma hoved pung vaeske baadben gravid m-aande m-bevidst m-hoved m-bryst m-mave s-sepsis s-sidste o-gulv o-ensom e-traet r-traume r-kontrast b-blod b-dyrk f-fald'.split(' '));
+  const HAST = new Set('foelg anafylaksi mi foeling toerst nakke tinding stille svimmel kvarter skaevt rejse cauda dvt reaktion vaek ryster synke bump droparm pakning nat tarm astma hoved pung vaeske baadben gravid m-aande m-bevidst m-hoved m-bryst m-mave s-sepsis s-sidste o-gulv o-ensom e-traet r-traume r-kontrast b-blod b-dyrk f-fald'.split(' '));
   const NK = 'origo-gennemsyn'; let G = {}; try { G = JSON.parse(localStorage.getItem(NK) || '{}'); } catch (e) { } G.s ||= {};
   const gem = () => { try { localStorage.setItem(NK, JSON.stringify(G)); } catch (e) { } };
   const A = [...DAG().map(c => ({ id: 'patient-' + c.id, n: c.id, f: c.hold.map(h => h[0]), t: c.titel, h: `<p>${esc(c.sker)}</p>${c.q.map(q => `<p><b>${esc(q.q)}</b></p><ul>${q.a.map((a, j) => `<li${j === q.r ? ' class="ja"' : ''}>${j === q.r ? '✓ ' : ''}${esc(a)}</li>`).join('')}</ul><p>${esc(q.x)}</p>`).join('')}<p><b>Husk:</b> ${esc(c.husk)}</p><ul>${c.hold.map(h => `<li><b>${esc(h[1])}:</b> ${esc(h[2])}</li>`).join('')}</ul>` })),
+    ...FLG().flatMap(P => Object.entries(P.fag).map(([f, x]) => ({ id: `foelg-${P.id}-${f}`, n: 'foelg', f: [f], t: `${P.titel} · ${PRVCTX().fag(f)}`, h: `<p>${esc(P.intro)}</p><p><b>${esc(x.hvor)}</b></p><ul>${x.ting.map(t => `<li${t[2] ? ' class="ja"' : ''}>${t[2] ? '✓' : '✗'} ${esc(t[0])}<br><span class="mut">${esc(t[1])}</span></li>`).join('')}</ul>${[[P.kl11[2] + ' ' + (x.s11 || ''), x.valg11], [(x.kl15 || P.kl15)[2] + ' ' + x.s15, x.valg15]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o[1] === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o[1]]} ${esc(o[0])}<br><span class="mut">${esc(o[2])} ${esc(o[3])}</span></li>`).join('')}</ul>`).join('')}<p><b>${esc(P.vagt)}</b></p><ul>${P.vagtvalg.map(t => `<li>${t[1] ? '✓' : '✗'} ${esc(t[0])}</li>`).join('')}</ul><p>${P.husk.map(esc).join(' ')}</p>` }))),
     ...PRG().map(k => ({ id: 'program-' + k.id, f: ['fys'], t: 'Program: ' + k.navn + ' · ' + k.titel, h: `<p>${esc(k.sag)} <i>${esc(k.siger)}</i></p><p><b>Tjek først:</b> ${esc(k.tjek)}</p>${[['Mål', k.maal], ['Øvelser', k.oev], ['Mængde', k.dosis], ['Ugen efter: ' + k.uge, k.just]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o.p]} ${esc(o.t)}<br><span class="mut">${esc(o.h)}</span></li>`).join('')}</ul>`).join('')}<p>${esc(k.husk)}</p>` })),
     ...PRV().map(k => ({ id: 'proeve-' + k.id, n: k.id, f: [k.fag], t: 'Eksamen: ' + k.titel + ' · ' + PRVCTX().fag(k.fag), h: `<p>${esc(k.sag)}</p><p>${esc(k.opg)}</p>${k.g.map(([h, p]) => `<p><b>${esc(h)}</b></p><ul>${p.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}${k.spm.map(([q, s]) => `<p><b>${esc(q)}</b><br>${esc(s)}</p>`).join('')}` })),
     ...SAMT().map(k => ({ id: 'samtale-' + k.id, t: 'Samtale: ' + k.titel, h: `<p>${esc(k.hvem)}. ${esc(k.hvor)}</p>${k.ture.map(t => `<p><b>${esc(t.siger)}</b></p><ul>${t.svar.map(a => `<li${a.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][a.p]} ${esc(a.t)}<br><i>${esc(a.r)}</i><br><span class="mut">${esc(a.h)}</span></li>`).join('')}</ul>`).join('')}<p>${k.raad.map(esc).join(' ')}</p><p>${esc(k.bag)}</p><p><b>Teorien bag:</b> ${esc(k.teori)} <i>${esc(k.sikker)}</i></p>` })),
@@ -913,6 +920,7 @@ function home() {
     <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>${V ? V.h1 : `Hvad vil du lære i <i style="font-weight:500">${tid}</i>?`}</h1></div>
   </div>
   ${dagKort(uge, V)}
+  ${foelgKort()}
   ${dage() >= 4 && started && !S.tuge && !S.savn ? testKort() : ''}
   ${S.udd ? '' : studieKort()}
   <div class="duo">
@@ -1770,6 +1778,7 @@ function fastIdx() {
   if (SIDX) return SIDX;
   const a = [];
   for (const k of PRG()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk + ' ' + k.oev.map(o => o.t).join(' ')), go: '#program/' + k.id });
+  for (const P of FLG()) a.push({ g: 'Træning', t: P.titel, sub: P.navn, b: plain(P.intro + ' ' + P.husk.join(' ')), go: '#foelg' });
   for (const k of PRV()) a.push({ g: 'Eksamen', t: k.titel, sub: PRVCTX().fag(k.fag), b: plain(k.sag + ' ' + k.opg + ' ' + k.g.flat(2).join(' ')), go: '#proeve/' + k.id });
   for (const k of SAMT()) a.push({ g: 'Samtaler', t: k.titel, sub: k.hvem, b: plain(k.hvor + ' ' + k.ture.map(t => t.siger).join(' ') + ' ' + k.raad.join(' ')), go: '#samtale/' + k.id });
   for (const [id, t, d] of [['lyt', 'Lyt bedre', 'lyt'], ['laes', 'Læs personen', 'laes'], ['konflikt', 'Løs en konflikt', 'trappe'], ['reaktioner', 'Sådan kan folk reagere', 'reak']]) a.push({ g: 'Samtaler', t, sub: '', b: plain(SAMD()[d].flat().join(' ')), go: '#samtale/' + id });
@@ -1876,7 +1885,7 @@ function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
   const kv = h.endsWith('/kort'), les = parseLesson(kv ? h.slice(0, -5) : h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
-  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h.startsWith('samtale') || h.startsWith('proeve') || h.startsWith('program') || h === 'gennemsyn' ? 'hjem' : h;
+  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h.startsWith('samtale') || h.startsWith('foelg') || h.startsWith('proeve') || h.startsWith('program') || h === 'gennemsyn' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) (kv ? lessonKort : lesson)(les[0], les[1]);
   else if (kap) { TRACK('kapitel_aabnet', h); chapter(h); }
@@ -1887,6 +1896,7 @@ function route() {
   else if (h === 'proeve' || h.startsWith('proeve/')) proeve(PRVCTX(), h.slice(7));
   else if (h === 'samtale' || h.startsWith('samtale/')) samtale(SAMCTX(), h.slice(8));
   else if (/^gennemsyn(\/\w+)?$/.test(h) && DAG()) gennemsyn(PRV().some(x => x.fag === h.split('/')[1]) ? h.split('/')[1] : '');
+  else if (FLG().length && (h === 'foelg' || h.startsWith('foelg/'))) foelg(FLGCTX(), h.slice(6));
   else if (h === 'testuge') testuge({ app, toast, send: t => sendBesked('Testuge', t, 'testuge'), faerdig: () => { S.tuge = 1; save(); } });
   else if (h === 'laer') chapters();
   else if (h === 'fag') fagSide();

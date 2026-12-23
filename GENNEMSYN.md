@@ -119,3 +119,7 @@ Send dette link til en fagperson: `https://origo-app.kimbjerg.workers.dev/app.ht
 Efter fire dage med appen får man tre korte spørgsmål på forsiden (`testuge.js`). Du kan også sende linket direkte: `https://origo-app.kimbjerg.workers.dev/app.html#testuge`. Svarene ligger i `beta_besked` med typen `Testuge`.
 
 Hvor mange der kommer igen, kan ses i `brug_taeller`: `app_start` med `kap` = `dag-1`, `dag-2` og så videre. Tallene er samlede dagstal uden id. Er der 10 med `dag-1` og 4 med `dag-4`, er cirka 4 af 10 nået til fjerde dag. Tallet begynder forfra på en ny enhed.
+
+## Følg patienten
+
+`#foelg` følger Agnete gennem en dag, set fra syv fag (`data/foelg.js`). Hvert fag har sit eget kort på gennemsynssiden, og det står først. Bed især om svar på: Ville du gøre det samme? Er rækkefølgen rigtig? Er der noget, dit fag ikke må eller plejer at gøre?
