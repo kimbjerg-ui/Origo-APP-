@@ -2231,6 +2231,7 @@ export const MERE = {
   "Sådan har Agnete det": "How Agnete is doing",
   "Kurve over, hvordan Agnete havde det i løbet af dagen": "Curve showing how Agnete was doing during the day",
   "Kl. 8": "8:00",
+  "Træk i fingeren eller skyderen": "Drag the finger or the slider",
   "børn": "children",
   "Unge": "Young people",
   "unge": "young people",

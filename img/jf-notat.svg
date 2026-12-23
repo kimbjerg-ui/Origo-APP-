@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 690" font-family="Arial, Helvetica, sans-serif">
+<rect width="544" height="690" fill="#FBF8F2"/>
+<path d="M40 60V640" stroke="#D8D0C0" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="78" y="14" width="452" height="100" rx="18" fill="#F3E7DC"/><circle cx="40" cy="64" r="26" fill="#96590f"/><text x="40" y="73" font-size="26" font-weight="bold" text-anchor="middle" fill="#fff">S</text>
+<text x="96" y="54" font-size="23" font-weight="bold" text-anchor="start" fill="#1C1A17">Subjektivt</text>
+<text x="232" y="54" font-size="18" text-anchor="start" fill="#4A463E">Det, personen fortæller</text>
+<text x="96" y="90" font-size="18.5" text-anchor="start" fill="#1C1A17">"Det trækker ned i låret, når jeg sidder."</text>
+<rect x="78" y="126" width="452" height="100" rx="18" fill="#E6EFE9"/><circle cx="40" cy="176" r="26" fill="#2f7a53"/><text x="40" y="185" font-size="26" font-weight="bold" text-anchor="middle" fill="#fff">O</text>
+<text x="96" y="166" font-size="23" font-weight="bold" text-anchor="start" fill="#1C1A17">Objektivt</text>
+<text x="232" y="166" font-size="18" text-anchor="start" fill="#4A463E">Det, du ser, mærker og måler</text>
+<text x="96" y="202" font-size="18.5" text-anchor="start" fill="#1C1A17">Øm over lænden. Kan gå på tæer og hæle.</text>
+<rect x="78" y="238" width="452" height="100" rx="18" fill="#EAE6F2"/><circle cx="40" cy="288" r="26" fill="#674E91"/><text x="40" y="297" font-size="26" font-weight="bold" text-anchor="middle" fill="#fff">V</text>
+<text x="96" y="278" font-size="23" font-weight="bold" text-anchor="start" fill="#1C1A17">Vurdering</text>
+<text x="232" y="278" font-size="18" text-anchor="start" fill="#4A463E">Det, du tror, det betyder</text>
+<text x="96" y="314" font-size="18.5" text-anchor="start" fill="#1C1A17">Lændesmerter uden faresignaler i dag.</text>
+<rect x="78" y="350" width="452" height="100" rx="18" fill="#F3E6C4"/><circle cx="40" cy="400" r="26" fill="#8a6a00"/><text x="40" y="409" font-size="26" font-weight="bold" text-anchor="middle" fill="#fff">M</text>
+<text x="96" y="390" font-size="23" font-weight="bold" text-anchor="start" fill="#1C1A17">Mål</text>
+<text x="232" y="390" font-size="18" text-anchor="start" fill="#4A463E">Det, personen vil kunne</text>
+<text x="96" y="426" font-size="18.5" text-anchor="start" fill="#1C1A17">Sidde en hel film uden pause.</text>
+<rect x="78" y="462" width="452" height="100" rx="18" fill="#DDE6F3"/><circle cx="40" cy="512" r="26" fill="#2b6cb0"/><text x="40" y="521" font-size="26" font-weight="bold" text-anchor="middle" fill="#fff">P</text>
+<text x="96" y="502" font-size="23" font-weight="bold" text-anchor="start" fill="#1C1A17">Plan</text>
+<text x="232" y="502" font-size="18" text-anchor="start" fill="#4A463E">Det, I aftaler</text>
+<text x="96" y="538" font-size="18.5" text-anchor="start" fill="#1C1A17">Gåture og to øvelser. Ses igen om en uge.</text>
+<rect x="78" y="574" width="452" height="100" rx="18" fill="#F3DDD6"/><circle cx="40" cy="624" r="26" fill="#b5362a"/><text x="40" y="633" font-size="26" font-weight="bold" text-anchor="middle" fill="#fff">E</text>
+<text x="96" y="614" font-size="23" font-weight="bold" text-anchor="start" fill="#1C1A17">Evaluering</text>
+<text x="232" y="614" font-size="18" text-anchor="start" fill="#4A463E">Virkede det?</text>
+<text x="96" y="650" font-size="18.5" text-anchor="start" fill="#1C1A17">Så en halv film. Fortsætter og øger lidt.</text>
+</svg>

@@ -67,7 +67,7 @@ try:
             ok(f'[{lang}] Lektioner og quiz er hele', not r, str(r[:4]) + f' ({len(r)})')
             raa = pg.evaluate(r"Object.entries(OB.LEKTIONER).flatMap(([id,ls])=>Array.isArray(ls)?ls.map((l,n)=>/<\w/.test((l.intro||'')+(l.titel||''))?id+'-'+(n+1):0).filter(Boolean):[])")
             ok(f'[{lang}] Ingen rå koder i titler og introer', not raa, str(raa))
-            kort = pg.evaluate("Object.entries(OB.LEKTIONER).flatMap(([id,ls])=>Array.isArray(ls)?ls.flatMap((l,n)=>(l.kort||[]).map((k,j)=>(k.k==='info'?(!k.pl||OB.PLANCHER[k.pl])&&k.h&&(k.p||k.liste&&k.liste.length):k.k==='tryk'?k.img&&k.x&&k.m[k.r]&&k.m.every(m=>m.length===4):k.k==='quiz'&&l.quiz[k.n]&&Array.isArray(l.quiz[k.n].a))?0:id+'-'+(n+1)+' kort '+j)).filter(Boolean):[])")
+            kort = pg.evaluate("Object.entries(OB.LEKTIONER).flatMap(([id,ls])=>Array.isArray(ls)?ls.flatMap((l,n)=>(l.kort||[]).map((k,j)=>(k.k==='info'?(!k.pl||OB.PLANCHER[k.pl])&&k.h&&(k.p||k.liste&&k.liste.length):k.k==='anim'?k.anim&&k.h:k.k==='tryk'?k.img&&k.x&&k.m[k.r]&&k.m.every(m=>m.length===4):k.k==='quiz'&&l.quiz[k.n]&&Array.isArray(l.quiz[k.n].a))?0:id+'-'+(n+1)+' kort '+j)).filter(Boolean):[])")
             ok(f'[{lang}] Kort er hele', not kort, str(kort))
             lom = pg.evaluate("OB.LOMME.flatMap(L=>L.map(k=>{const m=/^(.+)-(\\d+)$/.exec(k.lek);return k.titel&&k.naar&&k.husk&&k.trin.length>3&&k.trin.every(t=>t.length===2&&t[0]&&t[1])&&(!k.pl||OB.PLANCHER[k.pl])&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:k.id})).filter(Boolean)")
             ok(f'[{lang}] Lommekort er hele', not lom, str(lom))

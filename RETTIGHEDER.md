@@ -522,3 +522,7 @@ Tyve nye billedfelter er tegnet med Origos egen tegnemotor (`gen/felter.py`). Hv
 ## Ansigter (23. dec. 2026)
 
 24 tegnede ansigter (`img/a-*.svg`) er lavet med Origos egen kode (`gen/ansigter.py`) til de opdigtede patienter og borgere. Ingen af dem forestiller en rigtig person, og der er ikke brugt fotos. Hvem der har hvilket ansigt, står i `data/ansigter.js`.
+
+## Væv og greb samt journalnotat (23. dec. 2026)
+
+Kapitlet "Væv og greb" (`data/vaevgreb.js`), den bevægelige tegning (`anim/lag.js`) og tegningerne `img/vg-*.svg`, `img/fl-greb.svg` og `img/jf-notat.svg` (`gen/vaev.py`) er lavet af Origo. Der er ikke brugt skolemateriale, fotos eller tekst fra andre. Begreber er slået op i Lex og Lægehåndbogen, og forskningen om massage og palpation er gengivet i egne ord med kildens navn. Lektionen "Fra samtale til plan" beskriver en almindelig opbygning af et notat. Skolers egne huskeord er ikke gengivet. Alt mangler gennemsyn af en fysioterapeut.

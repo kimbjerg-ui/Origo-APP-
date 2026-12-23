@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="Arial, Helvetica, sans-serif">
+<rect width="800" height="430" fill="#FBF8F2"/>
+<clipPath id="k0"><rect x="14" y="60" width="184" height="290" rx="22"/></clipPath><g clip-path="url(#k0)"><rect x="14" y="60" width="184" height="290" fill="#EAE6F2"/><g transform="translate(14 60)"><path d="M20 262H162" stroke="#B9AF9B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="236" width="44" height="26" rx="8" fill="#2F7D74"/><rect x="100" y="236" width="44" height="26" rx="8" fill="#E8873D"/></g></g>
+<text x="106" y="384" font-size="21" font-weight="bold" text-anchor="middle" fill="#1C1A17">Hypotonia</text>
+<text x="106" y="410" font-size="15" text-anchor="middle" fill="#4A463E">limp and heavy</text>
+<clipPath id="k1"><rect x="210" y="60" width="184" height="290" rx="22"/></clipPath><g clip-path="url(#k1)"><rect x="210" y="60" width="184" height="290" fill="#E6EFE9"/><g transform="translate(210 60)"><path d="M20 262H162" stroke="#B9AF9B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="204" width="44" height="58" rx="8" fill="#2F7D74"/><rect x="100" y="200" width="44" height="62" rx="8" fill="#E8873D"/></g></g>
+<text x="302" y="384" font-size="21" font-weight="bold" text-anchor="middle" fill="#1C1A17">Normal</text>
+<text x="302" y="410" font-size="15" text-anchor="middle" fill="#4A463E">yields easily</text>
+<clipPath id="k2"><rect x="406" y="60" width="184" height="290" rx="22"/></clipPath><g clip-path="url(#k2)"><rect x="406" y="60" width="184" height="290" fill="#F3E7DC"/><g transform="translate(406 60)"><path d="M20 262H162" stroke="#B9AF9B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="178" width="44" height="84" rx="8" fill="#2F7D74"/><rect x="100" y="62" width="44" height="200" rx="8" fill="#E8873D"/></g></g>
+<text x="498" y="384" font-size="21" font-weight="bold" text-anchor="middle" fill="#1C1A17">Spasticity</text>
+<text x="498" y="410" font-size="15" text-anchor="middle" fill="#4A463E">more when you move fast</text>
+<clipPath id="k3"><rect x="602" y="60" width="184" height="290" rx="22"/></clipPath><g clip-path="url(#k3)"><rect x="602" y="60" width="184" height="290" fill="#F3DDD6"/><g transform="translate(602 60)"><path d="M20 262H162" stroke="#B9AF9B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="96" width="44" height="166" rx="8" fill="#2F7D74"/><rect x="100" y="96" width="44" height="166" rx="8" fill="#E8873D"/></g></g>
+<text x="694" y="384" font-size="21" font-weight="bold" text-anchor="middle" fill="#1C1A17">Rigidity</text>
+<text x="694" y="410" font-size="15" text-anchor="middle" fill="#4A463E">the same all the way</text>
+<rect x="20" y="22" width="20" height="20" rx="5" fill="#2F7D74"/><text x="50" y="39" font-size="18" text-anchor="start" fill="#1C1A17">Slow movement</text>
+<rect x="250" y="22" width="20" height="20" rx="5" fill="#E8873D"/><text x="280" y="39" font-size="18" text-anchor="start" fill="#1C1A17">Fast movement</text>
+<text x="780" y="39" font-size="17" text-anchor="end" fill="#4A463E">The bar shows the resistance</text>
+</svg>
