@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">KRAM: the four major lifestyle factors</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Diet, smoking, alcohol and exercise. Small steps count.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="115" width="350" height="140" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="215.0" y="172.9" text-anchor="middle" font-size="14" fill="#1C1A17">K Diet (kost)</text>
+<text x="215.0" y="189.9" text-anchor="middle" font-size="14" fill="#1C1A17">varied, plenty of vegetables and fruit, wholegrain,</text>
+<text x="215.0" y="206.9" text-anchor="middle" font-size="14" fill="#1C1A17">less sugar, salt and processed meat</text>
+<rect x="410" y="115" width="350" height="140" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="585.0" y="172.9" text-anchor="middle" font-size="14" fill="#1C1A17">R Smoking (rygning)</text>
+<text x="585.0" y="189.9" text-anchor="middle" font-size="14" fill="#1C1A17">quitting helps at every age.</text>
+<text x="585.0" y="206.9" text-anchor="middle" font-size="14" fill="#1C1A17">Help is available from municipality and doctor</text>
+<rect x="40" y="280" width="350" height="140" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="337.9" text-anchor="middle" font-size="14" fill="#1C1A17">A Alcohol</text>
+<text x="215.0" y="354.9" text-anchor="middle" font-size="14" fill="#1C1A17">at most 10 units a week</text>
+<text x="215.0" y="371.9" text-anchor="middle" font-size="14" fill="#1C1A17">and at most 4 at a time (10-4)</text>
+<rect x="410" y="280" width="350" height="140" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="337.9" text-anchor="middle" font-size="14" fill="#1C1A17">M Exercise (motion)</text>
+<text x="585.0" y="354.9" text-anchor="middle" font-size="14" fill="#1C1A17">at least 30 min. a day</text>
+<text x="585.0" y="371.9" text-anchor="middle" font-size="14" fill="#1C1A17">moderate intensity, preferably strength too</text>
+<text x="400" y="480" text-anchor="middle" font-size="14" fill="#1C1A17">The Danish Health Authority updates the advice. Always check sst.dk for the latest.</text>
+<text x="400" y="510" text-anchor="middle" font-size="13" fill="#6E675B">Counselling starts from what the person wants and is able to do.</text>
+</svg>

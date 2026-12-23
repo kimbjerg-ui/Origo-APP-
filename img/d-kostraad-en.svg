@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">The dietary circle: six food groups</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Mostly plants, varied and not too much. See altomkost.dk.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="115" width="520" height="56" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="60" y="139" text-anchor="start" font-size="15" fill="#1C1A17" font-weight="bold">Vegetables and fruit</text>
+<text x="60" y="159" text-anchor="start" font-size="12" fill="#6E675B">largest share, every day</text>
+<rect x="40" y="185" width="450" height="56" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="60" y="209" text-anchor="start" font-size="15" fill="#1C1A17" font-weight="bold">Wholegrain foods and potatoes</text>
+<text x="60" y="229" text-anchor="start" font-size="12" fill="#6E675B">every day</text>
+<rect x="40" y="255" width="350" height="56" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="60" y="279" text-anchor="start" font-size="15" fill="#1C1A17" font-weight="bold">Pulses</text>
+<text x="60" y="299" text-anchor="start" font-size="12" fill="#6E675B">preferably more often</text>
+<rect x="40" y="325" width="350" height="56" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="60" y="349" text-anchor="start" font-size="15" fill="#1C1A17" font-weight="bold">Nuts, seeds and plant oils</text>
+<text x="60" y="369" text-anchor="start" font-size="12" fill="#6E675B">a little, but important</text>
+<rect x="40" y="395" width="370" height="56" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="60" y="419" text-anchor="start" font-size="15" fill="#1C1A17" font-weight="bold">Dairy products and eggs</text>
+<text x="60" y="439" text-anchor="start" font-size="12" fill="#6E675B">moderate</text>
+<rect x="40" y="465" width="350" height="56" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="60" y="489" text-anchor="start" font-size="15" fill="#1C1A17" font-weight="bold">Fish and meat</text>
+<text x="60" y="509" text-anchor="start" font-size="12" fill="#6E675B">fish more often, less meat</text>
+<text x="400" y="555" text-anchor="middle" font-size="12" fill="#6E675B">The length of the bars is only a guide, not grams.</text>
+<text x="400" y="580" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Eat less sweet, salty and fatty food, and drink water.</text>
+</svg>

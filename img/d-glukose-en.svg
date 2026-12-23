@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">From food to glucose in the cell</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Insulin and glucagon keep blood glucose in balance.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="150" height="70" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="115.0" y="121.25" text-anchor="middle" font-size="15" fill="#1C1A17">Food</text>
+<text x="115.0" y="139.25" text-anchor="middle" font-size="15" fill="#1C1A17">carbohydrate</text>
+<rect x="240" y="90" width="150" height="70" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="315.0" y="121.25" text-anchor="middle" font-size="15" fill="#1C1A17">The gut</text>
+<text x="315.0" y="139.25" text-anchor="middle" font-size="12.7" fill="#1C1A17">broken down to glucose</text>
+<rect x="440" y="90" width="150" height="70" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="515.0" y="121.25" text-anchor="middle" font-size="15" fill="#1C1A17">The blood</text>
+<text x="515.0" y="139.25" text-anchor="middle" font-size="15" fill="#1C1A17">blood glucose rises</text>
+<rect x="640" y="90" width="130" height="70" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="705.0" y="121.25" text-anchor="middle" font-size="15" fill="#1C1A17">Cells</text>
+<text x="705.0" y="139.25" text-anchor="middle" font-size="15" fill="#1C1A17">take up glucose</text>
+<line x1="190" y1="125" x2="240" y2="125" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="390" y1="125" x2="440" y2="125" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="590" y1="125" x2="640" y2="125" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="60" y="230" width="300" height="50" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="210.0" y="260.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Blood glucose rises</text>
+<line x1="210" y1="280" x2="210" y2="320" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="60" y="320" width="300" height="50" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="210.0" y="350.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">The pancreas releases INSULIN</text>
+<line x1="210" y1="370" x2="210" y2="410" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="60" y="410" width="300" height="70" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="210.0" y="441.25" text-anchor="middle" font-size="15" fill="#1C1A17">Cells take up glucose</text>
+<text x="210.0" y="459.25" text-anchor="middle" font-size="15" fill="#1C1A17">The liver stores glycogen</text>
+<line x1="210" y1="480" x2="210" y2="510" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<text x="210" y="528" text-anchor="middle" font-size="14" fill="#2F7D74" font-weight="bold">Blood glucose falls</text>
+<rect x="440" y="230" width="300" height="50" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="590.0" y="260.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Blood glucose falls</text>
+<line x1="590" y1="280" x2="590" y2="320" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="440" y="320" width="300" height="50" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="590.0" y="350.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">The pancreas releases GLUCAGON</text>
+<line x1="590" y1="370" x2="590" y2="410" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="440" y="410" width="300" height="70" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="590.0" y="441.25" text-anchor="middle" font-size="15" fill="#1C1A17">The liver releases glucose</text>
+<text x="590.0" y="459.25" text-anchor="middle" font-size="15" fill="#1C1A17">from its glycogen store</text>
+<line x1="590" y1="480" x2="590" y2="510" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<text x="590" y="528" text-anchor="middle" font-size="14" fill="#2F7D74" font-weight="bold">Blood glucose rises</text>
+</svg>

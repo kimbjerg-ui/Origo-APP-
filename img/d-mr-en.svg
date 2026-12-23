@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">MRI: magnet and radio waves</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">No ionising radiation. The image comes from hydrogen atoms.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="350" height="170" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="145.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">How MRI works</text>
+<text x="215.0" y="162.9" text-anchor="middle" font-size="14" fill="#1C1A17">A strong magnet aligns the hydrogen atoms.</text>
+<text x="215.0" y="179.9" text-anchor="middle" font-size="14" fill="#1C1A17">Radio waves knock them out of balance.</text>
+<text x="215.0" y="196.9" text-anchor="middle" font-size="14" fill="#1C1A17">As they fall back, they send a signal.</text>
+<text x="215.0" y="213.9" text-anchor="middle" font-size="14" fill="#1C1A17">The computer builds images in many planes.</text>
+<rect x="410" y="90" width="350" height="170" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="137.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Strengths</text>
+<text x="585.0" y="154.4" text-anchor="middle" font-size="14" fill="#1C1A17">Good for soft tissue: brain, spinal cord,</text>
+<text x="585.0" y="171.4" text-anchor="middle" font-size="14" fill="#1C1A17">muscles, tendons, joints, pelvis.</text>
+<text x="585.0" y="188.4" text-anchor="middle" font-size="14" fill="#1C1A17">No ionising radiation.</text>
+<text x="585.0" y="205.4" text-anchor="middle" font-size="14" fill="#1C1A17">Often preferred for children.</text>
+<text x="585.0" y="222.4" text-anchor="middle" font-size="14" fill="#1C1A17">Many image types (sequences).</text>
+<rect x="40" y="285" width="720" height="120" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="324.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">SAFETY: the magnetic field is always on</text>
+<text x="400.0" y="341.4" text-anchor="middle" font-size="14" fill="#1C1A17">No magnetic objects in the scanner room: keys, scissors, oxygen cylinders, steel items.</text>
+<text x="400.0" y="358.4" text-anchor="middle" font-size="14" fill="#1C1A17">An MRI checklist is completed for every patient before scanning. Ask about implants:</text>
+<text x="400.0" y="375.4" text-anchor="middle" font-size="14" fill="#1C1A17">pacemaker (some types are approved), insulin pump, brain clips, cochlear implant, metal fragments.</text>
+<rect x="40" y="430" width="350" height="190" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="495.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">During the scan</text>
+<text x="215.0" y="512.9" text-anchor="middle" font-size="14" fill="#1C1A17">The patient lies still. The noise is loud,</text>
+<text x="215.0" y="529.9" text-anchor="middle" font-size="14" fill="#1C1A17">so ear protection is used. There is contact</text>
+<text x="215.0" y="546.9" text-anchor="middle" font-size="14" fill="#1C1A17">via intercom. The examination takes time.</text>
+<text x="215.0" y="563.9" text-anchor="middle" font-size="14" fill="#1C1A17">Narrow spaces can be hard for some.</text>
+<rect x="410" y="430" width="350" height="190" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="585.0" y="495.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Contrast agent in MRI</text>
+<text x="585.0" y="512.9" text-anchor="middle" font-size="14" fill="#1C1A17">Usually gadolinium, injected into a vein.</text>
+<text x="585.0" y="529.9" text-anchor="middle" font-size="14" fill="#1C1A17">Used only when it adds information.</text>
+<text x="585.0" y="546.9" text-anchor="middle" font-size="14" fill="#1C1A17">Caution in kidney disease.</text>
+<text x="585.0" y="563.9" text-anchor="middle" font-size="14" fill="#1C1A17">Allergy and kidney function are checked.</text>
+</svg>

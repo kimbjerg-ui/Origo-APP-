@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Radiation protection in practice</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Three principles and three tools.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="220" height="56" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="150.0" y="123.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">1. Justification</text>
+<rect x="40" y="152" width="220" height="100" rx="8" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="150.0" y="182.55" text-anchor="middle" font-size="13" fill="#1C1A17">The benefit must outweigh</text>
+<text x="150.0" y="198.55" text-anchor="middle" font-size="13" fill="#1C1A17">the risk. Is the examination</text>
+<text x="150.0" y="214.55" text-anchor="middle" font-size="13" fill="#1C1A17">necessary, and can another</text>
+<text x="150.0" y="230.55" text-anchor="middle" font-size="13" fill="#1C1A17">method without radiation be used?</text>
+<rect x="290" y="90" width="220" height="56" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="123.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">2. Optimisation</text>
+<rect x="290" y="152" width="220" height="100" rx="8" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="190.55" text-anchor="middle" font-size="13" fill="#1C1A17">Dose as low as reasonably</text>
+<text x="400.0" y="206.55" text-anchor="middle" font-size="13" fill="#1C1A17">achievable (ALARA), but with</text>
+<text x="400.0" y="222.55" text-anchor="middle" font-size="13" fill="#1C1A17">sufficient image quality.</text>
+<rect x="540" y="90" width="220" height="56" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="650.0" y="123.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">3. Dose limitation</text>
+<rect x="540" y="152" width="220" height="100" rx="8" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="650.0" y="182.55" text-anchor="middle" font-size="13" fill="#1C1A17">Dose limits for workers</text>
+<text x="650.0" y="198.55" text-anchor="middle" font-size="13" fill="#1C1A17">and the public must not be</text>
+<text x="650.0" y="214.55" text-anchor="middle" font-size="13" fill="#1C1A17">exceeded. Does not apply to</text>
+<text x="650.0" y="230.55" text-anchor="middle" font-size="13" fill="#1C1A17">the patient's necessary dose.</text>
+<text x="400" y="285" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">The three tools of the staff</text>
+<rect x="40" y="300" width="230" height="150" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="155.0" y="354.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">TIME</text>
+<text x="155.0" y="371.4" text-anchor="middle" font-size="14" fill="#1C1A17">Short exposure.</text>
+<text x="155.0" y="388.4" text-anchor="middle" font-size="14" fill="#1C1A17">Dose is proportional</text>
+<text x="155.0" y="405.4" text-anchor="middle" font-size="14" fill="#1C1A17">to time.</text>
+<rect x="285" y="300" width="230" height="150" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="354.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">DISTANCE</text>
+<text x="400.0" y="371.4" text-anchor="middle" font-size="14" fill="#1C1A17">The dose rate falls with</text>
+<text x="400.0" y="388.4" text-anchor="middle" font-size="14" fill="#1C1A17">the square of the distance.</text>
+<text x="400.0" y="405.4" text-anchor="middle" font-size="14" fill="#1C1A17">Double distance = one quarter.</text>
+<rect x="530" y="300" width="230" height="150" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="645.0" y="354.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">SHIELDING</text>
+<text x="645.0" y="371.4" text-anchor="middle" font-size="14" fill="#1C1A17">Lead apron, lead glass,</text>
+<text x="645.0" y="388.4" text-anchor="middle" font-size="14" fill="#1C1A17">screen, shielded rooms.</text>
+<text x="645.0" y="405.4" text-anchor="middle" font-size="14" fill="#1C1A17">Lead attenuates X-rays.</text>
+<rect x="40" y="475" width="720" height="145" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="400.0" y="509.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">In practice</text>
+<text x="400.0" y="526.9" text-anchor="middle" font-size="14" fill="#1C1A17">A personal dosimeter is worn at work, and the dose is monitored</text>
+<text x="400.0" y="543.9" text-anchor="middle" font-size="14" fill="#1C1A17">Collimate to the area and check the patient's identity and indication</text>
+<text x="400.0" y="560.9" text-anchor="middle" font-size="14" fill="#1C1A17">Ask everyone of childbearing age about possible pregnancy before the examination</text>
+<text x="400.0" y="577.9" text-anchor="middle" font-size="14" fill="#1C1A17">Stay behind shielding during the exposure if possible</text>
+<text x="400.0" y="594.9" text-anchor="middle" font-size="14" fill="#1C1A17">The rules are in the Danish Radiation Protection Act. The Danish Health Authority is responsible.</text>
+</svg>

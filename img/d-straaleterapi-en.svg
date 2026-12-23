@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Radiotherapy for cancer</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Ionising radiation is aimed precisely at the tumour.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<ellipse cx="200" cy="260" rx="125" ry="90" fill="#EFE7D9" stroke="#8A8479" stroke-width="3"/><circle cx="200" cy="260" r="30" fill="#B5432A" opacity=".9"/><text x="200" y="264" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">tumour</text>
+<line x1="200" y1="110" x2="200" y2="230" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="200" cy="110" r="7" fill="#3E5A9E"/>
+<line x1="347" y1="185" x2="226" y2="245" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="347" cy="185" r="7" fill="#3E5A9E"/>
+<line x1="347" y1="335" x2="226" y2="275" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="347" cy="335" r="7" fill="#3E5A9E"/>
+<line x1="200" y1="410" x2="200" y2="290" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="200" cy="410" r="7" fill="#3E5A9E"/>
+<line x1="53" y1="335" x2="174" y2="275" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="53" cy="335" r="7" fill="#3E5A9E"/>
+<line x1="53" y1="185" x2="174" y2="245" stroke="#3E5A9E" stroke-width="2" opacity=".7"/><circle cx="53" cy="185" r="7" fill="#3E5A9E"/>
+<text x="200" y="445" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Beams from several directions meet in the tumour</text>
+<rect x="360" y="90" width="400" height="130" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="560.0" y="125.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">How?</text>
+<text x="560.0" y="142.9" text-anchor="middle" font-size="14" fill="#1C1A17">Usually a linear accelerator that makes</text>
+<text x="560.0" y="159.9" text-anchor="middle" font-size="14" fill="#1C1A17">X-rays (photons) or electrons.</text>
+<text x="560.0" y="176.9" text-anchor="middle" font-size="14" fill="#1C1A17">Radiation is a local treatment: only</text>
+<text x="560.0" y="193.9" text-anchor="middle" font-size="14" fill="#1C1A17">the area that is hit is affected.</text>
+<rect x="360" y="235" width="400" height="120" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="560.0" y="265.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Why does it work?</text>
+<text x="560.0" y="282.9" text-anchor="middle" font-size="14" fill="#1C1A17">Cancer cells are more sensitive than normal</text>
+<text x="560.0" y="299.9" text-anchor="middle" font-size="14" fill="#1C1A17">cells, and normal cells are better at</text>
+<text x="560.0" y="316.9" text-anchor="middle" font-size="14" fill="#1C1A17">repairing themselves. So the treatment is given</text>
+<text x="560.0" y="333.9" text-anchor="middle" font-size="14" fill="#1C1A17">as several smaller doses over time (fractions).</text>
+<rect x="360" y="370" width="400" height="110" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="560.0" y="404.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Brachytherapy</text>
+<text x="560.0" y="421.4" text-anchor="middle" font-size="14" fill="#1C1A17">The source is placed close to or inside</text>
+<text x="560.0" y="438.4" text-anchor="middle" font-size="14" fill="#1C1A17">the tumour, e.g. in cervical cancer</text>
+<text x="560.0" y="455.4" text-anchor="middle" font-size="14" fill="#1C1A17">or prostate cancer.</text>
+<rect x="40" y="500" width="720" height="120" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="539.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Side effects</text>
+<text x="400.0" y="556.4" text-anchor="middle" font-size="14" fill="#1C1A17">Come from the tissue that is hit: e.g. skin, mucosa and salivary glands in the head and neck area.</text>
+<text x="400.0" y="573.4" text-anchor="middle" font-size="14" fill="#1C1A17">Tiredness and nausea are common. Most changes during treatment are temporary,</text>
+<text x="400.0" y="590.4" text-anchor="middle" font-size="14" fill="#1C1A17">but late effects can occur. The oncologist informs about the individual course.</text>
+</svg>

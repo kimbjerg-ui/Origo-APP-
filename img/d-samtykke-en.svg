@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Informed consent</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">No treatment without consent unless the law says otherwise.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="140" width="170" height="120" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="115.0" y="188.55" text-anchor="middle" font-size="13" fill="#1C1A17">1 Information</text>
+<text x="115.0" y="204.55" text-anchor="middle" font-size="13" fill="#1C1A17">about condition, options,</text>
+<text x="115.0" y="220.55" text-anchor="middle" font-size="13" fill="#1C1A17">benefits and risks</text>
+<line x1="202" y1="200" x2="218" y2="200" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="220" y="140" width="170" height="120" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="305.0" y="188.55" text-anchor="middle" font-size="13" fill="#1C1A17">2 Conversation</text>
+<text x="305.0" y="204.55" text-anchor="middle" font-size="13" fill="#1C1A17">the patient asks,</text>
+<text x="305.0" y="220.55" text-anchor="middle" font-size="13" fill="#1C1A17">thinks it over</text>
+<line x1="392" y1="200" x2="408" y2="200" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="410" y="140" width="170" height="120" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="495.0" y="188.55" text-anchor="middle" font-size="13" fill="#1C1A17">3 Consent</text>
+<text x="495.0" y="204.55" text-anchor="middle" font-size="13" fill="#1C1A17">free, by the patient</text>
+<text x="495.0" y="220.55" text-anchor="middle" font-size="13" fill="#1C1A17">(oral or written)</text>
+<line x1="582" y1="200" x2="598" y2="200" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="600" y="140" width="170" height="120" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="685.0" y="188.55" text-anchor="middle" font-size="13" fill="#1C1A17">4 Record</text>
+<text x="685.0" y="204.55" text-anchor="middle" font-size="13" fill="#1C1A17">is noted, can be</text>
+<text x="685.0" y="220.55" text-anchor="middle" font-size="13" fill="#1C1A17">withdrawn at any time</text>
+<rect x="40" y="310" width="720" height="70" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="341.4" text-anchor="middle" font-size="14" fill="#1C1A17">If the patient cannot consent, special rules apply</text>
+<text x="400.0" y="358.4" text-anchor="middle" font-size="14" fill="#1C1A17">(e.g. relatives, guardian or the doctor's assessment). Ask your manager.</text>
+<text x="400" y="430" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Confidentiality: information is shared only with consent or according to law.</text>
+<text x="400" y="460" text-anchor="middle" font-size="14" fill="#6E675B">Nor may you talk about patients where others can hear it.</text>
+</svg>

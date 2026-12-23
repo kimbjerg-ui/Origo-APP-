@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Trials and bias</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Four things that make a study trustworthy.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="120" width="350" height="125" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="170.4" text-anchor="middle" font-size="14" fill="#1C1A17">Control group</text>
+<text x="215.0" y="187.4" text-anchor="middle" font-size="14" fill="#1C1A17">compare with those who do not get</text>
+<text x="215.0" y="204.4" text-anchor="middle" font-size="14" fill="#1C1A17">the intervention</text>
+<rect x="410" y="120" width="350" height="125" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="170.4" text-anchor="middle" font-size="14" fill="#1C1A17">Randomisation</text>
+<text x="585.0" y="187.4" text-anchor="middle" font-size="14" fill="#1C1A17">random allocation makes</text>
+<text x="585.0" y="204.4" text-anchor="middle" font-size="14" fill="#1C1A17">the groups alike</text>
+<rect x="40" y="270" width="350" height="125" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="320.4" text-anchor="middle" font-size="14" fill="#1C1A17">Blinding</text>
+<text x="215.0" y="337.4" text-anchor="middle" font-size="14" fill="#1C1A17">participants and/or researchers do</text>
+<text x="215.0" y="354.4" text-anchor="middle" font-size="14" fill="#1C1A17">not know who gets what</text>
+<rect x="410" y="270" width="350" height="125" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="320.4" text-anchor="middle" font-size="14" fill="#1C1A17">Enough participants</text>
+<text x="585.0" y="337.4" text-anchor="middle" font-size="14" fill="#1C1A17">small trials can give chance</text>
+<text x="585.0" y="354.4" text-anchor="middle" font-size="14" fill="#1C1A17">results</text>
+<rect x="40" y="430" width="720" height="80" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="466.4" text-anchor="middle" font-size="14" fill="#1C1A17">Correlation is not the same as causation.</text>
+<text x="400.0" y="483.4" text-anchor="middle" font-size="14" fill="#1C1A17">E.g. ice cream and drownings both rise in summer, but ice cream is not the cause.</text>
+</svg>

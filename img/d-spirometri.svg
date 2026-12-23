@@ -10,6 +10,6 @@
 <g font-size="16" font-weight="bold"><text x="500" y="110" fill="#2F7D74">Maksimal indånding</text><text x="560" y="462" fill="#B5432A">Maksimal udånding</text></g>
 <g stroke="#1C1A17" stroke-width="2" fill="none"><path d="M770 120 V440 M762 120 h8 M762 440 h8"/><path d="M60 300 V330"/></g>
 <text x="772" y="285" font-size="16" font-weight="bold" transform="rotate(90 772 285)" text-anchor="middle">Vitalkapacitet (VC)</text>
-<text x="58" y="318" font-size="14" text-anchor="end">Hvilepust (TV)</text>
-<text x="415" y="545" text-anchor="middle" font-size="13" fill="#6E675B">Forenklet tegning: Origo. Resten af luften i lungerne efter maksimal udånding (residualvolumen) måles ikke med simpel spirometri.</text>
+<text x="58" y="318" font-size="14" text-anchor="end">TV</text>
+<text x="415" y="545" text-anchor="middle" font-size="13" fill="#6E675B">TV = hvilepust. Resten af luften i lungerne efter maksimal udånding (residualvolumen) måles ikke med simpel spirometri.</text>
 </svg>

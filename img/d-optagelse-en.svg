@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Digestion of the three macronutrients</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A443D"/></marker></defs>
+<rect x="30" y="64" width="235" height="40" rx="8" fill="#2F5F9E"/><text x="147" y="90" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">Carbohydrate</text>
+<rect x="30" y="122" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="42" y="146" font-size="13">Amylase (saliva and</text><text x="42" y="164" font-size="13">pancreas)</text>
+<line x1="147" y1="186" x2="147" y2="202" stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="30" y="206" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="42" y="230" font-size="13">Carbohydrate enzymes in the wall of</text><text x="42" y="248" font-size="13">the small intestine</text>
+<line x1="147" y1="270" x2="147" y2="286" stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="30" y="290" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="42" y="314" font-size="13">Glucose, fructose, galactose</text>
+<line x1="147" y1="354" x2="147" y2="370" stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="30" y="374" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="42" y="398" font-size="13">Absorbed into the blood and</text><text x="42" y="416" font-size="13">goes to the liver</text>
+<rect x="285" y="64" width="235" height="40" rx="8" fill="#B23A1E"/><text x="402" y="90" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">Protein</text>
+<rect x="285" y="122" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="297" y="146" font-size="13">Hydrochloric acid and pepsin</text><text x="297" y="164" font-size="13">in the stomach</text>
+<line x1="402" y1="186" x2="402" y2="202" stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="285" y="206" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="297" y="230" font-size="13">Enzymes from the pancreas and</text><text x="297" y="248" font-size="13">the gut</text>
+<line x1="402" y1="270" x2="402" y2="286" stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="285" y="290" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="297" y="314" font-size="13">Amino acids and small peptides</text>
+<line x1="402" y1="354" x2="402" y2="370" stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="285" y="374" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="297" y="398" font-size="13">Absorbed into the blood and</text><text x="297" y="416" font-size="13">goes to the liver</text>
+<rect x="540" y="64" width="235" height="40" rx="8" fill="#7A6A3A"/><text x="657" y="90" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">Fat</text>
+<rect x="540" y="122" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="552" y="146" font-size="13">Bile emulsifies the fat</text>
+<line x1="657" y1="186" x2="657" y2="202" stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="540" y="206" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="552" y="230" font-size="13">Lipase from the pancreas</text>
+<line x1="657" y1="270" x2="657" y2="286" stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="540" y="290" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="552" y="314" font-size="13">Fatty acids and monoglycerides</text>
+<line x1="657" y1="354" x2="657" y2="370" stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="540" y="374" width="235" height="62" rx="8" fill="#fff" stroke="#DDD3C4" stroke-width="2"/><text x="552" y="398" font-size="13">Reassembled and carried by lymph</text><text x="552" y="416" font-size="13">to the blood</text>
+<text x="30" y="494" font-size="13" fill="#1C1A17" font-weight="bold">Fat-soluble vitamins (A, D, E and K) are absorbed together with the fat.</text><text x="30" y="512" font-size="12" fill="#4A443D">Schematic drawing: Origo.</text></svg>

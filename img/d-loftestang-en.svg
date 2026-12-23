@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<defs><marker id="k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A6600"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B23A1E"/></marker></defs>
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">The body's three types of lever</text>
+<g font-size="13"><rect x="460" y="54" width="14" height="14" fill="#1C1A17"/><text x="480" y="66">Pivot (the joint)</text><rect x="460" y="76" width="14" height="14" fill="#4A6600"/><text x="480" y="88">Muscle force</text><rect x="660" y="54" width="14" height="14" fill="#B23A1E"/><text x="680" y="66">Load</text></g>
+<g transform="translate(60 120)">
+<text x="0" y="0" font-size="17" font-weight="bold">1st class: the joint in the middle</text>
+<line x1="0" y1="60" x2="400" y2="60" stroke="#8C7B62" stroke-width="10" stroke-linecap="round"/><polygon points="200,66 180,104 220,104" fill="#1C1A17"/>
+<line x1="20" y1="10" x2="20" y2="52" stroke="#4A6600" stroke-width="4" marker-end="url(#k)"/><line x1="380" y1="10" x2="380" y2="52" stroke="#B23A1E" stroke-width="4" marker-end="url(#b)"/>
+<text x="440" y="56" font-size="14">Example: the neck balances the head.</text><text x="440" y="76" font-size="13" fill="#4A443D">The joint between skull and atlas</text><text x="440" y="94" font-size="13" fill="#4A443D">is the pivot.</text>
+</g>
+<g transform="translate(60 280)">
+<text x="0" y="0" font-size="17" font-weight="bold">2nd class: the load in the middle</text>
+<line x1="0" y1="60" x2="400" y2="60" stroke="#8C7B62" stroke-width="10" stroke-linecap="round"/><polygon points="20,66 0,104 40,104" fill="#1C1A17"/>
+<line x1="380" y1="104" x2="380" y2="68" stroke="#4A6600" stroke-width="4" marker-end="url(#k)"/><line x1="200" y1="10" x2="200" y2="52" stroke="#B23A1E" stroke-width="4" marker-end="url(#b)"/>
+<text x="440" y="56" font-size="14">Example: a wheelbarrow or a calf raise</text><text x="440" y="76" font-size="13" fill="#4A443D">with the toes as the pivot.</text><text x="440" y="94" font-size="13" fill="#4A443D">Gives force.</text>
+</g>
+<g transform="translate(60 440)">
+<text x="0" y="0" font-size="17" font-weight="bold">3rd class: the muscle force in the middle</text>
+<line x1="0" y1="60" x2="400" y2="60" stroke="#8C7B62" stroke-width="10" stroke-linecap="round"/><polygon points="20,66 0,104 40,104" fill="#1C1A17"/>
+<line x1="110" y1="104" x2="110" y2="68" stroke="#4A6600" stroke-width="4" marker-end="url(#k)"/><line x1="380" y1="10" x2="380" y2="52" stroke="#B23A1E" stroke-width="4" marker-end="url(#b)"/>
+<text x="440" y="56" font-size="14">Example: the biceps bends the elbow.</text><text x="440" y="76" font-size="13" fill="#4A443D">The most common in the body.</text><text x="440" y="94" font-size="13" fill="#4A443D">Gives speed but needs great force.</text>
+</g>
+<text x="60" y="580" font-size="13" fill="#4A443D">Moment = force × moment arm (the perpendicular distance from the joint to the line of force).</text>
+</svg>

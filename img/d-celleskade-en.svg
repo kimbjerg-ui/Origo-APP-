@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">What happens when a cell is injured?</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A443D"/></marker></defs>
+<g font-size="14" text-anchor="middle">
+<rect x="200" y="62" width="400" height="70" rx="10" fill="#fff" stroke="#1C1A17" stroke-width="2"/>
+<text x="400" y="88" font-weight="bold">Harmful influence</text><text x="400" y="108" font-size="12.5">Lack of oxygen, mechanical force, heat, chemicals, infection</text>
+</g>
+<g stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"><line x1="300" y1="134" x2="220" y2="190"/><line x1="500" y1="134" x2="580" y2="190"/></g>
+<g font-size="14" text-anchor="middle">
+<rect x="60" y="192" width="300" height="104" rx="10" fill="#fff" stroke="#2F5F9E" stroke-width="2"/>
+<text x="210" y="218" font-weight="bold" fill="#2F5F9E">Reversible injury</text><text x="210" y="240" font-size="12.5">The cell swells because the pumps fail.</text><text x="210" y="258" font-size="12.4">If the cause is removed in time, the cell can recover.</text><text x="210" y="278" font-size="12.5" fill="#4A443D">E.g. muscle after a short lack of oxygen</text>
+<rect x="440" y="192" width="300" height="104" rx="10" fill="#fff" stroke="#B23A1E" stroke-width="2"/>
+<text x="590" y="218" font-weight="bold" fill="#B23A1E">Irreversible injury</text><text x="590" y="240" font-size="12.5">The membrane ruptures and the cell dies.</text><text x="590" y="258" font-size="12.5">There is no way back.</text><text x="590" y="278" font-size="12.5" fill="#4A443D">E.g. heart muscle after a longer lack of oxygen</text>
+</g>
+<g stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"><line x1="590" y1="298" x2="590" y2="338"/></g>
+<g font-size="14" text-anchor="middle">
+<rect x="440" y="340" width="300" height="86" rx="10" fill="#fff" stroke="#B23A1E" stroke-width="2"/>
+<text x="590" y="366" font-weight="bold" fill="#B23A1E">Necrosis</text><text x="590" y="388" font-size="12.5">Unplanned cell death. The contents leak out</text><text x="590" y="406" font-size="12.5">and trigger inflammation.</text>
+<rect x="60" y="340" width="300" height="86" rx="10" fill="#fff" stroke="#7A6A3A" stroke-width="2"/>
+<text x="210" y="366" font-weight="bold" fill="#7A6A3A">Apoptosis, for comparison</text><text x="210" y="388" font-size="12.5">Planned and controlled cell death. A normal</text><text x="210" y="406" font-size="12.5">part of tissue renewal. No inflammation.</text>
+</g>
+<g font-size="12" fill="#4A443D"><text x="40" y="470">What matters is how long the injury lasts and how large it is. A short lack of oxygen can be survived, a long one cannot.</text><text x="40" y="500">Schematic drawing: Origo.</text></g>
+</svg>

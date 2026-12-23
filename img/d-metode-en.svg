@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="700" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Ultrasound and choice of method</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Every method has strengths and limits.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="720" height="100" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="127.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Ultrasound: a probe sends sound waves (approx. 3-20 MHz) into the body and picks up the echoes.</text>
+<text x="400.0" y="144.9" text-anchor="middle" font-size="13.6" fill="#1C1A17">The echo's time gives the depth, its strength gives the brightness. No ionising radiation and no known harmful effects.</text>
+<text x="400.0" y="161.9" text-anchor="middle" font-size="14" fill="#1C1A17">Limited by air and bone, which block the sound.</text>
+<rect x="40" y="215" width="140" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="110.0" y="239.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Method</text>
+<rect x="190" y="215" width="230" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="239.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Strength</text>
+<rect x="430" y="215" width="190" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="525.0" y="239.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Limitation</text>
+<rect x="630" y="215" width="130" height="40" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="695.0" y="239.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Ionising?</text>
+<rect x="40" y="265" width="140" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="110.0" y="297.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">X-ray</text>
+<rect x="190" y="265" width="230" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="297.55" text-anchor="middle" font-size="13" fill="#1C1A17">Bones, lungs, fast</text>
+<rect x="430" y="265" width="190" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="525.0" y="297.55" text-anchor="middle" font-size="13" fill="#1C1A17">2D, weak on soft tissue</text>
+<rect x="630" y="265" width="130" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="695.0" y="297.55" text-anchor="middle" font-size="13" fill="#1C1A17">Yes</text>
+<rect x="40" y="329" width="140" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="110.0" y="361.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">CT</text>
+<rect x="190" y="329" width="230" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="353.55" text-anchor="middle" font-size="13" fill="#1C1A17">Fast, bones, lungs,</text>
+<text x="305.0" y="369.55" text-anchor="middle" font-size="13" fill="#1C1A17">acute</text>
+<rect x="430" y="329" width="190" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="525.0" y="361.55" text-anchor="middle" font-size="13" fill="#1C1A17">Higher dose</text>
+<rect x="630" y="329" width="130" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="695.0" y="361.55" text-anchor="middle" font-size="13" fill="#1C1A17">Yes</text>
+<rect x="40" y="393" width="140" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="110.0" y="425.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">MRI</text>
+<rect x="190" y="393" width="230" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="425.55" text-anchor="middle" font-size="13" fill="#1C1A17">Soft tissue, brain, joints</text>
+<rect x="430" y="393" width="190" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="525.0" y="425.55" text-anchor="middle" font-size="13" fill="#1C1A17">Time, metal, noise</text>
+<rect x="630" y="393" width="130" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="695.0" y="425.55" text-anchor="middle" font-size="13" fill="#1C1A17">No</text>
+<rect x="40" y="457" width="140" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="110.0" y="489.55" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Ultrasound</text>
+<rect x="190" y="457" width="230" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="305.0" y="481.55" text-anchor="middle" font-size="13" fill="#1C1A17">Soft organs, pregnancy,</text>
+<text x="305.0" y="497.55" text-anchor="middle" font-size="13" fill="#1C1A17">heart</text>
+<rect x="430" y="457" width="190" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="525.0" y="481.55" text-anchor="middle" font-size="13" fill="#1C1A17">Air and bone</text>
+<text x="525.0" y="497.55" text-anchor="middle" font-size="13" fill="#1C1A17">block</text>
+<rect x="630" y="457" width="130" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="695.0" y="489.55" text-anchor="middle" font-size="13" fill="#1C1A17">No</text>
+<rect x="40" y="540" width="720" height="140" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="400.0" y="572.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Choice of method</text>
+<text x="400.0" y="589.4" text-anchor="middle" font-size="14" fill="#1C1A17">Ask first: what must be answered, and what is gentlest?</text>
+<text x="400.0" y="606.4" text-anchor="middle" font-size="14" fill="#1C1A17">Justification: if ultrasound or MRI can answer, avoid radiation.</text>
+<text x="400.0" y="623.4" text-anchor="middle" font-size="14" fill="#1C1A17">In emergencies speed often wins: CT.</text>
+<text x="400.0" y="640.4" text-anchor="middle" font-size="14" fill="#1C1A17">Children and pregnant women: choose methods without ionising radiation where possible.</text>
+<text x="400.0" y="657.4" text-anchor="middle" font-size="14" fill="#1C1A17">The radiologist interprets, the radiographer takes the images.</text>
+</svg>

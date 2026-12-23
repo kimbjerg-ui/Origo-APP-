@@ -506,3 +506,7 @@ Egne tekster og fem egne tegninger (`img/un-zone`, `un-faser`, `un-tiltro`, `un-
 Egne tekster. Tal er offentlige anbefalinger eller fund fra oversigter, gengivet med egne ord og kilde i filen `data/traeningslaere.js`: Sundhedsstyrelsen 2023, WHO 2020, ACSM 2026, Cochrane 2011, 2019 og 2024 og Smith m.fl. 2017. ACSM-teksten kunne ikke åbnes i fuld længde; tallene er læst i omtaler af den og bør tjekkes i originalen.
 
 De 16 øvelsestegninger, gangens faser, rejse-sætte-sig, gribestyrke, Timed Up and Go, skrivebordet, taletesten, "Alene eller på hold" og isbjerget er tegnet med Origos egen tegnemotor (`gen/figur.py`, `gen/oevelser.py`, `gen/mennesker.py`, `gen/klinik.py`). Ingen skabeloner, fotos, modeller eller AI-billeder er brugt, og personerne er opdigtede.
+
+## Skemaer som scener og engelske skemaer (23. dec. 2026)
+
+Elleve skemaer er tegnet om med Origos egen tegnemotor (`gen/scener.py`), med samme faglige tekst som før. Resten af skemaerne har fået en engelsk version (`-en.svg`). Oversættelsen er vores egen, og billederne i dem er de samme som i den danske version med samme licens.

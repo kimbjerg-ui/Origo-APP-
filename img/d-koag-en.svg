@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Coagulation tests and bleeding tendency</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Which test points to which step in haemostasis?</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="200" height="44" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="117.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Test</text>
+<rect x="250" y="90" width="250" height="44" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="375.0" y="117.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Measures</text>
+<rect x="510" y="90" width="250" height="44" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="635.0" y="117.25" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Used for</text>
+<rect x="40" y="144" width="200" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="177.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Platelet count</text>
+<rect x="250" y="144" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="375.0" y="176.55" text-anchor="middle" font-size="13" fill="#1C1A17">Platelets</text>
+<rect x="510" y="144" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="635.0" y="176.55" text-anchor="middle" font-size="13" fill="#1C1A17">Primary haemostasis</text>
+<rect x="40" y="210" width="200" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="243.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">INR</text>
+<rect x="250" y="210" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="375.0" y="234.55" text-anchor="middle" font-size="13" fill="#1C1A17">FII, FVII, FX</text>
+<text x="375.0" y="250.55" text-anchor="middle" font-size="13" fill="#1C1A17">(extrinsic/common pathway)</text>
+<rect x="510" y="210" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="635.0" y="234.55" text-anchor="middle" font-size="13" fill="#1C1A17">Monitors treatment with</text>
+<text x="635.0" y="250.55" text-anchor="middle" font-size="13" fill="#1C1A17">vitamin K antagonists</text>
+<rect x="40" y="276" width="200" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="309.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">APTT</text>
+<rect x="250" y="276" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="375.0" y="308.55" text-anchor="middle" font-size="13" fill="#1C1A17">Intrinsic and common pathway</text>
+<rect x="510" y="276" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="635.0" y="308.55" text-anchor="middle" font-size="13" fill="#1C1A17">E.g. haemophilia, heparin treatment</text>
+<rect x="40" y="342" width="200" height="56" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="375.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Fibrinogen</text>
+<rect x="250" y="342" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="375.0" y="374.55" text-anchor="middle" font-size="13" fill="#1C1A17">Forms fibrin</text>
+<rect x="510" y="342" width="250" height="56" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="635.0" y="366.55" text-anchor="middle" font-size="13" fill="#1C1A17">Low in severe bleeding or</text>
+<text x="635.0" y="382.55" text-anchor="middle" font-size="13" fill="#1C1A17">disease</text>
+<rect x="40" y="425" width="350" height="190" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="499.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Suspected defect in primary haemostasis</text>
+<text x="215.0" y="516.4" text-anchor="middle" font-size="14" fill="#1C1A17">Nosebleeds, bleeding gums, heavy periods,</text>
+<text x="215.0" y="533.4" text-anchor="middle" font-size="14" fill="#1C1A17">bruises</text>
+<text x="215.0" y="550.4" text-anchor="middle" font-size="14" fill="#1C1A17">Typical: platelets or von Willebrand factor</text>
+<rect x="410" y="425" width="350" height="190" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="585.0" y="499.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Suspected coagulation defect</text>
+<text x="585.0" y="516.4" text-anchor="middle" font-size="14" fill="#1C1A17">Spontaneous bleeding in joints or muscles,</text>
+<text x="585.0" y="533.4" text-anchor="middle" font-size="14" fill="#1C1A17">prolonged bleeding after a minor procedure</text>
+<text x="585.0" y="550.4" text-anchor="middle" font-size="14" fill="#1C1A17">Typical: lack of clotting factors</text>
+</svg>

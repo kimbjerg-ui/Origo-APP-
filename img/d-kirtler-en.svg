@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">The endocrine glands</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Glands send hormones into the blood.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="30" y="100" width="240" height="140" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="150.0" y="157.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Hypothalamus and pituitary</text>
+<text x="150.0" y="175.25" text-anchor="middle" font-size="15" fill="#1C1A17">Control many of the other</text>
+<text x="150.0" y="193.25" text-anchor="middle" font-size="15" fill="#1C1A17">glands</text>
+<rect x="280" y="100" width="240" height="140" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="400.0" y="166.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">The thyroid gland</text>
+<text x="400.0" y="184.25" text-anchor="middle" font-size="15" fill="#1C1A17">Metabolism</text>
+<rect x="530" y="100" width="240" height="140" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="650.0" y="166.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">The parathyroid glands</text>
+<text x="650.0" y="184.25" text-anchor="middle" font-size="15" fill="#1C1A17">Calcium in the blood</text>
+<rect x="30" y="270" width="240" height="140" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="150.0" y="336.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">The adrenal glands</text>
+<text x="150.0" y="354.25" text-anchor="middle" font-size="15" fill="#1C1A17">Stress, salt and fluid</text>
+<rect x="280" y="270" width="240" height="140" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="400.0" y="327.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">The pancreas</text>
+<text x="400.0" y="345.25" text-anchor="middle" font-size="15" fill="#1C1A17">Blood glucose: insulin and</text>
+<text x="400.0" y="363.25" text-anchor="middle" font-size="15" fill="#1C1A17">glucagon</text>
+<rect x="530" y="270" width="240" height="140" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="650.0" y="336.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Ovaries and testicles</text>
+<text x="650.0" y="354.25" text-anchor="middle" font-size="15" fill="#1C1A17">Sex hormones</text>
+<text x="400" y="470" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Hormones only act on cells that have a matching receptor.</text>
+</svg>

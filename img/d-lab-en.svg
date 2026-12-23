@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="650" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Laboratory technique: pipetting, dilution and measurement</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Accuracy requires method, clean tools and documentation.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="350" height="170" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="137.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Pipetting</text>
+<text x="215.0" y="154.4" text-anchor="middle" font-size="14" fill="#1C1A17">The right pipette for the right volume</text>
+<text x="215.0" y="171.4" text-anchor="middle" font-size="14" fill="#1C1A17">Vertical pipette, slow plunger</text>
+<text x="215.0" y="188.4" text-anchor="middle" font-size="14" fill="#1C1A17">New tip for each sample</text>
+<text x="215.0" y="205.4" text-anchor="middle" font-size="14" fill="#1C1A17">Read at eye level</text>
+<text x="215.0" y="222.4" text-anchor="middle" font-size="14" fill="#1C1A17">Check calibration regularly</text>
+<rect x="410" y="90" width="350" height="170" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="137.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Dilution and series</text>
+<text x="585.0" y="154.4" text-anchor="middle" font-size="14" fill="#1C1A17">c₁ · V₁ = c₂ · V₂</text>
+<text x="585.0" y="171.4" text-anchor="middle" font-size="14" fill="#1C1A17">Dilution factor = V final / V sample</text>
+<text x="585.0" y="188.4" text-anchor="middle" font-size="14" fill="#1C1A17">Series: 1:10, 1:100, 1:1000</text>
+<text x="585.0" y="205.4" text-anchor="middle" font-size="14" fill="#1C1A17">Dilute in several steps for large factors</text>
+<text x="585.0" y="222.4" text-anchor="middle" font-size="14" fill="#1C1A17">Remember to multiply back</text>
+<rect x="40" y="285" width="350" height="150" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="322.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Photometry</text>
+<text x="215.0" y="339.4" text-anchor="middle" font-size="14" fill="#1C1A17">Absorbance A = ε · c · l</text>
+<text x="215.0" y="356.4" text-anchor="middle" font-size="14" fill="#1C1A17">(the Beer-Lambert law)</text>
+<text x="215.0" y="373.4" text-anchor="middle" font-size="14" fill="#1C1A17">Linear concentration against A</text>
+<text x="215.0" y="390.4" text-anchor="middle" font-size="14" fill="#1C1A17">Measure against a blank</text>
+<text x="215.0" y="407.4" text-anchor="middle" font-size="14" fill="#1C1A17">Calibration curve with standards</text>
+<rect x="410" y="285" width="350" height="150" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="322.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Centrifugation</text>
+<text x="585.0" y="339.4" text-anchor="middle" font-size="14" fill="#1C1A17">Separates cells and plasma/serum</text>
+<text x="585.0" y="356.4" text-anchor="middle" font-size="14" fill="#1C1A17">Balance the tubes</text>
+<text x="585.0" y="373.4" text-anchor="middle" font-size="14" fill="#1C1A17">Lock the lid, follow time and speed</text>
+<text x="585.0" y="390.4" text-anchor="middle" font-size="14" fill="#1C1A17">Stop and let the rotor come to rest</text>
+<text x="585.0" y="407.4" text-anchor="middle" font-size="14" fill="#1C1A17">before removing the tubes</text>
+<rect x="40" y="460" width="720" height="170" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="507.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Safety and quality</text>
+<text x="400.0" y="524.4" text-anchor="middle" font-size="14" fill="#1C1A17">All biological material is treated as potentially infectious</text>
+<text x="400.0" y="541.4" text-anchor="middle" font-size="14" fill="#1C1A17">Gloves and coat · hand hygiene · wipe spills with alcohol at once · sharps in the sharps bin</text>
+<text x="400.0" y="558.4" text-anchor="middle" font-size="14" fill="#1C1A17">Samples, controls and reagents are labelled and dated</text>
+<text x="400.0" y="575.4" text-anchor="middle" font-size="14" fill="#1C1A17">Documentation: what, who, when, which equipment</text>
+<text x="400.0" y="592.4" text-anchor="middle" font-size="14" fill="#1C1A17">Laboratories follow quality standards such as ISO 15189</text>
+</svg>

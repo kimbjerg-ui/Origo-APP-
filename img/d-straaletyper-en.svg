@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Where does the radiation come from?</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Three ways to use radiation in health care.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="95" width="230" height="230" rx="10" fill="#EFE7D9" stroke="#1C1A17" stroke-width="2"/>
+<text x="155.0" y="180.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">X-ray and CT</text>
+<text x="155.0" y="197.9" text-anchor="middle" font-size="14" fill="#1C1A17">The source is outside the patient.</text>
+<text x="155.0" y="214.9" text-anchor="middle" font-size="13.4" fill="#1C1A17">The beam passes through the body.</text>
+<text x="155.0" y="231.9" text-anchor="middle" font-size="14" fill="#1C1A17">Detectors measure the result.</text>
+<text x="155.0" y="248.9" text-anchor="middle" font-size="14" fill="#1C1A17">Purpose: image of anatomy.</text>
+<rect x="285" y="95" width="230" height="230" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="400.0" y="180.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Nuclear medicine</text>
+<text x="400.0" y="197.9" text-anchor="middle" font-size="14" fill="#1C1A17">The source is inside the patient</text>
+<text x="400.0" y="214.9" text-anchor="middle" font-size="14" fill="#1C1A17">(radioactive tracer).</text>
+<text x="400.0" y="231.9" text-anchor="middle" font-size="14" fill="#1C1A17">A camera measures from outside.</text>
+<text x="400.0" y="248.9" text-anchor="middle" font-size="14" fill="#1C1A17">Purpose: image of function.</text>
+<rect x="530" y="95" width="230" height="230" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="645.0" y="180.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Radiotherapy</text>
+<text x="645.0" y="197.9" text-anchor="middle" font-size="14" fill="#1C1A17">The source is a machine</text>
+<text x="645.0" y="214.9" text-anchor="middle" font-size="14" fill="#1C1A17">or a source at the tumour.</text>
+<text x="645.0" y="231.9" text-anchor="middle" font-size="14" fill="#1C1A17">High dose to a small area.</text>
+<text x="645.0" y="248.9" text-anchor="middle" font-size="14" fill="#1C1A17">Purpose: to destroy cancer cells.</text>
+<rect x="40" y="350" width="720" height="170" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="400.0" y="405.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Common to all three</text>
+<text x="400.0" y="422.9" text-anchor="middle" font-size="14" fill="#1C1A17">Radiation is used only when the benefit outweighs the risk (justification).</text>
+<text x="400.0" y="439.9" text-anchor="middle" font-size="14" fill="#1C1A17">The dose is kept as low as possible without the image or treatment losing value (optimisation).</text>
+<text x="400.0" y="456.9" text-anchor="middle" font-size="14" fill="#1C1A17">Staff protect themselves with time, distance and shielding.</text>
+<text x="400.0" y="473.9" text-anchor="middle" font-size="14" fill="#1C1A17">The patient's own rights and consent always apply.</text>
+</svg>

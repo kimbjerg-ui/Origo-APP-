@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Atoms, bonds and solutions</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">The building blocks of chemistry and how to calculate with them.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="60" y="90" width="680" height="90" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="131.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Elements of life: C carbon · H hydrogen · O oxygen · N nitrogen · P phosphorus · S sulphur</text>
+<text x="400.0" y="148.4" text-anchor="middle" font-size="14" fill="#1C1A17">Also Na, K, Ca, Cl, Mg, Fe, I as ions and trace elements</text>
+<rect x="60" y="205" width="215" height="150" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="167.5" y="250.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Covalent bond</text>
+<text x="167.5" y="267.9" text-anchor="middle" font-size="14" fill="#1C1A17">Atoms share electrons</text>
+<text x="167.5" y="284.9" text-anchor="middle" font-size="14" fill="#1C1A17"></text>
+<text x="167.5" y="301.9" text-anchor="middle" font-size="14" fill="#1C1A17">Example: H₂O, CO₂,</text>
+<text x="167.5" y="318.9" text-anchor="middle" font-size="14" fill="#1C1A17">organic molecules</text>
+<rect x="292" y="205" width="215" height="150" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="399.5" y="250.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Ionic bond</text>
+<text x="399.5" y="267.9" text-anchor="middle" font-size="14" fill="#1C1A17">An electron is given away, ions</text>
+<text x="399.5" y="284.9" text-anchor="middle" font-size="14" fill="#1C1A17">attract each other</text>
+<text x="399.5" y="301.9" text-anchor="middle" font-size="14" fill="#1C1A17"></text>
+<text x="399.5" y="318.9" text-anchor="middle" font-size="14" fill="#1C1A17">Example: NaCl (Na⁺ and Cl⁻)</text>
+<rect x="525" y="205" width="215" height="150" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="632.5" y="242.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Hydrogen bond</text>
+<text x="632.5" y="259.4" text-anchor="middle" font-size="14" fill="#1C1A17">Weak attraction between</text>
+<text x="632.5" y="276.4" text-anchor="middle" font-size="14" fill="#1C1A17">H and O or N</text>
+<text x="632.5" y="293.4" text-anchor="middle" font-size="14" fill="#1C1A17"></text>
+<text x="632.5" y="310.4" text-anchor="middle" font-size="14" fill="#1C1A17">Holds water together,</text>
+<text x="632.5" y="327.4" text-anchor="middle" font-size="14" fill="#1C1A17">shapes DNA and proteins</text>
+<rect x="60" y="385" width="680" height="70" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="416.25" text-anchor="middle" font-size="15" fill="#1C1A17">Moles and concentration: amount n (mol) = mass m (g) / molar mass M (g/mol)</text>
+<text x="400.0" y="434.25" text-anchor="middle" font-size="15" fill="#1C1A17">Concentration c (mol/L) = n / V (L)</text>
+<rect x="60" y="480" width="680" height="120" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="400.0" y="527.9" text-anchor="middle" font-size="14" fill="#1C1A17">Example: 9 g NaCl in 1 L water (physiological saline 0.9%)</text>
+<text x="400.0" y="544.9" text-anchor="middle" font-size="14" fill="#1C1A17">M(NaCl) approx. 58.5 g/mol, so c = 9 / 58.5 ≈ 0.15 mol/L = approx. 150 mmol/L</text>
+<text x="400.0" y="561.9" text-anchor="middle" font-size="14" fill="#1C1A17">Remember the units. Dilution: c₁ · V₁ = c₂ · V₂</text>
+</svg>

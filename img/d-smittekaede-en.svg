@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">The chain of infection</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Five links. Break one link and the infection stops.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<line x1="470.81886915477935" y1="168.1132742416254" x2="566.7074957899353" y2="219.71858179900937" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="619.4221125501518" y1="299.105307557384" x2="564.9036191546079" y2="423.394692442616" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="440.0554174192415" y1="464.66814395936524" x2="359.9445825807585" y2="464.66814395936524" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="235.0963808453921" y1="423.394692442616" x2="180.57788744984813" y2="299.105307557384" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<line x1="233.29250421006472" y1="219.71858179900937" x2="329.18113084522065" y2="168.1132742416254" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="305.0" y="97.0" width="190" height="66" rx="10" fill="#F3E3DD" stroke="#B5432A" stroke-width="2"/>
+<text x="400.0" y="126.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Source of infection</text>
+<text x="400.0" y="144.25" text-anchor="middle" font-size="15" fill="#1C1A17">person, object, water</text>
+<rect x="542.5263649447146" y="224.83185604063476" width="190" height="66" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="637.5263649447146" y="254.08185604063476" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Exit</text>
+<text x="637.5263649447146" y="272.08185604063476" text-anchor="middle" font-size="14.6" fill="#1C1A17">cough, stool, wound, blood</text>
+<rect x="451.79936676004513" y="431.66814395936524" width="190" height="66" rx="10" fill="#E2E8F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="546.7993667600451" y="460.91814395936524" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Transmission</text>
+<text x="546.7993667600451" y="478.91814395936524" text-anchor="middle" font-size="15" fill="#1C1A17">contact, droplets, air</text>
+<rect x="158.20063323995487" y="431.66814395936524" width="190" height="66" rx="10" fill="#F1E7C6" stroke="#B08A1E" stroke-width="2"/>
+<text x="253.20063323995487" y="460.91814395936524" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Entry</text>
+<text x="253.20063323995487" y="478.91814395936524" text-anchor="middle" font-size="15" fill="#1C1A17">airways, mucosa, wound</text>
+<rect x="67.47363505528537" y="224.83185604063476" width="190" height="66" rx="10" fill="#DDEBE8" stroke="#2F7D74" stroke-width="2"/>
+<text x="162.47363505528537" y="254.08185604063476" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Susceptible person</text>
+<text x="162.47363505528537" y="272.08185604063476" text-anchor="middle" font-size="15" fill="#1C1A17">age, illness, medicine</text>
+<text x="400" y="318" text-anchor="middle" font-size="20" fill="#1C1A17" font-weight="bold">Break</text>
+<text x="400" y="340" text-anchor="middle" font-size="20" fill="#1C1A17" font-weight="bold">one link</text>
+</svg>

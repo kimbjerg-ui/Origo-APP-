@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="650" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Blood types and transfusion</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">ABO and RhD. The blood type sits on the surface of the red blood cells.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="60" y="90" width="160" height="56" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="122.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Blood type</text>
+<rect x="230" y="90" width="190" height="56" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="325.0" y="114.4" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Antigen on</text>
+<text x="325.0" y="131.4" text-anchor="middle" font-size="14" fill="#fff">red cell</text>
+<rect x="430" y="90" width="160" height="56" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="510.0" y="114.4" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Antibody in</text>
+<text x="510.0" y="131.4" text-anchor="middle" font-size="14" fill="#fff">plasma</text>
+<rect x="600" y="90" width="140" height="56" rx="6" fill="#1C1A17" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="122.9" text-anchor="middle" font-size="14" fill="#fff" font-weight="bold">Share in Denmark</text>
+<rect x="60" y="156" width="160" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="186.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">A</text>
+<rect x="230" y="156" width="190" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="325.0" y="186.25" text-anchor="middle" font-size="15" fill="#1C1A17">A</text>
+<rect x="430" y="156" width="160" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="510.0" y="186.25" text-anchor="middle" font-size="15" fill="#1C1A17">anti-B</text>
+<rect x="600" y="156" width="140" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="186.25" text-anchor="middle" font-size="15" fill="#1C1A17">approx. 44%</text>
+<rect x="60" y="214" width="160" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="244.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">B</text>
+<rect x="230" y="214" width="190" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="325.0" y="244.25" text-anchor="middle" font-size="15" fill="#1C1A17">B</text>
+<rect x="430" y="214" width="160" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="510.0" y="244.25" text-anchor="middle" font-size="15" fill="#1C1A17">anti-A</text>
+<rect x="600" y="214" width="140" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="244.25" text-anchor="middle" font-size="15" fill="#1C1A17">approx. 10%</text>
+<rect x="60" y="272" width="160" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="302.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">AB</text>
+<rect x="230" y="272" width="190" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="325.0" y="302.25" text-anchor="middle" font-size="15" fill="#1C1A17">A and B</text>
+<rect x="430" y="272" width="160" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="510.0" y="302.25" text-anchor="middle" font-size="15" fill="#1C1A17">none</text>
+<rect x="600" y="272" width="140" height="50" rx="6" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="302.25" text-anchor="middle" font-size="15" fill="#1C1A17">approx. 4%</text>
+<rect x="60" y="330" width="160" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="140.0" y="360.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">0</text>
+<rect x="230" y="330" width="190" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="325.0" y="360.25" text-anchor="middle" font-size="15" fill="#1C1A17">none</text>
+<rect x="430" y="330" width="160" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="510.0" y="360.25" text-anchor="middle" font-size="15" fill="#1C1A17">anti-A and anti-B</text>
+<rect x="600" y="330" width="140" height="50" rx="6" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="670.0" y="360.25" text-anchor="middle" font-size="15" fill="#1C1A17">approx. 42%</text>
+<rect x="60" y="400" width="680" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="434.9" text-anchor="middle" font-size="14" fill="#1C1A17">RhD positive approx. 85%, RhD negative approx. 15% (independent of ABO)</text>
+<rect x="60" y="480" width="680" height="130" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="400.0" y="515.9" text-anchor="middle" font-size="14" fill="#1C1A17">Transfusion: give ABO- and RhD-compatible blood.</text>
+<text x="400.0" y="532.9" text-anchor="middle" font-size="14" fill="#1C1A17">Identity and blood type are always checked at the bedside.</text>
+<text x="400.0" y="549.9" text-anchor="middle" font-size="14" fill="#1C1A17">O RhD negative is used only in emergencies.</text>
+<text x="400.0" y="566.9" text-anchor="middle" font-size="14" fill="#1C1A17">An RhD-negative mother can form antibodies against the baby's</text>
+<text x="400.0" y="583.9" text-anchor="middle" font-size="14" fill="#1C1A17">RhD-positive blood. Prevented with anti-D.</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="620" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">The immune system</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Innate: quick and broad. Acquired: slow, targeted and with memory.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="350" height="60" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="125.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Innate immune system</text>
+<rect x="410" y="90" width="350" height="60" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="125.25" text-anchor="middle" font-size="15" fill="#1C1A17" font-weight="bold">Acquired (adaptive) immune system</text>
+<rect x="40" y="175" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="201.4" text-anchor="middle" font-size="14" fill="#1C1A17">Barriers: skin, mucous membranes,</text>
+<text x="215.0" y="218.4" text-anchor="middle" font-size="14" fill="#1C1A17">stomach acid, tears</text>
+<rect x="410" y="175" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="201.4" text-anchor="middle" font-size="14" fill="#1C1A17">Antigen-presenting cells</text>
+<text x="585.0" y="218.4" text-anchor="middle" font-size="14" fill="#1C1A17">show an antigen to the T cells</text>
+<rect x="40" y="245" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="271.4" text-anchor="middle" font-size="14" fill="#1C1A17">Macrophages and granulocytes</text>
+<text x="215.0" y="288.4" text-anchor="middle" font-size="14" fill="#1C1A17">eat microbes</text>
+<rect x="410" y="245" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="271.4" text-anchor="middle" font-size="14" fill="#1C1A17">T helper cells direct,</text>
+<text x="585.0" y="288.4" text-anchor="middle" font-size="14" fill="#1C1A17">T killer cells kill cells</text>
+<rect x="40" y="315" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="341.4" text-anchor="middle" font-size="14" fill="#1C1A17">NK cells kill infected</text>
+<text x="215.0" y="358.4" text-anchor="middle" font-size="14" fill="#1C1A17">and altered cells</text>
+<rect x="410" y="315" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="341.4" text-anchor="middle" font-size="14" fill="#1C1A17">B cells become plasma cells</text>
+<text x="585.0" y="358.4" text-anchor="middle" font-size="14" fill="#1C1A17">and make antibodies</text>
+<rect x="40" y="385" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="419.9" text-anchor="middle" font-size="14" fill="#1C1A17">Inflammation, fever, complement</text>
+<rect x="410" y="385" width="350" height="60" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="585.0" y="411.4" text-anchor="middle" font-size="14" fill="#1C1A17">Memory cells give a</text>
+<text x="585.0" y="428.4" text-anchor="middle" font-size="14" fill="#1C1A17">faster response next time</text>
+<rect x="40" y="470" width="720" height="70" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="501.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Vaccine = training the acquired system without disease</text>
+<text x="400.0" y="518.4" text-anchor="middle" font-size="14" fill="#1C1A17">Allergy = overreaction to a harmless substance · Autoimmunity = attack on the body's own cells</text>
+<text x="400" y="580" text-anchor="middle" font-size="14" fill="#6E675B">Only the acquired system has immunological memory.</text>
+</svg>

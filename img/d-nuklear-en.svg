@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Nuclear medicine: the radiation comes from the patient</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">A radioactive tracer follows the body's own processes.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="90" width="220" height="110" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="150.0" y="132.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">1. Tracer</text>
+<text x="150.0" y="149.9" text-anchor="middle" font-size="14" fill="#1C1A17">A radioactive drug is</text>
+<text x="150.0" y="166.9" text-anchor="middle" font-size="14" fill="#1C1A17">injected into a vein.</text>
+<line x1="262" y1="145" x2="298" y2="145" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="300" y="90" width="220" height="110" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="410.0" y="132.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">2. Distribution</text>
+<text x="410.0" y="149.9" text-anchor="middle" font-size="14" fill="#1C1A17">The tracer is taken up in the</text>
+<text x="410.0" y="166.9" text-anchor="middle" font-size="14" fill="#1C1A17">tissue it is made for.</text>
+<line x1="522" y1="145" x2="558" y2="145" stroke="#8A8479" stroke-width="3" marker-end="url(#a)"/>
+<rect x="560" y="90" width="200" height="110" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="660.0" y="132.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">3. Measurement</text>
+<text x="660.0" y="149.9" text-anchor="middle" font-size="13.2" fill="#1C1A17">A camera or scanner measures</text>
+<text x="660.0" y="166.9" text-anchor="middle" font-size="14" fill="#1C1A17">the radiation from outside.</text>
+<ellipse cx="400" cy="300" rx="110" ry="60" fill="#EFE7D9" stroke="#8A8479" stroke-width="3"/><circle cx="440" cy="295" r="30" fill="#B5432A" opacity=".85"/><text x="440" y="299" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">tracer</text>
+<line x1="474" y1="295" x2="518" y2="295" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="466" y1="317" x2="500" y2="345" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="446" y1="328" x2="454" y2="372" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="423" y1="324" x2="401" y2="363" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="408" y1="307" x2="367" y2="322" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="408" y1="283" x2="367" y2="268" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="423" y1="266" x2="401" y2="227" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="446" y1="262" x2="454" y2="218" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="466" y1="273" x2="500" y2="245" stroke="#B5432A" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="400" y="395" text-anchor="middle" font-size="14" fill="#B5432A" font-weight="bold">The radiation comes from the tracer inside the patient</text>
+<rect x="40" y="415" width="350" height="200" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="215.0" y="477.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Scintigraphy and SPECT</text>
+<text x="215.0" y="494.4" text-anchor="middle" font-size="14" fill="#1C1A17">The tracer emits gamma radiation.</text>
+<text x="215.0" y="511.4" text-anchor="middle" font-size="14" fill="#1C1A17">A gamma camera gives a flat image</text>
+<text x="215.0" y="528.4" text-anchor="middle" font-size="14" fill="#1C1A17">(scintigraphy). If the camera rotates,</text>
+<text x="215.0" y="545.4" text-anchor="middle" font-size="14" fill="#1C1A17">you get cross-sections (SPECT).</text>
+<text x="215.0" y="562.4" text-anchor="middle" font-size="14" fill="#1C1A17">Technetium-99m is often used.</text>
+<rect x="410" y="415" width="350" height="200" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="585.0" y="477.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">PET</text>
+<text x="585.0" y="494.4" text-anchor="middle" font-size="14" fill="#1C1A17">The tracer emits positrons.</text>
+<text x="585.0" y="511.4" text-anchor="middle" font-size="14" fill="#1C1A17">Used for example for FDG, a sugar-like</text>
+<text x="585.0" y="528.4" text-anchor="middle" font-size="14" fill="#1C1A17">tracer that shows where sugar is taken up.</text>
+<text x="585.0" y="545.4" text-anchor="middle" font-size="14" fill="#1C1A17">PET and SPECT are often combined with CT</text>
+<text x="585.0" y="562.4" text-anchor="middle" font-size="14" fill="#1C1A17">to show both function and anatomy.</text>
+</svg>

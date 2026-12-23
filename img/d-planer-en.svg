@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="620" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Three planes: axial, coronal and sagittal</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Each plane shows the body in its own way.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<ellipse cx="150" cy="290" rx="40" ry="26" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/><circle cx="150" cy="225" r="26" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/><rect x="108" y="250" width="84" height="150" rx="30" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<line x1="70" y1="320" x2="230" y2="320" stroke="#B5432A" stroke-width="4"/><text x="150" y="468" text-anchor="middle" font-size="13" fill="#B5432A" font-weight="700">Axial (horizontal)</text>
+<line x1="150" y1="170" x2="150" y2="430" stroke="#3E5A9E" stroke-width="4" stroke-dasharray="2 0"/><text x="150" y="486" text-anchor="middle" font-size="13" fill="#3E5A9E" font-weight="700">Sagittal (front to back)</text>
+<rect x="96" y="170" width="108" height="260" fill="none" stroke="#2F7D74" stroke-width="3" stroke-dasharray="8 5"/><text x="150" y="504" text-anchor="middle" font-size="13" fill="#2F7D74" font-weight="700">Coronal (side to side)</text>
+<rect x="330" y="95" width="430" height="120" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="545.0" y="134.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Axial (transverse)</text>
+<text x="545.0" y="151.4" text-anchor="middle" font-size="14" fill="#1C1A17">Divides the body into upper and lower parts.</text>
+<text x="545.0" y="168.4" text-anchor="middle" font-size="14" fill="#1C1A17">CT and MRI are usually shown in axial slices.</text>
+<text x="545.0" y="185.4" text-anchor="middle" font-size="14" fill="#1C1A17">You look from below, as from the foot end.</text>
+<rect x="330" y="230" width="430" height="120" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="545.0" y="269.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Sagittal</text>
+<text x="545.0" y="286.4" text-anchor="middle" font-size="14" fill="#1C1A17">Divides into right and left sides.</text>
+<text x="545.0" y="303.4" text-anchor="middle" font-size="14" fill="#1C1A17">Midsagittal: straight through the middle.</text>
+<text x="545.0" y="320.4" text-anchor="middle" font-size="14" fill="#1C1A17">Highlights spine, brain in profile and curves.</text>
+<rect x="330" y="365" width="430" height="120" rx="10" fill="#DDEDE9" stroke="#2F7D74" stroke-width="2"/>
+<text x="545.0" y="404.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Coronal (frontal)</text>
+<text x="545.0" y="421.4" text-anchor="middle" font-size="14" fill="#1C1A17">Divides into front and back.</text>
+<text x="545.0" y="438.4" text-anchor="middle" font-size="14" fill="#1C1A17">Shows the body from the front, e.g. lungs,</text>
+<text x="545.0" y="455.4" text-anchor="middle" font-size="14" fill="#1C1A17">kidneys and joints in full height.</text>
+<rect x="40" y="520" width="720" height="70" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="400.0" y="551.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Modern scanners collect data in 3D.</text>
+<text x="400.0" y="568.4" text-anchor="middle" font-size="14" fill="#1C1A17">The computer can rebuild slices in all planes (multiplanar reconstruction).</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="520" fill="#FBF8F2"/>
+<text x="400" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Acute inflammation: from injury to the five signs</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A443D"/></marker></defs>
+<g font-size="14" text-anchor="middle">
+<rect x="30" y="70" width="160" height="110" rx="10" fill="#fff" stroke="#DDD3C4" stroke-width="2"/>
+<text x="110" y="98" font-weight="bold" fill="#B23A1E">1. Injury</text><text x="110" y="122" font-size="13">Strain, blow, infection,</text><text x="110" y="140" font-size="13">heat. Cells die</text><text x="110" y="158" font-size="13">and send signals</text>
+<rect x="225" y="70" width="160" height="110" rx="10" fill="#fff" stroke="#DDD3C4" stroke-width="2"/>
+<text x="305" y="98" font-weight="bold" fill="#B23A1E">2. Mast cells</text><text x="305" y="122" font-size="13">Release histamine and</text><text x="305" y="140" font-size="13">other signal substances</text><text x="305" y="158" font-size="13">within minutes</text>
+<rect x="420" y="70" width="160" height="110" rx="10" fill="#fff" stroke="#DDD3C4" stroke-width="2"/>
+<text x="500" y="98" font-weight="bold" fill="#2F5F9E">3. Vessels open</text><text x="500" y="122" font-size="13">The vessels widen,</text><text x="500" y="140" font-size="13">and the walls become</text><text x="500" y="158" font-size="13">more permeable</text>
+<rect x="615" y="70" width="160" height="110" rx="10" fill="#fff" stroke="#DDD3C4" stroke-width="2"/>
+<text x="695" y="98" font-weight="bold" fill="#2F5F9E">4. Cells move in</text><text x="695" y="122" font-size="13">Neutrophils come first,</text><text x="695" y="140" font-size="13">monocytes later, and</text><text x="695" y="158" font-size="13">turn into macrophages</text>
+</g>
+<g stroke="#4A443D" stroke-width="2.5" marker-end="url(#a)"><line x1="192" y1="125" x2="222" y2="125"/><line x1="387" y1="125" x2="417" y2="125"/><line x1="582" y1="125" x2="612" y2="125"/></g>
+<text x="40" y="236" font-family="Georgia, serif" font-size="19" font-weight="bold">The five cardinal signs</text>
+<g font-size="14" text-anchor="middle">
+<g><rect x="30" y="256" width="135" height="130" rx="10" fill="#fff" stroke="#B23A1E" stroke-width="2"/><text x="97" y="288" font-weight="bold" font-size="17" fill="#B23A1E">Rubor</text><text x="97" y="312">Redness</text><text x="97" y="336" font-size="12" fill="#4A443D">More blood in</text><text x="97" y="352" font-size="12" fill="#4A443D">widened vessels</text></g>
+<g><rect x="178" y="256" width="135" height="130" rx="10" fill="#fff" stroke="#B23A1E" stroke-width="2"/><text x="245" y="288" font-weight="bold" font-size="17" fill="#B23A1E">Calor</text><text x="245" y="312">Heat</text><text x="245" y="336" font-size="12" fill="#4A443D">The warm blood</text><text x="245" y="352" font-size="12" fill="#4A443D">from the body's core</text></g>
+<g><rect x="326" y="256" width="135" height="130" rx="10" fill="#fff" stroke="#B23A1E" stroke-width="2"/><text x="393" y="288" font-weight="bold" font-size="17" fill="#B23A1E">Tumor</text><text x="393" y="312">Swelling</text><text x="393" y="336" font-size="12" fill="#4A443D">Fluid and cells</text><text x="393" y="352" font-size="12" fill="#4A443D">leak into the tissue</text></g>
+<g><rect x="474" y="256" width="135" height="130" rx="10" fill="#fff" stroke="#B23A1E" stroke-width="2"/><text x="541" y="288" font-weight="bold" font-size="17" fill="#B23A1E">Dolor</text><text x="541" y="312">Pain</text><text x="541" y="336" font-size="10.5" fill="#4A443D">Pressure and substances</text><text x="541" y="352" font-size="12" fill="#4A443D">affect nerve endings</text></g>
+<g><rect x="622" y="256" width="148" height="130" rx="10" fill="#fff" stroke="#B23A1E" stroke-width="2"/><text x="696" y="288" font-weight="bold" font-size="17" fill="#B23A1E">Functio laesa</text><text x="696" y="312">Reduced function</text><text x="696" y="336" font-size="12" fill="#4A443D">Pain and swelling</text><text x="696" y="352" font-size="12" fill="#4A443D">limit use</text></g>
+</g>
+<g font-size="13" fill="#4A443D"><text x="40" y="430">Function is reduced: the body protects the area while the tissue is repaired.</text>
+<text x="40" y="452">Inflammation is a defence. It becomes a problem when it persists or is too strong.</text>
+<text x="40" y="490" font-size="12">Schematic drawing: Origo.</text></g>
+</svg>

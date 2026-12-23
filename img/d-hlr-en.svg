@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 675" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="675" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Cardiac arrest: cardiopulmonary resuscitation (CPR)</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Adult. Call 112 and start as early as possible.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="105" width="330" height="72" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="205.0" y="145.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Does the person respond?</text>
+<rect x="380" y="105" width="380" height="72" rx="10" fill="#FFFFFF" stroke="#3E5A9E" stroke-width="2"/>
+<text x="570.0" y="137.55" text-anchor="middle" font-size="13" fill="#1C1A17">Shout and shake the shoulders. No answer =</text>
+<text x="570.0" y="153.55" text-anchor="middle" font-size="13" fill="#1C1A17">unconscious.</text>
+<rect x="40" y="193" width="330" height="72" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="205.0" y="233.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Call 112</text>
+<rect x="380" y="193" width="380" height="72" rx="10" fill="#FFFFFF" stroke="#B5432A" stroke-width="2"/>
+<text x="570.0" y="233.55" text-anchor="middle" font-size="13" fill="#1C1A17">Use speakerphone. The emergency centre guides you.</text>
+<rect x="40" y="281" width="330" height="72" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="205.0" y="321.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Is the person breathing normally?</text>
+<rect x="380" y="281" width="380" height="72" rx="10" fill="#FFFFFF" stroke="#3E5A9E" stroke-width="2"/>
+<text x="570.0" y="321.55" text-anchor="middle" font-size="13" fill="#1C1A17">Open the airway. Gasping is not normal.</text>
+<rect x="40" y="369" width="330" height="72" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="205.0" y="409.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Start chest compressions</text>
+<rect x="380" y="369" width="380" height="72" rx="10" fill="#FFFFFF" stroke="#2F7D74" stroke-width="2"/>
+<text x="570.0" y="401.55" text-anchor="middle" font-size="13" fill="#1C1A17">Centre of the chest. 30 compressions, 5-6 cm</text>
+<text x="570.0" y="417.55" text-anchor="middle" font-size="13" fill="#1C1A17">deep, 100-120 per minute.</text>
+<rect x="40" y="457" width="330" height="72" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="205.0" y="497.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">2 breaths if you can and will</text>
+<rect x="380" y="457" width="380" height="72" rx="10" fill="#FFFFFF" stroke="#2F7D74" stroke-width="2"/>
+<text x="570.0" y="489.55" text-anchor="middle" font-size="13" fill="#1C1A17">Continue 30 compressions : 2 breaths. Only</text>
+<text x="570.0" y="505.55" text-anchor="middle" font-size="13" fill="#1C1A17">compressions if you cannot.</text>
+<rect x="40" y="545" width="330" height="72" rx="10" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="205.0" y="585.9" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Defibrillator (AED)</text>
+<rect x="380" y="545" width="380" height="72" rx="10" fill="#FFFFFF" stroke="#8A8479" stroke-width="2"/>
+<text x="570.0" y="577.55" text-anchor="middle" font-size="13" fill="#1C1A17">Get it and follow the voice. Continue until</text>
+<text x="570.0" y="593.55" text-anchor="middle" font-size="13" fill="#1C1A17">help takes over.</text>
+<text x="400" y="655" text-anchor="middle" font-size="12" fill="#6E675B">Switch if there are more of you. Keep pauses short.</text>
+</svg>

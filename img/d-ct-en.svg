@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="640" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">CT: cross-sections and the Hounsfield scale</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">X-ray tube and detectors rotate around the patient.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1C1A17"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
+<circle cx="200" cy="215" r="95" fill="#fff" stroke="#8A8479" stroke-width="3"/>
+<ellipse cx="200" cy="215" rx="55" ry="40" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/>
+<text x="200" y="220" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">patient</text>
+<circle cx="200" cy="120" r="14" fill="#B5432A"/>
+<text x="200" y="100" text-anchor="middle" font-size="12" fill="#B5432A" font-weight="bold">X-ray tube</text>
+<rect x="170" y="302" width="60" height="14" fill="#3E5A9E"/>
+<text x="200" y="334" text-anchor="middle" font-size="12" fill="#3E5A9E" font-weight="bold">detectors</text>
+<path d="M 130 150 A 95 95 0 0 1 270 150" fill="none" stroke="#8A8479" stroke-width="2" marker-end="url(#a)"/>
+<rect x="340" y="110" width="420" height="215" rx="10" fill="#FBF8F2" stroke="#8A8479" stroke-width="2"/>
+<text x="550.0" y="171.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">How CT works</text>
+<text x="550.0" y="188.4" text-anchor="middle" font-size="14" fill="#1C1A17">X-rays are measured from many angles.</text>
+<text x="550.0" y="205.4" text-anchor="middle" font-size="14" fill="#1C1A17">A computer calculates cross-sectional images</text>
+<text x="550.0" y="222.4" text-anchor="middle" font-size="14" fill="#1C1A17">(slices) that can be stacked into 3D.</text>
+<text x="550.0" y="239.4" text-anchor="middle" font-size="14" fill="#1C1A17">Same type of X-rays as ordinary radiography,</text>
+<text x="550.0" y="256.4" text-anchor="middle" font-size="14" fill="#1C1A17">but the dose is higher than for a plain image.</text>
+<text x="550.0" y="273.4" text-anchor="middle" font-size="14" fill="#1C1A17">The patient must lie still and hold their breath.</text>
+<text x="400" y="365" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">Hounsfield units (HU): the density of tissue</text>
+<rect x="60" y="385" width="680" height="34" rx="6" fill="url(#g)"/>
+<text x="100" y="440" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Air</text>
+<text x="100" y="458" text-anchor="middle" font-size="12" fill="#6E675B">−1000</text>
+<text x="330" y="440" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Fat</text>
+<text x="330" y="458" text-anchor="middle" font-size="12" fill="#6E675B">approx. −100</text>
+<text x="440" y="440" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Water</text>
+<text x="440" y="458" text-anchor="middle" font-size="12" fill="#6E675B">0</text>
+<text x="530" y="440" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Soft tissue</text>
+<text x="530" y="458" text-anchor="middle" font-size="12" fill="#6E675B">up to approx. +70</text>
+<text x="690" y="440" text-anchor="middle" font-size="13" fill="#1C1A17" font-weight="bold">Bone</text>
+<text x="690" y="458" text-anchor="middle" font-size="12" fill="#6E675B">over +1000</text>
+<rect x="60" y="485" width="350" height="135" rx="10" fill="#DDE5F4" stroke="#3E5A9E" stroke-width="2"/>
+<text x="235.0" y="523.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Contrast agent in CT</text>
+<text x="235.0" y="540.4" text-anchor="middle" font-size="14" fill="#1C1A17">Contains iodine, injected into a vein.</text>
+<text x="235.0" y="557.4" text-anchor="middle" font-size="14" fill="#1C1A17">Makes vessels and tissue easier to tell apart.</text>
+<text x="235.0" y="574.4" text-anchor="middle" font-size="14" fill="#1C1A17">Excreted in the urine (the kidneys).</text>
+<text x="235.0" y="591.4" text-anchor="middle" font-size="14" fill="#1C1A17">Ask about allergy and kidney function.</text>
+<rect x="430" y="485" width="330" height="135" rx="10" fill="#F3DAD3" stroke="#B5432A" stroke-width="2"/>
+<text x="595.0" y="523.4" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Caution</text>
+<text x="595.0" y="540.4" text-anchor="middle" font-size="13.9" fill="#1C1A17">Severely reduced eGFR: consider another method.</text>
+<text x="595.0" y="557.4" text-anchor="middle" font-size="14" fill="#1C1A17">Metformin: follow local procedure.</text>
+<text x="595.0" y="574.4" text-anchor="middle" font-size="14" fill="#1C1A17">At least 7 days between two examinations.</text>
+<text x="595.0" y="591.4" text-anchor="middle" font-size="14" fill="#1C1A17">Follow local instructions.</text>
+</svg>

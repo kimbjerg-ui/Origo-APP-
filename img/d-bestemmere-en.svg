@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">The determinants of health</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">Health is shaped by more than our own choices.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<ellipse cx="400" cy="320" rx="330" ry="225" fill="#EFE7D9" stroke="#8A8479" stroke-width="2"/><ellipse cx="400" cy="320" rx="215" ry="150" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/><ellipse cx="400" cy="320" rx="100" ry="50" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="400" y="321" text-anchor="middle" font-size="18" fill="#1C1A17" font-weight="bold">You</text>
+<text x="400" y="341" text-anchor="middle" font-size="12" fill="#6E675B">age, genes, sex</text>
+<text x="400" y="205" text-anchor="middle" font-size="16" fill="#3E5A9E" font-weight="bold">Lifestyle</text>
+<text x="400" y="224" text-anchor="middle" font-size="12" fill="#6E675B">diet, smoking, alcohol, exercise, sleep</text>
+<text x="400" y="410" text-anchor="middle" font-size="14" fill="#3E5A9E" font-weight="bold">Community and conditions</text>
+<text x="400" y="428" text-anchor="middle" font-size="12" fill="#6E675B">family, friends, work, housing, education</text>
+<text x="400" y="135" text-anchor="middle" font-size="16" fill="#1C1A17" font-weight="bold">Society</text>
+<text x="400" y="153" text-anchor="middle" font-size="12" fill="#6E675B">economy, laws, taxes, environment, access to health care</text>
+<text x="400" y="580" text-anchor="middle" font-size="14" fill="#B5432A" font-weight="bold">Social differences in health are called health inequality.</text>
+</svg>

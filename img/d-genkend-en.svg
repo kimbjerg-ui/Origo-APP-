@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="560" fill="#FBF8F2"/>
+<text x="400" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold">Recognise acute illness</text>
+<text x="400" y="62" text-anchor="middle" font-size="15" fill="#6E675B">You do not need to make the diagnosis. Call 112 when you see the signs.</text>
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0,1 L14,7 L0,13 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="120" width="350" height="130" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="215.0" y="173.55" text-anchor="middle" font-size="13" fill="#1C1A17">Possible stroke</text>
+<text x="215.0" y="189.55" text-anchor="middle" font-size="13" fill="#1C1A17">Face droops, arm is weak,</text>
+<text x="215.0" y="205.55" text-anchor="middle" font-size="13" fill="#1C1A17">speech is slurred. Time is critical.</text>
+<rect x="410" y="120" width="350" height="130" rx="10" fill="#F6E4DE" stroke="#B5432A" stroke-width="2"/>
+<text x="585.0" y="173.55" text-anchor="middle" font-size="13" fill="#1C1A17">Possible heart attack</text>
+<text x="585.0" y="189.55" text-anchor="middle" font-size="13" fill="#1C1A17">Pressure or pain in the chest, maybe towards arm,</text>
+<text x="585.0" y="205.55" text-anchor="middle" font-size="13" fill="#1C1A17">neck, jaw, breathlessness, cold sweat.</text>
+<rect x="40" y="280" width="350" height="130" rx="10" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2"/>
+<text x="215.0" y="333.55" text-anchor="middle" font-size="13" fill="#1C1A17">Severe allergic reaction</text>
+<text x="215.0" y="349.55" text-anchor="middle" font-size="13" fill="#1C1A17">Swelling of face or throat, breathlessness,</text>
+<text x="215.0" y="365.55" text-anchor="middle" font-size="13" fill="#1C1A17">rash, dizziness. Call 112.</text>
+<rect x="410" y="280" width="350" height="130" rx="10" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2"/>
+<text x="585.0" y="333.55" text-anchor="middle" font-size="13" fill="#1C1A17">Low blood glucose (diabetes)</text>
+<text x="585.0" y="349.55" text-anchor="middle" font-size="13" fill="#1C1A17">Sweaty, shaky, confused.</text>
+<text x="585.0" y="365.55" text-anchor="middle" font-size="13" fill="#1C1A17">If the person is awake, sugar can help.</text>
+<text x="400" y="470" text-anchor="middle" font-size="14" fill="#1C1A17" font-weight="bold">Call 112, follow the guidance and stay with the person.</text>
+<text x="400" y="500" text-anchor="middle" font-size="12" fill="#6E675B">Do not give medicine you do not know, and no food or drink to someone who is losing consciousness.</text>
+</svg>
