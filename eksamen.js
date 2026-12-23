@@ -1,3 +1,4 @@
+import { kravSek, kravWire, runde, igen, andel, roert, skal } from './eksamenkrav.js?v=1';
 // Origo · Eksamen. Regioner, generelle spørgsmål, fysiologi, prøveeksamen og mundtlig træning.
 // Bygges til eksamen.js sammen med figur-hjælperne (se build).
 let X; // kontekst fra app.js
@@ -118,6 +119,7 @@ const st = () => { const S = X.S; S.ek ||= {}; S.ek.k ||= {}; S.ek.q ||= {}; S.e
 const keysOf = it => it.led ? X.E.AQS : it.keys;
 function prog(it) {
   const e = st();
+  if (it.led && roert(e, it)) return andel(e, it, X.E, FOR());
   if (it.led) { const q = e.q[it.id] || []; return X.E.AQS.reduce((a, _, i) => a + (q[i] === 2 ? 1 : q[i] === 1 ? 0.5 : 0), 0) / X.E.AQS.length; }
   const k = e.k[it.id] || []; return it.keys.length ? it.keys.filter((_, i) => k[i]).length / it.keys.length : 0;
 }
@@ -175,6 +177,7 @@ function fysHub() {
 }
 
 // ---------- hub ----------
+const startRunde = (r, nr) => runde({ r, nr, E: X.E, F: FOR(), ek: st(), gem: X.save, faerdig: () => X.route() });
 function hub() {
   const E = X.E, e = st();
   const all = [...E.REG, ...E.GQ, ...E.EX], tot = all.reduce((a, it) => a + prog(it), 0) / all.length;
@@ -184,19 +187,20 @@ function hub() {
   X.app.innerHTML = `<div class="eks">
   <div class="ehero">
     <div><div class="kick">Eksamen · 2. semester</div><h1>Bliv klar til <i style="font-weight:500">eksamen</i></h1>
-    <p class="lead">Til den mundtlige anatomieksamen trækker du én region og ét generelt spørgsmål. Her har du modelbesvarelser, stikord, figurer og en timer, så du kan øve dig i at sige det højt.</p></div>
+    <p class="lead">Du trækker én af 17 regioner og forklarer bevægelser, led, muskler, bindevæv og nerver. Du kan også få spørgsmål uden for regionen. Her ser du præcis, hvad du skal kunne, og øver dig i at sige det højt.</p></div>
     <div class="estat">${ring(tot, 92)}<span>samlet klar<br>${days !== null && days >= 0 ? `<b>${days}</b> dage til eksamen` : '<a href="#hjem">Sæt eksamensdato</a>'}</span></div>
   </div>
-  <a class="card efysb" href="#eks/fys"><span><span class="eyebrow">Eksamen · 3. semester</span><b>Fysiologi-eksamen</b><span class="mut">De kendte eksamensspørgsmål om kredsløb, åndedræt, muskler, træning og stofskifte.</span></span><span class="btn acc">Åbn</span></a>
   <div class="edraw card" id="eDraw">
-    <div><span class="eyebrow">Generalprøve</span><h2>Træk dit spørgsmål</h2><p class="mut" style="margin:6px 0 0">Som til eksamen: en tilfældig region og et tilfældigt generelt spørgsmål. Forbered dig, og forklar det højt.</p></div>
+    <div><span class="eyebrow">Generalprøve</span><h2>Træk dit spørgsmål</h2><p class="mut" style="margin:6px 0 0">Som til eksamen: ét af de 17 spørgsmål. Hofte, knæ, ankel og skulder ligger der to gange.</p></div>
     <button class="btn acc" id="eDrawB"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>Træk</button>
     <div id="eDrawOut" class="edres" hidden></div>
   </div>
+  ${(n => n ? `<a class="card efysb" href="#eks/igen"><span><span class="eyebrow">I dag</span><b>${n === 1 ? 'Ét punkt' : n + ' punkter'} at øve</b><span class="mut">Det, du glemte, og det, der er tid til at gentage.</span></span><span class="btn acc">Øv nu</span></a>` : '')(skal(e, E, FOR()).length)}
   <section class="eblock"><div class="ebh"><h2>Anatomi · regioner</h2><p class="mut">Hver region har fem punkter: bevægelser, led, muskler, bindevæv og nerver. Du skal både forklare og vise på skelet og model.</p></div>
     <div class="egrid">${E.REG.map(r => tile(r, r.id, nrTxt(r), r.n, r.kort)).join('')}</div></section>
-  <section class="eblock"><div class="ebh"><h2>Generelle spørgsmål</h2><p class="mut">Spørgsmål 6–17. Du trækker ét af dem sammen med din region.</p></div>
+  <section class="eblock"><div class="ebh"><h2>Generelle spørgsmål</h2><p class="mut">Spørgsmål 6–17 i eksamensopgaven. Du trækker dem ikke, men censor kan spørge om dem.</p></div>
     <div class="egrid">${E.GQ.map(g => tile(g, g.id, g.nr, g.t, '')).join('')}</div></section>
+  <a class="card efysb" href="#eks/fys"><span><span class="eyebrow">Eksamen · 3. semester</span><b>Fysiologi-eksamen</b><span class="mut">De kendte eksamensspørgsmål om kredsløb, åndedræt, muskler, træning og stofskifte.</span></span><span class="btn acc">Åbn</span></a>
   ${FOR() ? `<section class="eblock"><div class="ebh"><h2>Holdets forelæsninger</h2><span class="echip">Holdet</span><p class="mut">${FOR().filer.length} filer og ${FOR().filer.reduce((a, f) => a + f.antal, 0)} slides fra holdets forelæsninger, søgbare slide for slide. Låst op med holdkoden: del ikke koden uden for holdet.</p></div>
     <a class="etile eordt" href="#eks/ordbog"><span class="enr">Aa</span><span class="et">Anatomisk ordbog</span><span class="es">${FOR().ORD.length} latinske og græske ord forklaret. Ordene er også understreget i forelæsningerne, så du kan trykke på dem.</span></a>
     ${FOR().GR.map(ty => `<h3 class="eh3">${ty}</h3><div class="egrid">${FOR().filer.filter(f => f.g === ty).map(f => `<a class="etile efile" href="#eks/f-${f.id}"><span class="et">${esc(fN(f))}</span><span class="es">${f.antal} slides${f.reg.length ? ' · region ' + f.reg.map(r => nrTxt(item(r))).join(', ') : ''}</span><span class="em">${esc(f.fil)}</span></a>`).join('')}</div>`).join('')}</section>` : lockBox()}
@@ -207,11 +211,11 @@ function hub() {
   </section></div>`;
   lockWire();
   $('#eDrawB').onclick = () => {
-    const r = E.REG[Math.random() * E.REG.length | 0], nr = r.nr[Math.random() * r.nr.length | 0], g = E.GQ[Math.random() * E.GQ.length | 0];
+    const alle = E.REG.flatMap(r => r.nr.map(n => [n, r])), [nr, r] = alle[Math.random() * alle.length | 0];
     const o = $('#eDrawOut'); o.hidden = false; o.classList.remove('in'); void o.offsetWidth; o.classList.add('in');
-    o.innerHTML = `<a class="edcard" href="#eks/${r.id}"><span class="eyebrow">Region ${nr}</span><b>${esc(r.n)}</b><span class="mut">${esc(r.kort)}</span></a><span class="eplus">+</span><a class="edcard" href="#eks/${g.id}"><span class="eyebrow">Generelt spørgsmål ${g.nr}</span><b>${esc(g.t)}</b><span class="mut">${esc(g.q)}</span></a>
-      <div class="edact"><button class="btn acc" id="eDrawOral">Øv mundtligt: region + spørgsmål</button><span class="note">Forbered dig i et par minutter, og forklar det højt, før du åbner svarene.</span></div>`;
-    $('#eDrawOral').onclick = () => oral([r, g]);
+    o.innerHTML = `<a class="edcard" style="grid-column:1/-1" href="#eks/${r.id}"><span class="eyebrow">Du trak spørgsmål ${nr}</span><b>${esc(r.n)}</b><span class="mut">${esc(r.kort)}</span></a>
+      <div class="edact"><button class="btn acc" id="eDrawOral">Tag en eksamensrunde</button><a class="btn" href="#eks/${r.id}">Se, hvad du skal kunne</a></div>`;
+    $('#eDrawOral').onclick = () => startRunde(r, nr);
   };
 }
 
@@ -219,7 +223,7 @@ function hub() {
 function header(kick, title, lead, it, extra = '') {
   const o = st().oral[it.id], fy = X.E.EX.includes(it);
   return `<div class="ehead"><a class="eback" href="${fy ? '#eks/fys' : '#eksamen'}">← ${fy ? 'Fysiologi-eksamen' : 'Eksamen'}</a><div class="kick">${kick}</div><h1>${esc(title)}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}
-  <div class="eacts"><button class="btn acc" data-oral>${ico('mic')}Øv mundtligt</button>${extra}<span class="eprog">${ring(prog(it), 44)}<span>${o ? `Sidste mundtlige: <b>${o.p} %</b><br>${o.d}` : 'Ikke øvet<br>mundtligt endnu'}</span></span></div></div>`;
+  <div class="eacts">${it.led ? '' : `<button class="btn acc" data-oral>${ico('mic')}Øv mundtligt</button>`}${extra}<span class="eprog">${ring(prog(it), 44)}<span>${o ? `Sidste mundtlige: <b>${o.p} %</b><br>${o.d}` : 'Ikke øvet<br>mundtligt endnu'}</span></span></div></div>`;
 }
 const ico = n => ({ mic: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' }[n]);
 function keyList(it) {
@@ -236,16 +240,17 @@ const answer = (svar) => svar.filter(s => PRIVAT || !s[2]).map(([h, html, priv],
 // ---------- region ----------
 function region(r) {
   const E = X.E, e = st(), q = e.q[r.id] || [];
-  const stat = i => `<div class="estatus" role="group" aria-label="Hvor godt sidder det?">${['Ikke endnu', 'Næsten', 'Sidder'].map((t, v) => `<button data-q="${i}" data-v="${v}" aria-pressed="${(q[i] ?? -1) === v}">${t}</button>`).join('')}</div>`;
-  const sec = (i, body) => `<section class="esec" id="s${i}"><div class="esh"><span class="ai">${i + 1}</span><div><h2>${E.AQS[i]}</h2><p class="mut">${esc(E.AQ[i])}</p></div>${stat(i)}</div>${body}</section>`;
+  const sec = (i, body) => `<section class="esec" id="s${i}"><div class="esh"><span class="ai">${i + 1}</span><div><h2>${E.AQS[i]}</h2><p class="mut">${esc(E.AQ[i])}</p></div></div>${body}</section>`;
   const mus = r.mus.map(id => { const m = E.MREF[id]; if (!m) return ''; const les = lessonOf(m.n); return `<div class="emus"><b>${esc(m.n)}</b>${m.r ? `<span class="eyebrow">${esc(m.r)}</span>` : ''}<dl><dt>Udspring</dt><dd>${esc(m.o)}</dd><dt>Hæfte</dt><dd>${esc(m.i)}</dd><dt>Funktion</dt><dd>${esc(m.f)}</dd><dt>Nerve</dt><dd>${esc(m.inn)} ${m.rod ? `<span class="rod">${esc(m.rod)}</span>` : ''}</dd></dl>${les ? `<a href="#${les}" class="elink">Se i lektionen →</a>` : ''}</div>`; }).join('');
   const demo = e.demo[r.id] || [];
   X.app.innerHTML = `<div class="eks"><div class="lesson">
   <aside class="lside eside"><a href="#eksamen" class="eyebrow" style="text-decoration:none">Eksamen · region ${nrTxt(r)}</a>
-    <ol>${['Overblik', ...E.AQS, ...(FOR()?.UND[r.id] ? ['Fra forelæsningen'] : []), 'Demonstrér', 'Plancher'].map((t, i, A) => `<li><a href="#" data-go="${i === 0 ? 'top' : i <= 5 ? 's' + (i - 1) : t === 'Fra forelæsningen' ? 'su' : t === 'Demonstrér' ? 'sd' : 'sp'}"><span class="nr">${i >= 1 && i <= 5 ? i : ''}</span>${t}${i >= 1 && i <= 5 && q[i - 1] === 2 ? '<span class="ok">✓</span>' : ''}</a></li>`).join('')}</ol>
+    <ol>${['Det skal du kunne', ...E.AQS, ...(FOR()?.UND[r.id] ? ['Fra forelæsningen'] : []), 'Demonstrér', 'Plancher'].map((t, i, A) => `<li><a href="#" data-go="${i === 0 ? 'sk' : i <= 5 ? 's' + (i - 1) : t === 'Fra forelæsningen' ? 'su' : t === 'Demonstrér' ? 'sd' : 'sp'}"><span class="nr">${i >= 1 && i <= 5 ? i : ''}</span>${t}${i >= 1 && i <= 5 && q[i - 1] === 2 ? '<span class="ok">✓</span>' : ''}</a></li>`).join('')}</ol>
     <div class="note">Andre regioner</div><div class="erel">${E.REG.map(x => `<a href="#eks/${x.id}"${x.id === r.id ? ' aria-current="page"' : ''}>${nrTxt(x)}</a>`).join('')}</div></aside>
   <article class="lart" id="top">
   ${header(`Region ${nrTxt(r)} · ${esc(r.kort)}`, r.n, esc(r.ov), r)}
+  ${kravSek(r, E, FOR(), e)}
+  <h2 style="margin-top:20px">Hele svaret</h2>
   ${forLinks(forOf('reg', r.id))}
   ${sec(0, `<div class="etw"><table class="etab"><thead><tr><th>Led</th><th>Bevægelse</th><th>Akse og plan</th><th>Udslag</th><th>Muskler</th></tr></thead><tbody>${r.bev.map(b => `<tr${b[0] ? ' class="grp"' : ''}><td data-l="Led"><b>${esc(b[0])}</b></td><td data-l="Bevægelse"><b>${esc(b[1])}</b></td><td data-l="Akse og plan">${esc(b[2])}</td><td data-l="Udslag" class="num">${esc(b[3])}</td><td data-l="Muskler">${esc(b[4])}</td></tr>`).join('')}</tbody></table></div>
     <p class="note">Udslag er omtrentlige normalværdier. Bøgerne angiver lidt forskellige tal.</p>
@@ -258,13 +263,13 @@ function region(r) {
   ${undSec(r)}
   <section class="esec" id="sd"><h2>Det skal du kunne demonstrere</h2><ul class="echeck">${r.demo.map((d, i) => `<li><label><input type="checkbox" data-d="${i}"${demo[i] ? ' checked' : ''}><span>${esc(d)}</span></label></li>`).join('')}</ul></section>
   <div id="sp">${plRow(r.pl)}</div>
-  <section class="esec"><h2>Sammen med regionen trækker du</h2><div class="echips">${E.GQ.map(g => `<a class="echip2" href="#eks/${g.id}">${g.nr}. ${esc(g.t)}</a>`).join('')}</div></section>
+  <section class="esec"><h2>Censor kan også spørge om</h2><div class="echips">${E.GQ.map(g => `<a class="echip2" href="#eks/${g.id}">${g.nr}. ${esc(g.t)}</a>`).join('')}</div></section>
   </article></div></div>`;
   const root = X.app;
-  $$('[data-q]', root).forEach(b => b.onclick = () => { const e = st(); (e.q[r.id] ||= [])[+b.dataset.q] = +b.dataset.v; X.save(); $$(`[data-q="${b.dataset.q}"]`, root).forEach(x => x.setAttribute('aria-pressed', x === b)); refreshProg(r); });
+  kravWire(root, r, E, FOR(), e, () => { X.save(); refreshProg(r); });
+  $$('[data-runde]', root).forEach(b => b.onclick = () => startRunde(r));
   $$('[data-d]', root).forEach(c => c.onchange = () => { const e = st(); (e.demo[r.id] ||= [])[+c.dataset.d] = c.checked; X.save(); });
   $$('[data-go]', root).forEach(a => a.onclick = ev => { ev.preventDefault(); const t = document.getElementById(a.dataset.go); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  $$('[data-oral]', root).forEach(b => b.onclick = () => oral([r]));
   bindPl(root);
 }
 
@@ -342,7 +347,7 @@ function ordbog() {
 function lecture(f) {
   const rel = [...f.reg.map(r => item(r)), ...f.gq.map(g => item(g)), ...f.ex.map(x => item(x))].filter(Boolean);
   const line = l => l.includes(' | ') ? `<div class="etrow">${l.split(' | ').map(c => `<span>${esc(c)}</span>`).join('')}</div>` : `<li>${esc(l)}</li>`;
-  const card = sl => `<article class="eslide" data-q="${esc((sl.l.join(' ') + ' ' + sl.n).toLowerCase())}"><span class="esn">${sl.nr}</span><div><h3>${esc(sl.l[0] || 'Uden titel')}</h3>${sl.l.length > 1 ? `<ul>${sl.l.slice(1).map(line).join('')}</ul>` : ''}${sl.n ? `<details class="enote"><summary>Underviserens noter</summary><p>${esc(sl.n)}</p></details>` : ''}</div></article>`;
+  const card = sl => `<article class="eslide" data-nr="${sl.nr}" data-q="${esc((sl.l.join(' ') + ' ' + sl.n).toLowerCase())}"><span class="esn">${sl.nr}</span><div><h3>${esc(sl.l[0] || 'Uden titel')}</h3>${sl.l.length > 1 ? `<ul>${sl.l.slice(1).map(line).join('')}</ul>` : ''}${sl.n ? `<details class="enote"><summary>Underviserens noter</summary><p>${esc(sl.n)}</p></details>` : ''}</div></article>`;
   X.app.innerHTML = `<div class="eks"><div class="esingle">
   <div class="ehead"><a class="eback" href="#eksamen">← Eksamen</a><div class="kick">Holdets forelæsninger · ${esc(f.typ)} · <span class="echip" style="margin:0">Holdet</span></div><h1 id="fTitel">${esc(fN(f))}</h1><div class="frename"><button class="pill" id="fRen">Giv den dit eget navn</button>${X.S.fnavn?.[f.id] ? `<span class="mut small">Holdets navn: ${esc(f.t)}</span>` : ''}</div>
   <p class="lead">${f.antal} slides fra <i>${esc(f.fil)}</i>. Kun teksten er med. Billederne finder du i selve filen, slide-numrene passer.</p>
@@ -450,10 +455,11 @@ async function eksamenInd(ctx, path) {
   if (KP() && !PRIVAT && X.S.holdkode) { try { await unlock(X.S.holdkode); } catch (e) {} }
   X.E = OB.EKS;
   if (!path) return hub();
+  if (path === 'igen' || path.startsWith('igen/')) return igen(X.app, { E: X.E, F: FOR(), ek: st(), gem: X.save, kun: path.slice(5) });
   if (path === 'prove') return mock();
   if (path === 'fys') return fysHub();
   if (path === 'ordbog' && FOR()) return ordbog();
-  if (path.startsWith('f-')) { const f = FOR()?.filer.find(x => x.id === path.slice(2)); if (f) return lecture(f); }
+  if (path.startsWith('f-')) { const f = FOR()?.filer.find(x => x.id === path.slice(2).split('/')[0]); if (f) { lecture(f); const nr = path.split('/')[1]; if (nr) setTimeout(() => { const s = X.app.querySelector(`[data-nr="${+nr}"]`); if (s) { s.classList.add('her'); s.scrollIntoView({ block: 'center' }); } }, 60); return; } }
   const it = item(path); if (!it) return hub();
   it.led ? region(it) : question(it);
 }

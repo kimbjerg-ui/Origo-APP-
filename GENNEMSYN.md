@@ -194,3 +194,11 @@ Siden `#hold` åbner stoffet fra betaen, når holdkoden passer: de syv anatomika
 - Kun til dem, der går på holdet. I salgsversionen skal `data/privat.bin` og `data/eksamen.js` tages ud.
 - Taget ud 23. dec. 2026, fordi stoffet ikke er skolens: artiklen af Michael Kjær og de studerendes oplæg om brystkræft, prostatakræft og senfølger af kræft. Betaen er ikke ændret.
 - Modelbesvarelserne følger forelæsningerne og er ikke fagligt godkendt. De skal ses igennem af underviseren i anatomi.
+
+## Eksamensrunden i anatomi (`eksamenkrav.js`, 23. dec. 2026)
+
+Formen følger skolens eksamensopgave for 2. semester, del 2: den studerende trækker én af 17 regioner. Spørgsmål 1–5 handler om regionen, og der kan spørges uden for den. Spørgsmål 6–17 er generelle.
+- Listen "Det skal du kunne" bliver lavet ud fra regionens data i `data/eksamen.js`. Underviseren skal se, om noget mangler eller er for meget.
+- 10 minutters forberedelse er fra introduktionsforelæsningen. Taletiden vælger man selv, fordi den ikke står i eksamensopgaven.
+- "Kar og lymfe" findes kun til knæet indtil videre. Skrevet ud fra forelæsningen om UE kar og skal ses igennem.
+- "Nævnt på slide …" er den første slide, der nævner navnet. Det er en genvej, ikke en kildehenvisning.
