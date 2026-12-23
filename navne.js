@@ -42,17 +42,17 @@ Thenarmusklerne||Thenar muscles
 Hypothenarmusklerne||Hypothenar muscles
 M. adductor pollicis||Adductor pollicis
 Mm. lumbricales||Lumbricals
-Mm. interossei||nterossei
+Mm. interossei||Interossei
 M. iliopsoas||Iliopsoas
 M. gluteus maximus||Gluteus maximus
 M. gluteus medius||Gluteus medius
 M. gluteus minimus||Gluteus minimus
 M. tensor fasciae latae||Tensor fasciae latae
 M. piriformis||Piriformis
-Mm. gemelli||emelli
+Mm. gemelli||Gemelli
 M. obturatorius internus||Obturator internus
 M. obturatorius externus||Obturator externus
-M. quadratus femoris||uadratus femoris
+M. quadratus femoris||Quadratus femoris
 M. pectineus||Pectineus
 M. adductor longus||Adductor longus
 M. adductor brevis||Adductor brevis
@@ -78,13 +78,13 @@ M. flexor hallucis longus||Flexor hallucis longus
 M. flexor digitorum brevis||Flexor digitorum brevis
 M. abductor hallucis||Abductor hallucis
 M. abductor digiti minimi||Abductor digiti minimi
-Mm. interossei pedis||nterossei of the foot
-Mm. lumbricales pedis||umbricals of the foot
+Mm. interossei pedis||Interossei of the foot
+Mm. lumbricales pedis||Lumbricals of the foot
 M. erector spinae||Erector spinae
 Mm. multifidi||Multifidi
 Mm. rotatores||Rotatores
 M. quadratus lumborum||Quadratus lumborum
-M. splenius capitis et cervicis||plenius capitis and cervicis
+M. splenius capitis et cervicis||Splenius capitis and cervicis
 Mm. suboccipitales||Suboccipitals
 M. rectus abdominis||Rectus abdominis
 M. obliquus externus abdominis||External oblique
@@ -103,7 +103,7 @@ Nn. pectorales||Pectoral nerves
 N. musculocutaneus||Musculocutaneous nerve
 N. radialis||Radial nerve
 N. accessorius (CN XI)||Accessory nerve (CN XI)
-N. medianus||edian nerve
+N. medianus||Median nerve
 N. ulnaris||Ulnar nerve
 N. femoralis||Femoral nerve
 N. obturatorius||Obturator nerve
