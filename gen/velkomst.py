@@ -48,11 +48,18 @@ X={
 'vh':('Sådan virker det','How it works'),
 'v':([('forside','Mød dagens patient','Der er én ny patient hver dag. Læs, hvad der sker, og gæt, hvad det kan være.'),('hold','Se det med flere faglige øjne','Hvad gør fysioterapeuten, lægen eller sygeplejersken? Dit eget fag står øverst, når det er med.'),('kort','Gå i dybden, når du har tid','Hver lektion findes som små kort med billeder og spørgsmål. Det, du glemmer, kommer igen.')],
      [('forside','Meet today’s patient','There is one new patient every day. Read what happens and work out what it could be.'),('hold','See it through several professions','What does the physiotherapist, doctor or nurse do? Your own field comes first when it is included.'),('kort','Go deeper when you have time','Every lesson comes as small cards with pictures and questions. What you forget comes back.')]),
-'g':([('samtale','Øv en samtale','Vælg dit svar, og se, hvordan patienten reagerer.'),('program','Byg et program','Vælg øvelser til en person, og se, om det holder ugen efter.'),('eksamen','Øv dig til eksamen','Få en case, og svar højt på tid.'),('lommekort','Lommekort','Korte tjeklister til praktikken. Virker også uden net.')],
-     [('samtale','Practise a conversation','Choose your answer and see how the patient reacts.'),('program','Build a programme','Choose exercises for a person and see if it holds up the week after.'),('eksamen','Practise for your exam','Get a case and answer aloud against the clock.'),('lommekort','Pocket cards','Short checklists for your placement. They also work offline.')]),
+'og':('Mød en patient, og gæt, hvad der er galt','Meet a patient and work out what is wrong'),
+'ogd':('To minutter om dagen. Gratis læringsapp til sundhedsstuderende.','Two minutes a day. A free study app for health students.'),
+'oh':('Øv dig på det, du skal kunne','Practise what you need to know'),
+'op':('Ingen lange tekster først. Du vælger, prøver og ser med det samme, hvad der sker.','No long texts first. You choose, try and see at once what happens.'),
+'kh':('Skræl kroppen lag for lag','Peel the body layer by layer'),
+'kp':('Drej kroppen i 3D, tryk på en muskel, og se udspring, hæfte, nerve og funktion.','Turn the body in 3D, tap a muscle and see its origin, insertion, nerve and action.'),
+'kk':('Åbn kroppen i 3D','Open the body in 3D'),
+'g':([('medregn','fl-medregn','Medicinregning','Læs ordinationen, find tallene, og regn trin for trin. Origo ser, hvor det går galt.'),('undersoeg','fl-undersoeg','Undersøg en patient','Vælg dine spørgsmål og test, og forklar, hvad du tror.'),('foelg','foelg-agnete','Følg en patient en hel dag','Dine valg bestemmer, hvordan Agnetes dag går.'),('samtale','fl-samtale','Øv en samtale','Vælg dit svar, og se, hvordan patienten reagerer.'),('proeve','fl-eksamen','Øv dig til eksamen','Få en case, og svar højt på tid.'),('lommekort','fl-lommekort','Lommekort','Korte tjeklister til praktikken. Virker også uden net.')],
+     [('medregn','fl-medregn','Medication calculation','Read the prescription, find the numbers and calculate step by step. Origo sees where it goes wrong.'),('undersoeg','fl-undersoeg','Examine a patient','Choose your questions and tests, and explain what you think.'),('foelg','foelg-agnete','Follow a patient for a whole day','Your choices decide how Agnete’s day goes.'),('samtale','fl-samtale','Practise a conversation','Choose your answer and see how the patient reacts.'),('proeve','fl-eksamen','Practise for your exam','Get a case and answer aloud against the clock.'),('lommekort','fl-lommekort','Pocket cards','Short checklists for your placement. They also work offline.')]),
 'va':('Se alle','See all'),
-'m':([('3D-modeller','Drej kroppen, og skræl musklerne af lag for lag.'),('Dine egne slides','Læg en PowerPoint eller PDF ind, og lav kort ud fra den.')],
-     [('3D models','Turn the body and peel off the muscles layer by layer.'),('Your own slides','Add a PowerPoint or PDF and make cards from it.')]),
+'m':([('Dine egne slides','Læg en PowerPoint eller PDF ind, og lav kort ud fra den.')],
+     [('Your own slides','Add a PowerPoint or PDF and make cards from it.')]),
 'fh':('Spørgsmål og svar','Questions and answers'),
 'f':([('Hvem står bag Origo?','Origo er lavet af en tidligere fysioterapeutstuderende, som selv manglede en nemmere måde at lære på. Intet i appen er fagligt godkendt endnu.'),
       ('Koster det noget?','Nej, ikke i betaen. Hvis der senere kommer en betalt udgave, får du besked i god tid.'),
@@ -88,6 +95,15 @@ def side(i):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{x('titel')}</title>
 <meta name="description" content="{E(x('desc'))}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Origo">
+<meta property="og:title" content="{x('og')}">
+<meta property="og:description" content="{x('ogd')}">
+<meta property="og:url" content="https://origo-app.kimbjerg.workers.dev/{'en/' if i else ''}">
+<meta property="og:image" content="https://origo-app.kimbjerg.workers.dev/img/del-{'en' if i else 'da'}.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="da" href="https://origo-app.kimbjerg.workers.dev/">
 <link rel="alternate" hreflang="en" href="https://origo-app.kimbjerg.workers.dev/en/">
 <link rel="manifest" href="{r}manifest.webmanifest">
@@ -123,6 +139,12 @@ def side(i):
   </div>
 </div>
 
+<section id="oev"><div class="wrap">
+  <h2>{x('oh')}</h2><p class="sub">{x('op')}</p>
+  <a class="krb" href="{r}app.html#kroppen"><img src="{r}img/kroppen.webp" alt="" width="1320" height="840" loading="lazy"><span><b>{x('kh')}</b><span>{x('kp')}</span><i>{x('kk')}</i></span></a>
+  <div class="flg">{''.join(f'<a href="{r}app.html#{h}"><img src="{r}img/{n}.svg" alt="" width="400" height="250" loading="lazy"><h3>{t}</h3><p>{d}</p></a>' for h,n,t,d in x('g'))}</div>
+</div></section>
+
 <section id="studie"><div class="wrap">
   <h2>{x('sh')}</h2><p class="sub">{x('sp')}</p>
   <div class="stv" role="group" aria-label="{x('nav')}">{''.join(f'<button type="button" data-u="{u}" aria-pressed="{str(u=="fys").lower()}">{U[u][i]}</button>' for u in U)}</div>
@@ -133,7 +155,6 @@ def side(i):
 <section id="saadan"><div class="wrap">
   <h2>{x('vh')}</h2><div style="height:26px"></div>
   <div class="tre">{''.join(f'<figure><img src="{r}img/skaerm/{n}{en}.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>{t}</h3><p>{d}</p></figcaption></figure>' for n,t,d in x('v'))}</div>
-  <div class="flg">{''.join(f'<div><img src="{r}img/fl-{n}.svg" alt="" width="400" height="250" loading="lazy"><h3>{t}</h3><p>{d}</p></div>' for n,t,d in x('g'))}</div>
   <div class="minis" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">{''.join(f'<div><b>{t}</b><span>{d}</span></div>' for t,d in x('m'))}</div>
 </div></section>
 

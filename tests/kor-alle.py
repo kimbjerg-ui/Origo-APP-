@@ -79,13 +79,17 @@ try:
             cov = pg.evaluate("[...document.querySelectorAll('img.th')].map(i=>i.getAttribute('src'))")
             ok(f'[{lang}] Kapitelbilleder findes', all(os.path.exists(x) for x in cov), str(cov))
             ok(f'[{lang}] Hvert studie har mindst 5 patienter med hovedrollen', pg.evaluate("Object.keys(OB.KERNE).every(u=>OB.DAGENS[0].filter(c=>c.hold[0][0]===u).length>=5)"))
-            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg'].includes(h)||OB.KERNE[u].includes(h)]))")
+            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg','labsvar'].includes(h)||OB.KERNE[u].includes(h)]))")
             fe = [x for x in fs if x[3] != 4 or x[4] != 4 or not x[5] or not os.path.exists(f'img/fl-{x[2]}.svg')]
             ok(f'[{lang}] Studiernes forsidefelter findes', len(fs) == 28 and not fe, str(fe))
             prg = pg.evaluate("OB.PROGRAM.flatMap(L=>L.map(x=>x.oev.length===6&&x.oev.filter(o=>o.p===2).length>=3&&[x.maal,x.dosis,x.just].every(a=>a.length===3&&a.filter(b=>b.p===2).length===1&&a.every(b=>b.t&&b.h))&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
             ok(f'[{lang}] Byg et program er helt', not prg, str(prg))
             und = pg.evaluate("OB.UNDERSOEG.flatMap((L,i)=>L.map(x=>[x.spm,x.test].every(A=>A.length===6&&A.filter(a=>a.p===2).length>=3&&A.every(a=>a.t&&a.s&&a.h))&&[x.fare.a,x.konk].every(A=>A.length===3&&A.filter(a=>a.p===2).length===1&&A.every(a=>a.t&&a.h))&&x.grund&&x.husk&&(!x.proeve||OB.PROEVE[i].some(p=>p.id===x.proeve))&&OB.ANSIGT.undersoeg[x.id]&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
             ok(f'[{lang}] Undersøg en patient er hel', not und, str(und))
+            lab = pg.evaluate("OB.LABSVAR.flatMap(L=>L.map(x=>x.tjek.length===5&&x.tjek.filter(a=>a.p===2).length>=3&&x.tjek.every(a=>a.t&&a.s&&a.h)&&x.aarsag.length===4&&new Set(x.aarsag.map(a=>a.k)).size===4&&x.gor.length===3&&x.gor.filter(a=>a.p===2).length===1&&x.svar.every(r=>r.n.length>2&&Math.abs(r.nu)<=3&&Math.abs(r.foer)<=3)&&x.husk&&OB.ANSIGT.labsvar[x.id]&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean).concat(OB.LABMOENSTRE.flatMap((L,i)=>L.filter(m=>!OB.LABAARSAG[i][m.k]||!OB.LABAARSAG[i][m.k].f).map(m=>m.k)))")
+            ok(f'[{lang}] Find fejlen i prøvesvaret er hel', not lab, str(lab))
+            labl = pg.evaluate("OB.LABSVAR.map(L=>L.filter(x=>x.gor.find(a=>a.p===2).t.length===Math.max(...x.gor.map(a=>a.t.length))).length/L.length)")
+            ok(f'[{lang}] Find fejlen i prøvesvaret: det rigtige svar er sjældent det længste', max(labl) <= .4, str(labl))
             laengst = pg.evaluate("OB.UNDERSOEG.map(L=>{const A=L.flatMap(x=>[x.fare.a,x.konk]);return A.filter(o=>o.find(a=>a.p===2).t.length===Math.max(...o.map(a=>a.t.length))).length/A.length})")
             ok(f'[{lang}] Undersøg en patient: det rigtige svar er sjældent det længste', max(laengst) <= .4, str(laengst))
             med = pg.evaluate("OB.MEDREGN.flatMap(t=>[0,1].flatMap(s=>Array.from({length:200},()=>{const en=document.documentElement.lang==='en',f=x=>x.toLocaleString(en?'en-GB':'da-DK',{maximumFractionDigits:4}),o=OB.MEDLAV(t,s,(d,e)=>en?e:d,f);return o.svar>0&&OB.MEDTJEK(o,OB.MEDTAL(f(o.svar),en),o.enh[0])===''&&o.fejl.every(([x,k])=>OB.MEDFEJL[k]&&OB.MEDTJEK(o,x,o.enh[0]))&&!/undefined|NaN/.test(JSON.stringify(o))?0:t.id+s}))).filter(Boolean)")
@@ -199,6 +203,17 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         c = b.new_context(viewport={'width': 390, 'height': 780}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:'syg'}))}"); pg.goto(U + 'app.html#sygeplejebilleder-2'); pg.wait_for_selector('.ptx', timeout=9000)
         r = pg.evaluate("async()=>{const {plantekst}=await import('./plantekst.js?v=1'),o=[];const u=[...new Set(Object.values(OB.LEKTIONER).flat().flatMap(l=>l.plancher||[]).map(i=>(OB.PLANCHER[i]||{}).src).filter(s=>/\\.svg$/.test(s||'')))];for(const x of u)if(!(await plantekst(x)).length)o.push(x);return o}")
         ok('Teksten kan læses ud af alle skemaer', not r, str(r[:6])); pg.click('.ptx summary'); ok('Telefonen viser teksten på et skema', '112' in pg.inner_text('.ptx')); c.close()
+        # Velkomstsidens kort går direkte til øvelsen på det rigtige sprog, og siden Øvelser viser alle øvelser
+        vf = []
+        for s in ('', 'en/'):
+            c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + s); H = pg.evaluate("[...document.querySelectorAll('#oev a')].map(a=>a.href)")
+            for h in H:
+                pg.goto('about:blank'); pg.goto(h); pg.wait_for_timeout(900)
+                if pg.evaluate("location.hash") != '#' + h.split('#')[1] or pg.locator('[role=dialog]:visible').count() or len(pg.inner_text('#app')) < 60: vf.append(h)
+            vf += [] if len(H) == 7 else [f'{s} {len(H)} kort']; c.close()
+        ok('Velkomstsidens kort åbner den rigtige øvelse med det samme', not vf, str(vf))
+        c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'syg'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
+        x = pg.locator('.ovp').inner_text(); ok('Øvelser viser alle ni øvelser på engelsk', pg.locator('.ovp a').count() == 9 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
         # 4. Anatomi-quizzen er synlig, hvor anatomi er kernestof
         fs = []
         for u, vent in (('fys', 'stor'), ('erg', 'stor'), ('med', 'stor'), ('rad', 'stor'), ('syg', 'link'), ('sosu', 'link'), ('bio', '')):

@@ -128,9 +128,11 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding-top:34px;padding-bottom:44px}section{padding:52px 0}.tre{grid-template-columns:1fr}.tre img{max-width:300px;margin:0 auto}.tre figcaption{text-align:center}.prov{padding:20px}}
 
 /* felter */
-.flg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}.flg div{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);padding-bottom:16px}.flg img{display:block;width:100%;height:auto}.flg h3{font-size:20px;margin:14px 16px 4px}.flg p{margin:0 16px;color:var(--ink2);font-size:15px}
+.flg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.flg a{display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--s1);color:var(--ink);text-decoration:none;padding-bottom:18px}.flg a:hover{border-color:var(--acc)}.flg img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}.flg h3{font-size:21px;margin:16px 18px 6px}.flg p{margin:0 18px;color:var(--ink2);font-size:15.5px;line-height:1.5}
+.krb{position:relative;display:block;border-radius:22px;overflow:hidden;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:#14110d}.krb:hover{border-color:var(--acc)}.krb>img{display:block;width:62%;height:auto;margin-left:auto;aspect-ratio:1320/840;object-fit:cover}.krb>span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:0 5%;max-width:470px}.krb b{font:600 clamp(28px,4vw,42px)/1.08 var(--serif)}.krb span span{color:var(--ink2);font-size:18px}.krb i{font:600 16px var(--sans);background:var(--acc);color:var(--on-acc);border-radius:999px;padding:12px 20px;margin-top:6px}
 .visa{display:none}
 @media (max-width:900px){.flg{grid-template-columns:1fr 1fr;gap:12px}}
+@media (max-width:760px){.krb>img{width:100%}.krb>span{position:static;padding:4px 20px 24px;max-width:none}.flg h3{font-size:18px;margin:12px 13px 4px}.flg p{margin:0 13px;font-size:14.5px;line-height:1.4}}
 @media (max-width:760px){#stL.faa li:nth-child(n+9){display:none}#stL{margin-bottom:12px}.faa+.visa{display:inline-flex;margin:0 10px 12px 0}}
 </style>
 </head>
@@ -156,6 +158,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
   </div>
 </div>
 
+<section id="oev"><div class="wrap">
+  <h2>Øv dig på det, du skal kunne</h2><p class="sub">Ingen lange tekster først. Du vælger, prøver og ser med det samme, hvad der sker.</p>
+  <a class="krb" href="app.html#kroppen"><img src="img/kroppen.webp" alt="" width="1320" height="840" loading="lazy"><span><b>Skræl kroppen lag for lag</b><span>Drej kroppen i 3D, tryk på en muskel, og se udspring, hæfte, nerve og funktion.</span><i>Åbn kroppen i 3D</i></span></a>
+  <div class="flg"><a href="app.html#medregn"><img src="img/fl-medregn.svg" alt="" width="400" height="250" loading="lazy"><h3>Medicinregning</h3><p>Læs ordinationen, find tallene, og regn trin for trin. Origo ser, hvor det går galt.</p></a><a href="app.html#undersoeg"><img src="img/fl-undersoeg.svg" alt="" width="400" height="250" loading="lazy"><h3>Undersøg en patient</h3><p>Vælg dine spørgsmål og test, og forklar, hvad du tror.</p></a><a href="app.html#foelg"><img src="img/foelg-agnete.svg" alt="" width="400" height="250" loading="lazy"><h3>Følg en patient en hel dag</h3><p>Dine valg bestemmer, hvordan Agnetes dag går.</p></a><a href="app.html#samtale"><img src="img/fl-samtale.svg" alt="" width="400" height="250" loading="lazy"><h3>Øv en samtale</h3><p>Vælg dit svar, og se, hvordan patienten reagerer.</p></a><a href="app.html#proeve"><img src="img/fl-eksamen.svg" alt="" width="400" height="250" loading="lazy"><h3>Øv dig til eksamen</h3><p>Få en case, og svar højt på tid.</p></a><a href="app.html#lommekort"><img src="img/fl-lommekort.svg" alt="" width="400" height="250" loading="lazy"><h3>Lommekort</h3><p>Korte tjeklister til praktikken. Virker også uden net.</p></a></div>
+</div></section>
+
 <section id="studie"><div class="wrap">
   <h2>Det, dit studie har brug for</h2><p class="sub">Vælg dit studie. Så står det vigtigste for dig først, og resten kan du stadig finde.</p>
   <div class="stv" role="group" aria-label="Dit studie"><button type="button" data-u="fys" aria-pressed="true">Fysioterapi</button><button type="button" data-u="syg" aria-pressed="false">Sygepleje</button><button type="button" data-u="sosu" aria-pressed="false">SOSU</button><button type="button" data-u="erg" aria-pressed="false">Ergoterapi</button><button type="button" data-u="med" aria-pressed="false">Medicin</button><button type="button" data-u="rad" aria-pressed="false">Radiografi</button><button type="button" data-u="bio" aria-pressed="false">Bioanalytik</button></div>
@@ -166,8 +174,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14px;color
 <section id="saadan"><div class="wrap">
   <h2>Sådan virker det</h2><div style="height:26px"></div>
   <div class="tre"><figure><img src="img/skaerm/forside.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Mød dagens patient</h3><p>Der er én ny patient hver dag. Læs, hvad der sker, og gæt, hvad det kan være.</p></figcaption></figure><figure><img src="img/skaerm/hold.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Se det med flere faglige øjne</h3><p>Hvad gør fysioterapeuten, lægen eller sygeplejersken? Dit eget fag står øverst, når det er med.</p></figcaption></figure><figure><img src="img/skaerm/kort.webp" alt="" width="585" height="1080" loading="lazy"><figcaption><h3>Gå i dybden, når du har tid</h3><p>Hver lektion findes som små kort med billeder og spørgsmål. Det, du glemmer, kommer igen.</p></figcaption></figure></div>
-  <div class="flg"><div><img src="img/fl-samtale.svg" alt="" width="400" height="250" loading="lazy"><h3>Øv en samtale</h3><p>Vælg dit svar, og se, hvordan patienten reagerer.</p></div><div><img src="img/fl-program.svg" alt="" width="400" height="250" loading="lazy"><h3>Byg et program</h3><p>Vælg øvelser til en person, og se, om det holder ugen efter.</p></div><div><img src="img/fl-eksamen.svg" alt="" width="400" height="250" loading="lazy"><h3>Øv dig til eksamen</h3><p>Få en case, og svar højt på tid.</p></div><div><img src="img/fl-lommekort.svg" alt="" width="400" height="250" loading="lazy"><h3>Lommekort</h3><p>Korte tjeklister til praktikken. Virker også uden net.</p></div></div>
-  <div class="minis" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div><b>3D-modeller</b><span>Drej kroppen, og skræl musklerne af lag for lag.</span></div><div><b>Dine egne slides</b><span>Læg en PowerPoint eller PDF ind, og lav kort ud fra den.</span></div></div>
+  <div class="minis" style="margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div><b>Dine egne slides</b><span>Læg en PowerPoint eller PDF ind, og lav kort ud fra den.</span></div></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
