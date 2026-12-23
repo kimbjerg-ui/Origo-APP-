@@ -1,0 +1,5 @@
+// skriv Origos nuværende knogler ud som rå punkter og trekanter
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer'; import fs from 'fs'; await MeshoptDecoder.ready;
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});const j=JSON.parse(fs.readFileSync(new URL('../3d/skelet.json', import.meta.url),'utf8')),res={};j.buffers.forEach((b,i)=>{if(b.uri?.startsWith('data:')){res['b'+i]=new Uint8Array(Buffer.from(b.uri.split(',')[1],'base64'));b.uri='b'+i}});
+const d=await io.readJSON({json:j,resources:res}),o={};for(const n of d.getRoot().listNodes()){const m=n.getMesh();if(!m)continue;const M=n.getWorldMatrix(),p=m.listPrimitives()[0],a=p.getAttribute('POSITION'),v=[0,0,0],P=[];for(let i=0;i<a.getCount();i++){a.getElement(i,v);P.push([0,1,2].map(r=>+(M[r]*v[0]+M[4+r]*v[1]+M[8+r]*v[2]+M[12+r]).toFixed(6)))}o[n.getName()]={P,I:[...p.getIndices().getArray()]}}
+fs.writeFileSync(process.argv[2],JSON.stringify(o));
