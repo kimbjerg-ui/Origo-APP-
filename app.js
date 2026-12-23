@@ -1,7 +1,7 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=71';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=93';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=94';
 import { mount } from './viewer3d.js';
-import { eksamen, eksForLekt } from './eksamen.js';
+import { eksamen, eksForLekt, tjekKode } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
 import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=73';
@@ -28,7 +28,7 @@ new MutationObserver(() => { const d = document.getElementById('acc'); if (d && 
 startSprog();
 {
 const OB = window.OB;
-const REN = window.OVB_CONFIG?.variant === 'ren';
+const REN = window.OVB_CONFIG?.variant === 'ren', HOLD = REN && !!window.OVB_CONFIG.hold, EKSM = !REN || HOLD; // HOLD: holdkoden er godkendt, og anatomi- og eksamensstoffet fra holdet vises
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -73,7 +73,7 @@ const kapSyn3 = k => kapSyn(k) || (!!k && !!k.kun3d && kapSyn({ ...k, skjult: fa
 // Lag: hvert kapitel hører til ét fag, og hver uddannelse har kerne (K), tværfagligt (T) eller skjult (-) pr. fag. Se data/faggrupper.js.
 // Har man valgt et studie, vises stof fra andre studier ingen steder (menuer, søgning, øvelser, Spørg). Et direkte link virker stadig. Uden valgt uddannelse, eller med 'andre', vises alt.
 const fagAf = id => (OB.FAGOMR || []).find(f => f.kaps.includes(id));
-const lagAf = k => { const t = OB.LAG && OB.LAG[S.udd]; if (!S.udd || !t || !k) return 'K'; if (andetStudie(k)) return '-'; const f = fagAf(k.id), l = f ? (t[f.id] || 'T') : 'T', kerne = kerneFor(); return kerne ? (kerne.includes(k.id) ? 'K' : l === '-' ? '-' : 'T') : l; };
+const lagAf = k => { if (k && k.hold) return 'K'; const t = OB.LAG && OB.LAG[S.udd]; if (!S.udd || !t || !k) return 'K'; if (andetStudie(k)) return '-'; const f = fagAf(k.id), l = f ? (t[f.id] || 'T') : 'T', kerne = kerneFor(); return kerne ? (kerne.includes(k.id) ? 'K' : l === '-' ? '-' : 'T') : l; };
 const andetStudie = k => !!FAGN[S.udd] && !!(OB.KUN || {})[k.id] && !OB.KUN[k.id].includes(S.udd);
 const mitKap = k => kapSyn(k) && lagAf(k) !== '-';
 const mitFag = f => !FAGN[S.udd] || (Array.isArray(f) ? !f.length || f.includes(S.udd) : f === 'alle' || f === S.udd);
@@ -82,7 +82,8 @@ const FORST_ALLE = ['fysiologi', 'kredslob', 'patologi', 'farmakologi', 'fordoej
 const FORST_UDD = { rad: ['straaling', 'billeddiag', 'snitanatomi', 'nuklear', 'fysiologi', 'kredslob'], bio: ['blodimmun', 'kemi', 'labteknik', 'haemostase', 'fysiologi', 'patologi'] };
 const FORST_LISTE = () => FORST_UDD[S.udd] || FORST_ALLE;
 // Andre uddannelser end fysioterapi får fysiologi, kredsløb, patologi og fordøjelse først.
-const kapListe = () => { const l = OB.KAPITLER.filter(k => kapSyn(k) && lagAf(k) === 'K'); const FORST = kerneFor() || FORST_LISTE(); return kerneFor() || ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
+const kapListe = () => { const l = kapListeInd(); return HOLD ? [...l.filter(k => k.hold), ...l.filter(k => !k.hold)] : l; }; // holdets kapitler står først
+const kapListeInd = () => { const l = OB.KAPITLER.filter(k => kapSyn(k) && lagAf(k) === 'K'); const FORST = kerneFor() || FORST_LISTE(); return kerneFor() || ikkeFys() ? [...l.filter(k => FORST.includes(k.id)).sort((a, b) => FORST.indexOf(a.id) - FORST.indexOf(b.id)), ...l.filter(k => !FORST.includes(k.id))] : l; };
 const fagGrupper = list => {
   const F = OB.FAGOMR || [], ud = [];
   for (const f of F) { const ks = list.filter(k => f.kaps.includes(k.id)); if (ks.length) ud.push([f.navn, ks, list.indexOf(ks[0])]); }
@@ -200,7 +201,8 @@ async function push() {
     if (error) throw error; synk(CLOUD.user.id); setCloud('ok'); gruppeSync(GCTX());
   } catch (e) { setCloud('fejl'); }
 }
-async function pull() {
+async function pull() { await pullInd(); holdAuto(); }
+async function pullInd() {
   setCloud('henter');
   try {
     const { data, error } = await CLOUD.sb.from('fremgang').select('data').eq('user_id', CLOUD.user.id).maybeSingle();
@@ -301,12 +303,12 @@ function konto(mode) {
     if (e.target === d || e.target.closest('[data-x]')) return close();
     const sw = e.target.closest('[data-sw]'); if (sw) { e.preventDefault(); return konto(sw.dataset.sw); }
     if (e.target.closest('[data-hent]')) { const m = $('.accm', d); m.textContent = 'Samler dine data …'; m.textContent = await hentMine() ? 'Filen er hentet til din enhed.' : 'Noget kunne ikke hentes. Prøv igen, når du har net.'; return; }
-    if (e.target.closest('[data-out]')) { await CLOUD.sb.auth.signOut(); await filLogUd(); try { localStorage.removeItem(KEY); localStorage.removeItem(SYNK); } catch (x) {} location.hash = '#hjem'; location.reload(); }
+    if (e.target.closest('[data-out]')) { await CLOUD.sb.auth.signOut(); await filLogUd(); try { localStorage.removeItem(KEY); localStorage.removeItem(SYNK); localStorage.removeItem('origo-hold'); } catch (x) {} location.hash = '#hjem'; location.reload(); }
     if (e.target.closest('[data-del]')) {
       const m = $('.accm', d); m.textContent = 'Sletter …';
       const { error } = await CLOUD.sb.rpc('slet_mig');
       if (error) { m.textContent = ERR(error.message); return; }
-      await CLOUD.sb.auth.signOut(); await filLogUd(); try { localStorage.removeItem(KEY); localStorage.removeItem(SYNK); } catch (x) {} location.hash = '#hjem'; location.reload();
+      await CLOUD.sb.auth.signOut(); await filLogUd(); try { localStorage.removeItem(KEY); localStorage.removeItem(SYNK); localStorage.removeItem('origo-hold'); } catch (x) {} location.hash = '#hjem'; location.reload();
     }
   });
   const f = $('form', d);
@@ -1075,10 +1077,11 @@ function home() {
   <details class="mere"><summary>Mere i Origo</summary>
   ${REN ? `<a class="exban" href="#mundtlig"><span><span class="eyebrow">Eksamen · mundtlig</span><b>Mundtlig anatomi</b><span class="mut">Træk en region eller et spørgsmål, svar på tid, og tjek dig selv mod stikord.</span></span><span class="btn line">Åbn →</span></a>` : ''}
   ${REN ? `<a class="exban" href="#synopsis"><span><span class="eyebrow">Eksamen · holdtræning</span><b>Synopsis-hjælper til holdtræning</b><span class="mut">Vælg målgruppe og træningsform, og få hjælp til synopsis og eksamination.</span></span><span class="btn line">Åbn →</span></a>` : ''}
-  ${!REN && semOn(2) ? `<a class="exban" href="#eksamen"><span><span class="eyebrow">Eksamen · 2. semester</span><b>Regioner, generelle spørgsmål, fysiologi og prøveeksamen</b><span class="mut">Modelbesvarelser, stikord og mundtlig træning på tid.</span></span><span class="btn line">Åbn eksamen →</span></a>` : ''}
+  ${EKSM && semOn(2) ? `<a class="exban" href="#eksamen"><span><span class="eyebrow">Eksamen · 2. semester</span><b>Regioner, generelle spørgsmål, fysiologi og prøveeksamen</b><span class="mut">Modelbesvarelser, stikord og mundtlig træning på tid.</span></span><span class="btn line">Åbn eksamen →</span></a>` : ''}
+  ${REN && !HOLD && ['fys', ''].includes(S.udd || '') ? `<a class="exban" href="#hold"><span><span class="eyebrow">Holdkode</span><b>Åbn stoffet fra dit hold</b><span class="mut">Anatomikapitler, eksamensspørgsmål og forelæsninger.</span></span><span class="btn line">Skriv koden</span></a>` : ''}
   <a class="exban" href="#overblik"><span><span class="eyebrow">Dit overblik</span><b>Se, hvad der sidder, og hvad du skal øve</b><span class="mut">Fremgang pr. kapitel, styrker og svagheder og dine næste skridt.</span></span><span class="btn line">Åbn overblikket →</span></a>
   ${!REN && semOn(2) ? `<a class="exban" href="#synopsis"><span><span class="eyebrow">Eksamen · 2. semester · del 1</span><b>Synopsis-hjælper til holdtræning</b><span class="mut">Vælg målgruppe og træningsform, og få hjælp til synopsis og eksamination.</span></span><span class="btn line">Åbn hjælperen →</span></a>` : ''}
-  ${!REN && (semOn(2) || semOn(3)) ? `<a class="exban" href="#eks/fys"><span><span class="eyebrow">Eksamen · 3. semester · humanfysiologi</span><b>Fysiologi-eksamen: de kendte spørgsmål</b><span class="mut">Kredsløb, åndedræt, muskler, træning og stofskifte med stikord, modelbesvarelser og quiz.</span></span><span class="btn line">Åbn</span></a>` : ''}
+  ${EKSM && (semOn(2) || semOn(3)) ? `<a class="exban" href="#eks/fys"><span><span class="eyebrow">Eksamen · 3. semester · humanfysiologi</span><b>Fysiologi-eksamen: de kendte spørgsmål</b><span class="mut">Kredsløb, åndedræt, muskler, træning og stofskifte med stikord, modelbesvarelser og quiz.</span></span><span class="btn line">Åbn</span></a>` : ''}
 ${S.tur ? '' : '<button type="button" class="turk" id="turStart"><b>Ny her?</b><span>Tag en rundtur på 30 sekunder</span></button>'}
   <h3 style="margin:18px 0 8px;font-size:17px">Anatomiske billeder og 3D</h3>
   ${(() => { const S8 = [['skeleton', 'Skelet', 'sv-skelet'], ['heart-organ', 'Hjerte', 'sv-hjerte-snit'], ['lungs', 'Lunger', 'sv-lunger'], ['neurology', 'Hjerne', 'sv-hjerne'], ['nerve', 'Nerver', 'sv-nerve'], ['stomach', 'Fordøjelse', 'sv-fordojelse'], ['kidneys', 'Nyrer', 'sv-nyre'], ['ear', 'Øre', 'sv-oere']].filter(x => OB.PLANCHER[x[2]]); return S8.length ? `<div class="osys" role="group" aria-label="Organsystemer">${S8.map(x => `<button type="button" class="os" data-pl="${x[2]}"><i style="--ic:url(ikoner/hi/${x[0]}.svg)"></i><span>${x[1]}</span></button>`).join('')}</div>` : ''; })()}
@@ -1988,7 +1991,7 @@ function snippet(b, ws) {
 }
 function sog() {
   TRACK('soeg');
-  if (!REN && !OB.EKS && !sog.loading) { sog.loading = true; const sc = document.createElement('script'); sc.src = 'data/eksamen.js'; sc.onload = () => { EIDX = null; $('#sQ')?.dispatchEvent(new Event('input')); }; document.head.append(sc); }
+  if (EKSM && !OB.EKS && !sog.loading) { sog.loading = true; const sc = document.createElement('script'); sc.src = 'data/eksamen.js'; sc.onload = () => { EIDX = null; $('#sQ')?.dispatchEvent(new Event('input')); }; document.head.append(sc); }
   const { d, close } = dialog(`<div class="sogh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sQ" type="search" autocomplete="off" spellcheck="false" placeholder="Søg i alt, fx rotatormanchet eller n. ulnaris" aria-label="Søg i Origo" aria-controls="sRes" autofocus><button class="pill" type="button" data-x>Luk</button></div>
     <div id="sRes" class="sres" role="region" aria-live="polite"></div>`, 'sog');
   const inp = $('#sQ'), res = $('#sRes'); let hits = [];
@@ -2026,7 +2029,32 @@ function sog() {
 }
 
 // ---------- router ----------
-const eksLoad = () => REN || OB.EKS ? Promise.resolve() : (eksLoad.p ||= new Promise(r => { const sc = document.createElement('script'); sc.src = 'data/eksamen.js'; sc.onload = sc.onerror = r; document.head.appendChild(sc); }));
+// ---------- holdkode ----------
+// Koden kontrolleres ved at låse data/privat.bin op. Den gemmes på profilen, så stoffet også åbner på ens andre enheder.
+async function holdProev(kode) {
+  let ok = false;
+  try { ok = await tjekKode(kode); } catch (e) { throw new Error('net'); }
+  if (ok) try { localStorage.setItem('origo-hold', '1'); } catch (e) {}
+  return ok;
+}
+async function holdAuto() { if (!REN || HOLD || !S.holdkode) return; try { if (await holdProev(S.holdkode)) location.reload(); } catch (e) {} }
+function holdside() {
+  const sagt = HOLD ? `<p class="lead">Holdets stof er åbent på denne enhed.</p><div class="accr"><a class="btn acc" href="#eksamen">Åbn eksamensstoffet</a><a class="btn" href="#laer">Se kapitlerne</a><button type="button" class="btn" id="hLuk">Skjul det igen</button></div>`
+    : `<p class="lead">Har du fået en holdkode, åbner den anatomikapitlerne, eksamensspørgsmålene og forelæsningerne fra dit hold.</p>
+    <form class="elockf" id="hForm"><input id="hKode" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Holdkode" aria-label="Holdkode" required><button class="btn acc">Lås op</button><span class="elockm" id="hSvar" role="status"></span></form>
+    <p class="mut small">Koden er kun til dig, der går på holdet. Del den ikke med andre. Har du en profil, og er du logget ind, åbner stoffet også på dine andre enheder.</p>`;
+  app.innerHTML = `<article class="prose"><div class="kick">Holdkode</div><h1>Stof fra dit hold</h1>${sagt}</article>`;
+  const f = $('#hForm'), luk = $('#hLuk');
+  if (luk) luk.onclick = () => { S.holdkode = ''; save(); try { localStorage.removeItem('origo-hold'); } catch (e) {} setTimeout(() => location.reload(), 400); };
+  if (f) f.onsubmit = async e => {
+    e.preventDefault(); const m = $('#hSvar'), b = $('button', f), kode = $('#hKode').value.trim().toLowerCase(); b.disabled = true; m.textContent = 'Låser op …';
+    try {
+      if (!await holdProev(kode)) { m.textContent = 'Koden passer ikke. Tjek stavningen.'; b.disabled = false; return; }
+      S.holdkode = kode; save(); if (CLOUD.user) await push(); m.textContent = 'Koden passer. Åbner …'; location.hash = '#hold'; location.reload();
+    } catch (x) { m.textContent = 'Stoffet kunne ikke hentes. Prøv igen, når du har net.'; b.disabled = false; }
+  };
+}
+const eksLoad = () => !EKSM || OB.EKS ? Promise.resolve() : (eksLoad.p ||= new Promise(r => { const sc = document.createElement('script'); sc.src = 'data/eksamen.js'; sc.onload = sc.onerror = r; document.head.appendChild(sc); }));
 function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
@@ -2035,7 +2063,8 @@ function route() {
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) (kv ? lessonKort : lesson)(les[0], les[1]);
   else if (kap) { TRACK('kapitel_aabnet', h); chapter(h); }
-  else if (REN && (h === 'eksamen' || h.startsWith('eks/'))) location.hash = '#mundtlig';
+  else if (h === 'hold') holdside();
+  else if (!EKSM && (h === 'eksamen' || h.startsWith('eks/'))) location.hash = '#mundtlig';
   else if (DAG() && (h === 'dagens' || h.startsWith('dagens/'))) { const ven = DAG().find(c => c.id === h.slice(7)); dagens(h === 'dagens/ekstra', ven); }
   else if (h === 'lommekort' || h.startsWith('lommekort/')) lommekort(h.slice(10));
   else if (h === 'program' || h.startsWith('program/')) program(PRGCTX(), h.slice(8));
@@ -2076,7 +2105,7 @@ function route() {
   else home();
   window.scrollTo(0, 0);
 }
-if (REN) $('nav.main a[data-r=eksamen]')?.remove();
+if (!EKSM) $('nav.main a[data-r=eksamen]')?.remove();
 addEventListener('hashchange', route);
 $('#chips').addEventListener('click', e => { if (e.target.closest('.fbk')) feedback(); });
 $('#sogBtn').onclick = () => sog();

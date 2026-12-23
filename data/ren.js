@@ -69,6 +69,10 @@ OB.REN = {
 (function () {
   const C = window.OVB_CONFIG || (window.OVB_CONFIG = {}), R = OB.REN;
   if (C.variant !== 'ren') return;
+  // Holdkode: er den godkendt på denne enhed (se #hold i app.js), vises anatomikapitlerne og eksamensstoffet fra betaen også.
+  let hold = false; try { hold = localStorage.getItem('origo-hold') === '1'; } catch (e) {}
+  C.hold = hold;
+  if (hold) { for (const k of OB.KAPITLER) if (R.kapitler[k.id] !== true) k.hold = true; return; }
   C.kpMateriale = false;
   for (const k of OB.KAPITLER) if (R.kapitler[k.id] !== true) { k.skjult = true; if (R.d3 && k.r3d) k.kun3d = true; }
   for (const [id, p] of Object.entries(OB.PLANCHER)) {

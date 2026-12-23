@@ -187,3 +187,9 @@ Skal ses igennem af en fysioterapeut:
 - Lig. talofibulare posterius findes ikke i kilden. Det står på siden.
 - Bevægelserne: ankelled -20 til 40 grader, subtalart led -10 til 20 grader om en skrå akse (42 grader op, cirka 20 grader indad), tæer op til 60 grader. Ledbåndene følger knoglerne, men modellen regner ikke på, hvor stramme de er.
 - Modellen kalder den forreste del af deltabåndet både tibiotalar og tibiospring. Hvilket navn skal bruges?
+
+## Holdets stof bag holdkoden (23. dec. 2026)
+
+Siden `#hold` åbner stoffet fra betaen, når holdkoden passer: de syv anatomikapitler, eksamensområdet (`data/eksamen.js`: 13 regioner, 12 generelle spørgsmål, 20 fysiologispørgsmål og prøveeksamener) og forelæsningerne (`data/privat.bin`, låst med samme holdkoder som i betaen).
+- Kun til dem, der går på holdet. I salgsversionen skal `data/privat.bin` og `data/eksamen.js` tages ud.
+- Modelbesvarelserne følger forelæsningerne og er ikke fagligt godkendt. De skal ses igennem af underviseren i anatomi.

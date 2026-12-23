@@ -91,6 +91,8 @@ async function unlock(code) {
   for (const [id, full] of Object.entries(P.EXP)) { const i = OB.EKS.EX.findIndex(x => x.id === id); i >= 0 ? (OB.EKS.EX[i] = full) : OB.EKS.EX.push(full); }
   PRIVAT = true; return true;
 }
+// Bruges af #hold i app.js: passer koden, er forelæsningsmaterialet låst op, og resten af holdets stof kan slås til.
+export async function tjekKode(code) { await load(); const C = window.OVB_CONFIG, foer = C.kpMateriale; C.kpMateriale = true; try { return await unlock(code); } finally { C.kpMateriale = foer; } }
 function lockBox() {
   if (!KP()) return '';
   return `<section class="eblock elock card"><div><span class="eyebrow">Kun for holdet</span><h2>Forelæsninger og ordbog</h2>

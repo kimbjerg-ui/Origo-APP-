@@ -216,6 +216,17 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             ok(f'I dybden, {_o}: alle dele har navn, tekst på to sprog og plads i et tema', not r[1], f'{r[0]} dele ' + str(r[1][:8]))
         r = pg.evaluate("""async()=>{const M=await import('./bevaeg.js?v=3'),o=[];for(const k in M.OMVENDT){const x=JSON.stringify(M.OMVENDT[k]),m=x.match(/o_[a-z]+/g)||[];if(!M.BEV[k])o.push('ukendt '+k);for(const b of m)if(!M.BEV[b])o.push('ukendt '+b)}return [Object.keys(M.OMVENDT).length,o]}""")
         ok('Punctum fixum og mobile: alle omvendte bevægelser findes', r[0] > 8 and not r[1], str(r))
+        # Holdkoden: forkert kode åbner intet, og med godkendt kode vises de syv anatomikapitler og eksamensstoffet
+        hk = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); hp = hk.new_page(); hf = []; hp.on('pageerror', lambda e: hf.append(str(e)[:120])); hp.goto(U + 'sw.js')
+        hp.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('oevebord2',JSON.stringify({udd:'fys'}))}"); hp.goto(U + 'app.html#eksamen'); hp.wait_for_timeout(900); h1 = hp.evaluate('location.hash')
+        hp.goto(U + 'app.html#hold'); hp.fill('#hKode', 'ikke-en-rigtig-kode'); hp.click('#hForm button'); hp.wait_for_function("/passer ikke/.test(document.querySelector('#hSvar').textContent)", timeout=20000)
+        ok('Holdkode: uden den rigtige kode er stoffet lukket', h1 == '#mundtlig' and hp.evaluate("!localStorage.getItem('origo-hold')&&OB.KAPITLER.filter(k=>k.skjult).length===7"), h1)
+        hp.evaluate("localStorage.setItem('origo-hold','1')"); hs = []
+        hp.goto('about:blank'); hp.goto(U + 'app.html#eksamen'); hp.wait_for_selector('a[href="#eks/r1"]', timeout=20000)
+        for h in hp.evaluate("[...new Set([...document.querySelectorAll('#app a[href^=\"#eks/\"]')].map(a=>a.getAttribute('href')))].concat(OB.KAPITLER.filter(k=>k.hold).flatMap(k=>['#'+k.id,...OB.LEKTIONER[k.id].map((_,i)=>'#'+k.id+'-'+(i+1))]))"):
+            hp.goto(U + 'app.html' + h); hp.wait_for_timeout(250)
+            if hp.evaluate('location.hash') != h or len(hp.inner_text('#app')) < 200 or hp.evaluate('document.documentElement.scrollWidth-innerWidth') > 0: hs.append(h)
+        ok('Holdkode: anatomikapitler og eksamensstof åbner uden fejl', not hs and not hf, f'{hs} {hf[:3]}'); hk.close()
         with pg.expect_download() as _d: pg.goto(U + 'app.html#privatliv'); pg.click('#hentMine')
         import json as _j; _x = _j.load(open(_d.value.path(), encoding='utf-8')); ok('Hent mine data giver én fil med fremgangen', _x['app'] == 'Origo' and 'fremgang_paa_enheden' in _x and 'paa_profilen' not in _x, str(list(_x)))
         c.close(); _m = re.search(r"const MOBIL = new Set\('([^']+)'", open(f'{ROD}/app.js', encoding='utf-8').read()).group(1).split()
