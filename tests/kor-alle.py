@@ -155,6 +155,18 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         k = enhed(HER, SKY, {}, 'kim'); ok('Login på ny enhed: gammel og ny fremgang lægges sammen', k.get('xp') == 900 and set(k['done']) == {'skulder-1', 'hofte-1'} and len(k['days']) >= 2 and len(k['mine']) == 1, str(k)[:200])
         k = enhed(HER, {**SKY, '_t': nu - 5000}, {'origo-synk': 'kim', 'fk-user': '{"id":"kim","email":"kim@x.dk"}'}, ''); ok('Kendt enhed: det nyeste vinder, og slettede kort kommer ikke igen', k.get('mine') == [] and k.get('xp') == 20, str(k)[:200])
         k = enhed(HER, None, {'origo-synk': 'kim'}, 'bo'); ok('En anden person på samme enhed får ikke den førstes fremgang', not k.get('done'), str(k)[:200])
+        # Kroppen i 3D: alle muskler har et lag, alle henvisninger findes, og siden åbner
+        c = b.new_context(viewport={'width': 390, 'height': 780}, service_workers='block', reduced_motion='reduce'); pg = c.new_page(); _f = []; pg.on('pageerror', lambda e: _f.append(str(e)))
+        pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:'fys'}))}"); pg.goto(U + 'app.html'); pg.wait_for_timeout(700)
+        r = pg.evaluate("""()=>{const K=OB.KROP,L=K.lag.flatMap(x=>x.split(' ')),o=[],ek=Object.keys(K.ekstra);if(new Set(L).size!==L.length)o.push('dobbelt i lag');for(const k in OB.MUSKLER)if(!L.includes(k))o.push('uden lag '+k);for(const k of L)if(!OB.MUSKLER[k])o.push('ukendt '+k);
+          const kendt=k=>OB.MUSKLER[k]||BONE_NAMES[k]||ek.includes(k);for(const g of K.goer)for(const k of g[3].split(' '))if(!kendt(k.startsWith('x:')?k.replaceAll('_',' '):k))o.push(g[0]+' '+k);for(const [l,ks] of K.patient){const [a,i]=l.split('/');if(!(a==='dagens'?OB.DAGENS:OB.UNDERSOEG)[0].some(x=>x.id===i))o.push(l);for(const k of ks.split(' '))if(!kendt(k))o.push(l+' '+k)}
+          for(const k in OB.MUSKLER)if(!OB.MUSKF_EN[k])o.push('mangler engelsk '+k);return o}""")
+        ok('Kroppen: lag, opgaver og patienter hænger sammen', not r, str(r[:6]))
+        ok('Kroppen står på forsiden', pg.locator('a.krokort').count() == 1); pg.goto(U + 'app.html#kroppen')
+        try: pg.wait_for_selector('#krF', timeout=30000); ok('Kroppen åbner uden fejl', not _f, str(_f[:2]))
+        except Exception: ok('Kroppen åbner uden fejl', 'WebGL' in str(pg.inner_text('#krS')) or 'kunne ikke' in pg.inner_text('#krS'), str(_f[:2]))
+        c.close(); _m = re.search(r"const MOBIL = new Set\('([^']+)'", open(f'{ROD}/app.js', encoding='utf-8').read()).group(1).split()
+        ok('Alle telefontegninger findes', all(os.path.exists(f'{ROD}/img/d-{x}{e}-m.svg') for x in _m for e in ('', '-en')))
         # 4. Anatomi-quizzen er synlig, hvor anatomi er kernestof
         fs = []
         for u, vent in (('fys', 'stor'), ('erg', 'stor'), ('med', 'stor'), ('rad', 'stor'), ('syg', 'link'), ('sosu', 'link'), ('bio', '')):

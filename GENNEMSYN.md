@@ -134,3 +134,12 @@ Begge vises i `#gennemsyn` med svar.
 ## Anatomi-quizzen (23. dec. 2026)
 
 Runder på ti spørgsmål. Som standard muskler og knogler. Nerver og blodkar vælges til og bruger kun strukturer med et fagnavn, fordi 3D-modellens rå engelske navne er for detaljerede og har stavefejl. På engelsk er navnene på nerver og blodkar stadig en blanding af latin og engelsk.
+
+## Kroppen i 3D (23. dec. 2026)
+
+`#kroppen` (`krop.js`, `data/krop.js`). Skal ses igennem af en fysioterapeut eller anatomiunderviser:
+- Er de tre lag (yderst, under, dybest) rimelige? De er en grov inddeling til at lære efter.
+- Er teksterne under "Hvad bruger du, når du …" rigtige? Der er seks.
+- Er de engelske muskeltekster (`OB.MUSKF_EN`) rigtige?
+
+Modellen mangler ansigtets muskler og bækkenbunden. Telefonudgaverne af 21 anatomiske tegninger laves med `gen/mobil.py`. Rettes en tegning, skal den køres igen.

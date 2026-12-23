@@ -13,6 +13,7 @@ import { proeve, proeveNaeste } from './proeve.js?v=2';
 import { program, progNaeste } from './program.js?v=2';
 import { medregn, medSikre } from './medregn.js?v=1';
 import { undersoeg } from './undersoeg.js?v=1';
+import { krop } from './krop.js?v=1';
 import { tutor } from './tutor.js?v=77';
 import { nyDag, dage, testKort, testuge } from './testuge.js?v=1';
 import { foelg } from './foelg.js?v=1';
@@ -31,7 +32,9 @@ const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.get
 const app = $('#app');
 // Egne tegninger har en engelsk udgave (-en.svg), som bruges, når sproget er engelsk.
 const ENSVG = new Set(['ca-blikke', 'ca-smil', 'd-albue', 'd-arv', 'd-atomer', 'd-atp', 'd-baroreflex', 'd-beskyttelse', 'd-bestemmere', 'd-bevidstloes', 'd-blodceller', 'd-blodets-vej', 'd-blodsukker', 'd-blodtype', 'd-bugvaeg', 'd-celle', 'd-celleskade', 'd-ct', 'd-dna', 'd-dosis', 'd-energi', 'd-energi-naering', 'd-etik', 'd-evidens', 'd-farmakokinetik', 'd-feedback', 'd-fem-oejeblikke', 'd-foerstehjaelp', 'd-forandring', 'd-forbraending', 'd-fordojelse', 'd-forebyg', 'd-forebyggelse', 'd-forflytning-valg', 'd-forsoeg', 'd-forsvar', 'd-gastransport', 'd-genkend', 'd-genklinik', 'd-glukose', 'd-graatoner', 'd-haemostase', 'd-heling', 'd-hjerte', 'd-hlr', 'd-hofte', 'd-hovedhals', 'd-immun', 'd-inflammation', 'd-kar-lemmer', 'd-kirtler', 'd-knae', 'd-knae-ledbaand', 'd-knogle', 'd-koag', 'd-kommunikation', 'd-kostraad', 'd-kram', 'd-kredslob', 'd-kritisk', 'd-kvalitet', 'd-lab', 'd-led', 'd-ledning', 'd-loft-arm', 'd-loftestang', 'd-lunger', 'd-madtraening', 'd-membrantransport', 'd-metode', 'd-mikrober', 'd-moment', 'd-mr', 'd-muskler-bag', 'd-muskler-for', 'd-myotomer', 'd-nefron', 'd-nervecelle', 'd-nerver-arm', 'd-nerver-ben', 'd-nervesystem', 'd-nuklear', 'd-nyrekem', 'd-optagelse', 'd-organer', 'd-organisk', 'd-ov-balance', 'd-ov-birddog', 'd-ov-bridge', 'd-ov-calf', 'd-ov-cykel', 'd-ov-deadbug', 'd-ov-gang', 'd-ov-hamstring', 'd-ov-lunge', 'd-ov-plank', 'd-ov-press', 'd-ov-pushup', 'd-ov-row', 'd-ov-squat', 'd-ov-stol', 'd-ov-trappe', 'd-ph', 'd-planer', 'd-plexus-brachialis', 'd-proevensvej', 'd-puls-tryk', 'd-refleksbue', 'd-resistens', 'd-retninger', 'd-rygsoejle', 'd-rygsoejle2', 'd-samtale', 'd-samtykke', 'd-sarkomer', 'd-sbar', 'd-skelet', 'd-skulder', 'd-smittekaede', 'd-smittevej', 'd-snit', 'd-spaending', 'd-spinalnerve', 'd-spirometri', 'd-statisk', 'd-straaleterapi', 'd-straaletyper', 'd-straaling', 'd-stress', 'd-thorax', 'd-tre-tegn', 'd-tyngdepunkt', 'd-uheld', 'd-undernaering', 'd-vaeskerum', 'ergo-analyse', 'ergo-belastning', 'ergo-graduering', 'ergo-greb', 'ergo-haand', 'ergo-nerver', 'ergo-neutral', 'ergo-siddende', 'ergo-venn', 'ht-instruktion', 'ht-pas', 'ht-tilpas', 'jf-fakta', 'jf-formaal', 'jf-tavshed', 'ps-isbjerg', 'ps-kompetence', 'ps-mestring', 'ps-moed', 'st-aktiv', 'st-glemmekurve', 'st-plan', 'straale-forloeb', 'straale-fraktion', 'straale-volumener', 'sy-injektionssteder', 'sy-lejring', 'sy-pulspunkter', 'sy-smerte', 'sy-tryksaar', 'sy-vener', 'te-balance', 'te-foer', 'te-gang', 'te-gcs', 'te-haand', 'te-rss', 'te-tobs', 'te-tug', 'tl-kurve', 'tl-smerte', 'tl-styrke', 'tl-tale', 'tl-ugen', 'un-faser', 'un-hold', 'un-plan', 'un-tiltro', 'un-zone']);
-const src = id => { const s = OB.PLANCHER[id]?.src || `img/${id}.webp`, m = /^img\/([a-z0-9-]+)\.svg$/.exec(s); return LANG === 'en' && m && ENSVG.has(m[1]) ? `img/${m[1]}-en.svg` : s; };
+// Anatomiske tegninger har en telefonudgave med tal og store navne (gen/mobil.py)
+const MOBIL = new Set('albue bugvaeg hjerte hofte hovedhals kar-lemmer knae knogle led lunger muskler-bag muskler-for nerver-arm nerver-ben organer rygsoejle rygsoejle2 skelet skulder spinalnerve thorax'.split(' ').map(x => 'd-' + x));
+const src = id => { const s = OB.PLANCHER[id]?.src || `img/${id}.webp`, m = /^img\/([a-z0-9-]+)\.svg$/.exec(s), en = LANG === 'en' && m && ENSVG.has(m[1]) ? '-en' : ''; return m && innerWidth < 700 && MOBIL.has(m[1]) ? `img/${m[1]}${en}-m.svg` : en ? `img/${m[1]}-en.svg` : s; };
 const kilde = id => OB.PLANCHER[id]?.nci ? `Billede: ${OB.PLANCHER[id].cr}, National Cancer Institute (NCI Visuals Online, nr. ${OB.PLANCHER[id].nci}). Offentligt domæne.` : OB.PLANCHER[id]?.cb ? `Planche: R. C. Cabot, Physical Diagnosis (1912)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.py ? `Planche: W. Pye, Elementary Bandaging and Surgical Dressing (1886)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.wo ? `Planche: A. S. Woodwark, Medical Nursing (1914)${OB.PLANCHER[id].f ? ', fig. ' + OB.PLANCHER[id].f : ''}. Offentligt domæne.` : OB.PLANCHER[id]?.sb ? `Planche: J. Sobotta, Atlas of Human Anatomy (1930), fig. ${OB.PLANCHER[id].sb}. Offentligt domæne.` : OB.PLANCHER[id]?.cu ? `Planche: D. J. Cunningham, Text-book of Anatomy (1909), fig. ${OB.PLANCHER[id].cu}. Offentligt domæne.` : OB.PLANCHER[id]?.sp ? `Planche: W. Spalteholz, Hand Atlas of Human Anatomy (1930), fig. ${OB.PLANCHER[id].sp}. Offentligt domæne.` : OB.PLANCHER[id]?.sv ? 'Illustration: Servier Medical Art, CC BY 4.0.' : OB.PLANCHER[id]?.os ? 'Figur: OpenStax, Anatomy and Physiology 2e, CC BY-NC-SA 4.0.' : OB.PLANCHER[id]?.src ? 'Diagram: Origo.' : `Gray's Anatomy, fig. ${id.slice(1).replace(/[a-z]+$/, '')}.`;
 
 // ---------- kapitler ----------
@@ -105,6 +108,7 @@ function semWire() {
     SIDX = null; EIDX = null; save(); route();
   });
 }
+if (LANG === 'en') for (const k in OB.MUSKF_EN || {}) if (OB.MUSKLER[k]) OB.MUSKLER[k].f = OB.MUSKF_EN[k];
 const OVER = { ryg: ['trap', 'lat', 'rhomb', 'levsc', 'x:M. serratus posterior superior', 'x:M. serratus posterior inferior'], skulder: ['trap', 'delt', 'lat', 'pecmaj'], albue: ['brrad', 'prt', 'fcr', 'pl', 'fcu', 'ecrl', 'ecrb', 'ed', 'ecu', 'bic', 'tri', 'anc'] };
 const KEYS = {};
 for (const k of KAPS) {
@@ -801,6 +805,13 @@ const PRGCTX = () => ({ ...SAMCTX(), L: PRG() });
 const FLG = () => OB.FOELG ? OB.FOELG[LANG === 'en' ? 1 : 0] : [];
 const FLGCTX = () => ({ ...PRVCTX(), L: FLG() });
 const foelgKort = () => { const P = FLG()[0]; if (!P) return ''; const F = Object.keys(P.fag), n = F.filter(f => (S.foelg[P.id] || {})[f] !== undefined).length, eget = P.fag[S.udd] && !(n && S.foelg[P.id][S.udd] !== undefined) ? '/' + S.udd : ''; return `<a class="card fokt" href="#foelg${eget}"><img src="img/foelg-agnete.svg" alt="" width="132" height="88" loading="lazy"><span><b>${esc(P.titel)}</b><span>${n ? `${n} af ${F.length} fag prøvet` : esc(P.kort)}</span></span></a>`; };
+// ---------- kroppen i 3D ----------
+const KRPCTX = () => ({ app, S, esc, shuf, touch, save, track: TRACK, en: LANG === 'en', navn: k => N(nameOf(k)), dansk: k => LANG === 'en' ? '' : OB.KNOGLER[k]?.da || window.BONE_NAMES?.[k]?.[1] || '', funktion: k => OB.MUSKLER[k]?.f || '', nerve: k => OB.MUSKLER[k] ? `${OB.MUSKLER[k].inn} (${OB.MUSKLER[k].rod})` : '',
+  lektion: k => { for (const id of kapsOf(k)) { if (!kapSyn(KAP[id])) continue; const i = LES(id).findIndex(l => (l.strukturer || []).includes(k) || (l.tredje && (l.tredje.fokus || []).includes(k))); if (i >= 0) return `${id}-${i + 1}`; } // ellers den lektion, der handler om området
+    const har = id => KAP[id]?.r3d?.includes(k), l = OB.KNOGLER[k] || window.BONE_NAMES?.[k] ? 'skelet-4' : har('ryg') || /^x:.*(phragma|intercost)/i.test(k) ? 'muskler-1' : har('skulder') || har('albue') ? 'muskler-2' : har('hofte') || har('fod') ? 'muskler-3' : ''; return l && kapSyn(KAP[l.split('-')[0]]) ? l : ''; },
+  quizFor: k => (KAPS.find(x => x.r3d && kapSyn3(x) && x.r3d.includes(k)) || {}).id || '',
+  titel: l => { const [a, b] = l.split('/'); return a === 'dagens' ? (DAG() || []).find(x => x.id === b)?.titel : UND().find(x => x.id === b)?.titel; } });
+const kropKort = () => OB.KROP ? `<a class="krokort" href="#kroppen"><img src="img/kroppen.webp" alt="" width="1320" height="840"><span><b>Se kroppen i 3D</b><span>Skræl musklerne af, lag for lag</span></span></a>` : '';
 // ---------- medicinregning og undersøg en patient ----------
 const MEDR = () => OB.MEDREGN || [], MEDFAG = ['syg', 'sosu', 'rad', 'med', 'andre'];
 const MEDCTX = () => ({ ...SAMCTX(), en: LANG === 'en' });
@@ -957,6 +968,7 @@ function home() {
     <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>${V ? V.h1 : `Hvad vil du lære i <i style="font-weight:500">${tid}</i>?`}</h1></div>
   </div>
   ${dagKort(uge, V)}
+  ${kropKort()}
   ${foelgKort()}
   ${dage() >= 4 && started && !S.tuge && !S.savn ? testKort() : ''}
   ${S.udd ? '' : studieKort()}
@@ -1104,7 +1116,7 @@ function feedback(fejl) {
 function velkomst(tving) {
   let set = false; try { set = localStorage.getItem('origo-velkommen') === '1'; } catch (e) { }
   if (tving) { studieDialog(false); return; }
-  if (set || S.udd || /^#(gennemsyn|lommekort|samtale|proeve|program|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
+  if (set || S.udd || /^#(gennemsyn|kroppen|lommekort|samtale|proeve|program|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
   studieDialog(true);
 }
 
@@ -1158,7 +1170,7 @@ function lesson(kap, i) {
   const body = $('#fBody');
   function plates() {
     const pid = l.plancher[fig.p], p = OB.PLANCHER[pid]; if (!p) { body.innerHTML = '<p class="mut">Der er ingen figurer til denne lektion endnu.</p>'; return; }
-    body.innerHTML = `<div class="plate"><button class="pimg" id="pBig" aria-label="Åbn ${esc(p.t)} i fuld størrelse"><img src="${src(pid)}" alt="${esc(p.t)}"></button>
+    body.innerHTML = `<div class="plate"><button class="pimg${/-m\.svg$/.test(src(pid)) ? ' mob' : ''}" id="pBig" aria-label="Åbn ${esc(p.t)} i fuld størrelse"><img src="${src(pid)}" alt="${esc(p.t)}"></button>
       <div class="pcap"><b>${p.sv ? 'Illustration' : p.os ? 'OpenStax' : p.src ? 'Diagram' : 'Fig. ' + esc(pid.slice(1).replace(/[a-z]+$/, ''))}</b> · <span>${esc(p.t)}</span>. <span>${esc(p.d)}</span>${p.os ? ' <span class="mut">CC BY-NC-SA 4.0</span>' : p.sv ? ' <span class="mut">CC BY 4.0</span>' : ''}</div>
       <div class="thumbs">${l.plancher.map((x, j) => `<button aria-pressed="${j === fig.p}" data-p="${j}" aria-label="${esc(OB.PLANCHER[x].t)}"><img src="${src(x)}" alt=""></button>`).join('')}</div></div>`;
     $('#pBig').onclick = () => openPlate(pid, l.plancher);
@@ -1344,7 +1356,7 @@ function practice() {
   const er3 = pmode === '3d' || pmode === 'anat', vaelg = `<div class="scopew" style="margin:${er3 ? '14px 0 0' : '-8px 0 20px'}"${scopes.length ? '' : ' hidden'}><label class="mut small" for="scopeSel">Kapitel</label><select id="scopeSel" class="scopesel" aria-label="Vælg kapitel">${scopes.map(([id, t]) => `<option value="${id}"${id === cur ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
   app.innerHTML = `<div class="prac"><div class="kick">Øvelser</div><h1>${pmode === 'anat' ? 'Anatomi-quiz' : pmode === '3d' ? 'Find i 3D' : 'Øv dig'}</h1>${er3 ? vaelg : ''}
     <div class="ovk"><div id="pBody"></div>
-    <div class="ovm"><h2>Andre måder at øve på</h2><div class="modes" role="group" aria-label="Vælg øvelse"><button class="mode" data-m="kort" aria-pressed="${pmode === 'kort'}">Dagens repetition</button><button class="mode" data-m="3d" aria-pressed="${pmode === '3d'}">Find i 3D</button><button class="mode" data-m="anat" aria-pressed="${pmode === 'anat'}">Anatomi-quiz</button><button class="mode" data-m="eks" aria-pressed="${pmode === 'eks'}">Eksamenstilstand</button><button class="mode" data-m="egne" aria-pressed="${pmode === 'egne'}">Egne kort</button><a class="mode" href="#samtale">Samtaler</a><a class="mode" href="#proeve">Eksamen</a><a class="mode" href="#program">Program</a><a class="mode" href="#medregn">Medicinregning</a><a class="mode" href="#undersoeg">Undersøg en patient</a></div>
+    <div class="ovm"><h2>Andre måder at øve på</h2><div class="modes" role="group" aria-label="Vælg øvelse"><button class="mode" data-m="kort" aria-pressed="${pmode === 'kort'}">Dagens repetition</button><button class="mode" data-m="3d" aria-pressed="${pmode === '3d'}">Find i 3D</button><button class="mode" data-m="anat" aria-pressed="${pmode === 'anat'}">Anatomi-quiz</button><button class="mode" data-m="eks" aria-pressed="${pmode === 'eks'}">Eksamenstilstand</button><button class="mode" data-m="egne" aria-pressed="${pmode === 'egne'}">Egne kort</button><a class="mode" href="#samtale">Samtaler</a><a class="mode" href="#proeve">Eksamen</a><a class="mode" href="#program">Program</a><a class="mode" href="#kroppen">Kroppen i 3D</a><a class="mode" href="#medregn">Medicinregning</a><a class="mode" href="#undersoeg">Undersøg en patient</a></div>
     ${er3 ? '' : vaelg}
     </div></div></div>`;
   $('.modes').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { pmode = b.dataset.m; history.replaceState(null, '', pmode === 'anat' ? '#oev/anat' : '#oev'); practice(); scrollTo(0, 0); } };
@@ -1949,7 +1961,7 @@ function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
   const kv = h.endsWith('/kort'), les = parseLesson(kv ? h.slice(0, -5) : h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
-  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h.startsWith('samtale') || h.startsWith('foelg') || h.startsWith('proeve') || h.startsWith('program') || h.startsWith('medregn') || h.startsWith('undersoeg') || h === 'gennemsyn' ? 'hjem' : h;
+  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h.startsWith('samtale') || h.startsWith('foelg') || h.startsWith('proeve') || h.startsWith('program') || h.startsWith('kroppen') || h.startsWith('medregn') || h.startsWith('undersoeg') || h === 'gennemsyn' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) (kv ? lessonKort : lesson)(les[0], les[1]);
   else if (kap) { TRACK('kapitel_aabnet', h); chapter(h); }
@@ -1957,6 +1969,7 @@ function route() {
   else if (DAG() && (h === 'dagens' || h.startsWith('dagens/'))) { const ven = DAG().find(c => c.id === h.slice(7)); dagens(h === 'dagens/ekstra', ven); }
   else if (h === 'lommekort' || h.startsWith('lommekort/')) lommekort(h.slice(10));
   else if (h === 'program' || h.startsWith('program/')) program(PRGCTX(), h.slice(8));
+  else if (h === 'kroppen' || h.startsWith('kroppen/')) krop(KRPCTX(), h.slice(8));
   else if (h === 'medregn' || h.startsWith('medregn/')) medregn(MEDCTX(), h.slice(8));
   else if (h === 'undersoeg' || h.startsWith('undersoeg/')) undersoeg(UNDCTX(), h.slice(10));
   else if (h === 'proeve' || h.startsWith('proeve/')) proeve(PRVCTX(), h.slice(7));

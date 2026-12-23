@@ -1,6 +1,6 @@
 # Licens for 3D-modellerne i denne mappe
 
-Filerne `arm.json`, `ben.json`, `skelet.json` og `ryg.glb` er **bearbejdede udgaver** af åbne 3D-modeller. De deles her under **CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/).
+Filerne `arm.json`, `ben.json`, `skelet.json`, `ryg.glb` og `krop.glb` er **bearbejdede udgaver** af åbne 3D-modeller. De deles her under **CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/).
 
 Kun disse 3D-filer er omfattet af denne licens. Resten af Origo (kode, tekster, øvrige billeder) er ikke omfattet.
 
@@ -8,8 +8,8 @@ Kun disse 3D-filer er omfattet af denne licens. Resten af Origo (kode, tekster, 
 
 | Kilde | Ophav | Licens | Brugt i |
 |---|---|---|---|
-| Open3DModel (AnatomyTOOL), https://anatomytool.org/open3dmodel | LUMC Leiden, UMC Utrecht, Maastricht University, KU Leuven m.fl. | CC BY-SA 4.0 | alle fire filer |
-| Z-Anatomy, https://github.com/Z-Anatomy/Models-of-human-anatomy | Gauthier Kervyn, Marcin Zielinski | CC BY-SA 4.0 | `ryg.glb` (sternocleidomastoideus, longus colli/capitis og de suboccipitale muskler) |
+| Open3DModel (AnatomyTOOL), https://anatomytool.org/open3dmodel | LUMC Leiden, UMC Utrecht, Maastricht University, KU Leuven m.fl. | CC BY-SA 4.0 | alle filer |
+| Z-Anatomy, https://github.com/Z-Anatomy/Models-of-human-anatomy | Gauthier Kervyn, Marcin Zielinski | CC BY-SA 4.0 | `ryg.glb` og `krop.glb` (sternocleidomastoideus, longus colli/capitis og de suboccipitale muskler) |
 | BodyParts3D, https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html | The Database Center for Life Science | CC BY 4.0 | grundlag for Open3DModel og Z-Anatomy |
 
 Open3DModel er selv bygget på BodyParts3D og Z-Anatomy.
@@ -19,6 +19,7 @@ Open3DModel er selv bygget på BodyParts3D og Z-Anatomy.
 - Teksturer fjernet.
 - Geometrien forenklet og komprimeret til visning på nettet (glTF/GLB).
 - Dele samlet og navngivet til Origos visning.
+- `krop.glb` er de fire andre filer samlet til én hel krop med færre trekanter, bygget med `gen/krop.mjs`.
 
 Der er ikke lagt noget til, der gør modellerne til andet end en forenklet gengivelse af originalerne. Kilderne anbefaler eller godkender ikke Origo.
 
