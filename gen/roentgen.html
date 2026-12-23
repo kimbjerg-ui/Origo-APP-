@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"../vendor/three/three.module.js"}}</script>
+<script type="module">
+// Regner røntgenbilleder ud fra 3d/krop.glb: for hvert punkt lægges strålens vej gennem knogle og bløddele sammen. Bruges af gen/roentgen.py.
+import * as THREE from 'three';
+import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/three/addons/libs/meshopt_decoder.module.js';
+const R = new THREE.WebGLRenderer({ antialias: false }); document.body.append(R.domElement);
+const ext = R.getContext().getExtension('EXT_color_buffer_float'), bl = R.getContext().getExtension('EXT_float_blend');
+const vs = `varying vec3 vP; varying vec3 vN; void main(){ vec4 p = modelViewMatrix * vec4(position,1.); vP = p.xyz; vN = normalMatrix * normal; gl_Position = projectionMatrix * p; }`;
+const fs = `precision highp float; varying vec3 vP; varying vec3 vN; uniform vec4 uM; void main(){ float d = length(vP) * (gl_FrontFacing ? -1. : 1.); float c = abs(dot(normalize(vN), normalize(vP))); float s = 1. / max(c, .16); gl_FragColor = vec4(uM.x * d, uM.y * s, uM.z * d, uM.w * d); }`;
+const mat = m => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, uniforms: { uM: { value: new THREE.Vector4(...m) } }, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, depthTest: false, depthWrite: false, transparent: true });
+const KN = mat([1, 1, 0, 0]), BR = mat([0, 0, .35, 0]), BL = mat([0, 0, 1, 0]), METAL = mat([0, 0, 0, 1]);
+const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder);
+const g = await l.loadAsync('../3d/krop.glb'), krop = new THREE.Group(); krop.updateMatrixWorld(true);
+g.scene.updateMatrixWorld(true);
+g.scene.traverse(o => { if (!o.isMesh) return; let p = o; while (p && !p.userData.t) p = p.parent; const u = p?.userData || {}, k = u.t === 'b' || u.t === 'c' ? 'b' : 'm', navn = u.k || u.t + ':' + u.l;
+  for (const s of u.r ? [1, -1] : [1]) { const m = new THREE.Mesh(o.geometry, u.t === 'c' ? BR : k === 'b' ? KN : BL); m.matrixAutoUpdate = false; m.matrix.copy(o.matrixWorld); if (s < 0) m.matrix.premultiply(new THREE.Matrix4().makeScale(-1, 1, 1)); m.frustumCulled = false; m.userData = { navn, side: u.r ? s : 0, type: u.t }; krop.add(m); } });
+window.dele = krop.children.map(m => { const b = new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix); return [m.userData.navn, m.userData.side, m.userData.type, ...b.min.toArray().map(x => +x.toFixed(3)), ...b.max.toArray().map(x => +x.toFixed(3))]; });
+// o: { w,h, fra:[x,y,z] (røret), mod:[x,y,z] (midten), op, vidde (meter i midten), drej (grader om lodret akse gennem midten), kun: navneliste/side, ekstra: [{form, p, s, r, slags}] }
+window.tag = o => {
+  const S = new THREE.Scene(), G = new THREE.Group(), mod = new THREE.Vector3(...o.mod); S.add(G); G.add(krop);
+  krop.children.forEach(m => { const u = m.userData; m.visible = (!o.kun || o.kun.includes(u.navn)) && !(o.uden || []).includes(u.navn) && (o.side === undefined || u.side === 0 || u.side === o.side); });
+  krop.children.forEach(m => { const f = o.flyt?.[m.userData.navn], u = m.userData; m.userData.nul ||= m.matrix.clone(); m.matrix.copy(u.nul); if (f) m.matrix.premultiply(new THREE.Matrix4().makeTranslation(f[0] * (u.side > 0 ? -1 : 1), f[1], f[2])); });
+  const E = []; for (const e of o.ekstra || []) { const ge = e.form === 'ring' ? new THREE.TorusGeometry(1, e.t || .1, 14, 90) : e.form === 'cyl' ? new THREE.CylinderGeometry(1, 1, 1, 40) : new THREE.SphereGeometry(1, 64, 48), m = new THREE.Mesh(ge, e.slags === 'metal' ? METAL : e.slags === 'luft' ? mat([0, 0, -(e.v || 1), 0]) : mat([0, 0, e.v || 1, 0])); m.position.set(...e.p); m.scale.set(...e.s); m.rotation.set(...(e.r || [0, 0, 0])); m.frustumCulled = false; G.add(m); E.push(m); }
+  const q = new THREE.Matrix4().makeTranslation(...o.mod).multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...(o.drej || [0, 0, 0]).map(v => v * Math.PI / 180), 'YXZ'))).multiply(new THREE.Matrix4().makeTranslation(...o.mod.map(v => -v))); G.matrixAutoUpdate = false; G.matrix.copy(q); S.updateMatrixWorld(true);
+  const fra = new THREE.Vector3(...o.fra), af = fra.distanceTo(mod), C = new THREE.PerspectiveCamera(2 * Math.atan(o.vidde * o.h / o.w / 2 / af) * 180 / Math.PI, o.w / o.h, .02, 9); C.position.copy(fra); C.up.set(...(o.op || [0, 1, 0])); C.lookAt(mod); if (o.skub) C.setViewOffset(o.w, o.h, o.skub[0], o.skub[1], o.w, o.h);
+  const T = new THREE.WebGLRenderTarget(o.w, o.h, { type: THREE.FloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
+  R.setRenderTarget(T); R.setClearColor(0, 0); R.clear(); R.render(S, C); const B = new Float32Array(o.w * o.h * 4); R.readRenderTargetPixels(T, 0, 0, o.w, o.h, B); T.dispose(); E.forEach(m => m.geometry.dispose());
+  const u = new Uint8Array(B.buffer); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s);
+};
+window.klar = [!!ext, !!bl, krop.children.length];
+</script>
