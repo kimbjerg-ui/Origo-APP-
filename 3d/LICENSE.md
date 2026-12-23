@@ -2,7 +2,9 @@
 
 Filerne `arm.json`, `ben.json`, `skelet.json`, `ryg.glb`, `krop3.glb` og `fod.glb` er **bearbejdede udgaver** af åbne 3D-modeller. De deles her under **CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/).
 
-Kun disse 3D-filer er omfattet af denne licens. Resten af Origo (kode, tekster, øvrige billeder) er ikke omfattet.
+Billederne `img/roe-*.webp` er beregnet ud fra `krop.glb` med `gen/roentgen.py` (hjerte, lever, luftrør, hud og metal er lagt til som enkle former). De er bearbejdninger og deles også under **CC BY-SA 4.0** med samme kreditering.
+
+Kun disse 3D-filer og de beregnede røntgenbilleder er omfattet af denne licens. Resten af Origo (kode, tekster, øvrige billeder) er ikke omfattet.
 
 ## Kilder og kreditering
 
