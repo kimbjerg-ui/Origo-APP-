@@ -19,7 +19,7 @@ Open3DModel er selv bygget på BodyParts3D og Z-Anatomy.
 - Teksturer fjernet.
 - Geometrien forenklet og komprimeret til visning på nettet (glTF/GLB).
 - Dele samlet og navngivet til Origos visning.
-- `krop.glb` er de fire andre filer samlet til én hel krop med færre trekanter, bygget med `gen/krop.mjs`.
+- `krop.glb` er de fire andre filer samlet til én hel krop, bygget med `gen/krop.mjs`: kurver er rundet, og ansigtets højre side er spejlet til venstre.
 
 Der er ikke lagt noget til, der gør modellerne til andet end en forenklet gengivelse af originalerne. Kilderne anbefaler eller godkender ikke Origo.
 

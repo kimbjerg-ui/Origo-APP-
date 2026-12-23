@@ -151,3 +151,11 @@ Modellen mangler ansigtets muskler og bækkenbunden. Telefonudgaverne af 21 anat
 Seks nye tegninger: bindinger, tjek efter bandage, blødning, støtte af brud, tryksteder og feberforløb. En sygeplejerske bør især se på blødning (tryk, 112, årepresse kun ved livsfare og efter oplæring), listen over tryksteder og feberforløbene. Teksterne i kapitlet er rettet, så de ikke længere henviser til de gamle billeder.
 
 På telefonen kan teksten på alle skemaer læses stort under tegningen (`plantekst.js`). Den læses direkte ud af SVG-filen, så den altid passer.
+
+## Kroppen: bevægelser og dele (23. dec. 2026, aften)
+
+`bevaeg.js` giver kroppen 17 led. Bevægelserne er forenklede og skal ses igennem af en fysioterapeut:
+- De seks hverdagsbevægelser: trappe, kasse, armbøjning, tåstand, kig over skulderen og vejrtrækning (vist lidt større end i virkeligheden).
+- "Se den arbejde": passer bevægelsen til hver muskel? Listen står i `M` i `bevaeg.js`. Skulderbladet følger ikke med, når armen løftes, og fingrene bøjer ikke, så trapezius, rhomboideus, serratus, levator scapulae og de lange fingermuskler har ingen bevægelse.
+- De danske og latinske navne på 319 dele (`OB.KROPDEL` i `data/krop.js`).
+- Fibrene på musklerne er tegnet af appen og viser kun den omtrentlige retning.

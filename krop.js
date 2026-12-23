@@ -1,46 +1,96 @@
 // Origo · Kroppen: hele kroppen i 3D. Træk i skyderen, og musklerne løfter sig af lag for lag ned til skelettet.
 // Model: 3d/krop.glb (Open3DModel, Z-Anatomy, CC BY-SA 4.0), bygget med gen/krop.mjs. Kun højre side ligger i filen; venstre spejles.
+import { BEV, VISER, PRO, vaegt, stil } from './bevaeg.js?v=1';
 let LIB = null, MODEL = null;
 const hentLib = () => LIB ||= Promise.all([import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js'), import('three/addons/environments/RoomEnvironment.js')]).then(([T, o, g, m, r]) => ({ T, Orbit: o.OrbitControls, GLTF: g.GLTFLoader, MO: m.MeshoptDecoder, Room: r.RoomEnvironment }));
-const hentModel = () => MODEL ||= hentLib().then(L => new L.GLTF().setMeshoptDecoder(L.MO).loadAsync('3d/krop.glb')).catch(e => { MODEL = LIB = null; throw e; });
-const F = { ben: 0xe6dcc6, brusk: 0xb8cfd4, mus: [0x96382f, 0xa64a3e, 0xb86152], sene: 0xeadfca, valgt: 0xc6f432, brugt: 0xff7a4d, forkert: 0xe0a030 };
+const hentModel = () => MODEL ||= hentLib().then(L => new L.GLTF().setMeshoptDecoder(L.MO).loadAsync('3d/krop.glb?v=2')).catch(e => { MODEL = LIB = null; throw e; });
+const F = { ben: 0xe6dcc6, brusk: 0xb8cfd4, mus: [0x96382f, 0xa64a3e, 0xb86152], sene: 0xeadfca, valgt: 0xc6f432, brugt: 0xe2623c, forkert: 0xe0a030 };
 const rolig = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Muskelfibre: vifteformede muskler samler sig mod et punkt, de andre løber på langs. Punkterne er på højre side.
+const VIFTE = { pecmaj: [-.19, 1.33, .01], lat: [-.18, 1.32, -.01], delt: [-.2, 1.2, -.02], trap: [-.17, 1.42, -.06], gmax: [-.13, .78, -.03], gmed: [-.125, .845, -.02], gmin: [-.125, .845, -.01], infra: [-.18, 1.38, -.04], supra: [-.17, 1.41, -.03], subsc: [-.16, 1.38, -.01], tfl: [-.12, .6, .02], pecmin: [-.14, 1.4, .02], addm: [-.03, .87, -.02], serr: [-.09, 1.3, -.1], obe: [.5, .6, .3], obi: [.5, 1.7, .3] };
+const STOEJ = `float kH(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+float kN(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(kH(i),kH(i+vec3(1,0,0)),f.x),mix(kH(i+vec3(0,1,0)),kH(i+vec3(1,1,0)),f.x),f.y),mix(mix(kH(i+vec3(0,0,1)),kH(i+vec3(1,0,1)),f.x),mix(kH(i+vec3(0,1,1)),kH(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
+// Fælles tegneprogram: led og bevægelse i toppen, fibre, små skygger i kanten og markering af én del i bunden.
+function program(mat, F1, F2) {
+  mat.onBeforeCompile = q => {
+    Object.assign(q.uniforms, F1, F2);
+    q.vertexShader = q.vertexShader.replace('#include <common>', `#include <common>
+      attribute vec4 aLed; attribute vec4 aV; attribute float aDrej; attribute float _part; uniform mat4 uJ[17]; uniform float uGaar, uAand, uAkt; uniform vec2 uPro; uniform vec3 uPa, uPb; uniform float uDia, uBrugt; varying vec3 vK; varying float vPart;`)
+      .replace('#include <project_vertex>', `vec4 wP = modelMatrix * vec4(transformed, 1.); float kS = determinant(mat3(modelMatrix)) < 0. ? -1. : 1.; vec3 q = vec3(wP.x * kS, wP.yz); vK = q; vPart = _part;
+      if (uGaar > .5) {
+        vec3 n = normalize(transpose(mat3(viewMatrix)) * transformedNormal); n.x *= kS;
+        q += n * uBrugt * uAkt * .0028;
+        float br = (aLed.x < 2.5 ? aV.x : 0.) + (aLed.y < 2.5 ? aV.y : 0.); br = min(br, 1.) * smoothstep(1.0, 1.16, q.y) * (1. - smoothstep(1.3, 1.46, q.y)) * uAand;
+        if (uDia > .5) { float k = 1. - smoothstep(.02, .13, length(q.xz - vec2(0., .02))); q.y -= uAand * (.012 + .026 * k); }
+        q.x *= 1. + .07 * br; q.z += (q.z + .06) * .13 * br; q.y += .010 * br * smoothstep(-.06, .08, q.z);
+        q.z += uAand * .012 * smoothstep(.02, .09, q.z) * smoothstep(.92, 1.02, q.y) * (1. - smoothstep(1.08, 1.16, q.y));
+        float v = aDrej * (kS > 0. ? uPro.x : uPro.y);
+        if (v != 0.) { vec3 a = normalize(uPb - uPa), d = q - uPa; float c = cos(v), si = sin(v); q = uPa + d * c + cross(a, d) * si + a * dot(a, d) * (1. - c); n = n * c + cross(a, n) * si + a * dot(a, n) * (1. - c); }
+        q.x *= kS; n.x *= kS; mat4 B = mat4(0.); float T = 0.;
+        for (int i = 0; i < 4; i++) { if (aV[i] > 0.) { int j = int(aLed[i] + .5); if (j > 2 && kS < 0.) j += 7; B += uJ[j] * aV[i]; } }
+        wP = B * vec4(q, 1.); vNormal = normalize(mat3(viewMatrix) * mat3(B) * n);
+      }
+      vec4 mvPosition = viewMatrix * wP; gl_Position = projectionMatrix * mvPosition;`);
+    q.fragmentShader = q.fragmentShader.replace('#include <common>', `#include <common>
+      uniform vec4 uFib; uniform float uBen, uDel; uniform vec3 uDelF; uniform float uAkt, uBrugt; varying vec3 vK; varying float vPart; ${STOEJ}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+      vec3 kd = vK - uFib.xyz; float kL = length(kd), px = length(fwidth(vK)), kn = .5;
+      if (uBen < .5) { vec3 u = kd / kL * uFib.w; float a = 1. - smoothstep(.0004, .0016, px), b = 1. - smoothstep(.0016, .0055, px); float f1 = kN(u * vec3(820.) + vec3(7.)), f2 = kN(u * vec3(250.)); kn = .5 + (f1 - .5) * a * .75 + (f2 - .5) * b * .75; diffuseColor.rgb *= 1. + (kn - .5) * .62; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .74, .66), smoothstep(.72, 1., kn) * .22); }
+      else { kn = kN(vK * 210.) * .6 + kN(vK * 620.) * .4; diffuseColor.rgb *= 1. + (kn - .5) * .13 * (1. - smoothstep(.001, .005, px)); }
+      if (uDel > -.5) diffuseColor.rgb = abs(vPart - uDel) < .5 ? uDelF : mix(diffuseColor.rgb, uDelF, .16);
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1., .5, .2), uBrugt * uAkt * .35);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { float h = kn * (uBen < .5 ? .00055 : .00022); vec3 dx = dFdx(vViewPosition), dy = dFdy(vViewPosition), r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1); vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2); normal = normalize(abs(det) * normal + g * (1. - smoothstep(.0008, .003, px))); }`)
+      .replace('#include <opaque_fragment>', `outgoingLight *= 1. - .42 * pow(1. - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.5);
+      #include <opaque_fragment>`);
+  }; mat.customProgramCacheKey = () => 'krop2';
+}
 
 // Scenen. Tegner kun, når noget ændrer sig, så telefonen ikke bliver varm.
 export async function kropScene(el, opts = {}) {
   const [{ T, Orbit, Room }, gltf] = await Promise.all([hentLib(), hentModel()]), K = OB.KROP;
   const canvas = document.createElement('canvas'); canvas.className = 'v3c'; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', opts.label || ''); el.replaceChildren(canvas);
-  const R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: !!opts.foto }); let pr = Math.min(devicePixelRatio, 2); R.setPixelRatio(pr);
+  const R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: !!opts.foto }); const PH = Math.min(devicePixelRatio, 3); let pr = Math.min(devicePixelRatio, 2), nuPr = PH; R.setPixelRatio(PH); // skarpt, når kroppen står stille; lettere, mens den drejer
   R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05;
-  const S = new T.Scene(), C = new T.PerspectiveCamera(28, 1, .05, 20), O = new Orbit(C, canvas);
-  O.enableDamping = true; O.dampingFactor = .08; O.minDistance = .35; O.maxDistance = 5.5; O.enablePan = false; O.autoRotateSpeed = 1.6; O.autoRotate = !rolig() && !opts.foto;
+  const S = new T.Scene(), C = new T.PerspectiveCamera(28, 1, .02, 20), O = new Orbit(C, canvas);
+  O.enableDamping = true; O.dampingFactor = .08; O.minDistance = .1; O.maxDistance = 5.5; O.enablePan = true; O.zoomSpeed = 1.2; O.autoRotateSpeed = 1.6; O.autoRotate = !rolig() && !opts.foto;
   const pm = new T.PMREMGenerator(R); S.environment = pm.fromScene(new Room(), .04).texture; S.environmentIntensity = .55;
   S.add(new T.HemisphereLight(0xfff6e8, 0x3a3128, .8)); for (const [c, i, p] of [[0xffffff, 1.5, [-2, 3, 4]], [0xffe9d6, 2.1, [2, 2.5, -4]], [0xcfe0ff, .5, [2, 0, 3]]]) { const l = new T.DirectionalLight(c, i); l.position.set(...p); S.add(l); }
   const lagAf = {}; K.lag.forEach((l, i) => l.split(' ').forEach(k => lagAf[k] = i)); for (const k in K.ekstra) lagAf[k] = K.ekstra[k][2];
   // hver muskel får sin egen lille nuance, så man kan se, hvor den ene slutter, og den næste begynder
   const tone = (h, k) => { let n = 7; for (const c of k) n = (n * 31 + c.charCodeAt(0)) % 997; const q = new T.Color(h), a = {}; q.getHSL(a); return q.setHSL(a.h + (n % 5) * .003, a.s * .82, a.l * (.82 + (n % 11) * .038)).getHex(); };
+  const FU = { uJ: { value: Array.from({ length: 17 }, () => new T.Matrix4()) }, uGaar: { value: 0 }, uAand: { value: 0 }, uAkt: { value: 0 }, uPro: { value: new T.Vector2() }, uPa: { value: new T.Vector3(...PRO.a) }, uPb: { value: new T.Vector3(...PRO.b) }, uDelF: { value: new T.Color(F.valgt) } };
+  // Fibrenes retning: den længste akse gennem musklen, eller et samlingspunkt for vifteformede muskler
+  function fibre(key, g, M) {
+    if (VIFTE[key]) return new T.Vector4(...VIFTE[key], .12); const a = g.attributes.position, v = new T.Vector3(), c = new T.Vector3(), P = [], n = Math.max(1, a.count / 400 | 0); for (let i = 0; i < a.count; i += n) { v.fromBufferAttribute(a, i).applyMatrix4(M); P.push(v.clone()); c.add(v); } c.multiplyScalar(1 / P.length);
+    let ax = new T.Vector3(.1, 1, .1); for (let k = 0; k < 12; k++) { const u = new T.Vector3(); for (const q of P) { v.copy(q).sub(c); u.addScaledVector(v, v.dot(ax)); } if (u.lengthSq() < 1e-12) break; ax = u.normalize(); } return new T.Vector4(c.x - ax.x * 4, c.y - ax.y * 4, c.z - ax.z * 4, 4);
+  }
   const D = {}, hits = [];
   gltf.scene.updateMatrixWorld(true);
   gltf.scene.traverse(o => {
     if (!o.isMesh) return; let n = o; while (n && !n.userData?.t) n = n.parent; if (!n) return;
     const x = n.userData, key = x.k || `${x.t}:${x.l}`, ben = x.t === 'b', brusk = x.t === 'c' || /cartilago/.test(key), lag = ben || brusk ? 3 : lagAf[key] ?? (/coccygeus/.test(key) ? 2 : 1);
-    const d = D[key] ||= { key, lag, ben: ben || brusk, m: [], mat: [], box: new T.Box3() };
+    const d = D[key] ||= { key, lag, ben: ben || brusk, m: [], mat: [], dele: [], nr: [], box: new T.Box3() };
     const mat = new T.MeshStandardMaterial({ roughness: ben ? .72 : .5, side: T.DoubleSide }); mat.userData.f = brusk ? F.brusk : ben ? F.ben : x.s ? F.sene : tone(F.mus[lag], key); mat.color.setHex(mat.userData.f); d.mat.push(mat);
-    const base = o.matrixWorld.clone(), g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere();
-    for (const s of x.r ? [1, -1] : [1]) { const m = new T.Mesh(g, mat); m.matrixAutoUpdate = false; m.userData = { key, s, base: s < 0 ? new T.Matrix4().makeScale(-1, 1, 1).multiply(base) : base }; m.matrix.copy(m.userData.base); S.add(m); d.m.push(m); hits.push(m); if (s > 0) d.box.expandByObject(m); }
+    const base = o.matrixWorld.clone(), g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.attributes._part) g.setAttribute('_part', new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
+    mat.userData.u = { uBen: { value: ben || brusk || x.s ? 1 : 0 }, uFib: { value: ben || x.s ? new T.Vector4(0, 0, 0, 1) : fibre(key, g, base) }, uDel: { value: -1 }, uBrugt: { value: 0 }, uDia: { value: /Diaphragma/.test(key) ? 1 : 0 } }; program(mat, FU, mat.userData.u);
+    const nr0 = d.dele.length; (x.dele || [{ n: x.l }]).forEach((q, i) => d.dele.push({ n: q.n, b: q.b, mat, i, sene: !!x.s })); d.nr.push(nr0);
+    for (const s of x.r ? [1, -1] : [1]) { const m = new T.Mesh(g, mat); m.matrixAutoUpdate = false; m.userData = { key, s, nr0, base: s < 0 ? new T.Matrix4().makeScale(-1, 1, 1).multiply(base) : base }; m.matrix.copy(m.userData.base); S.add(m); d.m.push(m); hits.push(m); if (s > 0) d.box.expandByObject(m); }
   });
   // Retningen, en muskel løfter sig i: væk fra midten af armen, benet eller kroppen.
   for (const d of Object.values(D)) {
     const c = d.box.getCenter(new T.Vector3()), arm = c.x < -.165 && c.y > .7 && c.y < 1.45, ben = c.y < .84;
     const r = arm ? [-.17 - (1.4 - c.y) * .16, -.03] : ben ? [-.09, -.02] : [0, -.02]; d.c = c; d.ud = new T.Vector3(c.x - r[0], 0, c.z - r[1]); d.ud.lengthSq() < 1e-6 ? d.ud.set(0, 0, 1) : d.ud.normalize();
   }
-  const st = { dybde: 0, valgt: null, forkert: null, brug: null, dirty: true }, tmp = new T.Matrix4();
-  const paa = d => st.brug || d.ben ? 0 : Math.max(0, Math.min(1, st.dybde - d.lag));
+  const st = { dybde: 0, valgt: null, del: -1, alene: 0, forkert: null, brug: null, bev: null, pause: false, dirty: true }, tmp = new T.Matrix4();
+  const paa = d => (st.brug && !st.valgt) || d.ben ? 0 : Math.max(0, Math.min(1, st.dybde - d.lag));
   function mal() {
     for (const d of Object.values(D)) {
-      const p = paa(d), brugt = st.brug && st.brug.has(d.key), v = st.valgt === d.key, u = st.forkert === d.key, a = st.brug && !d.ben && !brugt ? .09 : v ? 1 : 1 - p * p;
+      const p = paa(d), brugt = st.brug && st.brug.has(d.key), v = st.valgt === d.key, u = st.forkert === d.key, al = st.alene && st.valgt && !v ? (st.alene === 2 || !d.ben ? 0 : 1) : 1, a = al && (st.brug && !st.valgt && !d.ben && !brugt ? .07 : v ? 1 : 1 - p * p);
       d.synlig = a > .02 && (v || p < 1);
-      d.mat.forEach(m => { m.color.setHex(v ? F.valgt : u ? F.forkert : brugt ? F.brugt : m.userData.f); m.emissive.setHex(v ? 0x243200 : brugt ? 0x4a1400 : 0); const t = a < .995; if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; } m.opacity = a; m.depthWrite = a > .6; });
+      const del = v && st.del >= 0 ? d.dele[st.del] : null;
+      d.mat.forEach(m => { const vv = v && !del; m.userData.u.uDel.value = del ? (del.mat === m ? del.i : 99) : -1; m.userData.u.uBrugt.value = brugt || (v && st.bev) ? 1 : 0; m.color.setHex(vv ? F.valgt : u ? F.forkert : brugt ? F.brugt : m.userData.f); m.emissive.setHex(vv ? 0x1c2800 : brugt ? 0x4a1400 : 0); const t = a < .995; if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; } m.opacity = a; m.depthWrite = a > .6; });
       const l = v ? 0 : p * (rolig() ? 0 : .16);
       d.m.forEach(m => { m.visible = d.synlig; m.matrix.copy(m.userData.base); if (l) m.matrix.premultiply(tmp.makeTranslation(d.ud.x * l * m.userData.s, 0, d.ud.z * l)); m.matrixWorldNeedsUpdate = true; });
     }
@@ -51,19 +101,23 @@ export async function kropScene(el, opts = {}) {
   const heleAfst = () => { const h = 1.86, b = .78, v = Math.tan(T.MathUtils.degToRad(C.fov / 2)); return Math.max(h / 2 / v, b / 2 / v / C.aspect); };
   const RET = { front: [.0, .04, 1], back: [0, .04, -1], side: [-1, .04, .1] }, MIDT = new T.Vector3(0, .87, 0);
   const hele = (r = 'front', ms) => flyt(MIDT, heleAfst(), new T.Vector3(...RET[r]), ms);
-  function fokus(k) { const d = D[k]; if (!d) return; const s = d.box.getSize(new T.Vector3()), r = d.ud.clone(); r.y = .08; if (Math.abs(r.z) < .25) r.z = r.z < 0 ? -.35 : .35; flyt(d.c, Math.max(.85, Math.max(s.y, s.x / C.aspect) * 3.4), r); }
+  function fokus(k, del = -1) { const d = D[k]; if (!d) return; const q = del >= 0 && d.dele[del].b, box = q ? new T.Box3(new T.Vector3(...q.slice(0, 3)), new T.Vector3(...q.slice(3))) : d.box, s = box.getSize(new T.Vector3()), c = box.getCenter(new T.Vector3()), r = d.ud.clone(); if (q && c.y > 1.5) r.set(c.x < -.03 ? -.9 : -.25, 0, c.z > -.03 ? 1 : -.6); r.y = .08; if (Math.abs(r.z) < .25) r.z = r.z < 0 ? -.35 : .35; flyt(c, Math.max(.24, Math.hypot(Math.max(s.y, s.x / C.aspect), s.z * .5) * 3.5), r); }
+  function zoom(f) { const v = C.position.clone().sub(O.target), l = Math.max(O.minDistance, Math.min(O.maxDistance, v.length() * f)); flyt(O.target.clone(), l, v, 260); }
   let foerst = true; const passe = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); if (foerst) { foerst = false; hele('front', 0); } st.dirty = true; }; const ro = new ResizeObserver(passe); ro.observe(el);
   const ray = new T.Raycaster(), pek = new T.Vector2();
-  function ram(e) { const r = canvas.getBoundingClientRect(); pek.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(pek, C); const h = ray.intersectObjects(hits.filter(m => m.visible && m.material.opacity > .5), false)[0]; return h ? h.object.userData.key : null; }
-  let ned = null; const stop = () => { O.autoRotate = false; tw = null; opts.roert && opts.roert(); };
+  function ram(e) { const r = canvas.getBoundingClientRect(); pek.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(pek, C); const h = ray.intersectObjects(hits.filter(m => m.visible && m.material.opacity > .5), false)[0]; if (!h) return null; const u = h.object.userData, pa = h.object.geometry.attributes._part; return { k: u.key, del: D[u.key].dele.length > 1 ? u.nr0 + Math.round(pa.getX(h.face.a)) : -1, p: h.point }; }
+  let ned = null, tap = 0; const stop = () => { O.autoRotate = false; tw = null; opts.roert && opts.roert(); };
   canvas.addEventListener('pointerdown', e => { ned = [e.clientX, e.clientY]; stop(); });
   canvas.addEventListener('wheel', stop, { passive: true });
-  canvas.addEventListener('pointerup', e => { if (ned && Math.hypot(e.clientX - ned[0], e.clientY - ned[1]) < 7) opts.tryk && opts.tryk(ram(e)); ned = null; });
-  let levende = true, sidst = 0, langsom = 0;
+  canvas.addEventListener('pointerup', e => { if (ned && Math.hypot(e.clientX - ned[0], e.clientY - ned[1]) < 7) { if (st.bev) opts.pause && opts.pause(); else { const h = ram(e), nu = performance.now(); if (h && nu - tap < 330) { const v = C.position.clone().sub(O.target); flyt(h.p, Math.max(.16, v.length() * .5), v, 350); } else opts.tryk && opts.tryk(h ? h.k : null, h ? h.del : -1); tap = nu; } } ned = null; }); // to hurtige tryk zoomer ind
+  let levende = true, sidst = 0, langsom = 0, roer = 0;
   const api = {
     dele: D, stop, passe,
     dybde(v) { st.dybde = v; mal(); }, get d() { return st.dybde; },
-    vaelg(k, zoom = true) { st.valgt = D[k] ? k : null; st.forkert = null; mal(); if (st.valgt && zoom) fokus(k); },
+    vaelg(k, zoom = true, del = -1) { st.valgt = D[k] ? k : null; st.del = del; st.forkert = null; if (!st.valgt) st.alene = 0; mal(); if (st.valgt && zoom) fokus(k, del); }, zoom,
+    alene(n) { st.alene = n; mal(); }, get alen() { return st.alene; },
+    tilOmraade(o) { flyt(new T.Vector3(...o[1]), o[2] / Math.min(1, C.aspect * 1.05), new T.Vector3(...o[3])); },
+    bevaeg, get igang() { return st.bev; }, pause(on) { st.pause = on; st.dirty = true; }, get staar() { return st.pause; }, fart(x) { st.fart = x; }, ved(t) { if (st.bev) { st.t = t; pose(); st.dirty = true; } },
     forkert(k) { st.forkert = k; mal(); },
     brug(set) { st.brug = set ? new Set(set) : null; mal(); },
     drej(on) { O.autoRotate = on && !rolig(); st.dirty = true; }, hele, fokus,
@@ -71,12 +125,27 @@ export async function kropScene(el, opts = {}) {
     kamera(p, t) { C.position.set(...p); O.target.set(...t); O.update(); st.dirty = true; },
     slut() { levende = false; ro.disconnect(); hits.forEach(m => m.material.dispose()); S.environment.dispose(); pm.dispose(); R.dispose(); }
   };
+  // ---- Bevægelse: leddene får nye vinkler for hvert billede, og grafikkortet flytter musklerne med
+  const REK = []; let vejet = false;
+  function vej() { if (vejet) return; vejet = true; const v = new T.Vector3(), set = new Set(); for (const m of hits) { const g = m.geometry; if (set.has(g)) continue; set.add(g); const a = g.attributes.position, n = a.count, L = new Uint8Array(n * 4), V = new Float32Array(n * 4), Q = new Float32Array(n), M = m.userData.base; for (let i = 0; i < n; i++) { v.fromBufferAttribute(a, i).applyMatrix4(M); const w = vaegt(m.userData.key, [v.x, v.y, v.z]); w.v.forEach(([l, x], j) => { L[i * 4 + j] = l; V[i * 4 + j] = x; }); Q[i] = w.dreje; } g.setAttribute('aLed', new T.BufferAttribute(L, 4)); g.setAttribute('aV', new T.BufferAttribute(V, 4)); g.setAttribute('aDrej', new T.BufferAttribute(Q, 1)); } }
+  const kasseMat = new T.MeshStandardMaterial({ color: 0x5d4a35, roughness: .8 }), trinMat = new T.MeshStandardMaterial({ color: 0x3a332b, roughness: .9, transparent: true, opacity: .92 });
+  const ryd = () => { REK.forEach(m => S.remove(m)); REK.length = 0; }, boks = (w, h, d, m) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); S.add(b); REK.push(b); return b; };
+  function bevaeg(id) {
+    ryd(); st.bev = id && BEV[id] ? id : null; st.t = 0; st.pause = false; FU.uGaar.value = st.bev ? 1 : 0; hits.forEach(m => m.frustumCulled = !st.bev); if (!st.bev) { FU.uAkt.value = 0; mal(); return; }
+    vej(); const b = BEV[id]; st.fart ||= 1; if (b.trin) for (let i = 0; i < 7; i++) boks(.62, .16, .3, trinMat); if (b.kasse) boks(.47, .24, .3, kasseMat); if (b.gulv) boks(1.1, .02, 2.2, trinMat).position.set(0, -.012, .1); if (b.kasse) boks(1, .02, 1.2, trinMat).position.set(0, -.012, 0);
+    mal(); O.autoRotate = false; pose(); flyt(new T.Vector3(...b.midt), b.afst * 2.05 / Math.min(1, C.aspect * 1.15), new T.Vector3(...b.syn));
+  }
+  function pose() { const b = BEV[st.bev], q = b.f(st.t), u = stil(T, q, FU.uJ.value); FU.uAand.value = u.aand; FU.uPro.value.set(...u.pro); FU.uAkt.value = u.akt; if (b.trin) REK.forEach((m, i) => { const n = i - 3, f = st.t * 2 % 1; m.position.set(0, .16 * (n - f + .6 * 2) - .08 + .0, .17 + .28 * (n - f)); }); if (b.kasse) REK[0].position.set(...q.kasse); opts.tid && opts.tid(st.t); }
   mal();
   (function loop(nu) {
     if (!levende) return; if (!el.isConnected) return api.slut(); requestAnimationFrame(loop); if (opts.foto) return;
     if (tw) { const x = Math.min(1, (nu - tw.s) / tw.ms), e = 1 - Math.pow(1 - x, 3); C.position.lerpVectors(tw.p0, tw.p1, Math.max(0, e)); O.target.lerpVectors(tw.t0, tw.t1, Math.max(0, e)); if (x >= 1) tw = null; st.dirty = true; }
     opts.trin && opts.trin(nu);
-    if (O.update() || st.dirty) { st.dirty = false; R.render(S, C); const d = nu - sidst; langsom = d > 42 && d < 400 ? langsom + 1 : Math.max(0, langsom - 1); if (langsom > 25 && pr > 1) { pr = Math.max(1, pr - .5); R.setPixelRatio(pr); R.setSize(el.clientWidth, el.clientHeight, false); langsom = 0; st.dirty = true; } }
+    if (st.bev && !st.pause && sidst) { st.t = (st.t + Math.min(.1, (nu - sidst) / 1000) * st.fart / BEV[st.bev].sek) % 1; pose(); st.dirty = true; }
+    const rykker = O.update(), d = nu - sidst; if (rykker || tw || (st.bev && !st.pause)) roer = nu;
+    const vil = nu - roer > 160 ? PH : pr; // fuld skarphed, så snart billedet står stille
+    if (vil !== nuPr) { nuPr = vil; R.setPixelRatio(vil); R.setSize(el.clientWidth, el.clientHeight, false); st.dirty = true; }
+    if (rykker || st.dirty) { st.dirty = false; R.render(S, C); if (nuPr === pr) { langsom = d > 42 && d < 400 ? langsom + 1 : Math.max(0, langsom - 1); if (langsom > 25 && pr > 1) { pr = Math.max(1, pr - .5); langsom = 0; } } }
     sidst = nu;
   })(performance.now());
   return api;
@@ -87,42 +156,59 @@ export async function krop(c, arg) {
   const LAG = [D('Yderst', 'Outer'), D('Under', 'Beneath'), D('Dybest', 'Deepest'), D('Knogler', 'Bones')];
   app.innerHTML = `<div class="kro"><div class="krs"><div class="krc" id="krS"><div class="krl"><i></i>${D('Henter kroppen …', 'Loading the body …')}</div></div>
       <div class="krh"><h1>${D('Kroppen', 'The body')}</h1><div class="krv" role="group" aria-label="${D('Drej', 'Turn')}"><button class="pill" data-v="front">${D('Forfra', 'Front')}</button><button class="pill" data-v="back">${D('Bagfra', 'Back')}</button></div></div>
+      <div class="krzo" role="group" aria-label="Zoom"><button type="button" data-z=".72" aria-label="${D('Tættere på', 'Closer')}">+</button><button type="button" data-z="1.4" aria-label="${D('Længere væk', 'Further away')}">−</button></div>
       <div class="krd"><label class="sr" for="krR">${D('Skræl muskler af', 'Peel off muscles')}</label><input id="krR" type="range" min="0" max="3" step="0.01" value="0" aria-valuetext="${LAG[0]}"><div class="krt" aria-hidden="true">${LAG.map((l, i) => `<button type="button" tabindex="-1" data-d="${i}">${l}</button>`).join('')}</div></div></div>
     <div class="kri" id="krP" aria-live="polite"></div></div>`;
   const $ = s => app.querySelector(s), inf = $('#krP'), rng = $('#krR'); let v = null, intro = null, spil = null, valgt = null;
   const nv = k => K.ekstra[k] ? P(K.ekstra[k][0]) : navn(k);
   const saet = x => { rng.value = x; const i = Math.round(x); rng.setAttribute('aria-valuetext', LAG[i]); rng.style.setProperty('--p', x / 3 * 100 + '%'); app.querySelectorAll('[data-d]').forEach((b, j) => b.classList.toggle('on', j === i)); v && v.dybde(+x); };
   const glid = (til, ms = 700) => { const fra = +rng.value, s = performance.now(); if (rolig()) return saet(til); intro = nu => { const x = Math.min(1, Math.max(0, (nu - s) / ms)), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; saet(+(fra + (til - fra) * e).toFixed(3)); if (x >= 1) intro = null; }; };
+  // Navnet på en enkelt del, fx båndbensknoglen i Ossa carpi. Uden oversættelse bruges modellens eget navn.
+  const delnavn = q => { const n = OB.KROPDEL && OB.KROPDEL(q.n); return n ? [n[0], en ? q.n : n[1]] : [q.n, '']; };
+  const stands = () => { v && v.igang && v.bevaeg(null); };
   function start() {
-    valgt = null; spil = null; v && (v.brug(null), v.vaelg(null), op(false));
+    stands(); valgt = null; spil = null; v && (v.brug(null), v.vaelg(null), op(false));
     inf.innerHTML = `<p class="krx">${D('Træk i skyderen, og se musklerne løfte sig. Tryk på kroppen for at se, hvad noget hedder.', 'Drag the slider and watch the muscles lift off. Tap the body to see what something is called.')}</p>
-      <h2 class="krq">${D('Hvad bruger du, når du …', 'What do you use when you …')}</h2><div class="krg">${K.goer.map(g => `<button class="chip" type="button" data-g="${g[0]}">${esc(P(g[1]).toLowerCase())}</button>`).join('')}</div>
+      <h2 class="krq">${D('Gå tæt på', 'Go closer')}</h2><div class="krg">${K.omraade.map((o, i) => `<button class="chip" type="button" data-o="${i}">${esc(P(o[0]))}</button>`).join('')}</div>
+      <h2 class="krq">${D('Se kroppen, når du …', 'See the body when you …')}</h2><div class="krg">${K.goer.map(g => `<button class="chip" type="button" data-g="${g[0]}">${esc(P(g[1]).toLowerCase())}</button>`).join('')}</div>
       <div class="krb"><button class="btn acc" type="button" id="krF">${D('Kan du finde fem?', 'Can you find five?')}</button>${v ? `<label class="sr" for="krN">${D('Søg en muskel eller knogle', 'Search for a muscle or bone')}</label><input id="krN" class="anin" list="krL" autocomplete="off" placeholder="${D('Søg, fx biceps', 'Search, e.g. biceps')}"><datalist id="krL">${Object.keys(v.dele).filter(k => !/^c:/.test(k)).map(k => `<option value="${esc(nv(k))}">`).join('')}</datalist>` : ''}</div>`;
-    inf.querySelectorAll('[data-g]').forEach(b => b.onclick = () => goer(b.dataset.g)); $('#krF').onclick = finds;
+    inf.querySelectorAll('[data-g]').forEach(b => b.onclick = () => goer(b.dataset.g)); inf.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const o = K.omraade[b.dataset.o]; if (!v) return; v.stop(); if (o[4] !== undefined) glid(o[4]); v.tilOmraade(o); if (innerWidth < 900) scrollTo(0, app.querySelector('.kro').getBoundingClientRect().top + scrollY - 18); }); $('#krF').onclick = finds;
     const n = $('#krN'); if (n) n.onchange = () => { const q = n.value.trim().toLowerCase(), A = Object.keys(v.dele), k = A.find(k => nv(k).toLowerCase() === q) || (q.length > 2 && A.find(k => (nv(k) + ' ' + dansk(k)).toLowerCase().includes(q))); if (k) vis(k); };
   }
   const X = `<button class="krz" type="button" id="krZ" aria-label="${D('Luk', 'Close')}">✕</button>`;
   // På telefonen bliver kroppen lidt mindre og holder sig øverst, når der er tekst at læse.
   const op = on => { app.querySelector('.kro').classList.toggle('aaben', on); v.passe(); if (on && innerWidth < 900) scrollTo(0, app.querySelector('.kro').getBoundingClientRect().top + scrollY - 18); };
   const luk = () => { start(); v.hele('front'); };
-  function vis(k) {
+  // Knapper til at styre en bevægelse. Man kan trække i linjen og se hvert øjeblik.
+  const styr = () => `<div class="krm"><button class="btn acc" type="button" id="krPa"></button><button class="btn line" type="button" id="krLa" aria-pressed="false">${D('Langsomt', 'Slow')}</button><label class="sr" for="krT">${D('Sted i bevægelsen', 'Point in the movement')}</label><input id="krT" type="range" min="0" max="0.999" step="0.001" value="0"></div><p class="small mut">${D('Bevægelsen er forenklet, så du kan se princippet.', 'The movement is simplified to show the principle.')}</p>`;
+  const paus = on => { if (!v.igang) return; v.pause(on); const b = $('#krPa'); if (b) b.textContent = on ? D('Afspil', 'Play') : D('Pause', 'Pause'); };
+  function styrPaa() { $('#krPa').onclick = () => paus(!v.staar); const l = $('#krLa'); l.onclick = () => { const on = l.getAttribute('aria-pressed') !== 'true'; l.setAttribute('aria-pressed', on); v.fart(on ? .35 : 1); }; v.fart(1); $('#krT').oninput = e => { paus(true); v.ved(+e.target.value); }; paus(rolig()); }
+  function vis(k, del = -1) {
     if (!v || !k || /^c:/.test(k)) { if (valgt) luk(); return; }
-    const d = v.dele[k]; if (!d) return; valgt = k; v.brug(null); intro = null; if (Math.abs(v.d - d.lag) > .3 && (d.ben ? v.d < 2.5 : true)) glid(d.lag); // skræl ned til det lag, den ligger i
-    op(true); v.vaelg(k); track('lektion_start', 'kroppen');
-    const da = dansk(k), f = K.ekstra[k] ? P(K.ekstra[k][1]) : funktion(k), l = lektion(k), q = quizFor(k), pt = K.patient.filter(p => p[1].split(' ').includes(k)).map(p => [p[0], titel(p[0])]).filter(p => p[1]);
-    inf.innerHTML = `<div class="krk">${X}<div class="eyebrow">${d.ben ? D('Knogle', 'Bone') : `${D('Muskel', 'Muscle')} · ${[D('yderst', 'outer layer'), D('under de yderste', 'below the outer layer'), D('dybest', 'deepest layer')][d.lag]}`}</div><h2>${esc(nv(k))}</h2>${da && da !== nv(k) ? `<p class="mut">${esc(da)}</p>` : ''}${fakta(k) || (f ? `<p>${esc(f)}</p>` : '')}
+    const d = v.dele[k]; if (!d) return; const samme = valgt === k; if (!samme) v.alene(0); stands(); valgt = k; v.brug(null); intro = null; if (Math.abs(v.d - d.lag) > .3 && (d.ben ? v.d < 2.5 : true)) glid(d.lag); // skræl ned til det lag, den ligger i
+    op(true); v.vaelg(k, true, del); if (!samme) track('lektion_start', 'kroppen');
+    const q0 = del >= 0 && d.dele.length > 1 ? delnavn(d.dele[del]) : null, da = dansk(k), f = K.ekstra[k] ? P(K.ekstra[k][1]) : funktion(k), fa = fakta(k), l = lektion(k), q = quizFor(k), be = VISER[k], pt = K.patient.filter(p => p[1].split(' ').includes(k)).map(p => [p[0], titel(p[0])]).filter(p => p[1]);
+    const AL = d.ben ? [[0, D('Med resten', 'With the rest')], [2, D('Alene', 'Alone')]] : [[0, D('Med resten', 'With the rest')], [1, D('På skelettet', 'On the skeleton')], [2, D('Alene', 'Alone')]];
+    inf.innerHTML = `<div class="krk">${X}<div class="eyebrow">${d.ben ? D('Knogle', 'Bone') : `${D('Muskel', 'Muscle')} · ${[D('yderst', 'outer layer'), D('under de yderste', 'below the outer layer'), D('dybest', 'deepest layer')][d.lag]}`}</div><h2>${esc(q0 ? q0[0] : nv(k))}</h2>${q0 ? `<p class="mut">${q0[1] ? esc(q0[1]) + ' · ' : ''}${D('del af', 'part of')} ${esc(nv(k))}</p>` : da && da !== nv(k) ? `<p class="mut">${esc(da)}</p>` : ''}
+      ${be ? `<div id="krB"><button class="btn acc" type="button" id="krBe">▶ ${D('Se den arbejde', 'See it work')}</button></div>` : ''}
+      <div class="kral" role="group" aria-label="${D('Vis', 'Show')}">${AL.map(([n, t]) => `<button class="pill" type="button" data-al="${n}" aria-pressed="${v.alen === n}">${t}</button>`).join('')}</div>
+      ${fa || (f ? `<p>${esc(f)}</p>` : '')}
+      ${d.dele.length > 1 ? `<details class="krde"${d.dele.length < 9 || q0 ? ' open' : ''}><summary>${D('Dele', 'Parts')} (${d.dele.length})</summary><div class="krg">${d.dele.map((x, i) => `<button class="chip" type="button" data-de="${i}" aria-pressed="${i === del}">${esc(delnavn(x)[0])}</button>`).join('')}</div></details>` : ''}
       ${pt.map(p => `<a class="krpt" href="#${p[0]}"><span>${D('Mød en patient', 'Meet a patient')}</span><b>${esc(p[1])}</b></a>`).join('')}
       <div class="krb">${l ? `<a class="btn line" href="#${l}">${D('Læs om den', 'Read about it')}</a>` : ''}${q ? `<button class="btn line" type="button" id="krO">${D('Øv området', 'Practise the region')}</button>` : ''}</div></div>`;
     $('#krZ').onclick = luk; const o = $('#krO'); if (o) o.onclick = () => { S.scope3d = q; save(); location.hash = '#oev/anat'; };
+    inf.querySelectorAll('[data-de]').forEach(b => b.onclick = () => vis(k, +b.dataset.de === del ? -1 : +b.dataset.de));
+    inf.querySelectorAll('[data-al]').forEach(b => b.onclick = () => { v.alene(+b.dataset.al); inf.querySelectorAll('[data-al]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    const bb = $('#krBe'); if (bb) bb.onclick = () => { if (!v.alen) { v.alene(1); inf.querySelectorAll('[data-al]').forEach(x => x.setAttribute('aria-pressed', x.dataset.al === '1')); } $('#krB').innerHTML = styr(); v.vaelg(k, false); v.bevaeg(be); styrPaa(); };
   }
   function goer(id) {
-    const g = K.goer.find(x => x[0] === id), M = g[3].split(' ').map(k => k.replaceAll('_', k.startsWith('x:') ? ' ' : '_')); intro = null; op(true); saet(0); v.vaelg(null); v.brug(M); v.hele(g[2]); valgt = null; track('lektion_start', 'kroppen');
-    inf.innerHTML = `<div class="krk">${X}<div class="eyebrow">${D('Når du', 'When you')}</div><h2>${esc(P(g[1]).toLowerCase())}</h2><p>${esc(P(g[4]))}</p><div class="krg">${M.map(k => `<button class="chip" type="button" data-k="${esc(k)}">${esc(nv(k))}</button>`).join('')}</div></div>`;
-    inf.querySelectorAll('[data-k]').forEach(b => b.onclick = () => vis(b.dataset.k)); $('#krZ').onclick = luk;
+    const g = K.goer.find(x => x[0] === id), M = g[3].split(' ').map(k => k.replaceAll('_', k.startsWith('x:') ? ' ' : '_')); intro = null; op(true); saet(0); v.vaelg(null); v.brug(M); valgt = null; track('lektion_start', 'kroppen');
+    inf.innerHTML = `<div class="krk">${X}<div class="eyebrow">${D('Når du', 'When you')}</div><h2>${esc(P(g[1]).toLowerCase())}</h2>${styr()}<p>${esc(P(g[4]))}</p><div class="krg">${M.map(k => `<button class="chip" type="button" data-k="${esc(k)}">${esc(nv(k))}</button>`).join('')}</div></div>`;
+    inf.querySelectorAll('[data-k]').forEach(b => b.onclick = () => vis(b.dataset.k)); $('#krZ').onclick = luk; v.bevaeg(id); styrPaa();
   }
   // Kan du finde fem? Muskler og knogler, der kan rammes med en finger.
   const LET = ['trap', 'delt', 'pecmaj', 'lat', 'bic', 'tri', 'gmax', 'rf', 'vasti', 'gas', 'ta', 'scm', 'ra', 'obe', 'sart', 'bf', 'infra', 'b_femur', 'b_tibia', 'b_humerus', 'b_scapula', 'b_clavicula', 'b_patella', 'b_sternum', 'b_oscoxae', 'b_cranium', 'b_radius', 'b_ulna', 'b_fibula', 'gmed', 'serr', 'rhomb', 'brach'];
-  function finds() { const F = shuf(LET.filter(k => v.dele[k])).slice(0, 5).sort((a, b) => v.dele[a].lag - v.dele[b].lag); spil = { F, i: 0, ok: 0, klar: false }; v.stop(); naeste(); }
+  function finds() { const F = shuf(LET.filter(k => v.dele[k])).slice(0, 5).sort((a, b) => v.dele[a].lag - v.dele[b].lag); spil = { F, i: 0, ok: 0, klar: false }; stands(); v.stop(); naeste(); }
   function naeste() {
     const s = spil; if (s.i >= 5) { v.vaelg(null); v.hele('front'); touch(s.ok * 4); track('lektion_faerdig', 'kroppen'); const igen = s.fejl || []; spil = null;
       inf.innerHTML = `<div class="krk">${X}<div class="kvtal">${s.ok}/5</div><h2>${s.ok === 5 ? D('Du kender din krop. Flot!', 'You know your body. Well done!') : D('Godt gået', 'Nice work')}</h2>${igen.length ? `<p class="mut">${D('Se på dem her igen:', 'Look at these again:')}</p><div class="krg">${igen.map(k => `<button class="chip" type="button" data-k="${k}">${esc(nv(k))}</button>`).join('')}</div>` : ''}<div class="krb"><button class="btn acc" type="button" id="krF">${D('Fem nye', 'Five new ones')}</button></div></div>`;
@@ -139,8 +225,9 @@ export async function krop(c, arg) {
   rng.oninput = () => { intro = null; v && v.stop(); if (valgt && +rng.value > (v.dele[valgt].ben ? 9 : v.dele[valgt].lag + .6)) start(); saet(+rng.value); };
   app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { v && glid(+b.dataset.d); });
   app.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (!v) return; v.stop(); v.hele(b.dataset.v); });
+  app.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { if (v) { v.stop(); v.zoom(+b.dataset.z); } });
   try {
-    v = await kropScene($('#krS'), { label: D('Kroppen i 3D. Træk for at dreje, knib for at zoome, tryk på en muskel.', 'The body in 3D. Drag to turn, pinch to zoom, tap a muscle.'), tryk: k => spil ? k && svar(k) : vis(k), roert: () => { if (!spil) intro = null; }, trin: nu => intro && intro(nu) });
+    v = await kropScene($('#krS'), { label: D('Kroppen i 3D. Træk for at dreje, knib for at zoome, tryk på en muskel.', 'The body in 3D. Drag to turn, pinch to zoom, tap a muscle.'), tryk: (k, del) => spil ? k && svar(k) : vis(k, del), pause: () => paus(!v.staar), tid: t => { const r = $('#krT'); if (r && document.activeElement !== r) r.value = t; }, roert: () => { if (!spil) intro = null; }, trin: nu => intro && intro(nu) });
   } catch (e) { console.error(e); const b = $('#krS'); if (b) b.innerHTML = `<div class="krl">${D('Kroppen kunne ikke hentes. Tjek din forbindelse, og prøv igen.', 'The body could not be loaded. Check your connection and try again.')}</div>`; return; }
   if (!$('#krS')) return; start(); saet(0);
   if (arg && v.dele[decodeURIComponent(arg)]) return vis(decodeURIComponent(arg));
