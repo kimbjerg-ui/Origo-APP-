@@ -145,3 +145,9 @@ Runder på ti spørgsmål. Som standard muskler og knogler. Nerver og blodkar v�
 - Er de engelske muskeltekster (`OB.MUSKF_EN`) rigtige?
 
 Modellen mangler ansigtets muskler og bækkenbunden. Telefonudgaverne af 21 anatomiske tegninger laves med `gen/mobil.py`. Rettes en tegning, skal den køres igen.
+
+## Sygepleje i billeder, tegnet om (23. dec. 2026)
+
+Seks nye tegninger: bindinger, tjek efter bandage, blødning, støtte af brud, tryksteder og feberforløb. En sygeplejerske bør især se på blødning (tryk, 112, årepresse kun ved livsfare og efter oplæring), listen over tryksteder og feberforløbene. Teksterne i kapitlet er rettet, så de ikke længere henviser til de gamle billeder.
+
+På telefonen kan teksten på alle skemaer læses stort under tegningen (`plantekst.js`). Den læses direkte ud af SVG-filen, så den altid passer.
