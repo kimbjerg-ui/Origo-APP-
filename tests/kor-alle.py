@@ -14,6 +14,24 @@ scripts = [(s, v) for s, v in re.findall(r'<script src="([^"?]+)\?v=(\d+)"', htm
 ok('Alle script-filer findes', all(os.path.exists(f'{ROD}/{s}') for s, _ in scripts), str([s for s, _ in scripts if not os.path.exists(f'{ROD}/{s}')]))
 ok('Alle script-versioner er ens', len({v for _, v in scripts}) == 1, str({v for _, v in scripts}))
 ok('Alle data-filer ligger i sw.js', all(s in sw for s, _ in scripts if s.startswith('data/') and s != 'data/openstax.js'), str([s for s, _ in scripts if s.startswith('data/') and s != 'data/openstax.js' and s not in sw]))
+_imp = set(re.findall(r"^import .* from '\./([^']+)';", open(f'{ROD}/app.js', encoding='utf-8').read(), re.M)); _pre = set(re.findall(r'<link rel="modulepreload" href="([^"]+)"', html))
+ok('app.html henter de samme modulnumre som app.js', _imp <= _pre, str(sorted(_imp - _pre)))
+# sw.js viser filer med ?v= direkte fra telefonen. Ændret indhold med samme nummer ville give brugerne en gammel fil.
+def _numre(laes):
+    ud = {}
+    for f in ('app.html', 'app.js', 'i18n.js', 'tutor.js', 'ai.js', 'mundtlig.js', 'dybdekort.js'):
+        for n, v in re.findall(r"""['"](?:\./)?([\w/-]+\.(?:js|css))\?v=(\d+)""", laes(f) or ''): ud.setdefault(n, set()).add(v)
+    return ud
+def _git(f):
+    r = subprocess.run(['git', 'show', 'origin/main:' + f], cwd=ROD, capture_output=True); return r.stdout.decode('utf-8', 'replace') if r.returncode == 0 else None
+if _git('app.html'):
+    _nu = _numre(lambda f: open(f'{ROD}/{f}', encoding='utf-8').read()); _foer = _numre(_git)
+    _gl = [n for n, v in _nu.items() if v & _foer.get(n, set()) and (_git(n) is not None) and _git(n) != open(f'{ROD}/{n}', encoding='utf-8').read()]
+    ok('Ændrede filer har fået et nyt nummer (?v=)', not _gl, str(_gl))
+    if any(_git(n) != open(f'{ROD}/{n}', encoding='utf-8').read() for n in _nu if os.path.exists(f'{ROD}/{n}')):
+        _c = lambda s: re.search(r"CACHE = '([^']+)'", s).group(1); ok('sw.js har fået et nyt lagernavn (CACHE)', _c(sw) != _c(_git('sw.js')))
+for _s in ('index.html', 'en/index.html', 'app.html'):
+    _m = re.search(r'og:image" content="https://[^/]+/([^?"]+)', open(f'{ROD}/{_s}', encoding='utf-8').read()); ok(f'{_s}: delebillede findes', bool(_m) and os.path.exists(f'{ROD}/{_m.group(1)}'))
 for f in ['app.js'] + [s for s, _ in scripts]:
     r = subprocess.run(['node', '--check', f'{ROD}/{f}'], capture_output=True, text=True); ok('Syntaks ' + f, r.returncode == 0, r.stderr[:200])
 _f = open(f'{ROD}/data/faggrupper.js', encoding='utf-8').read().split('OB.KERNE = {')[1]

@@ -113,3 +113,9 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 ## Nemt gennemsyn på telefonen
 
 Send dette link til en fagperson: `https://origo-app.kimbjerg.workers.dev/app.html#gennemsyn`. Siden viser alle 84 patienter, 42 eksamenscases, 6 træningsprogrammer, 14 samtaler og 21 lommekort med svar. Vælg selv faget i linket: tilføj `/fys`, `/syg`, `/sosu`, `/erg`, `/med`, `/rad` eller `/bio`, fx `#gennemsyn/med` til en læge. Det vigtigste står først, og de første 12 er nok til en god start. 13 cases viser også den kilde, Origo har sammenlignet med den 23. december 2026 (`data/kilder.js`). Det er ikke en faglig godkendelse. Fagpersonen trykker "Ok" eller "Ret det her" og sender. Svarene ligger i tabellen `beta_besked` med typen `Fagtjek`. Fejl meldt fra et enkelt kort har typen `Fejl` og adressen på kortet.
+
+## Testugen
+
+Efter fire dage med appen får man tre korte spørgsmål på forsiden (`testuge.js`). Du kan også sende linket direkte: `https://origo-app.kimbjerg.workers.dev/app.html#testuge`. Svarene ligger i `beta_besked` med typen `Testuge`.
+
+Hvor mange der kommer igen, kan ses i `brug_taeller`: `app_start` med `kap` = `dag-1`, `dag-2` og så videre. Tallene er samlede dagstal uden id. Er der 10 med `dag-1` og 4 med `dag-4`, er cirka 4 af 10 nået til fjerde dag. Tallet begynder forfra på en ny enhed.
