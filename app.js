@@ -2071,6 +2071,15 @@ $('footer .wrap')?.insertAdjacentHTML('afterbegin', `<label class="sprogv"><span
 $('#sprogV').onchange = e => saetSprog(e.target.value);
 // Fra velkomstsiden kan man vælge studie: app.html?studie=fys#dagens
 { const u = new URLSearchParams(location.search).get('studie'); if (u) { if (!S.udd && UDD.some(([k]) => k === u)) { S.udd = u; save(); } history.replaceState(null, '', location.pathname + location.hash); } }
+// Uden net: et billede, der ikke er hentet endnu, bliver til en rolig besked og hentes igen, når nettet er tilbage.
+document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 'IMG' || navigator.onLine || i.dataset.mgl) return; i.dataset.mgl = i.getAttribute('src'); i.classList.add('mgl'); if (!(+i.getAttribute('width') < 90 && i.hasAttribute('width')) && i.parentElement.clientWidth > 160 && !i.closest('a') && i.nextElementSibling?.className !== 'mglt') i.insertAdjacentHTML('afterend', `<span class="mglt">${esc(LANG === 'en' ? 'The picture appears when you are online again.' : 'Billedet kommer, når du har net igen.')}</span>`); }, true);
+addEventListener('online', () => document.querySelectorAll('img[data-mgl]').forEach(i => { if (i.nextElementSibling?.classList.contains('mglt')) i.nextElementSibling.remove(); i.classList.remove('mgl'); const s = i.dataset.mgl; delete i.dataset.mgl; i.src = s; }));
+// Gem stille billederne til lommekortene og de kapitler, man er i gang med, så de også virker uden net (sw.js: beskeden { hent }).
+if ('serviceWorker' in navigator && !(navigator.connection || {}).saveData) setTimeout(() => {
+  const s = new Set(), i = new Set(Object.keys(S.done || {}).map(k => k.replace(/-\d+$/, '')).filter(k => KAP[k] && kapSyn(KAP[k])));
+  JSON.stringify([OB.LOMME, [...i].map(k => OB.LEKTIONER[k])], (k, v) => { if (typeof v === 'string') { if (OB.PLANCHER[v]) s.add(src(v)); for (const m of v.match(/img\/[\w\/-]+\.(?:svg|webp)/g) || []) s.add(m); } return v; });
+  navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ hent: [...s] })).catch(() => {});
+}, 20000);
 chips(); route(); velkomst();
 // Første gang på en ny dag sendes kun 'dag-2' o.l. i et samlet dagstal. Intet id, så ingen kan følges.
 TRACK('app_start', nyDag(dayStr())); if (erApp()) TRACK('installeret');

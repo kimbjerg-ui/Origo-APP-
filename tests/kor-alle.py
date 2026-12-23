@@ -221,6 +221,9 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             if set(har.get('Lavet til dit studie', [])) != vil or set(har.get('Fra andre studier', [])) & vil: pf.append((u, har))
             c.close()
         ok('Hvert studies egne øvelser står under det rigtige studie', not pf, str(pf)[:300])
+        c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:'erg'}))}"); pg.goto(U + 'app.html#hjem'); pg.wait_for_timeout(900)
+        c.set_offline(True); pg.evaluate("location.hash='lommekort/slag'"); pg.wait_for_timeout(700); n1 = pg.locator('.mglt').count(); c.set_offline(False); pg.wait_for_timeout(900)
+        ok('Uden net bliver et manglende billede til en rolig besked og kommer igen med nettet', n1 >= 1 and pg.locator('.mglt').count() == 0 and pg.evaluate("[...document.querySelectorAll('#app img')].every(i=>!i.dataset.mgl)"), str(n1)); c.close()
         # 4. Anatomi-quizzen er synlig, hvor anatomi er kernestof
         fs = []
         for u, vent in (('fys', 'stor'), ('erg', 'stor'), ('med', 'stor'), ('rad', 'stor'), ('syg', 'link'), ('sosu', 'link'), ('bio', '')):

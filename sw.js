@@ -27,6 +27,8 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('message', e => {
+  const vil = e.data && Array.isArray(e.data.hent) && e.data.hent.filter(u => /^img\/[\w\/-]+\.(svg|webp)$/.test(u));
+  if (vil) { e.waitUntil((async () => { const c = await caches.open(CACHE); for (const u of vil) if (!await c.match(u, { ignoreSearch: true })) await hent(c, u).catch(() => {}); })()); return; }
   if (e.data !== 'resten') return;
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
