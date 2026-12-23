@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">Fire veje til "det kan jeg godt"</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">Tiltro til egne evner (Bandura)</text>
+<defs><marker id="p" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="12" refY="9" orient="auto"><path d="M0,1 L17,9 L0,17 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="100" width="330" height="120" rx="14" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2.5"/>
+<text x="205" y="148" text-anchor="middle" font-size="23" fill="#2F7D74" font-weight="bold">Egne succeser</text>
+<text x="205" y="182" text-anchor="middle" font-size="18" fill="#1C1A17">"Det lykkedes i går"</text>
+<text x="205" y="207" text-anchor="middle" font-size="14" fill="#6E675B">(stærkest)</text>
+<rect x="430" y="100" width="330" height="120" rx="14" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2.5"/>
+<text x="595" y="148" text-anchor="middle" font-size="23" fill="#3E5A9E" font-weight="bold">Rollemodeller</text>
+<text x="595" y="182" text-anchor="middle" font-size="18" fill="#1C1A17">"Hun kunne, så kan jeg"</text>
+<rect x="40" y="430" width="330" height="120" rx="14" fill="#F6EBD0" stroke="#9A6B12" stroke-width="2.5"/>
+<text x="205" y="478" text-anchor="middle" font-size="23" fill="#9A6B12" font-weight="bold">Opmuntring</text>
+<text x="205" y="512" text-anchor="middle" font-size="18" fill="#1C1A17">"Du er på rette vej"</text>
+<rect x="430" y="430" width="330" height="120" rx="14" fill="#F7E4DC" stroke="#B5432A" stroke-width="2.5"/>
+<text x="595" y="478" text-anchor="middle" font-size="23" fill="#B5432A" font-weight="bold">Kroppens signaler</text>
+<text x="595" y="512" text-anchor="middle" font-size="18" fill="#1C1A17">"Lidt ømhed er normalt"</text>
+<path d="M210 224 L300 262" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<path d="M590 224 L504 262" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<path d="M210 426 L296 388" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<path d="M590 426 L504 388" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<ellipse cx="400" cy="325" rx="170" ry="62" fill="#1C1A17"/>
+<text x="400" y="334" text-anchor="middle" font-size="26" fill="#fff" font-weight="bold">"Det kan jeg godt"</text>
+<text x="400" y="588" text-anchor="middle" font-size="18" fill="#B5432A" font-weight="bold">Sørg for, at noget lykkes allerede første dag.</text>
+</svg>

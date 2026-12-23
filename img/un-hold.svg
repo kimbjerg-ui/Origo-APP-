@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">Alene eller på hold?</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">Vælg ud fra personen og situationen</text>
+<rect x="40" y="95" width="345" height="400" rx="14" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2.5"/>
+<rect x="415" y="95" width="345" height="400" rx="14" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2.5"/>
+<text x="212" y="135" text-anchor="middle" font-size="26" fill="#3E5A9E" font-weight="bold">Alene</text>
+<text x="587" y="135" text-anchor="middle" font-size="26" fill="#2F7D74" font-weight="bold">På hold</text>
+<circle cx="185" cy="165" r="13" fill="#3E5A9E"/><path d="M165 213 V199 a20 18 0 0 1 40 0 V213 z" fill="#3E5A9E"/>
+<circle cx="240" cy="165" r="13" fill="#8FA3CF"/><path d="M220 213 V199 a20 18 0 0 1 40 0 V213 z" fill="#8FA3CF"/>
+<circle cx="500" cy="165" r="13" fill="#2F7D74"/><path d="M480 213 V199 a20 18 0 0 1 40 0 V213 z" fill="#2F7D74"/>
+<circle cx="544" cy="165" r="13" fill="#8FC2B8"/><path d="M524 213 V199 a20 18 0 0 1 40 0 V213 z" fill="#8FC2B8"/>
+<circle cx="588" cy="165" r="13" fill="#8FC2B8"/><path d="M568 213 V199 a20 18 0 0 1 40 0 V213 z" fill="#8FC2B8"/>
+<circle cx="632" cy="165" r="13" fill="#8FC2B8"/><path d="M612 213 V199 a20 18 0 0 1 40 0 V213 z" fill="#8FC2B8"/>
+<circle cx="676" cy="165" r="13" fill="#8FC2B8"/><path d="M656 213 V199 a20 18 0 0 1 40 0 V213 z" fill="#8FC2B8"/>
+<text x="212" y="270" text-anchor="middle" font-size="18" fill="#1C1A17">Noget nyt eller svært</text>
+<text x="212" y="316" text-anchor="middle" font-size="18" fill="#1C1A17">Tæt støtte og øje på</text>
+<text x="212" y="362" text-anchor="middle" font-size="18" fill="#1C1A17">Private emner</text>
+<text x="212" y="408" text-anchor="middle" font-size="18" fill="#1C1A17">Helt eget tempo</text>
+<text x="587" y="270" text-anchor="middle" font-size="18" fill="#1C1A17">Følgeskab og opmuntring</text>
+<text x="587" y="316" text-anchor="middle" font-size="18" fill="#1C1A17">Rollemodeller</text>
+<text x="587" y="362" text-anchor="middle" font-size="18" fill="#1C1A17">En fast aftale i ugen</text>
+<text x="587" y="408" text-anchor="middle" font-size="18" fill="#1C1A17">Flere får hjælp</text>
+<text x="400" y="540" text-anchor="middle" font-size="20" fill="#1C1A17" font-weight="bold">Mange begynder alene og fortsætter på hold.</text>
+<text x="400" y="572" text-anchor="middle" font-size="16" fill="#6E675B">Ved smerter i muskler og led er resultatet i gennemsnit næsten ens.</text>
+</svg>

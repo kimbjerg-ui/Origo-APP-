@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">Tre faser i at lære en bevægelse</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">Efter Fitts og Posner</text>
+<defs><marker id="p" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="12" refY="9" orient="auto"><path d="M0,1 L17,9 L0,17 z" fill="#8A8479"/></marker></defs>
+<rect x="40" y="250" width="220" height="190" rx="14" fill="#F7E4DC" stroke="#B5432A" stroke-width="2.5"/>
+<text x="150" y="292" text-anchor="middle" font-size="25" fill="#B5432A" font-weight="bold">1. Tænke</text>
+<text x="150" y="332" text-anchor="middle" font-size="14" fill="#6E675B">Sådan ser det ud</text>
+<text x="150" y="362" text-anchor="middle" font-size="19" fill="#1C1A17">Hakkende,</text>
+<text x="150" y="386" text-anchor="middle" font-size="19" fill="#1C1A17">mange fejl</text>
+<rect x="40" y="460" width="220" height="96" rx="14" fill="#fff" stroke="#B5432A" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="150" y="484" text-anchor="middle" font-size="14" fill="#6E675B">Det gør du</text>
+<text x="150" y="512" text-anchor="middle" font-size="18" fill="#1C1A17">Vis, og sig</text>
+<text x="150" y="535" text-anchor="middle" font-size="18" fill="#1C1A17">få ord</text>
+<path d="M262 310 L285 290" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<rect x="290" y="190" width="220" height="190" rx="14" fill="#F6EBD0" stroke="#9A6B12" stroke-width="2.5"/>
+<text x="400" y="232" text-anchor="middle" font-size="25" fill="#9A6B12" font-weight="bold">2. Øve</text>
+<text x="400" y="272" text-anchor="middle" font-size="14" fill="#6E675B">Sådan ser det ud</text>
+<text x="400" y="302" text-anchor="middle" font-size="19" fill="#1C1A17">Færre og</text>
+<text x="400" y="326" text-anchor="middle" font-size="19" fill="#1C1A17">mindre fejl</text>
+<rect x="290" y="460" width="220" height="96" rx="14" fill="#fff" stroke="#9A6B12" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="400" y="484" text-anchor="middle" font-size="14" fill="#6E675B">Det gør du</text>
+<text x="400" y="512" text-anchor="middle" font-size="18" fill="#1C1A17">Lad personen</text>
+<text x="400" y="535" text-anchor="middle" font-size="18" fill="#1C1A17">mærke og rette</text>
+<path d="M512 250 L535 230" stroke="#8A8479" stroke-width="4" fill="none" marker-end="url(#p)"/>
+<rect x="540" y="130" width="220" height="190" rx="14" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2.5"/>
+<text x="650" y="172" text-anchor="middle" font-size="25" fill="#2F7D74" font-weight="bold">3. Flyde</text>
+<text x="650" y="212" text-anchor="middle" font-size="14" fill="#6E675B">Sådan ser det ud</text>
+<text x="650" y="242" text-anchor="middle" font-size="19" fill="#1C1A17">Går næsten</text>
+<text x="650" y="266" text-anchor="middle" font-size="19" fill="#1C1A17">af sig selv</text>
+<rect x="540" y="460" width="220" height="96" rx="14" fill="#fff" stroke="#2F7D74" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="650" y="484" text-anchor="middle" font-size="14" fill="#6E675B">Det gør du</text>
+<text x="650" y="512" text-anchor="middle" font-size="18" fill="#1C1A17">Øv i den</text>
+<text x="650" y="535" text-anchor="middle" font-size="18" fill="#1C1A17">rigtige hverdag</text>
+<text x="400" y="588" text-anchor="middle" font-size="16" fill="#6E675B">Man kan falde tilbage, når man er træt eller har ondt.</text>
+</svg>

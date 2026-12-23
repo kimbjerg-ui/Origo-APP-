@@ -492,3 +492,7 @@ Tolv opdigtede samtaler i egne ord (`data/samtaler.js`) og to fælles lommekort.
 ## Psykologi V og VI og "Teorien bag" (23. dec. 2026)
 
 Egne tekster og fire egne tegninger (`img/ps-moed`, `ps-kompetence`, `ps-isbjerg`, `ps-mestring`, dansk og engelsk). Teorierne er almen viden og gengivet med egne ord; ingen figurer, spørgeskemaer eller definitioner er kopieret (fx ikke Antonovskys skema eller sundhedskompetence-skemaer). Slået op hos: Howick m.fl. 2018 (empati), Sundhedsstyrelsen 2022 (sundhedskompetence), Lazarus og Folkman 1984, FitzGerald og Hurst 2017 (ubevidste fordomme), Maunder og Hunter 2016 (tilknytning), Talevski m.fl. 2020 og Vick m.fl. 2026 (teach-back), Cochrane 2018 og 2023 (nedtrapning og motiverende samtale).
+
+## At lære fra sig (LW) og engelske billedtekster (23. dec. 2026)
+
+Egne tekster og fem egne tegninger (`img/un-zone`, `un-faser`, `un-tiltro`, `un-hold`, `un-plan`, dansk og engelsk). Teorierne (Vygotsky, Fitts og Posner, Bandura, Hiim og Hippe) er gengivet med egne ord og egne tegninger; modellernes originale figurer er ikke kopieret. Slået op hos: Pashler m.fl. 2008 (læringsstile), McKay m.fl. 2024 (ydre fokus), O'Keeffe m.fl. 2017 (hold og individuel træning), Essery m.fl. 2016 og Bachmann m.fl. 2018 (hjemmeøvelser), en samlet oversigt i Systematic Reviews 2024 (tiltag for at følge fysioterapi). To nye opdigtede samtaler og ét lommekort. De engelske billedtekster er Origos egne oversættelser.

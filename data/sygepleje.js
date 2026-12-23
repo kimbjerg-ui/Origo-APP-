@@ -32,7 +32,7 @@
     'wo-36': P('wo', '7', 'Sygepleje: pleje og udstyr', 'Løft og vending af patient', 'To sygeplejersker løfter og vender patienten i sengen.', 'wo-36'),
     'wo-37': P('wo', '8', 'Sygepleje: pleje og udstyr', 'Sengebord', 'Bord til at spise ved sengen.', 'wo-37'),
     'wo-38a': P('wo', '9', 'Sygepleje: pleje og udstyr', 'Urinflaske', 'Glasflaske med målestreg til sengeliggende patient.', 'wo-38a'),
-    'wo-38b': P('wo', '10', 'Sygepleje: pleje og udstyr', 'Bækken', 'Bækken til sengeliggende patient.', 'wo-38b'),
+    'wo-38b': P('wo', '10', 'Sygepleje: pleje og udstyr', 'Sengebækken', 'Bækken til sengeliggende patient.', 'wo-38b'),
     'wo-44': P('wo', '17', 'Sygepleje: pleje og udstyr', 'Pulsmåling ved håndleddet', 'Fingrene lægges på arterien ved håndleddet.', 'wo-44'),
     'wo-57': P('wo', '19', 'Sygepleje: pleje og udstyr', 'Injektionssprøjte', 'Sprøjte med kanyle og inddeling i milliliter.', 'wo-57'),
     'wo-60': P('wo', '23', 'Sygepleje: pleje og udstyr', 'Klystér med tragt', 'Slange med tragt til indløb i endetarmen.', 'wo-60'),

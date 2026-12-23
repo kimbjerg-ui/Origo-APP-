@@ -53,6 +53,9 @@ try:
             ok(f'[{lang}] Kort er hele', not kort, str(kort))
             lom = pg.evaluate("OB.LOMME.flatMap(L=>L.map(k=>{const m=/^(.+)-(\\d+)$/.exec(k.lek);return k.titel&&k.naar&&k.husk&&k.trin.length>3&&k.trin.every(t=>t.length===2&&t[0]&&t[1])&&(!k.pl||OB.PLANCHER[k.pl])&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:k.id})).filter(Boolean)")
             ok(f'[{lang}] Lommekort er hele', not lom, str(lom))
+            if lang == 'en':
+                man = pg.evaluate("async()=>{const E=(await import('./lang/plancher-en.js?t=1')).PLANCHER,sk=new Set(OB.KAPITLER.filter(k=>k.skjult).map(k=>k.id)),o=[];for(const [k,L] of Object.entries(OB.LEKTIONER))if(!sk.has(k))for(const l of L)for(const id of l.plancher||[]){const p=OB.PLANCHER[id];for(const f of ['t','d'])if(p&&p[f]&&!E[p[f]])o.push(id+'.'+f)}return o}")
+                ok('[en] Alle billedtekster er oversat', not man, str(man[:8]))
             sam = pg.evaluate("OB.SAMTALER.flatMap(L=>L.map(s=>{const m=/^(.+)-(\\d+)$/.exec(s.lek);return s.titel&&s.hvem&&s.hvor&&s.raad.length===3&&s.bag&&s.teori&&s.sikker&&s.ture.length===3&&s.ture.every(t=>t.siger&&t.svar.length===3&&t.svar.some(a=>a.p===2)&&t.svar.every(a=>a.t&&a.r&&a.h))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:s.id})).filter(Boolean)")
             ok(f'[{lang}] Samtaler er hele', not sam, str(sam))
             dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===30?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")

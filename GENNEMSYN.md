@@ -83,9 +83,10 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 | 54 (før XXXVIII) | Nuklearmedicin og strålebehandling | 3 | 24 | 3 | Egen tegning 3 | Ja | Billeddiagnostik: radiograf eller læge |
 | 55 (ny) | Test i praksis | 6 | 30 | 10 | Egen tegning 10 | Ja | Fysioterapeut (2 og 3), ergoterapeut (4), sygeplejerske (5), læge (6) |
 | 56 (ny) | Én borger, flere faglige blikke | 6 | 30 | 4 | Egen tegning 4 | Ja | En fagperson fra hvert af de fire fag |
+| 57 (ny) | At lære fra sig | 5 | 30 | 5 | Egen tegning 5 | Ja | Fysioterapeut, der underviser, eller pædagogisk underviser |
 | Dagens patient | 24 korte cases (`data/dagens.js`) | 24 | 48 | 0 | Ingen | Ja | Læge, og den fagperson hver linje handler om |
-| Samtaler | 12 samtaler og siderne "Lyt bedre", "Læs personen", "Løs en konflikt" og "Sådan kan folk reagere" (`data/samtaler.js`) | 12 | 36 | 0 | Ingen | Ja | Underviser i kommunikation, sygeplejerske eller psykolog |
-| Lommekort | 20 tjeklister til praktikken (`data/lommekort.js`) | 20 | 0 | 0 | Genbrugte tegninger | Ja | Den fagperson kortet handler om |
+| Samtaler | 14 samtaler og siderne "Lyt bedre", "Læs personen", "Løs en konflikt" og "Sådan kan folk reagere" (`data/samtaler.js`) | 14 | 42 | 0 | Ingen | Ja | Underviser i kommunikation, sygeplejerske eller psykolog |
+| Lommekort | 21 tjeklister til praktikken (`data/lommekort.js`) | 21 | 0 | 0 | Genbrugte tegninger | Ja | Den fagperson kortet handler om |
 
 "Egen tegning" betyder tegnet af Origo. Gray 1918, Cabot 1912, Pye 1886, Woodwark 1914, Cunningham og Sobotta er gamle værker i det offentlige domæne. "sp" er Sobotta, "cu" er Cunningham, og "sb" er en intern kode for en atlaskilde, se `RETTIGHEDER.md`. NCI er National Cancer Institute (offentligt domæne). Rettigheder pr. kilde står i `RETTIGHEDER.md`.
 
@@ -108,4 +109,4 @@ Kolonnen "Vises i ren udgave" viser, om kapitlet er slået til i `data/ren.js`. 
 
 ## Nemt gennemsyn på telefonen
 
-Send dette link til en fagperson: `https://origo-app.kimbjerg.workers.dev/app.html#gennemsyn`. Siden viser alle 30 patienter, 12 samtaler og 20 lommekort med svar. Fagpersonen trykker "Ok" eller "Ret det her" og sender. Svarene ligger i tabellen `beta_besked` med typen `Fagtjek`. Fejl meldt fra et enkelt kort har typen `Fejl` og adressen på kortet.
+Send dette link til en fagperson: `https://origo-app.kimbjerg.workers.dev/app.html#gennemsyn`. Siden viser alle 30 patienter, 14 samtaler og 21 lommekort med svar. Fagpersonen trykker "Ok" eller "Ret det her" og sender. Svarene ligger i tabellen `beta_besked` med typen `Fagtjek`. Fejl meldt fra et enkelt kort har typen `Fejl` og adressen på kortet.

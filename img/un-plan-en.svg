@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, Helvetica, sans-serif" fill="#1C1A17">
+<rect width="800" height="600" fill="#FBF8F2"/>
+<text x="400" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold">Six questions before you teach</text>
+<text x="400" y="72" text-anchor="middle" font-size="17" fill="#6E675B">If you change one thing, you often have to change the others</text>
+<path d="M400 150 L630 235" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M400 150 L630 425" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M400 150 L400 510" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M400 150 L170 425" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M400 150 L170 235" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M630 235 L630 425" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M630 235 L400 510" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M630 235 L170 425" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M630 235 L170 235" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M630 425 L400 510" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M630 425 L170 425" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M630 425 L170 235" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M400 510 L170 425" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M400 510 L170 235" stroke="#C9C1B2" stroke-width="2"/>
+<path d="M170 425 L170 235" stroke="#C9C1B2" stroke-width="2"/>
+<rect x="295" y="94" width="210" height="112" rx="14" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2.5"/>
+<text x="400" y="128" text-anchor="middle" font-size="23" fill="#3E5A9E" font-weight="bold">Who?</text>
+<text x="400" y="158" text-anchor="middle" font-size="17" fill="#1C1A17">What can they</text>
+<text x="400" y="180" text-anchor="middle" font-size="17" fill="#1C1A17">already do?</text>
+<rect x="525" y="179" width="210" height="112" rx="14" fill="#F6EBD0" stroke="#9A6B12" stroke-width="2.5"/>
+<text x="630" y="213" text-anchor="middle" font-size="23" fill="#9A6B12" font-weight="bold">Where?</text>
+<text x="630" y="243" text-anchor="middle" font-size="17" fill="#1C1A17">Time, space,</text>
+<text x="630" y="265" text-anchor="middle" font-size="17" fill="#1C1A17">equipment</text>
+<rect x="525" y="369" width="210" height="112" rx="14" fill="#F7E4DC" stroke="#B5432A" stroke-width="2.5"/>
+<text x="630" y="403" text-anchor="middle" font-size="23" fill="#B5432A" font-weight="bold">Goal</text>
+<text x="630" y="433" text-anchor="middle" font-size="17" fill="#1C1A17">What should they</text>
+<text x="630" y="455" text-anchor="middle" font-size="17" fill="#1C1A17">be able to do?</text>
+<rect x="295" y="454" width="210" height="112" rx="14" fill="#E1F0EC" stroke="#2F7D74" stroke-width="2.5"/>
+<text x="400" y="488" text-anchor="middle" font-size="23" fill="#2F7D74" font-weight="bold">What?</text>
+<text x="400" y="518" text-anchor="middle" font-size="17" fill="#1C1A17">What can be</text>
+<text x="400" y="540" text-anchor="middle" font-size="17" fill="#1C1A17">left out?</text>
+<rect x="65" y="369" width="210" height="112" rx="14" fill="#E3EAF6" stroke="#3E5A9E" stroke-width="2.5"/>
+<text x="170" y="403" text-anchor="middle" font-size="23" fill="#3E5A9E" font-weight="bold">How?</text>
+<text x="170" y="433" text-anchor="middle" font-size="17" fill="#1C1A17">Show, try,</text>
+<text x="170" y="455" text-anchor="middle" font-size="17" fill="#1C1A17">repeat</text>
+<rect x="65" y="179" width="210" height="112" rx="14" fill="#F6EBD0" stroke="#9A6B12" stroke-width="2.5"/>
+<text x="170" y="213" text-anchor="middle" font-size="23" fill="#9A6B12" font-weight="bold">Afterwards</text>
+<text x="170" y="243" text-anchor="middle" font-size="17" fill="#1C1A17">How do I see</text>
+<text x="170" y="265" text-anchor="middle" font-size="17" fill="#1C1A17">if it worked?</text>
+<rect x="295" y="305" width="210" height="50" rx="25" fill="#1C1A17"/>
+<text x="400" y="337" text-anchor="middle" font-size="18" fill="#fff" font-weight="bold">It all connects</text>
+</svg>

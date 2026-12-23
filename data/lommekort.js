@@ -66,6 +66,14 @@
        ['Når du får gensvar|When you receive it', 'Lyt færdig, sig tak, og vælg én ting at prøve.|Listen to the end, say thank you and choose one thing to try.']],
       'Er en patient i fare, så venter du ikke på et godt tidspunkt. Sig det med det samme.|If a patient is in danger, do not wait for a good moment. Say it at once.', 'psykologi-1'],
 
+    ['laerfra', ['fys', 'erg', 'syg', 'sosu'], 'Lær en øvelse fra dig|Teach an exercise', 'Når en anden skal kunne det uden dig|When someone else must be able to do it without you', 'un-faser',
+      [['Målet|The goal', '"Hvad vil du gerne kunne igen?"|"What would you like to be able to do again?"'],
+       ['Vis|Show', 'Hele bevægelsen, med få ord.|The whole movement, with few words.'],
+       ['Lad prøve|Let them try', 'Spørg: "Hvordan føltes den?" Ret én ting ad gangen.|Ask: "How did that feel?" Correct one thing at a time.'],
+       ['Byt roller|Swap roles', '"Vis mig, hvordan du gør derhjemme."|"Show me how you will do it at home."'],
+       ['Aftal|Agree', 'Få øvelser, et fast tidspunkt, og hvad der kan komme i vejen.|Few exercises, a fixed time, and what could get in the way.']],
+      'Stop ved nye eller stærke smerter, svimmelhed eller åndenød, og få det vurderet.|Stop if there is new or severe pain, dizziness or breathlessness, and have it assessed.', 'undervisning-2'],
+
     ['faldet', ['sosu', 'syg', 'fys', 'erg'], 'En borger ligger på gulvet|A person is on the floor', 'Før du hjælper op|Before you help them up', '',
       [['Løft ikke|Do not lift', 'Sæt dig ned, tal roligt, og læg noget blødt under hovedet.|Sit down, speak calmly and put something soft under the head.'],
        ['Er personen vågen?|Is the person awake?', 'Tjek bevidsthed og vejrtrækning først.|Check consciousness and breathing first.'],
