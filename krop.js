@@ -223,7 +223,7 @@ export async function kropScene(el, opts = {}) {
 export const FLYT = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>';
 export const flytKnap = (b, v) => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); v()?.greb(on); };
 export async function krop(c, arg) {
-  const omr = /^(fod|knae|skulder|albue|haand)(?:\/(.*))?$/.exec(arg || ''); if (omr) return (await import('./dyb3d.js?v=3')).dybde(c, omr[1], omr[2] || '');
+  const omr = /^(fod|knae|skulder|albue|haand)(?:\/(.*))?$/.exec(arg || ''); if (omr) return (await import('./dyb3d.js?v=4')).dybde(c, omr[1], omr[2] || '');
   const { app, S, esc, shuf, en, navn, dansk, funktion, fakta, lektion, quizFor, kobl, hjaelp, titel, touch, save, track } = c, K = OB.KROP, P = s => { const p = s.split('|'); return p[en ? 1 : 0] || p[0]; }, D = (d, e) => en ? e : d;
   const LAG = [D('Yderst', 'Outer'), D('Under', 'Beneath'), D('Dybest', 'Deepest'), D('Knogler', 'Bones')];
   app.innerHTML = `<div class="kro"><div class="krs"><div class="krc" id="krS"><div class="krl"><i></i>${D('Henter kroppen …', 'Loading the body …')}</div></div>
@@ -253,7 +253,7 @@ export async function krop(c, arg) {
 
   // Søgning på tværs af hele modellen: muskler og knogler i helkroppen samt nerver, arterier, vener, ledbånd, led og slimsække i de fem dybde-visninger.
   const STYP = [['alle', D('Alle', 'All'), ''], ['m', D('Muskler', 'Muscles'), 'm x'], ['b', D('Knogler', 'Bones'), 'b c'], ['l', D('Ledbånd og led', 'Ligaments and joints'), 'l f'], ['n', D('Nerver', 'Nerves'), 'n'], ['a', D('Arterier', 'Arteries'), 'a'], ['v', D('Vener', 'Veins'), 'v']];
-  const TNAVN = { m: ['Muskel', 'Muscle', 'muskel muscle musculus'], x: ['Muskel', 'Muscle', 'muskel muscle'], b: ['Knogle', 'Bone', 'knogle bone os ossa'], c: ['Brusk', 'Cartilage', 'brusk cartilage'], l: ['Led og ledbånd', 'Joint and ligament', 'led ledbånd ligament slimsæk bursa sene tendon kapsel capsule'], n: ['Nerve', 'Nerve', 'nerve nervus nervi'], a: ['Arterie', 'Artery', 'arterie pulsåre artery arteria arteriae'], v: ['Vene', 'Vein', 'vene blodåre vein vena venae'], f: ['Fascie', 'Fascia', 'fascie fascia'] };
+  const TNAVN = { m: ['Muskel', 'Muscle', 'muskel muscle musculus'], x: ['Muskel', 'Muscle', 'muskel muscle'], b: ['Knogle', 'Bone', 'knogle bone os ossa'], c: ['Brusk', 'Cartilage', 'brusk cartilage'], l: ['Led og ledbånd', 'Joint and ligament', 'led ledbånd ligament slimsæk bursa sene tendon kapsel capsule ledbrusk brusk cartilage'], n: ['Nerve', 'Nerve', 'nerve nervus nervi'], a: ['Arterie', 'Artery', 'arterie pulsåre artery arteria arteriae'], v: ['Vene', 'Vein', 'vene blodåre vein vena venae'], f: ['Fascie', 'Fascia', 'fascie fascia'] };
   const OVS = [['artery', 'arterie'], ['vein', 'vene'], ['ligament', 'ledbånd'], ['bursa', 'slimsæk'], ['tendon', 'sene'], ['sheath', 'seneskede'], ['capsule', 'ledkapsel'], ['muscle', 'muskel'], ['anterior', 'forreste'], ['posterior', 'bageste'], ['medial', 'indre'], ['lateral', 'ydre'], ['superior', 'øvre'], ['inferior', 'nedre'], ['branch', 'gren'], ['head', 'hoved'], ['cartilage', 'brusk'], ['joint', 'led']];
   let sogIdx = null, sogTyp = 'alle';
   const sogByg = () => {
@@ -262,10 +262,10 @@ export async function krop(c, arg) {
       if (/^c:/.test(k)) continue; const t = v.dele[k].x.t, tn = TNAVN[t] || TNAVN.m, l = v.dele[k].x.l || '', da = dansk(k), n = nv(k); hav.add(k);
       ix.push({ t, n, sub: da || '', h: norm([n, da, l, tn[2]].join(' ')), go: () => vis(k) });
     }
-    for (const [reg, k, t, nm] of OB.KROPSOG || []) {
+    for (const [reg, k, t, nm, dk] of OB.KROPSOG || []) {
       if (hav.has(k) || OB.MUSKLER[k] || OB.KNOGLER[k]) continue; const key = reg + k; if (hav.has(key)) continue; hav.add(key);
       let dn = OB.KROPDEL && OB.KROPDEL(nm); if (dn && /undefined/.test(dn.join(' '))) dn = null; const tn = TNAVN[t] || TNAVN.l, om = OMR.find(o => o[0] === reg), omn = om ? P(om[1]) : '', gl = OVS.reduce((x, [a, b]) => x.replace(new RegExp(a, 'gi'), b), nm);
-      ix.push({ t, n: dn ? (en ? nm : dn[1] || dn[0]) : nm, sub: [dn && dn[0] !== nm ? dn[0] : '', omn].filter(Boolean).join(' · '), h: norm([nm, dn ? dn.join(' ') : '', gl, tn[2], omn].join(' ')), go: () => { location.hash = `#kroppen/${reg}/${k}`; } });
+      ix.push({ t, n: dn ? (en ? nm : dn[1] || dn[0]) : dk && !en ? dk : nm, sub: [dn && dn[0] !== nm ? dn[0] : dk && !en ? nm : '', omn].filter(Boolean).join(' · '), h: norm([nm, dk || '', dn ? dn.join(' ') : '', gl, tn[2], omn].join(' ')), go: () => { location.hash = `#kroppen/${reg}/${k}`; } });
     }
     return ix;
   };
