@@ -27,6 +27,7 @@ OB.REN = {
     forflytning: true, // egne tekster og tre egne tegninger, faglig reference (Arbejdstilsynet), intet kopieret
     mikrobiologi: true, // egne tekster og tre egne tegninger, intet kopieret (OpenStax er CC BY-NC-SA og bruges ikke)
     nervesystem: true, // egne tekster og tre egne tegninger, intet kopieret
+    ergopraksis: true, // egne tekster, ingen doser eller tegninger; bør gennemses af ergoterapeut
     sygeplejeproces: true, // egne tekster, ingen doser eller tegninger; bør gennemses af sygeplejerske
     sygdomsforloeb: true, // egne tekster, ingen doser eller tegninger; bør gennemses af sygeplejerske
     opsporing: true, // egne tekster, ingen tegninger; pointgrænser kontrolleret mod NEWS2 (Royal College of Physicians); bør gennemses af sygeplejerske
