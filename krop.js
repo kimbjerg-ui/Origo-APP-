@@ -280,6 +280,7 @@ export async function krop(c, arg) {
     const AL = d.ben ? [[0, D('Med resten', 'With the rest')], [2, D('Alene', 'Alone')]] : [[0, D('Med resten', 'With the rest')], [1, D('På skelettet', 'On the skeleton')], [2, D('Alene', 'Alone')]];
     inf.innerHTML = `<div class="krk">${X}<div class="eyebrow">${d.ben ? D('Knogle', 'Bone') : `${D('Muskel', 'Muscle')} · ${[D('yderst', 'outer layer'), D('under de yderste', 'below the outer layer'), D('dybest', 'deepest layer')][d.lag]}`}</div><h2>${esc(q0 ? q0[0] : nv(k))}</h2>${q0 ? `<p class="mut">${q0[1] ? esc(q0[1]) + ' · ' : ''}${D('del af', 'part of')} ${esc(nv(k))}</p>` : da && da !== nv(k) ? `<p class="mut">${esc(da)}</p>` : ''}
       ${(() => { const A = Object.keys(ENKELT).filter(b => udfoer(b).includes(k)), N = Object.keys(ENKELT).filter(b => roller(b).ant.includes(k) && !udfoer(b).includes(k)); const rl = (h, L) => L.length ? `<p class="small"><b>${h}</b> ${L.map(b => esc(P(ENKELT[b]).toLowerCase())).join(', ')}</p>` : ''; return A.length || N.length ? `<div class="krroll">${rl(D('Hjælper til ved:', 'Works in:'), A.slice(0, 4))}${rl(D('Modspiller til:', 'Opposes:'), N.slice(0, 3))}</div>` : ''; })()}
+      ${(() => { const nn = nerve(k); if (!nn) return ''; const MM = nervMus(nn.n), sv = Object.keys(ENKELT).filter(b => udfoer(b).some(x => MM.includes(x))); return `<div class="krnerv">${MM.length > 1 ? `<button class="chip" type="button" id="krNv">${D('Vis nervens muskler', 'Show the nerve’s muscles')} (${MM.length})</button>` : ''}${sv.length ? `<p class="small mut">${D('Hvis nerven skades, svækkes bl.a.:', 'If the nerve is damaged, these are weakened:')} ${sv.slice(0, 5).map(b => esc(P(ENKELT[b]).toLowerCase())).join(', ')}</p>` : ''}</div>`; })()}
       ${be ? `<div id="krB"><button class="btn acc" type="button" id="krBe">▶ ${D('Se den arbejde', 'See it work')}</button></div>` : ''}
       <div class="kral" role="group" aria-label="${D('Vis', 'Show')}">${AL.map(([n, t]) => `<button class="pill" type="button" data-al="${n}" aria-pressed="${v.alen === n}">${t}</button>`).join('')}</div>
       ${fa || (f ? `<p>${esc(f)}</p>` : '')}
@@ -287,6 +288,7 @@ export async function krop(c, arg) {
       ${pt.map(p => `<a class="krpt" href="#${p[0]}"><span>${D('Mød en patient', 'Meet a patient')}</span><b>${esc(p[1])}</b></a>`).join('')}
       ${(() => { const U = kobl ? kobl(k) : []; return U.length ? `<div class="krhang"><h3 class="krq">${D('Hænger sammen med', 'Connected to')}</h3>${[['oev', D('Øvelser', 'Exercises')], ['ska', D('Hyppige skader', 'Common injuries')]].map(([t, h]) => U.some(u => u.type === t) ? `<p class="krhl">${h}</p><div class="krg">${U.filter(u => u.type === t).map(u => `<a class="chip" href="${u.href}">${esc(u.t)}</a>`).join('')}</div>` : '').join('')}</div>` : ''; })()}
       ${omraade(k) ? `<a class="krind" href="#kroppen/${omraade(k)[0]}"><b>${D('Gå i dybden: ', 'In depth: ')}${esc(P(omraade(k)[1]).toLowerCase())}</b></a>` : ''}<div class="krb">${l ? `<a class="btn line" href="#${l}">${D('Læs om den', 'Read about it')}</a>` : ''}${q ? `<button class="btn line" type="button" id="krO">${D('Øv området', 'Practise the region')}</button>` : ''}</div></div>`;
+    const nb = $('#krNv'); if (nb) nb.onclick = () => { v.brug(nervMus(nerve(k).n)); };
     $('#krZ').onclick = luk; const o = $('#krO'); if (o) o.onclick = () => { S.scope3d = q; save(); location.hash = '#oev/anat'; };
     inf.querySelectorAll('[data-de]').forEach(b => b.onclick = () => vis(k, +b.dataset.de === del ? -1 : +b.dataset.de));
     inf.querySelectorAll('[data-al]').forEach(b => b.onclick = () => { v.alene(+b.dataset.al); inf.querySelectorAll('[data-al]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
@@ -317,13 +319,17 @@ export async function krop(c, arg) {
     inf.querySelectorAll('[data-k]').forEach(x => x.onclick = () => vis(x.dataset.k)); $('#krZ').onclick = luk; $('#krTi').onclick = () => plan(p); v.bevaeg(b); styrPaa();
   }
   // Eksamenstræning: hvilke muskler gør hvad? Bevægelsen kører, og navnene står først, når man har svaret.
+  const nerve = k => { const m = OB.MUSKLER[k]; return m && m.inn ? { n: m.inn, rod: m.rod || '' } : null; };
+  const nervMus = n => Object.keys(OB.MUSKLER).filter(k => v.dele[k] && OB.MUSKLER[k].inn === n);
   let eks = null;
   function eksamen() {
     const B = Object.keys(ENKELT).filter(b => { const R = roller(b); return R.ag.filter(k => v.dele[k]).length && (R.ant.filter(k => v.dele[k]).length || R.syn.filter(k => v.dele[k]).length); });
     const Q = shuf(B).slice(0, 6).map((b, i) => { const R = roller(b), ok = L => L.filter(k => v.dele[k]);
       if (i % 2 === 0) { const rig = shuf(ok(R.ag)).slice(0, 3), fejl = shuf([...ok(R.ant), ...shuf(Object.keys(ENKELT).filter(x => x !== b && x !== R.mod).flatMap(x => ok(roller(x).ag).filter(k => !R.ag.includes(k)))).slice(0, 6)].filter((k, j, a) => a.indexOf(k) === j && !R.ag.includes(k) && !R.syn.includes(k))).slice(0, 6 - rig.length); return { t: 'multi', b, rig, valg: shuf([...rig, ...fejl]) }; }
       const roll = shuf([['ag', ok(R.ag)], ['syn', ok(R.syn)], ['ant', ok(R.ant)]].filter(r => r[1].length))[0]; return { t: 'rolle', b, k: shuf(roll[1])[0], rig: roll[0] }; });
-    eks = { Q, i: 0, p: 0, max: 0, fejl: [] }; stands(); v.stop(); eksSp();
+    const NM = Object.keys(OB.MUSKLER).filter(k => v.dele[k] && OB.MUSKLER[k].inn && Object.keys(ENKELT).some(b => udfoer(b).includes(k))), alle = [...new Set(Object.values(OB.MUSKLER).map(m => m.inn).filter(Boolean))];
+    const N2 = shuf(NM).slice(0, 2).map(k => { const n = OB.MUSKLER[k].inn; return { t: 'nerve', b: Object.keys(ENKELT).find(x => udfoer(x).includes(k)), k, rig: n, valg: shuf([n, ...shuf(alle.filter(x => x !== n)).slice(0, 3)]) }; });
+    eks = { Q: [...Q, ...N2], i: 0, p: 0, max: 0, fejl: [] }; stands(); v.stop(); eksSp();
   }
   function eksSp() {
     const e = eks; if (e.i >= e.Q.length) { v.vaelg(null); v.brug(null); v.hele('front'); touch(Math.round(e.p * 3)); track('lektion_faerdig', 'kroppen'); eks = null;
@@ -331,7 +337,12 @@ export async function krop(c, arg) {
       inf.querySelectorAll('[data-en]').forEach(b => b.onclick = () => enkelt(b.dataset.en, LED[VIS[b.dataset.en][0]].p)); $('#krF').onclick = eksamen; $('#krZ').onclick = start; return; }
     const q = e.Q[e.i], nr = `<div class="eyebrow">${e.i + 1} ${D('af', 'of')} ${e.Q.length}</div>`; op(true); v.vaelg(null); v.brug(null); v.bevaeg(q.b);
     const slut = (ok, pt, mx, hvad) => { e.p += pt; e.max += mx; if (!ok) e.fejl.push(q.b); e.i++; const n = $('#krEN'); n.hidden = false; n.focus({ preventScroll: true }); n.onclick = eksSp; if (hvad) v.brug(hvad); };
-    if (q.t === 'multi') {
+    if (q.t === 'nerve') {
+      inf.innerHTML = `<div class="krk">${X}${nr}<h2>${D('Hvilken nerve innerverer', 'Which nerve supplies')} ${esc(nv(q.k))}?</h2>${styr()}<p class="small mut">${D('Musklen er markeret på kroppen.', 'The muscle is marked on the body.')}</p><div class="krg">${q.valg.map(n => `<button class="chip" type="button" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div><div class="krb"><button class="btn line" type="button" id="krEN" hidden>${D('Næste', 'Next')}</button></div><div id="krRes" aria-live="polite"></div></div>`;
+      styrPaa(); v.brug([q.k]); $('#krZ').onclick = () => { eks = null; luk(); };
+      inf.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const ok = b.dataset.n === q.rig; inf.querySelectorAll('[data-n]').forEach(x => { x.disabled = true; if (x.dataset.n === q.rig) x.classList.add('kra'); else if (x === b) x.classList.add('krn'); });
+        $('#krRes').innerHTML = `<p><b>${ok ? D('Rigtigt!', 'Correct!') : D('Ikke helt.', 'Not quite.')}</b> ${esc(nv(q.k))} ${D('får nerve fra', 'is supplied by')} ${esc(q.rig)}${OB.MUSKLER[q.k].rod ? ' (' + esc(OB.MUSKLER[q.k].rod) + ')' : ''}.</p>`; slut(ok, ok ? 1 : 0, 1, [q.k]); });
+    } else     if (q.t === 'multi') {
       inf.innerHTML = `<div class="krk">${X}${nr}<h2>${D('Hvilke muskler er agonister i', 'Which muscles are agonists in')} ${esc(P(ENKELT[q.b]).toLowerCase())}?</h2>${styr()}<p class="small mut">${D('Vælg alle, der passer. ', 'Choose all that apply. ')}${q.rig.length} ${D('er rigtige.', 'are correct.')}</p><div class="krg" id="krVg">${q.valg.map(k => `<button class="chip" type="button" data-k="${esc(k)}" aria-pressed="false">${esc(nv(k))}</button>`).join('')}</div><div class="krb"><button class="btn acc" type="button" id="krSv">${D('Svar', 'Answer')}</button><button class="btn line" type="button" id="krEN" hidden>${D('Næste', 'Next')}</button></div><div id="krRes" aria-live="polite"></div></div>`;
       styrPaa(); $('#krZ').onclick = () => { eks = null; luk(); };
       inf.querySelectorAll('#krVg [data-k]').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
