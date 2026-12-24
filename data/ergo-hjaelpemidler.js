@@ -3,8 +3,19 @@
 (function () {
   const t = (da, en) => ({ __t: [da, en] });
   const pick = (v, i) => Array.isArray(v) ? v.map(x => pick(x, i)) : v && v.__t ? v.__t[i] : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pick(x, i)])) : v;
+  Object.assign(OB.PLANCHER, {
+    "d-hj-valg": { t: "Fra aktivitet til løsning", d: "Træne, ændre metoden, ændre omgivelserne eller bruge et hjælpemiddel.", src: "img/hj-valg.svg" },
+    "d-hj-bad": { t: "Badeværelset: små ændringer, stor forskel", d: "Støttegreb, toiletforhøjer, badestol, skridsikring og lys.", src: "img/hj-bad.svg" },
+    "d-hj-gang": { t: "At rejse sig og komme rundt", d: "Stolehævere, stok, rollator og kørestol og hvornår de hjælper.", src: "img/hj-gang.svg" },
+    "d-hj-foto-bad": { t: "Et tilgængeligt badeværelse", d: "Støttegreb, toiletforhøjer, klapstol i bruseren og niveaufrit gulv. Genereret illustration.", src: "img/hj-foto-bad.webp" },
+    "d-hj-foto-stol": { t: "Stol på hævere og rollator", d: "En lænestol på stolehævere og en rollator med sæde. Genereret illustration.", src: "img/hj-foto-stol.webp" },
+    "d-hj-foto-koerestol": { t: "Kørestol og fri passage", d: "Brede døre og fri gulvplads gør det muligt at komme rundt. Genereret illustration.", src: "img/hj-foto-koerestol.webp" },
+    "d-hj-foto-maaltid": { t: "Hjælpemidler ved måltidet", d: "Tykke håndtag, antiglidemåtte, tallerken med kant og kop med to hanke. Genereret illustration.", src: "img/hj-foto-maaltid.webp" },
+    "d-hj-foto-paaklaedning": { t: "Hjælpemidler til påklædning", d: "Gribetang, strømpepåtager, langt skohorn og knapkrog. Genereret illustration.", src: "img/hj-foto-paaklaedning.webp" },
+    "d-hj-smaa": { t: "Små hjælpemidler, stor frihed", d: "Tykt greb, antiglidemåtte, strømpepåtager, gribetang og kop med hanke.", src: "img/hj-smaa.svg" }
+  });
   const LES = [
-    { nr: "I", min: 7, plancher: [],
+    { nr: "I", min: 7, plancher: ["d-hj-valg"],
       titel: t("Hvad er et hjælpemiddel, og hvornår hjælper det?", "What is an aid, and when does it help?"),
       intro: t("Et hjælpemiddel skal gøre det muligt at gøre noget, personen gerne vil. Det er ikke målet i sig selv. Målet er en hverdag, der fungerer.", "An aid should make it possible to do something the person wants to do. It is not the goal in itself. The goal is an everyday life that works."),
       afsnit: [
@@ -19,7 +30,7 @@
         { q: t("Hvilket af disse er IKKE en måde at løse et aktivitetsproblem på?", "Which of these is NOT a way to solve an activity problem?"), a: [t("At lade være med at spørge personen", "Not asking the person"), t("At ændre omgivelserne", "Changing the environment"), t("At ændre metoden", "Changing the method"), t("At træne færdigheden", "Training the skill")], r: 0, x: t("Personens egen oplevelse er en del af analysen.", "The person's own experience is part of the analysis.") },
         { t: 'par', q: t("Match problem og løsningstype.", "Match problem and type of solution."), p: [[t("Svært at stå længe ved køkkenbordet", "Hard to stand long at the counter"), t("Ændre metoden: sid ned", "Change the method: sit down")], [t("Dørtrin vælter personen", "A threshold trips the person"), t("Ændre omgivelserne", "Change the environment")], [t("Svagt greb om bestikket", "Weak grip on cutlery"), t("Hjælpemiddel: tykkere greb", "Aid: thicker grip")], [t("Kan næsten, men er usikker", "Almost able but unsure"), t("Træne færdigheden", "Train the skill")]], x: t("Hver løsningstype passer til en anden årsag.", "Each type of solution fits a different cause.") }
       ] },
-    { nr: "II", min: 7, plancher: [],
+    { nr: "II", min: 7, plancher: ["d-hj-bad", "d-hj-foto-bad"],
       titel: t("Badeværelset: bad og toilet", "The bathroom: bathing and toilet"),
       intro: t("Badeværelset er et sted, hvor mange oplever det første store problem, og hvor fald kan få alvorlige følger. Små tilpasninger gør en stor forskel.", "The bathroom is where many meet their first big problem, and where falls can have serious consequences. Small adjustments make a big difference."),
       afsnit: [
@@ -34,7 +45,7 @@
         { q: t("Hvad er ofte vigtigst for at forebygge fald om natten?", "What is often most important to prevent falls at night?"), a: [t("Lys og fri vej til toilettet", "Light and a clear path to the toilet"), t("Et tykkere tæppe", "A thicker rug"), t("En højere seng", "A higher bed"), t("Et mørkere værelse", "A darker room")], r: 0, x: t("Se på vejen, ikke kun på toilettet.", "Look at the route, not just the toilet.") },
         { t: 'par', q: t("Match problem og idé.", "Match problem and idea."), p: [[t("Svært at rejse sig fra toilettet", "Hard to stand up from the toilet"), t("Toiletforhøjer og støttegreb", "Raised seat and grab rail")], [t("Glat gulv i bad", "Slippery shower floor"), t("Skridsikring", "Non-slip surface")], [t("Svært at stå længe i bad", "Hard to stand long in the shower"), t("Badestol og håndbruser", "Shower chair and hand shower")], [t("Fald om natten", "Falls at night"), t("Automatisk lys", "Automatic lighting")]], x: t("Hvert problem har en enkel, almindelig løsning.", "Each problem has a simple, common solution.") }
       ] },
-    { nr: "III", min: 8, plancher: [],
+    { nr: "III", min: 8, plancher: ["d-hj-gang", "d-hj-foto-stol", "d-hj-foto-koerestol"],
       titel: t("At komme rundt og rejse sig", "Getting around and standing up"),
       intro: t("Bevægelse og forflytning hænger tæt sammen med kroppen. Her ser vi på, hvilke muskler og led et hjælpemiddel aflaster.", "Movement and transfers are closely linked to the body. Here we look at which muscles and joints an aid relieves."),
       afsnit: [
@@ -49,7 +60,7 @@
         { q: t("Hvorfor skal et hjælpemiddel afprøves i hjemmet?", "Why must an aid be tried at home?"), a: [t("Fordi gulv, døre og møbler afgør, om det kan bruges", "Because floor, doors and furniture decide whether it can be used"), t("Fordi det er et krav fra producenten", "Because the manufacturer requires it"), t("Fordi det er billigere", "Because it is cheaper"), t("Fordi det går hurtigere", "Because it is faster")], r: 0, x: t("Det, der virker på kontoret, virker ikke altid hjemme.", "What works in the office does not always work at home.") },
         { t: 'par', q: t("Match hjælpemiddel og formål.", "Match aid and purpose."), p: [[t("Stolehævere", "Chair raiser"), t("Lettere at rejse sig", "Easier to stand up")], [t("Rollator", "Walker"), t("Stabilitet under gang", "Stability when walking")], [t("Glidebræt", "Slide sheet"), t("Mindre friktion ved forflytning", "Less friction in a transfer")], [t("Kørestol", "Wheelchair"), t("Når gang ikke er mulig eller for anstrengende", "When walking is not possible or too tiring")]], x: t("Hvert hjælpemiddel har sit eget formål.", "Each aid has its own purpose.") }
       ] },
-    { nr: "IV", min: 7, plancher: [],
+    { nr: "IV", min: 7, plancher: ["d-hj-smaa", "d-hj-foto-maaltid", "d-hj-foto-paaklaedning"],
       titel: t("Spisning, påklædning og hånden", "Eating, dressing and the hand"),
       intro: t("Små hjælpemidler kan give stor frihed: at spise selv, klæde sig på selv og bruge hænderne uden smerte.", "Small aids can give great freedom: eating on your own, dressing yourself and using the hands without pain."),
       afsnit: [
