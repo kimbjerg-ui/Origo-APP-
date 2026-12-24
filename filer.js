@@ -347,7 +347,7 @@ async function viser(id, nr) {
   let i = Math.min(Math.max(nr, 1), n) - 1;
   const bil = {}; for (const [k, b] of Object.entries(f.media)) bil[k] = url(b);
   X.app.innerHTML = `<div class="ehead"><a class="eback" href="#filer">← Dine filer</a><div class="kick">${f.bil ? 'Billeder' : pdf ? 'PDF' : f.typ === 'docx' ? 'Word' : 'PowerPoint'} · ${n} ${pdf ? 'sider' : f.typ === 'docx' ? 'afsnit' : 'slides'}</div>
-    <h1>${esc(f.navn)}</h1><div class="frename"><button class="btn acc sm" id="uAlle">Lav kort af hele filen</button><button class="btn sm" id="uAI"><span aria-hidden="true">✦</span> Lav kort med AI</button><button class="pill" id="uRen">Omdøb</button><button class="pill" id="uDel">Slet</button><span class="mut small">${esc(f.fil)}</span></div>${f.kunTekst ? `<p class="mut small" style="margin:6px 0 0">${f.fra ? 'Hentet fra din studiegruppe som tekst. Billeder følger ikke med.' : 'Hentet fra din profil. Billederne ligger kun på den enhed, hvor filen blev lagt ind.'}</p>` : ''}</div>
+    <h1>${esc(f.navn)}</h1><div class="frename"><button class="btn acc sm" id="uAlle">Lav kort af hele filen</button><button class="btn sm" id="uEks">Øv til eksamen</button><button class="btn sm" id="uAI"><span aria-hidden="true">✦</span> Lav kort med AI</button><button class="pill" id="uRen">Omdøb</button><button class="pill" id="uDel">Slet</button><span class="mut small">${esc(f.fil)}</span></div>${f.kunTekst ? `<p class="mut small" style="margin:6px 0 0">${f.fra ? 'Hentet fra din studiegruppe som tekst. Billeder følger ikke med.' : 'Hentet fra din profil. Billederne ligger kun på den enhed, hvor filen blev lagt ind.'}</p>` : ''}</div>
     <div class="esearch"><input type="search" id="uQ" placeholder="Søg i filen" aria-label="Søg i filen"><span class="note" id="uQn"></span></div>
     <div class="uhits" id="uHits" hidden></div>
     <div class="ustage card"><div class="uvis" id="uVis"></div>
@@ -390,6 +390,7 @@ async function viser(id, nr) {
   $('#uHits').onclick = e => { const b = e.target.closest('[data-nr]'); if (b) { i = +b.dataset.nr - 1; tegn(); $('.ustage').scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
   $('#uAI').onclick = () => aiKort(f);
   $('#uAlle').onclick = () => alleKort(f);
+  $('#uEks').onclick = () => { location.hash = '#egeneksamen/' + f.id; };
   $('#uRen').onclick = async () => {
     const nyt = (prompt('Dit eget navn til filen:', f.navn) || '').trim().slice(0, 120); if (!nyt || nyt === f.navn) return;
     f.navn = nyt; await gem(f); if (f.sky) await op(f); await filIndlaes(); $('h1').textContent = nyt;
