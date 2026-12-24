@@ -1,6 +1,6 @@
 // Origo · Kroppen: hele kroppen i 3D. Træk i skyderen, og musklerne løfter sig af lag for lag ned til skelettet.
 // Model: 3d/krop3.glb (BodyParts3D, Open3DModel, Z-Anatomy, CC BY-SA 4.0). Får modellen nyt indhold, skal filen have et nyt navn, så ingen telefon viser en gemt kopi. Den er, bygget med gen/krop.mjs. Kun højre side ligger i filen; venstre spejles.
-import * as KB from './bevaeg.js?v=4';
+import * as KB from './bevaeg.js?v=5';
 const { VISER, OMVENDT, DYBDE, PRO, ANTAL, PLAN, LED, VIS, ENKELT, udfoer, vaegt } = KB;
 let LIB = null; const MODEL = {};
 const hentLib = () => LIB ||= Promise.all([import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js'), import('three/addons/environments/RoomEnvironment.js')]).then(([T, o, g, m, r]) => ({ T, Orbit: o.OrbitControls, GLTF: g.GLTFLoader, MO: m.MeshoptDecoder, Room: r.RoomEnvironment }));
@@ -142,7 +142,7 @@ export async function kropScene(el, opts = {}) {
   const ryd = () => { REK.forEach(m => S.remove(m)); REK.length = 0; }, boks = (w, h, d, m) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); S.add(b); REK.push(b); return b; };
   function bevaeg(id) {
     ryd(); st.bev = id && BEV[id] ? id : null; st.t = 0; st.pause = false; FU.uGaar.value = st.bev ? 1 : 0; hits.forEach(m => m.frustumCulled = !st.bev); rydPlan(); if (!st.bev) { FU.uAkt.value = 0; mal(); return; }
-    vej(); const b = BEV[id]; st.fart ||= 1; if (b.trin) for (let i = 0; i < 7; i++) boks(.62, .16, .3, trinMat); if (b.kasse) boks(.47, .24, .3, kasseMat); if (b.stang) { const m = new T.Mesh(new T.CylinderGeometry(.014, .014, 1.3, 20).rotateZ(Math.PI / 2), kasseMat); stil(T, b.f(0), J); const h = new T.Vector3(-.27, .765, .05).applyMatrix4(J[8]); m.position.set(0, h.y, h.z); S.add(m); REK.push(m); } if (b.gulv) boks(1.1, .02, 2.2, trinMat).position.set(0, -.012, .1); if (b.kasse) boks(1, .02, 1.2, trinMat).position.set(0, -.012, 0);
+    vej(); const b = BEV[id]; st.fart ||= 1; if (b.trin) for (let i = 0; i < 7; i++) boks(.62, .16, .3, trinMat); if (b.kasse) boks(.47, .24, .3, kasseMat); if (b.stang) { const m = new T.Mesh(new T.CylinderGeometry(.014, .014, 1.3, 20).rotateZ(Math.PI / 2), kasseMat); stil(T, b.f(0), J); const h = new T.Vector3(-.27, .765, .05).applyMatrix4(J[8]); m.position.set(0, h.y, h.z); S.add(m); REK.push(m); } if (b.gulv) boks(1.1, .02, 2.2, trinMat).position.set(0, -.012, .1); if (b.stol) { boks(.46, .05, .44, trinMat).position.set(0, .44, -.41); boks(.46, .5, .04, trinMat).position.set(0, .69, -.62); } if (b.kasse) boks(1, .02, 1.2, trinMat).position.set(0, -.012, 0);
     st.led = VIS[id][0]; byg();
     mal(); O.autoRotate = false; pose(); flyt(new T.Vector3(...b.midt), b.afst * 2.05 / Math.min(1, C.aspect * 1.15), new T.Vector3(...b.syn));
   }
