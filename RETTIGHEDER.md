@@ -71,7 +71,7 @@ Det der ikke er gjort: hver fil er ikke sammenlignet pixel for pixel med Commons
 
 ## Åbne punkter
 
-1. Privatlivssiden (`app.js`, `privatliv()`) nævner GitHub Pages som leverandør af appen, men den live app ligger på Cloudflare (`origo-app.kimbjerg.workers.dev`). Teksten og tabellen "Levering af appen" skal rettes, før der tages betaling. Cloudflare skal med som modtager.
+1. Privatlivssiden nævner nu Cloudflare som levering af appen (tjekket 24. dec. 2026). Mangler stadig: en databehandleraftale med Supabase og Cloudflare i dokumentationen til skoler. Supabase-projektet ligger i EU (eu-west-1, Irland).
 2. OpenStax: afgør, om figurerne skal bruges. Se vejen i samtalen. Indtil da er de slået fra.
 3. Tilladelse fra skolen til materialet i `privat.bin` (kun betaen).
 4. Kilde til muskeldata.
@@ -528,3 +528,7 @@ Tyve nye billedfelter er tegnet med Origos egen tegnemotor (`gen/felter.py`). Hv
 ## Væv og greb samt journalnotat (23. dec. 2026)
 
 Kapitlet "Væv og greb" (`data/vaevgreb.js`), den bevægelige tegning (`anim/lag.js`) og tegningerne `img/vg-*.svg`, `img/fl-greb.svg` og `img/jf-notat.svg` (`gen/vaev.py`) er lavet af Origo. Der er ikke brugt skolemateriale, fotos eller tekst fra andre. Begreber er slået op i Lex og Lægehåndbogen, og forskningen om massage og palpation er gengivet i egne ord med kildens navn. Lektionen "Fra samtale til plan" beskriver en almindelig opbygning af et notat. Skolers egne huskeord er ikke gengivet. Alt mangler gennemsyn af en fysioterapeut.
+
+## Artlist-billeder
+
+De fem fotos i kapitlet Hjælpemidler i hverdagen er genereret med Artlist. Artlists hjælpecenter skriver, at genereret indhold må bruges kommercielt, også efter at abonnementet udløber, så længe licensvilkårene følges og forbudte brugsformer undgås. Tjekket 24. dec. 2026 mod help.artlist.io. Gem gerne en kopi af vilkårene, mens abonnementet er aktivt.
