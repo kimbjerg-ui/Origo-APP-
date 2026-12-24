@@ -10,7 +10,7 @@ OB.REN = {
     oevelser: true, // egne tekster og tolv egne streg-tegninger, ingen eksterne kilder
     biokemi: true, // egne tekster og tre egne tegninger, ingen eksterne kilder
     hygiejne: true, // egne tekster og tre egne tegninger, faglig reference (WHO, SSI), intet kopieret
-    ergohaand: true, ergonomi: true, aktivitetsanalyse: true, // egne tekster og tegninger, ingen doser
+    ergohaand: true, ergonomi: true, aktivitetsanalyse: true, hjaelpemidler: true, // egne tekster og tegninger, ingen doser
     straalebehandling: true, // egne tekster og tegninger, ingen doser
     studieteknik: true, // egne tekster og tegninger, intet kopieret
     testpraksis: true, // kendte test i egne ord, egne tegninger; ingen beskyttede skemaer; bør gennemses af fagpersoner

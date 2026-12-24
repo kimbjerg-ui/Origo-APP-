@@ -16,7 +16,7 @@ import { undersoeg } from './undersoeg.js?v=1';
 import { skader } from './skader.js?v=1';
 import { labsvar } from './labsvar.js?v=1';
 import { billedtjek } from './billedtjek.js?v=1';
-import { krop } from './krop.js?v=11';
+import { krop } from './krop.js?v=12';
 import { hjem as hjembesoeg } from './hjem.js?v=1';
 import { anderledes } from './anderledes.js?v=1';
 import { plantekst } from './plantekst.js?v=1';
@@ -684,7 +684,7 @@ document.addEventListener('keydown', e => {
 // ---------- visninger ----------
 // Kapitler med eget forsidebillede i img/cover. De andre viser første planche.
 const COVER = new Set('akut albue bevaegelser billeddiag biokemi biomekanik blodimmun cellebiologi ernaering etikjura evidens farmakologi fod folkesundhed fordoejelse forflytning fysiologi genetik haemostase hofte hygiejne kemi klinfys knogler kredslob labteknik mikrobiologi nervesystem nuklear nyrehormon oevelser patologi psykologi ryg skulder snitanatomi straaling vitale'.split(' '));
-const COVERF = { vaevgreb: 'greb', klinundersoegelse: 'undersoeg', testpraksis: 'test', sygeplejepraksis: 'seng', aktivitetsanalyse: 'koekken', ergohaand: 'haand', ergonomi: 'skrivebord', patientcases: 'ring', undervisning: 'samtale', traeningslaere: 'program', holdtraening: 'eksamen', journalfoering: 'svar', sygeplejepraksis2: 'blod' };
+const COVERF = { hjaelpemidler: "skrivebord", vaevgreb: 'greb', klinundersoegelse: 'undersoeg', testpraksis: 'test', sygeplejepraksis: 'seng', aktivitetsanalyse: 'koekken', ergohaand: 'haand', ergonomi: 'skrivebord', patientcases: 'ring', undervisning: 'samtale', traeningslaere: 'program', holdtraening: 'eksamen', journalfoering: 'svar', sygeplejepraksis2: 'blod' };
 const kapCard = k => {
   if (!k.klar || !KAP[k.id]) return `<div class="kap off"><span class="nr">${k.nr}</span><b>${esc(k.titel)}</b><span class="bar"><i style="width:0"></i></span><small>Bygges om til det nye format</small></div>`;
   const n = lessonDone(k.id), L = LES(k.id), pl = k.id === 'tunge' ? 'sp-rotatorcuff-bag' : (L[0] && L[0].plancher || [])[0];
@@ -857,6 +857,7 @@ const KRPCTX = () => ({ app, S, esc, fakta, shuf, touch, save, track: TRACK, en:
     const har = id => KAP[id]?.r3d?.includes(k), l = OB.KNOGLER[k] || window.BONE_NAMES?.[k] ? 'skelet-4' : har('ryg') || /^x:.*(phragma|intercost)/i.test(k) ? 'muskler-1' : har('skulder') || har('albue') ? 'muskler-2' : har('hofte') || har('fod') ? 'muskler-3' : ''; return l && kapSyn(KAP[l.split('-')[0]]) ? l : ''; },
   quizFor: k => (KAPS.find(x => x.r3d && kapSyn3(x) && x.r3d.includes(k)) || {}).id || '',
   // Øvelser og hyppige skader, der handler om musklen: [{ t: navn, href, type }]
+  hjaelp: id => { const h = OB.KROP.hjaelp && OB.KROP.hjaelp[id]; return h && kapSyn(KAP.hjaelpemidler) ? h : null; },
   kobl: k => { const h = OB.KROP.hang && OB.KROP.hang[k]; if (!h) return []; const U = [];
     if (kapSyn(KAP.oevelser)) h.oev.forEach(n => { const l = LES('oevelser')[n - 1]; if (l) U.push({ t: l.titel, href: `#oevelser-${n}`, type: 'oev' }); });
     h.ska.forEach(id => { const s = SKA().find(x => x.id === id); if (s) U.push({ t: s.navn, href: `#skader/${id}`, type: 'ska' }); }); return U; },

@@ -224,7 +224,7 @@ export const FLYT = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none"
 export const flytKnap = (b, v) => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); v()?.greb(on); };
 export async function krop(c, arg) {
   const omr = /^(fod|knae|skulder|albue|haand)(?:\/(.*))?$/.exec(arg || ''); if (omr) return (await import('./dyb3d.js?v=2')).dybde(c, omr[1], omr[2] || '');
-  const { app, S, esc, shuf, en, navn, dansk, funktion, fakta, lektion, quizFor, kobl, titel, touch, save, track } = c, K = OB.KROP, P = s => { const p = s.split('|'); return p[en ? 1 : 0] || p[0]; }, D = (d, e) => en ? e : d;
+  const { app, S, esc, shuf, en, navn, dansk, funktion, fakta, lektion, quizFor, kobl, hjaelp, titel, touch, save, track } = c, K = OB.KROP, P = s => { const p = s.split('|'); return p[en ? 1 : 0] || p[0]; }, D = (d, e) => en ? e : d;
   const LAG = [D('Yderst', 'Outer'), D('Under', 'Beneath'), D('Dybest', 'Deepest'), D('Knogler', 'Bones')];
   app.innerHTML = `<div class="kro"><div class="krs"><div class="krc" id="krS"><div class="krl"><i></i>${D('Henter kroppen …', 'Loading the body …')}</div></div>
       <div class="krh"><h1>${D('Kroppen', 'The body')}</h1><div class="krv" role="group" aria-label="${D('Drej', 'Turn')}"><button class="pill" data-v="front">${D('Forfra', 'Front')}</button><button class="pill" data-v="back">${D('Bagfra', 'Back')}</button></div></div>
@@ -300,7 +300,7 @@ export async function krop(c, arg) {
   }
   function goer(id) {
     const g = K.goer.find(x => x[0] === id), M = g[3].split(' ').map(k => k.replaceAll('_', k.startsWith('x:') ? ' ' : '_')); intro = null; op(true); saet(0); v.vaelg(null); v.brug(M); valgt = null; track('lektion_start', 'kroppen');
-    inf.innerHTML = `<div class="krk">${X}<div class="eyebrow">${D('Når du', 'When you')}</div><h2>${esc(P(g[1]).toLowerCase())}</h2>${styr()}<p>${esc(P(g[4]))}</p><div class="krg">${M.map(k => `<button class="chip" type="button" data-k="${esc(k)}">${esc(nv(k))}</button>`).join('')}</div></div>`;
+    inf.innerHTML = `<div class="krk">${X}<div class="eyebrow">${D('Når du', 'When you')}</div><h2>${esc(P(g[1]).toLowerCase())}</h2>${styr()}<p>${esc(P(g[4]))}</p>${(() => { const h = hjaelp ? hjaelp(id) : null; return h ? `<div class="krhang"><p class="krhl">${D('Når det bliver svært: hjælpemidler', 'When it gets hard: aids')}</p><p class="small">${esc(P(h[0]))}</p><a class="chip" href="#${h[1]}">${D('Læs om hjælpemidler', 'Read about aids')}</a></div>` : ''; })()}<div class="krg">${M.map(k => `<button class="chip" type="button" data-k="${esc(k)}">${esc(nv(k))}</button>`).join('')}</div></div>`;
     inf.querySelectorAll('[data-k]').forEach(b => b.onclick = () => vis(b.dataset.k)); $('#krZ').onclick = luk; v.bevaeg(id); styrPaa();
   }
   // Ét plan ad gangen: kroppen med planet igennem og de bevægelser, der hører til
