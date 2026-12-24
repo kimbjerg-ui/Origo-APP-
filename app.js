@@ -16,7 +16,7 @@ import { undersoeg } from './undersoeg.js?v=1';
 import { skader } from './skader.js?v=1';
 import { labsvar } from './labsvar.js?v=1';
 import { billedtjek } from './billedtjek.js?v=1';
-import { krop } from './krop.js?v=6';
+import { krop } from './krop.js?v=8';
 import { hjem as hjembesoeg } from './hjem.js?v=1';
 import { anderledes } from './anderledes.js?v=1';
 import { plantekst } from './plantekst.js?v=1';
@@ -856,6 +856,10 @@ const KRPCTX = () => ({ app, S, esc, fakta, shuf, touch, save, track: TRACK, en:
   lektion: k => { for (const id of kapsOf(k)) { if (!mitKap(KAP[id])) continue; const i = LES(id).findIndex(l => (l.strukturer || []).includes(k) || (l.tredje && (l.tredje.fokus || []).includes(k))); if (i >= 0) return `${id}-${i + 1}`; } // ellers den lektion, der handler om området
     const har = id => KAP[id]?.r3d?.includes(k), l = OB.KNOGLER[k] || window.BONE_NAMES?.[k] ? 'skelet-4' : har('ryg') || /^x:.*(phragma|intercost)/i.test(k) ? 'muskler-1' : har('skulder') || har('albue') ? 'muskler-2' : har('hofte') || har('fod') ? 'muskler-3' : ''; return l && kapSyn(KAP[l.split('-')[0]]) ? l : ''; },
   quizFor: k => (KAPS.find(x => x.r3d && kapSyn3(x) && x.r3d.includes(k)) || {}).id || '',
+  // Øvelser og hyppige skader, der handler om musklen: [{ t: navn, href, type }]
+  kobl: k => { const h = OB.KROP.hang && OB.KROP.hang[k]; if (!h) return []; const U = [];
+    if (kapSyn(KAP.oevelser)) h.oev.forEach(n => { const l = LES('oevelser')[n - 1]; if (l) U.push({ t: l.titel, href: `#oevelser-${n}`, type: 'oev' }); });
+    h.ska.forEach(id => { const s = SKA().find(x => x.id === id); if (s) U.push({ t: s.navn, href: `#skader/${id}`, type: 'ska' }); }); return U; },
   titel: l => { const [a, b] = l.split('/'); return a === 'dagens' ? (DAG() || []).find(x => x.id === b)?.titel : UND().find(x => x.id === b)?.titel; } });
 const kropKort = () => OB.KROP ? `<a class="krokort" href="#kroppen"><img src="img/kroppen.webp" alt="" width="1320" height="840"><span><b>Se kroppen i 3D</b><span>Skræl musklerne af, lag for lag</span></span></a>` : '';
 // ---------- medicinregning og undersøg en patient ----------

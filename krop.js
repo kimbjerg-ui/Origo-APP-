@@ -224,7 +224,7 @@ export const FLYT = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none"
 export const flytKnap = (b, v) => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); v()?.greb(on); };
 export async function krop(c, arg) {
   const omr = /^(fod|knae|skulder|albue|haand)(?:\/(.*))?$/.exec(arg || ''); if (omr) return (await import('./dyb3d.js?v=2')).dybde(c, omr[1], omr[2] || '');
-  const { app, S, esc, shuf, en, navn, dansk, funktion, fakta, lektion, quizFor, titel, touch, save, track } = c, K = OB.KROP, P = s => { const p = s.split('|'); return p[en ? 1 : 0] || p[0]; }, D = (d, e) => en ? e : d;
+  const { app, S, esc, shuf, en, navn, dansk, funktion, fakta, lektion, quizFor, kobl, titel, touch, save, track } = c, K = OB.KROP, P = s => { const p = s.split('|'); return p[en ? 1 : 0] || p[0]; }, D = (d, e) => en ? e : d;
   const LAG = [D('Yderst', 'Outer'), D('Under', 'Beneath'), D('Dybest', 'Deepest'), D('Knogler', 'Bones')];
   app.innerHTML = `<div class="kro"><div class="krs"><div class="krc" id="krS"><div class="krl"><i></i>${D('Henter kroppen …', 'Loading the body …')}</div></div>
       <div class="krh"><h1>${D('Kroppen', 'The body')}</h1><div class="krv" role="group" aria-label="${D('Drej', 'Turn')}"><button class="pill" data-v="front">${D('Forfra', 'Front')}</button><button class="pill" data-v="back">${D('Bagfra', 'Back')}</button></div></div>
@@ -284,6 +284,7 @@ export async function krop(c, arg) {
       ${fa || (f ? `<p>${esc(f)}</p>` : '')}
       ${d.dele.length > 1 ? `<details class="krde"${d.dele.length < 9 || q0 ? ' open' : ''}><summary>${D('Dele', 'Parts')} (${d.dele.length})</summary><div class="krg">${d.dele.map((x, i) => `<button class="chip" type="button" data-de="${i}" aria-pressed="${i === del}">${esc(delnavn(x)[0])}</button>`).join('')}</div></details>` : ''}
       ${pt.map(p => `<a class="krpt" href="#${p[0]}"><span>${D('Mød en patient', 'Meet a patient')}</span><b>${esc(p[1])}</b></a>`).join('')}
+      ${(() => { const U = kobl ? kobl(k) : []; return U.length ? `<div class="krhang"><h3 class="krq">${D('Hænger sammen med', 'Connected to')}</h3>${[['oev', D('Øvelser', 'Exercises')], ['ska', D('Hyppige skader', 'Common injuries')]].map(([t, h]) => U.some(u => u.type === t) ? `<p class="krhl">${h}</p><div class="krg">${U.filter(u => u.type === t).map(u => `<a class="chip" href="${u.href}">${esc(u.t)}</a>`).join('')}</div>` : '').join('')}</div>` : ''; })()}
       ${omraade(k) ? `<a class="krind" href="#kroppen/${omraade(k)[0]}"><b>${D('Gå i dybden: ', 'In depth: ')}${esc(P(omraade(k)[1]).toLowerCase())}</b></a>` : ''}<div class="krb">${l ? `<a class="btn line" href="#${l}">${D('Læs om den', 'Read about it')}</a>` : ''}${q ? `<button class="btn line" type="button" id="krO">${D('Øv området', 'Practise the region')}</button>` : ''}</div></div>`;
     $('#krZ').onclick = luk; const o = $('#krO'); if (o) o.onclick = () => { S.scope3d = q; save(); location.hash = '#oev/anat'; };
     inf.querySelectorAll('[data-de]').forEach(b => b.onclick = () => vis(k, +b.dataset.de === del ? -1 : +b.dataset.de));
