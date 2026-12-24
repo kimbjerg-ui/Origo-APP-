@@ -241,13 +241,49 @@ export async function krop(c, arg) {
   function start() {
     stands(); valgt = null; spil = null; v && (v.brug(null), v.vaelg(null), op(false));
     inf.innerHTML = `<p class="krx">${D('Træk i skyderen, og se musklerne løfte sig. Tryk på kroppen for at se, hvad noget hedder.', 'Drag the slider and watch the muscles lift off. Tap the body to see what something is called.')}</p>${matchMedia('(hover:hover) and (pointer:fine)').matches ? `<p class="small mut">${D('Rul for at zoome ind, hvor musen peger. Hold højre musetast nede og træk for at flytte billedet.', 'Scroll to zoom in where the mouse points. Hold the right mouse button and drag to move the view.')}</p>` : ''}
+      <div class="krsog"><label class="sr" for="krN">${D('Søg i modellen', 'Search the model')}</label><input id="krN" type="search" autocomplete="off" placeholder="${D('Søg: muskel, nerve, arterie, ledbånd …', 'Search: muscle, nerve, artery, ligament …')}"><div class="krsf" id="krSf" role="group" aria-label="${D('Vælg type', 'Choose type')}"></div><div class="krsr" id="krSr" aria-live="polite"></div></div>
       <h2 class="krq">${D('Gå tæt på', 'Go closer')}</h2><div class="krg">${K.omraade.map((o, i) => `<button class="chip" type="button" data-o="${i}">${esc(P(o[0]))}</button>`).join('')}</div>
       <h2 class="krq">${D('Gå i dybden', 'Explore in depth')}</h2><p class="krx">${D('Led, ledbånd, sener, slimsække, nerver og kar.', 'Joints, ligaments, tendons, bursae, nerves and vessels.')}</p><div class="krtm">${OMR.map(o => `<a class="krind" href="#kroppen/${o[0]}"><b>${P(o[1])}</b></a>`).join('')}</div>
       <h2 class="krq">${D('Se kroppen, når du …', 'See the body when you …')}</h2><div class="krg">${K.goer.map(g => `<button class="chip" type="button" data-g="${g[0]}">${esc(P(g[1]).toLowerCase())}</button>`).join('')}</div>
       <h2 class="krq">${D('Planer og akser', 'Planes and axes')}</h2><div class="krg">${Object.entries(PLAN).map(([k, p]) => `<button class="chip krpk" type="button" data-pl="${k}" style="--f:${p.f}">${P(p.n)}</button>`).join('')}</div>
-      <div class="krb"><button class="btn acc" type="button" id="krE">${D('Eksamenstræning: hvem gør hvad?', 'Exam practice: who does what?')}</button><button class="btn line" type="button" id="krF">${D('Kan du finde fem?', 'Can you find five?')}</button>${v ? `<label class="sr" for="krN">${D('Søg en muskel eller knogle', 'Search for a muscle or bone')}</label><input id="krN" class="anin" list="krL" autocomplete="off" placeholder="${D('Søg, fx biceps', 'Search, e.g. biceps')}"><datalist id="krL">${Object.keys(v.dele).filter(k => !/^c:/.test(k)).map(k => `<option value="${esc(nv(k))}">`).join('')}</datalist>` : ''}</div>`;
+      <div class="krb"><button class="btn acc" type="button" id="krE">${D('Eksamenstræning: hvem gør hvad?', 'Exam practice: who does what?')}</button><button class="btn line" type="button" id="krF">${D('Kan du finde fem?', 'Can you find five?')}</button></div>`;
     inf.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => v && plan(b.dataset.pl)); inf.querySelectorAll('[data-g]').forEach(b => b.onclick = () => goer(b.dataset.g)); inf.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const o = K.omraade[b.dataset.o]; if (!v) return; v.stop(); if (o[4] !== undefined) glid(o[4]); v.tilOmraade(o); if (innerWidth < 900) scrollTo(0, app.querySelector('.kro').getBoundingClientRect().top + scrollY - 18); }); $('#krF').onclick = finds; $('#krE').onclick = () => v && eksamen();
-    const n = $('#krN'); if (n) n.onchange = () => { const q = n.value.trim().toLowerCase(), A = Object.keys(v.dele), k = A.find(k => nv(k).toLowerCase() === q) || (q.length > 2 && A.find(k => (nv(k) + ' ' + dansk(k)).toLowerCase().includes(q))); if (k) vis(k); };
+    sogning();
+  }
+
+  // Søgning på tværs af hele modellen: muskler og knogler i helkroppen samt nerver, arterier, vener, ledbånd, led og slimsække i de fem dybde-visninger.
+  const STYP = [['alle', D('Alle', 'All'), ''], ['m', D('Muskler', 'Muscles'), 'm x'], ['b', D('Knogler', 'Bones'), 'b c'], ['l', D('Ledbånd og led', 'Ligaments and joints'), 'l f'], ['n', D('Nerver', 'Nerves'), 'n'], ['a', D('Arterier', 'Arteries'), 'a'], ['v', D('Vener', 'Veins'), 'v']];
+  const TNAVN = { m: ['Muskel', 'Muscle', 'muskel muscle musculus'], x: ['Muskel', 'Muscle', 'muskel muscle'], b: ['Knogle', 'Bone', 'knogle bone os ossa'], c: ['Brusk', 'Cartilage', 'brusk cartilage'], l: ['Led og ledbånd', 'Joint and ligament', 'led ledbånd ligament slimsæk bursa sene tendon kapsel capsule'], n: ['Nerve', 'Nerve', 'nerve nervus nervi'], a: ['Arterie', 'Artery', 'arterie pulsåre artery arteria arteriae'], v: ['Vene', 'Vein', 'vene blodåre vein vena venae'], f: ['Fascie', 'Fascia', 'fascie fascia'] };
+  const OVS = [['artery', 'arterie'], ['vein', 'vene'], ['ligament', 'ledbånd'], ['bursa', 'slimsæk'], ['tendon', 'sene'], ['sheath', 'seneskede'], ['capsule', 'ledkapsel'], ['muscle', 'muskel'], ['anterior', 'forreste'], ['posterior', 'bageste'], ['medial', 'indre'], ['lateral', 'ydre'], ['superior', 'øvre'], ['inferior', 'nedre'], ['branch', 'gren'], ['head', 'hoved'], ['cartilage', 'brusk'], ['joint', 'led']];
+  let sogIdx = null, sogTyp = 'alle';
+  const sogByg = () => {
+    const ix = [], hav = new Set(), norm = t => t.toLowerCase();
+    for (const k of Object.keys(v.dele)) {
+      if (/^c:/.test(k)) continue; const t = v.dele[k].x.t, tn = TNAVN[t] || TNAVN.m, l = v.dele[k].x.l || '', da = dansk(k), n = nv(k); hav.add(k);
+      ix.push({ t, n, sub: da || '', h: norm([n, da, l, tn[2]].join(' ')), go: () => vis(k) });
+    }
+    for (const [reg, k, t, nm] of OB.KROPSOG || []) {
+      if (hav.has(k) || OB.MUSKLER[k] || OB.KNOGLER[k]) continue; const key = reg + k; if (hav.has(key)) continue; hav.add(key);
+      let dn = OB.KROPDEL && OB.KROPDEL(nm); if (dn && /undefined/.test(dn.join(' '))) dn = null; const tn = TNAVN[t] || TNAVN.l, om = OMR.find(o => o[0] === reg), omn = om ? P(om[1]) : '', gl = OVS.reduce((x, [a, b]) => x.replace(new RegExp(a, 'gi'), b), nm);
+      ix.push({ t, n: dn ? (en ? nm : dn[1] || dn[0]) : nm, sub: [dn && dn[0] !== nm ? dn[0] : '', omn].filter(Boolean).join(' · '), h: norm([nm, dn ? dn.join(' ') : '', gl, tn[2], omn].join(' ')), go: () => { location.hash = `#kroppen/${reg}/${k}`; } });
+    }
+    return ix;
+  };
+  const sc = (x, q) => { const n = x.n.toLowerCase(), i = n.indexOf(q); return (i === 0 ? 0 : i > 0 ? 1 : 2) + (x.t === 'm' || x.t === 'x' || x.t === 'b' ? 0 : .5); };
+  function sogning() {
+    const inp = $('#krN'), res = $('#krSr'), fl = $('#krSf'); if (!inp || !v) return; sogIdx ||= sogByg();
+    const tegn = () => {
+      fl.innerHTML = STYP.map(([id, n]) => `<button type="button" class="chip semc${sogTyp === id ? ' on' : ''}" data-ty="${id}" aria-pressed="${sogTyp === id}">${n}</button>`).join('');
+      fl.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { sogTyp = b.dataset.ty; tegn(); vis_(); });
+    };
+    const vis_ = () => {
+      const q = inp.value.trim().toLowerCase(), tp = (STYP.find(x => x[0] === sogTyp) || [])[2] || '';
+      if (q.length < 2 && !tp) { res.innerHTML = ''; return; }
+      const ord = q.split(/\s+/).filter(Boolean), hit = sogIdx.filter(x => (!tp || tp.split(' ').includes(x.t)) && ord.every(o => x.h.includes(o))).sort((a, b) => sc(a, q) - sc(b, q) || a.n.localeCompare(b.n, en ? 'en' : 'da')), vist = hit.slice(0, 30);
+      res.innerHTML = vist.length ? vist.map((x, i) => `<button type="button" class="krsb" data-i="${i}"><b>${esc(x.n)}</b><span>${esc(((TNAVN[x.t] || TNAVN.l)[en ? 1 : 0]) + (x.sub ? ' · ' + x.sub : ''))}</span></button>`).join('') + (hit.length > 30 ? `<p class="small mut">${D(`${hit.length - 30} flere. Skriv mere for at snævre ind.`, `${hit.length - 30} more. Type more to narrow down.`)}</p>` : '') : `<p class="small mut">${D('Ingen fund. Prøv et andet ord, fx latinsk navn eller blot nerve, arterie eller ledbånd.', 'No results. Try another word, such as a Latin name or just nerve, artery or ligament.')}</p>`;
+      res.querySelectorAll('[data-i]').forEach(b => b.onclick = () => vist[+b.dataset.i].go());
+    };
+    tegn(); inp.oninput = vis_; inp.onkeydown = e => { if (e.key === 'Enter') { const b = res.querySelector('[data-i]'); b && b.click(); } }; vis_();
   }
   // Områder med deres egen side, og hvilke muskler og knogler der fører derhen
   const OMR = [['skulder', 'Skulderen|The shoulder', 'delt supra infra tmin subsc tmaj trap levsc rhomb serr pecmin subcl pecmaj corb lat b_scapula b_clavicula'], ['albue', 'Albuen|The elbow', 'bic tri brach brrad anc sup prt b_humerus b_ulna'], ['haand', 'Hånden|The hand', 'fds fdp fpl fcr fcu pl ecrl ecrb ed ecu apl epb epl thenar hypo addp lumb inteross prq b_radius b_ossacarpi b_ossametacarpi b_phalangeshnd'], ['knae', 'Knæet|The knee', 'rf vasti bf st sm grac sart pop b_femur b_patella b_tibia b_fibula'], ['fod', 'Foden|The foot', 'gas sol ta edl ehl tp fdl fhl perl perb fdb abdhal abddm intp lumbp b_talus b_calcaneus b_ossatarsi b_ossametatarsi b_phalangesfod']];
