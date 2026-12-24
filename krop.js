@@ -1,6 +1,6 @@
 // Origo · Kroppen: hele kroppen i 3D. Træk i skyderen, og musklerne løfter sig af lag for lag ned til skelettet.
 // Model: 3d/krop3.glb (BodyParts3D, Open3DModel, Z-Anatomy, CC BY-SA 4.0). Får modellen nyt indhold, skal filen have et nyt navn, så ingen telefon viser en gemt kopi. Den er, bygget med gen/krop.mjs. Kun højre side ligger i filen; venstre spejles.
-import * as KB from './bevaeg.js?v=3';
+import * as KB from './bevaeg.js?v=4';
 const { VISER, OMVENDT, DYBDE, PRO, ANTAL, PLAN, LED, VIS, ENKELT, udfoer, vaegt } = KB;
 let LIB = null; const MODEL = {};
 const hentLib = () => LIB ||= Promise.all([import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js'), import('three/addons/environments/RoomEnvironment.js')]).then(([T, o, g, m, r]) => ({ T, Orbit: o.OrbitControls, GLTF: g.GLTFLoader, MO: m.MeshoptDecoder, Room: r.RoomEnvironment }));
