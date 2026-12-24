@@ -1,4 +1,4 @@
-// Origo · Medicinregning: fjorten opgavetyper med opdigtede tal. Egne opgaver og egne tekster, dansk og engelsk skrevet samlet.
+// Origo · Medicinregning: seksten opgavetyper med opdigtede tal. Egne opgaver og egne tekster, dansk og engelsk skrevet samlet.
 // Facit og fejlsvar regnes ud af kode, aldrig af AI. Lægemidler nævnes ikke ved navn, så ingen tager tallene for en rigtig dosis.
 // Skal godkendes af en sygeplejerske eller underviser i medicinregning, før den bruges bredt, se GENNEMSYN.md.
 (function () {
@@ -194,9 +194,29 @@
           trin: [...(s ? [`${f(mg)} mg ÷ ${st} mg/ml = ${f(d)} ml`] : []), T(`${f(d)} ml × ${n} = ${f(dg)} ml pr. døgn`, `${f(d)} ml × ${n} = ${f(dg)} ml per day`), `${V} ml ÷ ${f(dg)} ml = ${f(svar)} ${e}`],
           tjek: T(`${f(svar)} døgn × ${f(dg)} ml = ${V} ml.`, `${f(svar)} days × ${f(dg)} ml = ${V} ml.`), fejl: [[V / d, 'gentag'], [dg, 'halvvejs'], [dg / V, 'ombyt'], ...(s ? [[V / (mg * n), 'enhed']] : [])], fig: { k: 'blok', n: svar, l: `${f(dg)} ml` } };
       } }
+    ,{ id: 'born', navn: 'Børnedosis pr. døgn|Child dose per day', kort: 'Fra mg/kg/døgn til ml pr. gang|From mg/kg/day to ml per dose',
+      metode: 'Gang først med vægten for at få mg pr. døgn. Del med antal doser for at få mg pr. gang. Del til sidst med styrken for at få ml.|First multiply by the weight to get mg per day. Divide by the number of doses to get mg per dose. Finally divide by the strength to get ml.',
+      lav(s, T, f, v) {
+        const [W, D, n, S] = find(() => [v(s ? [7.5, 9, 12.5, 14, 17.5, 22.5] : [8, 10, 12, 15, 16, 20, 24, 25, 30]), v([20, 30, 40, 50, 60, 75, 100]), v(s ? [3, 4] : [2, 3, 4]), v([10, 20, 25, 40, 50, 100])], ([W, D, n, S]) => dec(W * D, 0) && dec(W * D / n, 0) && dec(W * D / n / S, 1) && W * D / n / S >= 0.5 && W * D / n / S <= 15), mgd = ren(W * D), mgp = ren(mgd / n), svar = ren(mgp / S);
+        return { q: T(`Et barn vejer ${f(W)} kg. Ordinationen er ${f(D)} mg/kg/døgn fordelt på ${n} doser. Mixturen har styrken ${f(S)} mg/ml. Hvor mange milliliter er én dosis?`, `A child weighs ${f(W)} kg. The prescription is ${f(D)} mg/kg/day divided into ${n} doses. The liquid has a strength of ${f(S)} mg/ml. How many millilitres is one dose?`),
+          ved: [[T('Vægt', 'Weight'), `${f(W)} kg`], [T('Ordination', 'Prescription'), `${f(D)} mg/kg/${T('døgn', 'day')}`], [T('Doser', 'Doses'), `${n}`], [T('Styrke', 'Strength'), `${f(S)} mg/ml`]], svar, enh: ['ml', 'mg', 'mg/ml'],
+          trin: [`${f(W)} kg × ${f(D)} mg/kg = ${f(mgd)} mg ${T('pr. døgn', 'per day')}`, `${f(mgd)} mg ÷ ${n} = ${f(mgp)} mg ${T('pr. dosis', 'per dose')}`, `${f(mgp)} mg ÷ ${f(S)} mg/ml = ${f(svar)} ml`],
+          tjek: T('Én dosis af en mixtur til et barn er sjældent mere end nogle få ml. Er dit svar meget større, så tjek igen.', 'One dose of a liquid for a child is rarely more than a few ml. If your answer is much larger, check again.'),
+          fejl: [[ren(mgd / S), 'doser'], [ren(D / n / S), 'vaegt'], [mgp, 'halvvejs'], [ren(mgp * S), 'ombyt']], fig: { k: 'to', a: svar, b: svar, la: [`${f(mgp)} mg`, T('pr. dosis', 'per dose')], lb: [`${f(svar)} ml`, `${f(S)} mg/ml`] } };
+      } },
+    { id: 'blanding', navn: 'Pulver og væske|Powder and liquid', kort: 'Når medicinen skal blandes, før den gives|When the medicine must be mixed before use',
+      metode: 'Find først styrken i den blandede væske: mg i hætteglasset ÷ ml væske. Del så den ordinerede dosis med styrken.|First find the strength of the mixed liquid: mg in the vial ÷ ml of liquid. Then divide the prescribed dose by the strength.',
+      lav(s, T, f, v) {
+        const [V, M, D] = find(() => [v([250, 500, 1000, 2000]), v(s ? [3, 4, 6, 8, 12] : [2.5, 5, 10, 20]), v([50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 600, 750, 800, 1000, 1500])], ([V, M, D]) => D < V && dec(D * M / V, 1) && D * M / V >= 0.5 && V / M === Math.round(V / M * 10) / 10), st = ren(V / M), svar = ren(D / st);
+        return { q: T(`Et hætteglas indeholder ${f(V)} mg pulver. Du blander det med ${f(M)} ml sterilt vand. Patienten skal have ${f(D)} mg. Hvor mange milliliter trækker du op?`, `A vial contains ${f(V)} mg of powder. You mix it with ${f(M)} ml of sterile water. The patient needs ${f(D)} mg. How many millilitres do you draw up?`),
+          ved: [[T('Pulver', 'Powder'), `${f(V)} mg`], [T('Vand', 'Water'), `${f(M)} ml`], [T('Dosis', 'Dose'), `${f(D)} mg`]], svar, enh: ['ml', 'mg', 'mg/ml'],
+          trin: [`${f(V)} mg ÷ ${f(M)} ml = ${f(st)} mg/ml`, `${f(D)} mg ÷ ${f(st)} mg/ml = ${f(svar)} ml`],
+          tjek: T(`Dosis er mindre end hele hætteglasset (${f(V)} mg), så svaret må være mindre end ${f(M)} ml.`, `The dose is less than the whole vial (${f(V)} mg), so the answer must be less than ${f(M)} ml.`),
+          fejl: [[st, 'halvvejs'], [ren(D * M), 'gange'], [ren(D / V), 'ombyt'], [ren(D / M), 'tal']], fig: { k: 'to', a: M, b: svar, la: [`${f(V)} mg`, `${f(M)} ml`], lb: [`${f(D)} mg`, `${f(svar)} ml`] } };
+      } }
   ];
   // Passer det? Et færdigt svar, som enten er rigtigt eller har én bestemt fejl. Fejlen slås op med samme tjek som i træningen, så forklaringen altid passer til tallet.
-  const NAER = { enhed: 'komma ombyt gange', tablet: 'enhed ombyt gange komma', flydende: 'enhed ombyt gange komma', vaegt: 'doser vaegt gange komma', procent: 'procent ombyt gange', fortynding: 'ialt ombyt gange komma', hastighed: 'tid gange ombyt komma', draaber: 'draaber tid komma ombyt', tid: 'tid ombyt gange draaber', stof: 'enhed ombyt gange komma', hoejst: 'ialt ombyt gange komma', nystyrke: 'ombyt gange komma', ie: 'ombyt gange komma', raekker: 'gentag ombyt komma gange' };
+  const NAER = { born: 'doser vaegt gange komma', blanding: 'ombyt gange komma tal', enhed: 'komma ombyt gange', tablet: 'enhed ombyt gange komma', flydende: 'enhed ombyt gange komma', vaegt: 'doser vaegt gange komma', procent: 'procent ombyt gange', fortynding: 'ialt ombyt gange komma', hastighed: 'tid gange ombyt komma', draaber: 'draaber tid komma ombyt', tid: 'tid ombyt gange draaber', stof: 'enhed ombyt gange komma', hoejst: 'ialt ombyt gange komma', nystyrke: 'ombyt gange komma', ie: 'ombyt gange komma', raekker: 'gentag ombyt komma gange' };
   OB.MEDPASSER = (o, forkert, f, id, tilf = Math.random) => {
     if (!forkert) return { tal: o.svar, k: '' };
     const vis = x => x > 0.01 && x < 1e6 && dec(x, 2), K = o.fejl.filter(([x, k]) => vis(x) && !['halvvejs', 'afrund'].includes(k));
