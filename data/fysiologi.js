@@ -103,7 +103,7 @@ OB.LEKTIONER.fysiologi = [
       { t: 'sf', q: 'Med udholdenhedstræning stiger hvilepulsen.', r: false, x: 'Hjertet bliver større og stærkere, slagvolumen stiger, og hvilepulsen falder.' },
       { t: 'par', q: 'Match størrelsen med værdien i hvile eller ved maksimalt arbejde (utrænet).', p: [['Minutvolumen i hvile', 'Ca. 5 l/min'], ['Minutvolumen ved maksimalt arbejde', 'Ca. 20 l/min'], ['Slagvolumen i hvile', 'Ca. 70 ml'], ['Andel af blodet til musklerne ved maksimalt arbejde', 'Ca. 80 %']], x: 'Typiske, afrundede værdier. Veltrænede atleter kan nå meget højere minutvolumen.' },
       { q: 'Hvad begrænser VO₂max mest?', a: ['Hvor meget blod hjertet kan pumpe', 'Hvor meget laktat musklen kan lagre', 'Hvor mange sarkomerer der er i en fiber', 'Hvor meget ilt der er opløst i plasma'], r: 0, x: 'VO₂max angives tit pr. kg kropsvægt og er et godt mål for kondition.' },
-      { q: 'Hvorfor er pulsen en dårlig rettesnor for en patient i betablokkere?', a: ['Medicinen holder pulsen nede', 'Medicinen hæver pulsen kraftigt', 'Medicinen fjerner blodtrykket helt', 'Medicinen gør musklerne type I'], r: 0, x: 'Brug i stedet fx Borgskalaen (oplevet anstrengelse) til at styre intensiteten.' }
+      { q: "Hvad kan du styre træningen efter, når en patient får betablokkere?", a: ["Oplevet anstrengelse på Borgskalaen", "Den højeste puls, patienten kan nå", "Patientens vægt og højde", "Antallet af skridt den dag"], r: 0, x: "Taletesten er også god: Kan patienten føre en samtale?" }
     ]
   }
 ];

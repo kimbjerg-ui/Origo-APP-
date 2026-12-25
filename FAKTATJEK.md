@@ -54,3 +54,22 @@ Førstehjælpens tre hovedpunkter (Falck 2025), Kostrådscirklens seks grupper (
 - Førstehjælpens tre hovedpunkter er tjekket: Falck bruger tre punkter (2025). Røde Kors bruger fire, hvor "Vurder personen" er sit eget punkt. Vi beholder tre.
 - Tegninger med tekst var svære at læse på telefon (6-7 px). De åbner nu i dobbelt størrelse, og billeder på kort kan forstørres.
 - 18 nye korte patienter (SOSU, ergoterapi, sygepleje) er skrevet uden doser og grænseværdier. De er ikke fagligt gennemset endnu.
+
+## Samlet gennemgang 25. dec. 2026
+
+Læst igennem af Claude (AI). Det er ikke en faglig godkendelse. Læst i deres helhed: de nye kapitler fra 24. og 25. december. Læst uden spørgsmålene: Test i praksis, De tunge emner, Væv og greb, Træningslære, Journalføring, Skulder/albue/hofte/knæ og Hoved, hals og stamme (mindst de første tre lektioner). Alle 79 kapitler er kontrolleret maskinelt for gentagelser, facit, engelske tekster, links og billeder.
+
+| Kapitel | Før | Nu |
+|---|---|---|
+| Vævsheling | Nerver vokser "få millimeter i døgnet" | Cirka en millimeter i døgnet |
+| Vævsheling | "Karrigt væv" | Væv med mange små blodkar |
+| Sygdomsforløb | Ved apopleksi: notér tidspunkt, ring derefter 112 | Ring 112 først |
+| Armens rum | Rækkefølgen havde carpaltunnelen og retinaculum som to steder efter hinanden | Ét sted |
+| Thoraxbilleder | Et spørgsmål havde det samme sted som to svar (angulus sterni og Ludovici) | Ét er skiftet ud |
+| Delegation | Nævnte ikke, at social- og sundhedsassistenter selv er autoriserede | Tilføjet |
+| Cellens liv og død | "Hjerteanfald" | Blodprop i hjertet |
+| Tunge emner | N. fibularis uden synonym | "også kaldt n. peroneus communis" |
+
+Cirka 30 spørgsmål, der stod to gange i samme lektion eller i to kapitler til samme studie, er skiftet ud med nye på samme plads. Kapitler om beslægtede emner henviser nu til hinanden med "Læs også".
+
+51 lektioner uden figur har fået tegninger, der allerede fandtes i Origo. Fire lektioner har ingen, og dér vises den tomme boks ikke længere.

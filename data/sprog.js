@@ -47,7 +47,7 @@
         { t: 'sf', q: t("'Rectus' betyder lige.", "'Rectus' means straight."), r: true, x: t("Fx rectus abdominis, den lige bugmuskel.", "For example rectus abdominis, the straight abdominal muscle.") },
         { t: 'par', q: t("Match stamme og betydning.", "Match stem and meaning."), p: [[t("hepat-", "hepat-"), t("lever", "liver")], [t("cost-", "cost-"), t("ribben", "rib")], [t("arthr-", "arthr-"), t("led", "joint")], [t("nephr-", "nephr-"), t("nyre", "kidney")]], x: t("Stammer er nøglen til sproget.", "Stems are the key to the language.") },
       ] },
-    { nr: 'III', min: 13, plancher: [],
+    { nr: 'III', min: 13, plancher: ['d-planer', 'd-retninger'],
       titel: t("Bevægelser og dagligsprog", "Movements and everyday language"),
       intro: t("Her får du bevægelsernes ord og en oversættelsesliste fra fagsprog til hverdagssprog, så du kan forklare anatomi for dem, der ikke kender fagordene.", "Here are the words for movements and a translation list from technical to everyday language, so you can explain anatomy to people who do not know the technical words."),
       afsnit: [

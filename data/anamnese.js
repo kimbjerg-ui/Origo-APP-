@@ -10,7 +10,7 @@
   const raek = (q, a, x) => ({ t: 'raek', q: t(...q), a: a.map(o => t(...o)), x: t(...x) });
   const A = (h, p) => ({ h: t(...h), p: t(...p) });
   const LES = [
-    { nr: "I", min: 9, plancher: [], titel: t("Anamnese: patientens egen fortælling", "Anamnesis: the patient’s own story"),
+    { nr: "I", min: 9, plancher: ['d-samtale', 'd-jf-notat'], titel: t("Anamnese: patientens egen fortælling", "Anamnesis: the patient’s own story"),
       intro: t("Anamnesen er patientens beskrivelse af sit problem og fortæller dig, hvad du skal lede efter, og hvor.", "The history is the patient’s description of the problem and tells you what to look for and where."),
       afsnit: [
         A(["Hvad bruges anamnesen til?", "What is the history used for?"], ["<p>Anamnesen giver en <b>foreløbig (tentativ) diagnose</b>, som du derefter prøver at bekræfte eller afkræfte med undersøgelser. I mange tilfælde peger samtalen alene i den rigtige retning. Samtidig bygger du tillid: Patienter, der får tid til at fortælle, er mere tilfredse og følger oftere behandlingen.</p>", "<p>The history gives a <b>provisional (tentative) diagnosis</b> that you then try to confirm or reject with examinations. In many cases the conversation alone points in the right direction. At the same time you build trust: patients who get time to tell their story are more satisfied and more often follow treatment.</p>"]),
@@ -28,7 +28,7 @@
         raek(["Sæt i rækkefølge i en anamnese.", "Put in order in a history."], [["Åbent spørgsmål og lyt", "Open question and listen"], ["Uddybende spørgsmål", "Follow-up questions"], ["Lukkede spørgsmål til detaljer", "Closed questions for detail"], ["Opsummér og aftal næste skridt", "Summarise and agree next step"]], ["Fra bred til smal.", "From broad to narrow."]),
         par(["Match oplysning og type.", "Match information and type."], [[["Smerte 6 af 10", "Pain 6 out of 10"], ["Subjektivt", "Subjective"]], [["Puls 92", "Pulse 92"], ["Objektivt", "Objective"]], [["Hævet knæ", "Swollen knee"], ["Objektivt", "Objective"]], [["Jeg er bekymret", "I am worried"], ["Subjektivt", "Subjective"]]], ["Oplevelse eller måling.", "Experience or measurement."])
       ] },
-    { nr: "II", min: 9, plancher: [], titel: t("At lytte og skabe tryghed", "Listening and creating safety"),
+    { nr: "II", min: 9, plancher: ['ps-moed', 'd-kommunikation'], titel: t("At lytte og skabe tryghed", "Listening and creating safety"),
       intro: t("Samtalens kvalitet afhænger af din måde at lytte på og af rammerne omkring den.", "The quality of the conversation depends on how you listen and the setting around it."),
       afsnit: [
         A(["Aktiv lytning", "Active listening"], ["<p>Aktiv lytning betyder, at du er til stede: øjenkontakt, nik, korte lyde og pauser. Du gentager med egne ord, hvad du har hørt, og stiller spørgsmål, der viser interesse. Du lægger mærke til, hvad patienten <i>ikke</i> siger, og hvordan det bliver sagt. Tavshed kan være plads til at tænke.</p>", "<p>Active listening means you are present: eye contact, nods, short sounds and pauses. You repeat in your own words what you heard and ask questions that show interest. You notice what the patient does <i>not</i> say and how it is said. Silence can be room to think.</p>"]),

@@ -58,6 +58,8 @@ try:
             ok(f'[{lang}] Siden indlæses uden fejl', not errs, str(errs[:2]))
             fire.clear()
             ud = pg.evaluate("(()=>{const i=OB.FAGOMR.flatMap(f=>f.kaps);return OB.KAPITLER.filter(k=>!k.skjult&&!i.includes(k.id)).map(k=>k.id)})()"); ok(f'[{lang}] Alle synlige kapitler hører til et fag', not ud, str(ud))
+            dob = pg.evaluate("(()=>{const o=[];for(const [k,ls] of Object.entries(OB.LEKTIONER))ls.forEach((l,i)=>{const s=new Set();for(const q of l.quiz){const n=(q.q+(q.t||'')).toLowerCase();if(s.has(n)&&!q.fig&&!OB.KAPITLER.find(x=>x.id===k)?.skjult)o.push(k+(i+1)+': '+q.q);s.add(n)}});return o})()"); ok(f'[{lang}] Ingen lektion stiller det samme spørgsmål to gange', not [x for x in dob if 'IKKE i orden' not in x and 'NOT' not in x], str(dob[:4]))
+            la = pg.evaluate("Object.entries(OB.LAESOGSAA).flatMap(([k,v])=>[k,...v]).filter(k=>!OB.KAPITLER.some(x=>x.id===k))"); ok(f'[{lang}] Læs også peger på kapitler, der findes', not la, str(la))
             ok(f'[{lang}] Ren udgave', pg.evaluate('OVB_CONFIG.variant') == 'ren')
             ok(f'[{lang}] Ingen OpenStax-figurer', pg.evaluate("Object.values(OB.PLANCHER).filter(p=>p.os).length") == 0)
             skjult = pg.evaluate("OB.KAPITLER.filter(k=>['grundlag','grundlag-en'].includes(k.id)&&!k.skjult).length")

@@ -91,7 +91,7 @@ OB.LEKTIONER_EN.fysiologi = [
       { t: 'sf', q: `With endurance training the resting heart rate rises.`, r: false, x: `The heart becomes larger and stronger, stroke volume rises, and the resting heart rate falls.` },
       { t: 'par', q: `Match the quantity with the value at rest or at maximal work (untrained).`, p: [[`Cardiac output at rest`, `About 5 l/min`], [`Cardiac output at maximal work`, `About 20 l/min`], [`Stroke volume at rest`, `About 70 ml`], [`Share of the blood going to the muscles at maximal work`, `About 80 %`]], x: `Typical, rounded values. Well-trained athletes can reach a much higher cardiac output.` },
       { q: `What limits VO₂max the most?`, a: [`How much blood the heart can pump`, `How much lactate the muscle can store`, `How many sarcomeres there are in a fibre`, `How much oxygen is dissolved in plasma`], r: 0, x: `VO₂max is often given per kg of body weight and is a good measure of fitness.` },
-      { q: `Why is the heart rate a poor guide for a patient on beta blockers?`, a: [`The medicine keeps the heart rate down`, `The medicine raises the heart rate markedly`, `The medicine removes the blood pressure completely`, `The medicine makes the muscles type I`], r: 0, x: `Use, for example, the Borg scale (perceived exertion) to control the intensity instead.` }
+      { q: "What can you use to guide training when a patient takes beta blockers?", a: ["Perceived exertion on the Borg scale", "The highest heart rate the patient can reach", "The patient's weight and height", "The number of steps that day"], r: 0, x: "The talk test also works: can the patient hold a conversation?" }
     ]
   },
   {

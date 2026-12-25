@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=71';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=100';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=101';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt, tjekKode } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -526,7 +526,7 @@ for (const [k, n] of Object.entries(OB.NERVER)) {
 // "Match" og "sæt i rækkefølge" giver ikke mening på et enkelt kort. De bliver til et almindeligt flervalgsspørgsmål.
 function flervalg(kap, n, j, q) {
   const id = `q:${kap}-${n + 1}-${j}`, kaps = [kap], en = LANG === 'en';
-  if (q.t === 'par') { const i = (n + j) % q.p.length, [l, r] = q.p[i]; return { id, kaps, q: en ? `What goes with <i class="la">${esc(l)}</i>?` : `Hvad hører sammen med <i class="la">${esc(l)}</i>?`, a: r, d: q.p.filter(p => p[1] !== r).map(p => p[1]), x: q.x }; }
+  if (q.t === 'par') { const i = (n + j) % q.p.length, [l, r] = q.p[i]; return { id, kaps, q: en ? `What goes with <i class="la">${esc(l)}</i>?` : `Hvad hører sammen med <i class="la">${esc(l)}</i>?`, a: r, d: [...new Set(q.p.map(p => p[1]))].filter(x => x !== r), x: q.x }; }
   if (q.t === 'raek') { const i = (n + j) % (q.a.length - 1); return { id, kaps, q: `${esc(q.q)} ${en ? 'What comes right after' : 'Hvad kommer lige efter'} <i class="la">${esc(q.a[i])}</i>?`, a: q.a[i + 1], d: q.a.filter((_, z) => z !== i && z !== i + 1), x: q.x }; }
   return null;
 }
@@ -1243,7 +1243,7 @@ function lesson(kap, i) {
   </aside>
   <article class="lart">
     <div><div class="kick">Lektion ${l.nr} · ca. ${l.min} minutter · +40 XP</div><h1 style="margin-top:6px">${esc(l.titel)}</h1><p class="lead">${esc(l.intro)}</p><a class="btn acc kvstart" href="#${id}/kort">Tag lektionen som kort</a>${tjekLinje(id)}${(() => { const r = relSlides(l); return r.length ? `<p class="urel"><b>Dine slides om dette:</b> ${r.map(x => `<a href="${x.href}" data-rel="slides">${esc(x.titel)}</a>`).join(' · ')}</p>` : ''; })()}</div>
-    <figure class="fig" style="margin:0">
+    <figure class="fig" style="margin:0${l.plancher.length || l.anim || t3 ? '' : ';display:none'}">
       <div class="ftabs" role="tablist">${l.anim ? '<button role="tab" aria-selected="true" data-t="an">Animation</button>' : ''}<button role="tab" aria-selected="${!l.anim}" data-t="pl">Plancher</button>${t3 ? '<button role="tab" aria-selected="false" data-t="3d">3D-model</button>' : ''}<span class="sp note" id="fHint">Tryk på planchen for at zoome</span></div>
       <div id="fBody"></div>
     </figure>
@@ -1256,7 +1256,7 @@ function lesson(kap, i) {
     <section class="card quiz" id="quiz" aria-live="polite"></section>
     <nav style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${i > 0 ? `<a class="btn ghost" href="#${kap}-${i}">← ${esc(L[i - 1].titel)}</a>` : '<span></span>'}${i < L.length - 1 ? `<a class="btn ghost" href="#${kap}-${i + 2}">${esc(L[i + 1].titel)} →</a>` : ''}</nav>
   </article></div>`;
-  eksLoad().then(() => { const el = $('#brug'); if (!el) return; const E = eksForLekt(kap, i + 1); el.innerHTML = `<h2>Brug det her</h2><div class="echips"><a class="chip" href="#tutor/${kap}/${encodeURIComponent(l.titel)}">Spørg om lektionen</a><a class="chip" href="#oev">Øv kortene</a>${E.map(e => `<a class="chip" href="#eks/${esc(e.id)}">Eksamen: ${esc(e.titel)}</a>`).join('')}<a class="chip" href="#overblik">Se din fremgang</a></div>`; });
+  eksLoad().then(() => { const el = $('#brug'); if (!el) return; const E = eksForLekt(kap, i + 1); el.innerHTML = `<h2>Brug det her</h2><div class="echips"><a class="chip" href="#tutor/${kap}/${encodeURIComponent(l.titel)}">Spørg om lektionen</a><a class="chip" href="#oev">Øv kortene</a>${((OB.LAESOGSAA || {})[kap] || []).filter(k => KAP[k] && mitKap(KAP[k])).slice(0, 2).map(k => `<a class="chip" href="#${k}">${LANG === 'en' ? 'Read also' : 'Læs også'}: ${esc(KAP[k].titel)}</a>`).join('')}${E.map(e => `<a class="chip" href="#eks/${esc(e.id)}">Eksamen: ${esc(e.titel)}</a>`).join('')}<a class="chip" href="#overblik">Se din fremgang</a></div>`; });
   const fig = { tab: l.anim ? 'an' : 'pl', p: 0, v: null };
   const body = $('#fBody');
   function plates() {
@@ -1469,7 +1469,7 @@ function eksTilstand(kap) {
   const body = $('#pBody'); if (EKS && EKS.t) clearInterval(EKS.t); EKS = null;
   // Rækkefølge- og parspørgsmål gøres til flervalg, så de kan indgå: et par bliver "hvad hører sammen med …", en række "hvad kommer lige efter …".
   const eksQ = q => {
-    if (q.t === 'par' && q.p && q.p.length >= 3) { const i = Math.floor(Math.random() * q.p.length), [l, r] = q.p[i], d = shuf(q.p.filter((_, j) => j !== i).map(x => x[1])).slice(0, 3); return { q: `${q.q}: ${l}`, a: [r, ...d], r: 0, x: q.x || '' }; }
+    if (q.t === 'par' && q.p && q.p.length >= 3) { const i = Math.floor(Math.random() * q.p.length), [l, r] = q.p[i], d = shuf([...new Set(q.p.map(x => x[1]))].filter(x => x !== r)).slice(0, 3); return { q: `${q.q}: ${l}`, a: [r, ...d], r: 0, x: q.x || '' }; }
     if (q.t === 'raek' && q.a && q.a.length >= 4) { const i = Math.floor(Math.random() * (q.a.length - 1)), d = shuf(q.a.filter((_, j) => j !== i && j !== i + 1)).slice(0, 3); return { q: `${q.q} Hvad kommer lige efter: ${q.a[i]}?`, a: [q.a[i + 1], ...d], r: 0, x: q.x || '' }; }
     return null;
   };
