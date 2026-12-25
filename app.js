@@ -13,7 +13,7 @@ import { samtale, samtaleNaeste } from './samtale.js?v=3';
 import { proeve, proeveNaeste } from './proeve.js?v=4';
 import { egenEksamen } from './egeneksamen.js?v=1';
 import { program, progNaeste } from './program.js?v=2';
-import { medregn, medSikre } from './medregn.js?v=4';
+import { medregn, medSikre } from './medregn.js?v=5';
 import { undersoeg } from './undersoeg.js?v=1';
 import { skader } from './skader.js?v=1';
 import { labsvar } from './labsvar.js?v=1';
@@ -690,7 +690,7 @@ document.addEventListener('keydown', e => {
 // ---------- visninger ----------
 // Kapitler med eget forsidebillede i img/cover. De andre viser første planche.
 const COVER = new Set('akut albue bevaegelser billeddiag biokemi biomekanik blodimmun cellebiologi ernaering etikjura evidens farmakologi fod folkesundhed fordoejelse forflytning fysiologi genetik haemostase hofte hygiejne kemi klinfys knogler kredslob labteknik mikrobiologi nervesystem nuklear nyrehormon oevelser patologi psykologi ryg skulder snitanatomi straaling vitale'.split(' '));
-const COVERF = { radpraksis: 'dosis', ergopraksis: 'samtale', sygeplejeproces: 'lommekort', sygecases: 'svar', sosupraksis: 'koekken', sosudelegation: 'medregn', livetsafslutning: 'samtale', icf: 'hjemmet', vaevheling: 'skader', sygdomsforloeb: 'undersoeg', opsporing: 'anderledes', hjaelpemidler: 'forflyt', vaevgreb: 'greb', klinundersoegelse: 'undersoeg', testpraksis: 'test', sygeplejepraksis: 'seng', aktivitetsanalyse: 'koekken', ergohaand: 'haand', ergonomi: 'skrivebord', patientcases: 'ring', undervisning: 'samtale', traeningslaere: 'program', holdtraening: 'eksamen', journalfoering: 'svar', sygeplejepraksis2: 'blod' };
+const COVERF = { radpraksis: 'dosis', ergopraksis: 'samtale', sygeplejeproces: 'lommekort', sygecases: 'svar', sosupraksis: 'koekken', sosudelegation: 'medregn', livetsafslutning: 'samtale', icf: 'hjemmet', vaevheling: 'skader', skadesundersoegelse: 'test', armrum: 'anatomi', sygdomsforloeb: 'undersoeg', opsporing: 'anderledes', hjaelpemidler: 'forflyt', vaevgreb: 'greb', klinundersoegelse: 'undersoeg', testpraksis: 'test', sygeplejepraksis: 'seng', aktivitetsanalyse: 'koekken', ergohaand: 'haand', ergonomi: 'skrivebord', patientcases: 'ring', undervisning: 'samtale', traeningslaere: 'program', holdtraening: 'eksamen', journalfoering: 'svar', sygeplejepraksis2: 'blod' };
 // "Mere i Origo" på forsiden: mundtlig anatomi kun til fag med anatomi som kernestof, synopsis kun til fag med holdtræning. Uden valgt studie vises begge.
 const KERNEFAG = () => S.udd && S.udd !== 'andre' && OB.KERNE?.[S.udd];
 const ANATFAG = () => !KERNEFAG() || ['fys', 'erg', 'idr', 'med', 'rad'].includes(S.udd);
@@ -933,7 +933,7 @@ function gennemsyn(fag) {
   // Først det, hvor en fejl kan gøre mest skade, så resten af faget, til sidst det fælles.
   const V = A.filter(x => fag === 'medregn' ? x.m : !fag || !x.f || x.f.includes(fag)).map((x, i) => [x, (HAST.has(x.n) ? 0 : x.f ? 2 : 4) + (fag && x.f && x.f[0] !== fag ? 1 : 0), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0]);
   if (fag === 'medregn') { const o = x => x.id.startsWith('medforloeb') ? 0 : 1 + +x.id.slice(-1); V.sort((a, b) => o(a) - o(b)); } // forløbene først, så ét eksempel pr. type
-  A.length = 0; A.push(...V); const FOERST = fag === 'medregn' ? 20 : 12;
+  A.length = 0; A.push(...V); const FOERST = fag === 'medregn' ? 25 : 12;
   app.innerHTML = `<div class="prose gen"><div class="kick">For fagpersoner</div><h1>Fagligt gennemsyn</h1><p class="lead">Tak, fordi du hjælper. Læs så mange, du har tid til. Tryk "Ok" eller "Ret det her", og skriv, hvad der er galt. Du kan holde pause, for dine svar bliver på din enhed, til du sender dem.</p>
     <p><b>Hvad er dit fag?</b></p><div class="chips">${FN.map(f => `<a class="chip" href="#gennemsyn/${f}"${f === fag ? ' aria-current="true" aria-pressed="true"' : ''}>${esc(PRVCTX().fag(f))}</a>`).join('')}<a class="chip" href="#gennemsyn/medregn"${fag === 'medregn' ? ' aria-current="true" aria-pressed="true"' : ''}>Medicinregning</a></div>
     <p class="mut">De vigtigste står først. De første ${Math.min(FOERST, A.length)} tager cirka ${FOERST > 12 ? '25 minutter' : 'et kvarter'}, og det er allerede en stor hjælp.</p>

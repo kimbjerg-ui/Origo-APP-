@@ -41,3 +41,7 @@ Formål: en underviser eller praktiserende fagperson skal godkende indholdet, f�
 - **Psykologi og kommunikation, lektion VII–VIII (data/psykologi.js)** – patientinddragelse, at blive patient, nonverbal/verbal kommunikation og gensvar. Egne tekster; emner inspireret af en dansk lærebog. Ikke fagligt gennemgået.
 
 - **Vævsheling, smerte og skader (CXI, data/vaevheling.js)** – inflammation og helingsfaser, helingstid pr. væv (typiske intervaller), smerteforståelse (IASP, biopsykosocial), restitution og akut skade. Egne tekster; emner inspireret af en dansk lærebog om sportsskader. Tidsintervallerne bør kontrolleres af en fysioterapeut-underviser. Ikke fagligt gennemgået.
+
+- **Skadesundersøgelse og klinisk ræsonnering (CXII, data/skadesundersoegelse.js)** – akut skade (C-ABCDE, 112), hypotetisk-deduktiv ræsonnering og undersøgelsens dele. Egne tekster; emner inspireret af en dansk lærebog om sportsskader. Bør gennemses af fysioterapeut-underviser. Ikke fagligt gennemgået.
+
+- **Armens rum og passager (CXIII, data/armrum.js)** – lagdeling, aksillen, firkantede/trekantede rum, spatium subdeltoideum, håndens loger og tabatièren. Egne tekster; emner inspireret af en dansk dissektionsvejledning. Bør gennemses af anatomi-underviser. Ikke fagligt gennemgået.
