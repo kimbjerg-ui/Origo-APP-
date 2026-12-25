@@ -32,6 +32,7 @@ OB.REN = {
     sygecases: true, // egne tekster, ingen doser; bør gennemses af sygeplejerske
     sosudelegation: true, // egne tekster, ingen doser; bør gennemses af SOSU-lærer eller sygeplejerske
     livetsafslutning: true, // egne tekster, ingen doser; bør gennemses af SOSU-lærer eller sygeplejerske
+    kroprum: true, // egne tekster; bør gennemses af anatomi-underviser
     armrum: true, // egne tekster; bør gennemses af anatomi-underviser
     idraetspraksis: true, // egne tekster; bør gennemses af underviser i idræt
     skadesundersoegelse: true, // egne tekster; bør gennemses af underviser

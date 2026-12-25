@@ -1,4 +1,4 @@
-// Origo · Kapitel CXIV: Test, plan og sikker idræt. Egne tekster og eksempler.
+// Origo · Kapitel CXV: Test, plan og sikker idræt. Egne tekster og eksempler.
 // Faglige kilder (intet kopieret): session-RPE (Foster m.fl. 2001; Haddad m.fl. 2017), Coopers test (Cooper 1968), maksimalpuls (Tanaka m.fl. 2001), IOC om belastning og skader (Soligard m.fl. 2016) og kritikken af akut/kronisk-tal (Impellizzeri m.fl. 2020), nedtrapning (Bosquet m.fl. 2007), IOC om REDs (Mountjoy m.fl. 2023), ernæring og idræt (ACSM 2016), hjernerystelse (Amsterdam-erklæringen, Patricios m.fl. 2023), skadesforebyggende opvarmning (Webster og Hewett 2018).
 // Kun undervisning. Ikke fagligt gennemgået. Bør gennemses af en underviser i idræt, før det bruges bredt.
 (function () {
@@ -112,6 +112,6 @@
       ] }
   ];
   OB.LEKTIONER.idraetspraksis = pick(LES, 0); (OB.LEKTIONER_EN = OB.LEKTIONER_EN || {}).idraetspraksis = pick(LES, 1);
-  OB.KAPITLER.push({ id: 'idraetspraksis', nr: 'CXIV', titel: 'Test, plan og sikker idræt', klar: true, intro: 'Vælg den rigtige test, mål belastningen, planlæg sæsonen, og kend tegnene på energimangel, hjernerystelse og hjertestop. Egne tekster og eksempler. Kun undervisning.' });
+  OB.KAPITLER.push({ id: 'idraetspraksis', nr: 'CXV', titel: 'Test, plan og sikker idræt', klar: true, intro: 'Vælg den rigtige test, mål belastningen, planlæg sæsonen, og kend tegnene på energimangel, hjernerystelse og hjertestop. Egne tekster og eksempler. Kun undervisning.' });
   (OB.KAPITLER_EN = OB.KAPITLER_EN || {}).idraetspraksis = { titel: 'Testing, planning and safe sport', intro: 'Choose the right test, measure the load, plan the season and know the signs of energy deficiency, concussion and cardiac arrest. Own texts and examples. For teaching only.' };
 })();
