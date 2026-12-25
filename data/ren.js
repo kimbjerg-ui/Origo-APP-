@@ -32,6 +32,7 @@ OB.REN = {
     sygecases: true, // egne tekster, ingen doser; bør gennemses af sygeplejerske
     sosudelegation: true, // egne tekster, ingen doser; bør gennemses af SOSU-lærer eller sygeplejerske
     livetsafslutning: true, // egne tekster, ingen doser; bør gennemses af SOSU-lærer eller sygeplejerske
+    icf: true, // egne tekster og cases; bør gennemses af underviser
     sosupraksis: true, // egne tekster, ingen doser; bør gennemses af SOSU-lærer eller sygeplejerske
     sygeplejeproces: true, // egne tekster, ingen doser eller tegninger; bør gennemses af sygeplejerske
     sygdomsforloeb: true, // egne tekster, ingen doser eller tegninger; bør gennemses af sygeplejerske
