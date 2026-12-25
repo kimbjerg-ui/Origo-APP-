@@ -1,0 +1,33 @@
+# Faglig gennemgang før salg (intern, ikke offentlig)
+
+Formål: en underviser eller praktiserende fagperson skal godkende indholdet, før Origo sælges bredt. Giv hver reviewer kun sin egen uddannelse. Bed om skriftlig godkendelse pr. punkt (navn, titel, dato).
+
+## Sygepleje (første prioritet)
+- **NEWS2 og eskalering** (kapitlet Opsporing): grænseværdier, score for SpO2 skala 1 og 2, "nyt forvirringstilstand", eskaleringsniveauer. Tjek mod gældende regional/lokal retningslinje, som kan afvige fra RCP-originalen.
+- **Sygdomsforløb**: KOL, hjertesvigt, diabetes, apopleksi, demens, delirium. Tjek behandlingsmål, ilttilskud (mål for SpO2 ved KOL), insulin/hypoglykæmi, FAST/tidsvinduer ved apopleksi.
+- **Sygeplejeprocessen, ABCDE og palliation**: begreber, rækkefølge, symptomlindring (kun principper, ingen doser).
+- **Medicinregner**: er en undervisningsværktøj og et skøn. Kræver gennemgang af alle formler og enheder, før advarslen kan fjernes.
+- **Patientcases og lab-svar**: referenceintervaller og fortolkning.
+
+## Fysioterapi
+- Anatomi og 3D (latinske og danske navne), bevægelser og plan/akse.
+- Skadeforløb, tests og testpraksis (sensitivitet/specificitet kun hvis angivet), øvelser og belastningsprincipper.
+
+## Ergoterapi
+- Aktivitetsanalyse, COPM, rehabilitering, hjælpemidler/velfærdsteknologi, ergonomi, håndterapi. Tjek terminologi mod Ergoterapeutforeningens fagsprog.
+
+## Radiografi
+- Projektioner og billedkvalitet, ALARA, strålebeskyttelse, MR-sikkerhed og kontrastmidler, strålebehandling.
+- Gennemgå alle sikkerhedsudsagn (MR, graviditet, kontrast) særligt nøje.
+
+## Alle uddannelser
+- **3D-navne**: de ca. 270 danske termer i `gen/dansknavn.py` og de latinske navne i modellerne.
+- **Quizspørgsmål**: første svarmulighed er altid korrekt i kilden og blandes i appen. Bed reviewer om at tjekke facitnøglen, ikke kun teksten.
+- **Kilder og licenser**: se kreditsiden og `RETTIGHEDER.md`. Modeller er CC BY-SA/CC BY og kræver kreditering.
+- **Medicin**: ikke ændret. Konkurrencen er stor, og indholdet har fortsat advarsel.
+
+## Praktisk
+1. Send reviewer et link til appen og en liste over de kapitler, de skal se på.
+2. Saml rettelser i én tabel: kapitel, spørgsmål/afsnit, fejl, rettelse, kilde.
+3. Ret, og bump versionsnumre. Gem godkendelsen (mail eller PDF) i en mappe, du selv ejer.
+4. Først derefter: markedsfør som "gennemgået af", og kun med navn og tilladelse fra reviewer.
