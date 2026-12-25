@@ -320,6 +320,8 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             if len(bil) != 7 or len(set(bil)) != 7: ff.append(f'{u}: {bil}')
             if red != {'fys': '11', 'idr': '11', 'andre': '11', 'erg': '10', 'med': '10', 'rad': '10'}.get(u, '00'): ff.append(f'{u} {red}')
             c.close()
+        c = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('oevebord2',JSON.stringify({udd:'syg',days:[new Date().toISOString().slice(0,10)]}))}"); pg.goto(U + 'app.html#hjem'); pg.wait_for_timeout(800)
+        kb = pg.evaluate("[document.querySelector('.dagb').offsetWidth,document.querySelectorAll('.dag .wkd').length]"); ff += [] if kb[0] > 250 and kb[1] == 1 else [f'dagens patient er klemt {kb}']; c.close()
         ok('Hvert studies forside har egne billeder og kun egne eksamensredskaber', not ff, str(ff)[:600])
         # Invitation til en dyst: intet spørgsmål om studie oven på, og koden overlever en genindlæsning uden adressen
         c = b.new_context(viewport={'width': 360, 'height': 780}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'app.html#dyst/kode/abc234'); pg.wait_for_selector('.dyst .btn'); pg.wait_for_timeout(900)
