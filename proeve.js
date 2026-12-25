@@ -3,7 +3,7 @@ const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const FORB = 120, SVAR = 300; // to minutter til at forberede sig, fem til at svare
 let ur = 0;
 export const proeveMine = (L, udd) => { const m = L.filter(x => x.fag === udd); return m.length ? m : L; };
-export const proeveNaeste = (L, S) => { const m = proeveMine(L, S.udd); return m.find(x => S.proeve[x.id] === undefined) || [...m].sort((a, b) => S.proeve[a.id] - S.proeve[b.id])[0]; };
+export const proeveNaeste = (L, S, udd = S.udd) => { const m = proeveMine(L, udd); return m.find(x => S.proeve[x.id] === undefined) || [...m].sort((a, b) => S.proeve[a.id] - S.proeve[b.id])[0]; };
 export function proeve(c, id) {
   const { app, L, S, esc } = c, x = L.find(y => y.id === id); clearInterval(ur);
   if (!x) return liste();
@@ -56,10 +56,10 @@ export function proeve(c, id) {
   }
   et();
   function liste() {
-    const mine = proeveMine(L, S.udd);
+    const mine = proeveMine(L, c.udd ?? S.udd);
     const kort = y => `<a class="lom lomr${S.proeve[y.id] !== undefined ? ' ok' : ''}" href="#proeve/${y.id}">${c.ansigt('proeve', y.id)}<b>${esc(y.titel)}</b><span>${esc(c.fag(y.fag))}${S.proeve[y.id] !== undefined ? ` · ${S.proeve[y.id]} %` : ''}</span></a>`;
     app.innerHTML = `<div class="kick">Eksamen</div><h1>Øv dig til mundtlig eksamen</h1><p class="lead" style="margin-bottom:18px">Du får en case, to minutter til at forberede dig og fem til at svare højt. Bagefter ser du stikordene, og eksaminator stiller to spørgsmål.</p>
-      <a class="btn acc" href="#proeve/${proeveNaeste(L, S).id}">Træk en case</a>
+      <a class="btn acc" href="#proeve/${proeveNaeste(L, S, c.udd ?? S.udd).id}">Træk en case</a>
       <h2 class="lagh" style="margin-top:28px">Dine cases</h2><div class="lomg">${mine.map(kort).join('')}</div>
       ${c.anatomi ? '<p style="margin-top:22px"><a class="btn line" href="#mundtlig">Mundtlig anatomi, region for region</a></p>' : ''}
       <p class="note" style="margin-top:20px">Casene er opdigtede og er ikke pensum. Tjek altid, hvad din egen eksamen kræver.</p>`;
