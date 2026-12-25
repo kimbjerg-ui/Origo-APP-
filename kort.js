@@ -58,7 +58,7 @@ export function kortvis(c) {
     const ok = svar.filter(x => x?.ok).length, opg = K.slice(lav).filter(x => !fri(x)).length;
     if (c.slut) { box.innerHTML = `<article class="kvkort kvslut">${c.slut(ok, opg)}</article>`; c.slutKlar?.(box); knapper(true); return; }
     box.innerHTML = `<article class="kvkort kvslut"><div class="kvtal">${ok}/${opg}</div><h1>Lektionen er gennemført</h1>${ny ? '<span class="chip acc">+40 XP</span>' : ''}<p>${ok === opg ? 'Alt rigtigt. Flot!' : 'Det, du svarede forkert på, kommer igen i repetitionen.'}</p>
-      <div class="kvvalg">${c.naeste ? `<a class="btn acc" href="#${c.naeste.id}">Næste lektion: ${esc(c.naeste.titel)}</a>` : ''}<a class="btn line" href="#${id}">Læs hele lektionen</a><button class="btn ghost" id="kvI">Tag kortene igen</button></div>
+      <div class="kvvalg">${c.plan ? `<a class="btn acc" href="#hjem" data-no-t>${c.plan}</a>` : ''}${c.naeste ? `<a class="btn ${c.plan ? 'line' : 'acc'}" href="#${c.naeste.id}">Næste lektion: ${esc(c.naeste.titel)}</a>` : ''}<a class="btn line" href="#${id}">Læs hele lektionen</a><button class="btn ghost" id="kvI">Tag kortene igen</button></div>
       <button class="btn ghost" id="kvM">Hvad synes du om kortene?</button></article>`;
     box.querySelector('#kvI').onclick = () => { svar.fill(null); K.forEach(s => delete s.o); i = lav = 0; ret = 1; vis(true); };
     box.querySelector('#kvM').onclick = c.mening;

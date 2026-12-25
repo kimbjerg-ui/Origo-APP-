@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=71';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=101';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=102';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt, tjekKode } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -8,13 +8,14 @@ import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=74';
 import { synopsis } from './synopsis.js?v=70';
 import { mundtlig } from './mundtlig.js?v=18';
-import { kortvis } from './kort.js?v=9';
+import { kortvis } from './kort.js?v=10';
 import { samtale, samtaleNaeste } from './samtale.js?v=3';
 import { proeve, proeveNaeste } from './proeve.js?v=4';
 import { egenEksamen } from './egeneksamen.js?v=1';
 import { program, progNaeste } from './program.js?v=2';
 import { ugeplan } from './ugeplan.js?v=3';
 import { egenUge } from './egenuge.js?v=2';
+import { plan as minPlan } from './plan.js?v=1';
 import { medregn, medSikre } from './medregn.js?v=5';
 import { undersoeg } from './undersoeg.js?v=1';
 import { skader } from './skader.js?v=1';
@@ -109,7 +110,7 @@ const profilKort = () => `<section class="profil card" aria-labelledby="pf"><h2 
   <input class="pfin" id="pfMaal" type="text" maxlength="140" value="${esc(S.maal)}" placeholder="Dit mål, fx bestå anatomieksamen i januar" aria-label="Dit mål">
   ${S.udd && S.udd !== 'fys' ? `<p class="mut small">De mest relevante kapitler for din uddannelse står først. Du kan også indsætte dine egne slides, PowerPoints og andet under Mit stof.${S.udd === 'syg' || S.udd === 'andre' ? ' Led- og regionsanatomien er skjult som fordybelse, og du kan slå den til under Kapitler.' : ''}</p>` : ''}</section>`;
 function profilWire() {
-  $$('[data-udd]').forEach(b => b.onclick = () => { S.udd = S.udd === b.dataset.udd ? '' : b.dataset.udd; SIDX = null; EIDX = null; save(); route(); });
+  $$('[data-udd]').forEach(b => b.onclick = () => { S.udd = S.udd === b.dataset.udd ? '' : b.dataset.udd; S.plan = null; S.planD = null; SIDX = null; EIDX = null; save(); route(); });
   $$('[data-alle]').forEach(b => b.onclick = () => { S.alle = !S.alle; SIDX = null; EIDX = null; save(); route(); });
   const m = $('#pfMaal'), o = $('#pfAndet');
   if (m) m.onchange = () => { S.maal = m.value.trim().slice(0, 140); save(); };
@@ -144,7 +145,7 @@ const lessonDone = kap => LES(kap).filter((_, i) => S.done[`${kap}-${i + 1}`]).l
 
 // ---------- fremgang ----------
 const KEY = 'oevebord2';
-const DEF = { sem: null, done: {}, quiz: {}, xp: 0, days: [], cards: {}, stats: {}, mine: [], noter: [], fnavn: {}, eksamen: '', fejl: {}, udd: '', uddAndet: '', maal: '', sidst: '', midt: {}, dagens: {}, sager: {}, samt: {}, proeve: {}, prog: {}, foelg: {}, notat: {}, medr: {}, under: {}, skade: {}, lab: {}, bt: {}, anat: {}, scope: 'alt', scope3d: 'skulder' };
+const DEF = { sem: null, done: {}, quiz: {}, xp: 0, days: [], cards: {}, stats: {}, mine: [], noter: [], fnavn: {}, eksamen: '', fejl: {}, udd: '', uddAndet: '', maal: '', sidst: '', midt: {}, dagens: {}, sager: {}, samt: {}, proeve: {}, prog: {}, foelg: {}, notat: {}, medr: {}, under: {}, skade: {}, lab: {}, bt: {}, anat: {}, plan: null, planD: null, scope: 'alt', scope3d: 'skulder' };
 let S = { ...DEF };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 if (S.scope3d !== 'alle' && (!KAP[S.scope3d] || !KAP[S.scope3d].r3d)) S.scope3d = KAPS.find(k => k.r3d)?.id || 'alle';
@@ -172,6 +173,8 @@ if (!S.bt || typeof S.bt !== 'object') S.bt = {};
 if (!S.hjem || typeof S.hjem !== 'object') S.hjem = {};
 if (!S.andet || typeof S.andet !== 'object') S.andet = {};
 if (!S.anat || typeof S.anat !== 'object') S.anat = {};
+if (!S.plan || typeof S.plan !== 'object' || !Array.isArray(S.plan.fag) || !Array.isArray(S.plan.uden) || ![10, 20, 30].includes(S.plan.min) || !/^\d{4}-\d\d-\d\d$/.test(S.plan.fra || '')) S.plan = null;
+if (!S.planD || typeof S.planD !== 'object') S.planD = null;
 if (!S.notat || typeof S.notat !== 'object') S.notat = {};
 if (!S.sager || typeof S.sager !== 'object') S.sager = {};
 if (!S.fnavn || typeof S.fnavn !== 'object') S.fnavn = {};
@@ -422,7 +425,7 @@ function privatliv() {
   <h2>Uden profil</h2><p>Din fremgang (færdige lektioner, quizsvar, repetitionskort, dine egne kort, XP, eksamensdato${CFG.kpMateriale === false ? '' : ' og en evt. holdkode'}) gemmes kun i din egen browser. Din fremgang sendes ikke til os. Se dog «Anonym brugsstatistik» nedenfor.</p>
   <h2>Med profil</h2><p>Vi gemmer din e-mail, en krypteret version af din adgangskode og din fremgang. Data ligger hos Supabase på servere i EU. Vi bruger dem kun til at vise dig din egen fremgang: de sælges ikke, deles ikke og bruges ikke til reklame. Andre brugere kan ikke se dine data, bortset fra det, du selv deler i en studiegruppe (se nedenfor).</p>
   <h2>Dine egne filer</h2><p>PowerPoints, Word-filer, PDF'er og billeder, du lægger ind under Mit stof, læses i din browser og gemmes på den enhed, du bruger. Er du logget ind, gemmes teksten fra filerne (ikke billederne) også på din profil hos Supabase i EU, så du har den på alle dine enheder. Kun du kan se dine filer. De deles ikke med andre, medmindre du selv deler en fil i en studiegruppe, og du kan slette dem når som helst. Bruger du «Lav kort med AI», sendes teksten fra den valgte fil (aldrig billederne) til Claude fra Anthropic, som laver kortforslagene. Teksten bruges kun til det. Læg kun materiale ind, du selv har adgang til gennem din uddannelse, og del det ikke videre.</p><h2>Studiegrupper</h2><p>Opretter eller deltager du i en studiegruppe, kan de andre i gruppen se dit kaldenavn, som du selv vælger. Brug ikke din e-mail eller dit fulde navn, hvis du ikke vil have, at de ser det. Derudover kan de se de tal, du selv sætter kryds ved i gruppen: dage i træk, point, antal gennemførte lektioner, antal kort der sidder og lektioner pr. kapitel. Til at begynde med deler du ingen tal. Du kan til enhver tid ændre valget eller skjule al fremgang, og du kan forlade gruppen. De ser aldrig din e-mailadresse, dine fejl, svar eller noter. Ejeren af gruppen kan se medlemmernes kaldenavne, ligesom alle andre i gruppen. Det, du selv vælger at dele, ligger i gruppen og kan ses af alle medlemmer: kort, noter, filer (kun tekst, aldrig billeder) og dine point i en quiz-udfordring. Del kun materiale, du har lov til at dele. Underviserens slides og bøger er ofte beskyttet af ophavsret. Ingen uden for gruppen kan se noget af det. Man kommer kun med i en gruppe med dens kode, og ejeren kan fjerne medlemmer og lave en ny kode.</p><p>Forlader du en gruppe, fjernes din fremgang og dine udfordringssvar fra den. Kort, noter og filer, du har delt, bliver i gruppen, og kopier, andre har taget, bliver hos dem, men du kan bede ejeren om at slette det delte. Sletter du din profil, slettes alt, du har delt, også. Er du ejer, går ejerskabet videre til det medlem, der har været med længst.</p><h2>Cookies og sporing</h2><p>Origo bruger ingen reklame- eller statistikcookies. Når du er logget ind, gemmer browseren en login-nøgle, så du ikke skal logge ind hver gang.</p>
-  <h2>Lagring i din browser (ingen cookies, ingen sporing af personer)</h2><p>Origo bruger ingen cookies, ingen reklame og ingen analyseværktøjer fra tredjepart. Appen tæller anonymt, hvor ofte funktioner bruges, uden id og uden indhold (se tabellen). Din browser sender ikke noget andet end det, den altid sender til en hjemmeside, fx IP-adresse, som leverandøren ikke bruger til at følge dig. Appen gemmer kun det, der skal til for at levere det, du selv har bedt om. Det drejer sig om:</p><ul><li><b>Hvor mange dage appen har været åbnet</b> på enheden, og hvornår sidst. Gemmes i browserens lokale lager.</li><li><b>Dit valg om at dele anonym brug</b> og et tilfældigt enheds-id, hvis du slår det til. Slår du det fra, slettes id'et fra din enhed. Gemmes i browserens lokale lager.</li><li><b>Din fremgang og dine indstillinger</b> (færdige lektioner, quizsvar, repetitionskort, dine egne kort, point, eksamensdato, valg af uddannelse og kaldenavn, og hvad du deler i grupper). Gemmes i browserens lokale lager på din enhed.</li><li><b>Dit valg af sprog</b> og om du har set velkomsten. Gemmes i browserens lokale lager.</li><li><b>Dine egne filer</b>, hvis du lægger dem ind. Gemmes i browserens database (IndexedDB) på din enhed.</li><li><b>Din login-session</b>, hvis du har en profil. Supabase, der leverer login, gemmer et adgangsbevis i browserens lokale lager, så du forbliver logget ind. Det slettes, når du logger ud.</li><li><b>Appens egne filer</b> (kode, billeder og tekster), så Origo kan åbne hurtigt og virke uden net. Gemmes i browserens cache.</li></ul><p>Alt dette ligger på din egen enhed og kan slettes, når du vil, ved at rydde webstedets data i din browser. Gør du det, mister du fremgangen på den enhed, hvis du ikke har en profil. Skrifttyper og tekstlæsning af billeder ligger på Origos egen side, så din browser henter ikke noget fra Google eller andre tredjeparter, når du bruger appen.</p>
+  <h2>Lagring i din browser (ingen cookies, ingen sporing af personer)</h2><p>Origo bruger ingen cookies, ingen reklame og ingen analyseværktøjer fra tredjepart. Appen tæller anonymt, hvor ofte funktioner bruges, uden id og uden indhold (se tabellen). Din browser sender ikke noget andet end det, den altid sender til en hjemmeside, fx IP-adresse, som leverandøren ikke bruger til at følge dig. Appen gemmer kun det, der skal til for at levere det, du selv har bedt om. Det drejer sig om:</p><ul><li><b>Hvor mange dage appen har været åbnet</b> på enheden, og hvornår sidst. Gemmes i browserens lokale lager.</li><li><b>Dit valg om at dele anonym brug</b> og et tilfældigt enheds-id, hvis du slår det til. Slår du det fra, slettes id'et fra din enhed. Gemmes i browserens lokale lager.</li><li><b>Din fremgang og dine indstillinger</b> (færdige lektioner, quizsvar, repetitionskort, dine egne kort, point, eksamensdato, din plan, valg af uddannelse og kaldenavn, og hvad du deler i grupper). Gemmes i browserens lokale lager på din enhed.</li><li><b>Dit valg af sprog</b> og om du har set velkomsten. Gemmes i browserens lokale lager.</li><li><b>Dine egne filer</b>, hvis du lægger dem ind. Gemmes i browserens database (IndexedDB) på din enhed.</li><li><b>Din login-session</b>, hvis du har en profil. Supabase, der leverer login, gemmer et adgangsbevis i browserens lokale lager, så du forbliver logget ind. Det slettes, når du logger ud.</li><li><b>Appens egne filer</b> (kode, billeder og tekster), så Origo kan åbne hurtigt og virke uden net. Gemmes i browserens cache.</li></ul><p>Alt dette ligger på din egen enhed og kan slettes, når du vil, ved at rydde webstedets data i din browser. Gør du det, mister du fremgangen på den enhed, hvis du ikke har en profil. Skrifttyper og tekstlæsning af billeder ligger på Origos egen side, så din browser henter ikke noget fra Google eller andre tredjeparter, når du bruger appen.</p>
   <h2>Dine rettigheder</h2><p>Du har ret til at få indsigt i de oplysninger, vi har om dig, til at få dem rettet og slettet, til at få behandlingen begrænset, til at få dine oplysninger udleveret i et almindeligt format (dataportabilitet), og til at gøre indsigelse mod behandling, der sker på grundlag af legitim interesse. Har du givet et samtykke, kan du trække det tilbage når som helst. Du kan klage til Datatilsynet (datatilsynet.dk), hvis du mener, vi behandler dine oplysninger forkert, men skriv gerne til os først.</p>
   <p><button type="button" class="btn acc" id="hentMine">Hent mine data</button> <span class="mut small" id="hentSvar" role="status">Du får én fil med alt, hvad Origo har gemt om dig.</span></p>
   <p>Du kan til enhver tid slette din profil og al gemt fremgang: tryk på profilknappen øverst og vælg «Slet min profil». Er du ejer af en studiegruppe, går ejerskabet videre til det ældste medlem; er du alene i gruppen, slettes den. Det, du selv har delt i en gruppe (kort, filer og udfordringer), fjernes sammen med din profil. Spørgsmål kan sendes til Kim Bjerg, der står bag Origo.</p>
@@ -556,12 +559,12 @@ async function vis3d(el, k) {
   v?.select(k, true);
 }
 const kortBil = c => c.pl && OB.PLANCHER[c.pl] ? `<button class="kortbil" type="button" data-pl="${c.pl}" aria-label="Vis planchen i fuld størrelse"><img src="${src(c.pl)}" alt="${esc(OB.PLANCHER[c.pl].t)}" loading="lazy"><span>${esc(OB.PLANCHER[c.pl].t)}</span></button>` : '';
+const svag = c => { const st = S.stats[c.id] || { r: 0, w: 0 }; return (c.fejl ? 1 : 0) + (st.w + 1) / (st.r + st.w + 2) - (S.cards[c.id]?.box || 0) * .05; };
 function dueList(sc = S.scope) {
   const t = dayStr(), pool = CARDS.concat(myCards(), fejlKort()).filter(c => inScope(c, sc));
   const due = pool.filter(c => S.cards[c.id] && S.cards[c.id].due <= t);
   const fresh = pool.filter(c => !S.cards[c.id]);
   // Svage steder først: kort, du ofte svarer forkert på, og dine fejl fra lektioner, kommer øverst.
-  const svag = c => { const st = S.stats[c.id] || { r: 0, w: 0 }; return (c.fejl ? 1 : 0) + (st.w + 1) / (st.r + st.w + 2) - (S.cards[c.id]?.box || 0) * .05; };
   // Nye kort kommer fra det, du har læst. Er du helt ny, starter vi med noget, alle kan være med på, og ikke tilfældige kort fra hele appen.
   let nye = fresh;
   if (sc === 'alt') {
@@ -761,7 +764,7 @@ const uddChips = () => `<div class="sembar" role="group" aria-label="Uddannelse"
 const sprogChips = () => `<div class="sembar" role="group" aria-label="Sprog"><span class="mut">Sprog · Language</span>${SPROG.map(([k, n]) => `<button type="button" class="chip semc${k === LANG ? ' on' : ''}" data-sprog="${k}" aria-pressed="${k === LANG}" data-no-t>${n}</button>`).join('')}</div>`;
 const sprogWire = root => root.querySelectorAll('[data-sprog]').forEach(b => b.onclick = () => { if (b.dataset.sprog !== LANG) saetSprog(b.dataset.sprog); });
 const studieKort = () => `<section class="card studiek" aria-labelledby="sk"><h2 id="sk">Hvad læser du?</h2><p class="mut">Så ser du det, der hører til dit studie. Du kan altid skifte.</p>${uddChips()}</section>`;
-function vaelgStudie(k) { if (S.udd !== k) { if (!S.dagens.ok) S.dagens.d = ''; } S.udd = k; SIDX = null; EIDX = null; save(); route(); }
+function vaelgStudie(k) { if (S.udd !== k) { if (!S.dagens.ok) S.dagens.d = ''; S.plan = null; S.planD = null; } S.udd = k; SIDX = null; EIDX = null; save(); route(); }
 function studieDialog(velkomst) {
   const { d, close } = dialog(`<div class="eyebrow">${velkomst ? 'Velkommen til Origo' : 'Din uddannelse'}</div><h2>Hvad læser du?</h2>
     ${velkomst ? sprogChips() : ''}<p class="mut">${velkomst ? 'Vælg dit studie, så får du din første patient. Det tager to minutter.' : 'Så ser du det, der hører til dit studie. Du kan altid skifte.'}</p>${uddChips()}
@@ -982,6 +985,10 @@ function dagSag(ekstra) {
   return M[(i + (ekstra ? 1 + Math.floor(Math.random() * (M.length - 1)) : 0)) % M.length];
 }
 const dagRep = () => { const t = dayStr(); return dueList('alt').filter(c => S.cards[c.id] && S.cards[c.id].due <= t && !c.self && (c.d || []).length).slice(0, 4); };
+// ---------- min plan (plan.js) ----------
+const PLAN = () => { const kort = Object.fromEntries(myCards().concat(fejlKort()).map(k => [k.id, k])); return minPlan({ app, S, esc, en: LANG === 'en', dayStr, addDays, LES, KAP, mitKap, save, track: TRACK, filMeta, uddNavn, uddChips, vaelgStudie, dagSag: () => DAG() ? dagSag() : null, dagKlar, svag,
+  kaps: () => kapListe().filter(k => k.klar && KAP[k.id]), fagAf: id => (fagAf(id) || {}).id || '', pool: () => shuf(CARDS.concat(Object.values(kort))), kort: id => CARD[id] || kort[id],
+  mundtlig: () => HOLD && ['fys', 'andre'].includes(S.udd), proeve: id => { const m = PRV().filter(x => x.fag === S.udd); return id ? m.find(x => x.id === id) : m.find(y => S.proeve[y.id] === undefined) || [...m].sort((q, w) => S.proeve[q.id] - S.proeve[w.id])[0]; } }); };
 // Forsidens store kort viser kun én ting ad gangen: det, der betyder mest for dig lige nu. Resten bliver til højst to små genveje.
 // Rækkefølge: snart eksamen, væk i flere dage, midt i en lektion, dagens patient. Er patienten mødt: gentag, øv en samtale, mød én til.
 function forsideValg() {
@@ -1063,13 +1070,14 @@ function home() {
   const started = Object.keys(S.done).length > 0 || dagAntal() > 0;
   const idag = dayStr(), ugedag = (new Date(idag + 'T12:00:00').getDay() + 6) % 7, mandag = addDays(idag, -ugedag), strk = streak();
   const uge = (LANG === 'en' ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn']).map((t, i) => { const d = addDays(mandag, i); return `<div${d === idag ? ' class="nu"' : ''}><span>${t}</span><i${S.days.includes(d) ? ' class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : '>'}</i></div>`; }).join('');
-  const igen = 6 - ugedag, V = DAG() ? forsideValg() : null, top = V && V.L[0] ? V.L[0].type : '';
+  const igen = 6 - ugedag, PL = PLAN(), harPl = PL.harPlan(), V = DAG() ? forsideValg() : null, top = V && V.L[0] ? V.L[0].type : '';
   app.innerHTML = `
   <div class="hero">
     <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>${V ? V.h1 : `Hvad vil du lære i <i style="font-weight:500">${tid}</i>?`}</h1></div>
   </div>
-  ${dystKort(S, dayStr(), esc, LANG === 'en')}
-  <div class="topg"><div>${dagKort(uge, V)}</div>${kropKort()}</div>
+  ${harPl ? '' : dystKort(S, dayStr(), esc, LANG === 'en')}
+  <div class="topg"><div>${harPl ? PL.kort(S.days.length ? uge : '', flamme(streak())) : dagKort(uge, V) + PL.invitation()}</div>${kropKort()}</div>
+  ${harPl ? dystKort(S, dayStr(), esc, LANG === 'en') : ''}
   ${dage() >= 4 && started && !S.tuge && !S.savn ? testKort() : ''}
   ${S.udd ? '' : studieKort()}
   <div class="duo">
@@ -1083,13 +1091,13 @@ function home() {
     ${TOM ? `<div class="card rep slim">
       <div><span class="eyebrow">Dagens repetition</span><span class="n">${due} <span style="font-size:18px;font-weight:500">kort</span> <span class="mut" style="font-size:14px;font-weight:400">· ca. ${Math.max(1, Math.round(due * 0.4))} min</span></span></div>
       <a class="btn line" href="#oev" id="goRep">Start</a>
-    </div>` : Object.keys(S.done).length || dagKlar() || filNy() || S.mine.length ? planKort(kap, li, top === 'gentag' ? 0 : due, days, top) : ''}
+    </div>` : !harPl && (Object.keys(S.done).length || dagKlar() || filNy() || S.mine.length) ? planKort(kap, li, top === 'gentag' ? 0 : due, days, top) : ''}
   </div>
   ${oevFelter()}
   <section aria-labelledby="kh" class="dk"><h2 id="kh">Dine kapitler</h2><div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<a class="btn line" href="#laer" style="margin:14px 0 18px">Se alle kapitler (${kapListe().length})</a>` : ''}
   </section>
-  ${Object.keys(S.done).length || S.eksamen ? `<div class="strip" role="group" aria-label="Din status"><span><b class="acc">${videnAlt()} %</b> mestret</span><span class="lv" title="${niveau(S.xp).pct} % til næste niveau"><b>Niveau ${niveau(S.xp).n}</b> <em>${niveau(S.xp).navn}</em><i class="lvb"><i style="width:${niveau(S.xp).pct}%"></i></i></span>${days !== null && days > 0 ? `<span><b>${days}</b> ${days === 1 ? 'dag' : 'dage'} til eksamen · <button id="setEx">ændr</button></span>` : started && S.days.length >= 3 && !S.exLuk ? '' : `<span><button id="setEx">Sæt eksamensdato</button></span>`}</div>` : ''}
-  ${started && S.days.length >= 3 && !S.eksamen && !S.exLuk ? `<div class="exq card"><label for="exH">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exH" type="date"><button class="btn line" id="exHok">Gem</button><button class="btn ghost" id="exHno">Ikke nu</button></div></div>` : ''}
+  ${Object.keys(S.done).length || S.eksamen ? `<div class="strip" role="group" aria-label="Din status"><span><b class="acc">${videnAlt()} %</b> mestret</span><span class="lv" title="${niveau(S.xp).pct} % til næste niveau"><b>Niveau ${niveau(S.xp).n}</b> <em>${niveau(S.xp).navn}</em><i class="lvb"><i style="width:${niveau(S.xp).pct}%"></i></i></span>${harPl ? '' : days !== null && days > 0 ? `<span><b>${days}</b> ${days === 1 ? 'dag' : 'dage'} til eksamen · <button id="setEx">ændr</button></span>` : started && S.days.length >= 3 && !S.exLuk ? '' : `<span><button id="setEx">Sæt eksamensdato</button></span>`}</div>` : ''}
+  ${started && S.days.length >= 3 && !S.eksamen && !S.exLuk && !S.udd ? `<div class="exq card"><label for="exH">Hvornår er din eksamen? Så kan Origo tilpasse din plan.</label><div><input id="exH" type="date"><button class="btn line" id="exHok">Gem</button><button class="btn ghost" id="exHno">Ikke nu</button></div></div>` : ''}
   <div id="exBox" hidden class="card" style="margin:-6px 0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label for="exD">Eksamensdato</label><input id="exD" type="date" value="${esc(S.eksamen)}" style="font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--ink)"><button class="btn acc" id="exOk">Gem</button></div>
   ${S.days.length >= 2 ? installKort() : ''}
   <details class="mere"><summary>Din fremgang og profil</summary>
@@ -1349,7 +1357,7 @@ function lessonKort(kap, i) {
   const L = LES(kap), l = L[i].kort ? L[i] : autoKort(kap, i), id = `${kap}-${i + 1}`; S.sidst = id; save(); TRACK('lektion_start', kap);
   const m = S.midt && S.midt.id === id && !S.done[id] && S.midt.n === l.kort.length ? S.midt.i : 0;
   kortvis({ app, l, id, src, esc, swipe, shuf, toast, start: m, trin: (i, n) => { if (S.done[id]) return; S.midt = i >= 1 && i < n ? { id, i, n, d: dayStr() } : S.midt?.id === id ? {} : S.midt; save(); }, titel: p => OB.PLANCHER[p]?.t || '', mening: () => feedback(), meld: (nr, h) => feedback({ nr, h }),
-    naeste: L[i + 1] ? { id: `${kap}-${i + 2}/kort`, titel: L[i + 1].titel } : null,
+    plan: PLAN().iPlan(id) ? LANG === 'en' ? 'Continue with my plan' : 'Videre i min plan' : '', naeste: L[i + 1] ? { id: `${kap}-${i + 2}/kort`, titel: L[i + 1].titel } : null,
     svar: (ok, f) => { touch(ok ? 10 : 0); TRACK(ok ? 'quiz_ok' : 'quiz_fejl', kap); if (!ok) noteFejl(f.id, { k: kap, q: f.q, a: f.a, d: f.d, x: f.x }); else if (S.fejl[f.id]) { grade(f.id, true, 1); save(); } },
     faerdig: () => { const first = !S.done[id]; S.done[id] = true; if (S.midt?.id === id) S.midt = {}; touch(first ? 40 : 0); if (first) TRACK('lektion_faerdig', kap); return first; } });
 }
@@ -1507,14 +1515,14 @@ function eksTilstand(kap) {
     draw();
   };
 }
-function cardRound() {
-  const body = $('#pBody'), list = dueList(); const st = { i: 0, ok: 0, picked: null, opts: null };
+function cardRound(faste) {
+  const body = $('#pBody'), list = Array.isArray(faste) ? faste : dueList(); const st = { i: 0, ok: 0, picked: null, opts: null };
   if (!list.length) { body.innerHTML = `<div class="card"><h2 style="font-size:22px">Ingen kort i dag</h2><p class="mut">Du er helt ajour her. Kom tilbage i morgen, vælg et andet kapitel, eller prøv Find i 3D.</p></div>`; return; }
   function draw() {
     if (st.i < list.length && list[st.i].self) return drawSelf(list[st.i]);
     if (st.i >= list.length) {
-      body.innerHTML = `<div class="card quiz"><h2>Runden er færdig</h2><p style="margin:0;color:var(--ink2)">${st.ok} af ${list.length} rigtige. Kortene, du svarede forkert på, kommer igen snart.</p><div class="done"><a class="btn acc" href="#hjem">Til forsiden</a><button class="btn ghost" id="again">Ny runde</button></div></div>`;
-      $('#again').onclick = cardRound; return;
+      body.innerHTML = `<div class="card quiz"><h2>Runden er færdig</h2><p style="margin:0;color:var(--ink2)">${st.ok} af ${list.length} rigtige. Kortene, du svarede forkert på, kommer igen snart.</p><div class="done"><a class="btn acc" href="#hjem">Til forsiden</a>${list === faste ? '' : '<button class="btn ghost" id="again">Ny runde</button>'}</div></div>`;
+      $('#again') && ($('#again').onclick = () => cardRound()); return;
     }
     const c = list[st.i]; st.opts ||= opts4(c.a, c.d); const done = st.picked !== null;
     body.innerHTML = `<div class="card quiz"><div class="qhead"><span class="eyebrow">${S.cards[c.id] ? 'Repetition' : 'Nyt kort'}${c.mine ? ' · eget kort' + (c.emne ? ' · ' + esc(c.emne) : '') : ''}</span><span class="mut small">${st.i + 1} af ${list.length} · ${st.ok} rigtige</span></div>
@@ -2130,6 +2138,8 @@ function route() {
   else if (h === 'synopsis') synopsis({ app, S, save, toast, ren: REN });
   else if (h === 'mundtlig' || h.startsWith('mundtlig/')) mundtlig({ app, S, save, toast, OB }, h.slice(9));
   else if (h === 'overblik') overblik();
+  else if (h === 'plan') PLAN().opsaet();
+  else if (h === 'plan/kort') { const l = PLAN().dagensKort(); if (!l.length) location.hash = '#hjem'; else { app.innerHTML = `<div class="prac"><div class="kick">${LANG === 'en' ? 'My plan' : 'Min plan'}</div><h1>${LANG === 'en' ? "Today's cards" : 'Dagens kort'}</h1><div id="pBody"></div></div>`; TRACK('oev_start', 'plan'); cardRound(l); } }
   else if (h === 'dyst' || h.startsWith('dyst/')) dyst(DYSTCTX(), h.slice(5));
   else if (h === 'grupper' || h.startsWith('grupper/')) grupper(GCTX(), h.slice(8));
   else if (h === 'tutor' || h.startsWith('tutor/')) TRACK('tutor_aabnet'), eksLoad().then(() => location.hash.slice(1) === h && tutor({ start: (p => ({ kap: p[1] || '', q: decodeURIComponent(p[2] || ''), go: p[3] === 'go', extra: decodeURIComponent(p[4] || ''), boost: decodeURIComponent(p[5] || '') }))(h.split('/')), filer: filMeta, eksFor: eksForLekt, app, S, OB, save, $, visKap: mitKap, noteHref: k => k ? kHref(k) : '#noter', udd: S.udd, lektionKort: (kap, n) => { const l = KAP[kap] && LES(kap)[n - 1]; if (!l) return -1; let c = 0; (l.quiz || []).forEach(z => { if (z.t || z.fig || !Array.isArray(z.a) || z.r === undefined || S.mine.some(m => m.q === z.q)) return; S.mine.push({ id: newId(), t: 'quiz', q: z.q, a: z.a[z.r], d: z.a.filter((_, j) => j !== z.r).slice(0, 3), x: z.x || '', e: KAP[kap].titel }); c++; }); if (c) save(); return c; },

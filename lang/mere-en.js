@@ -1874,7 +1874,7 @@ export const MERE = {
   "Dit valg om at dele anonym brug": "Your choice about sharing anonymous usage",
   "og et tilfældigt enheds-id, hvis du slår det til. Slår du det fra, slettes id'et fra din enhed. Gemmes i browserens lokale lager.": "and a random device ID if you turn it on. If you turn it off, the ID is deleted from your device. Stored in the browser's local storage.",
   "Din fremgang og dine indstillinger": "Your progress and settings",
-  "(færdige lektioner, quizsvar, repetitionskort, dine egne kort, point, eksamensdato, valg af uddannelse og kaldenavn, og hvad du deler i grupper). Gemmes i browserens lokale lager på din enhed.": "(completed lessons, quiz answers, review cards, your own cards, points, exam date, choice of programme and nickname, and what you share in groups). Stored in the browser's local storage on your device.",
+  "(færdige lektioner, quizsvar, repetitionskort, dine egne kort, point, eksamensdato, din plan, valg af uddannelse og kaldenavn, og hvad du deler i grupper). Gemmes i browserens lokale lager på din enhed.": "(completed lessons, quiz answers, review cards, your own cards, points, exam date, your plan, choice of programme and nickname, and what you share in groups). Stored in the browser's local storage on your device.",
   "Dit valg af sprog": "Your choice of language",
   "og om du har set velkomsten. Gemmes i browserens lokale lager.": "and whether you have seen the welcome. Stored in the browser's local storage.",
   ", hvis du lægger dem ind. Gemmes i browserens database (IndexedDB) på din enhed.": ", if you add them. Stored in the browser's database (IndexedDB) on your device.",

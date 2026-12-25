@@ -337,6 +337,33 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             ok(f'[{lang}] Min egen uge: vejleder, regner, gemmer og sletter', aaben == 1 and laast and '= 180' in knap and gemt == 'hvile,0,0|loeb,45,4' and lukket and pg.locator('.egl').count() == 0 and br <= 360 and not er, f'{aaben} {laast} {knap} {gemt} {lukket} {br} {er}')
             if lang == 'en': ok('[en] Planlæg ugen er på engelsk', not re.search('[æøåÆØÅ]', txt), str(re.findall('.*[æøåÆØÅ].*', txt)[:3]))
             c.close()
+        # Min plan: regler, opsætning for alle studier, egne slides i dagens kort og dage tæt på og efter eksamen
+        MPD = "const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return [x.getFullYear(),x.getMonth()+1,x.getDate()].map(q=>String(q).padStart(2,'0')).join('-')};"
+        for lang in ('da', 'en'):
+            c = b.new_context(viewport={'width': 360, 'height': 780}, service_workers='block'); pg = c.new_page(); er = []; mf = []; pg.on('pageerror', lambda e: er.append(str(e))); pg.goto(U + 'sw.js')
+            def saet(js): pg.evaluate("l=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog',l);" + MPD + "localStorage.setItem('oevebord2',JSON.stringify(" + js + "))}", lang)
+            def hjem(): pg.goto(U + 'app.html?m=' + str(time.time()) + '#hjem'); pg.wait_for_selector('.hero'); pg.wait_for_timeout(500)
+            for u in kerne:
+                saet("{udd:'%s',tur:1}" % u); hjem(); mf += [] if pg.locator('.mpi').count() == 1 else [u + ' mangler invitation']
+                pg.click('.mpi'); pg.wait_for_selector('#mpG'); pg.locator('[data-se]').last.click() if pg.locator('[data-se]').count() else None; pg.click('#mpG'); pg.wait_for_selector('.mplan')
+                t = pg.inner_text('.mplan'); br = pg.evaluate('document.documentElement.scrollWidth'); mf += [] if pg.locator('.mpl li').count() >= 2 and 'undefined' not in t and 'NaN' not in t and br <= 360 and pg.locator('.plan').count() == 0 else [f'{u} plan {br} {t[:80]}']
+            P0 = "plan:{sem:2,praktik:false,min:%d,fag:['muskler','led'],uden:%s,fra:d(-40)}"; EG = "mine:[0,1,2,3].map(i=>({id:'e:t'+i,q:'Q'+i,a:'A'+i,x:'',e:'Forel 3'}))"; ty = "JSON.parse(localStorage.oevebord2).planD.trin.map(t=>t.t).join()"
+            for navn, js, vent in (('kun gentagelse lige før eksamen', "{udd:'fys',eksamen:d(3),done:{'muskler-1':true}," + P0 % (20, '[]') + "}", 'kort,proeve'), ('efter eksamen', "{udd:'fys',eksamen:d(-1)," + P0 % (20, '[]') + "}", 'lek,case'), ('30 minutter', "{udd:'fys',done:{'muskler-1':true}," + P0 % (30, '[]') + "}", 'kort,lek,lek,case'), ('10 minutter', "{udd:'fys',done:{'muskler-1':true}," + P0 % (10, '[]') + "}", 'lek')):
+                saet(js); hjem(); fik = pg.evaluate(ty); mf += [] if fik == vent else [f'{navn}: {fik}']
+            saet("{udd:'fys',done:{'muskler-1':true}," + EG + "," + P0 % (20, "[]") + "}"); hjem(); eg = "JSON.parse(localStorage.oevebord2).planD.trin[0].ids.filter(i=>i.startsWith('e:')).length"
+            mf += [] if pg.evaluate(eg) == 4 else ['egne kort er ikke med']; pg.click('.mpl a[href="#plan/kort"]'); pg.wait_for_selector('#pBody .card')
+            for _ in range(40):
+                if pg.locator('#pBody .done').count(): break
+                if pg.locator('#vis').count(): pg.click('#vis'); pg.click('[data-g="1"]')
+                else: pg.locator('#pBody .opt').first.click(); pg.click('#nx')
+            pg.click('#pBody .done a'); pg.wait_for_selector('.mplan'); mf += [] if pg.locator('.mpl li.ok').count() == 1 else ['kortene blev ikke klaret']
+            saet("{udd:'fys',done:{'muskler-1':true}," + EG + "," + P0 % (20, "['Forel 3']") + "}"); hjem(); mf += [] if pg.evaluate(eg) == 0 else ['fravalgte slides er med']
+            # En fil uden kort bliver til et trin, og det er klaret, når der er lavet kort af den
+            saet("{udd:'fys'," + P0 % (20, '[]') + "}"); hjem(); pg.evaluate("async()=>{const m=await import('./filer.js?v=74');await m.filTilfoej({navn:'Uge 4',fil:'u4.pptx',typ:'pptx',slides:[{nr:1,t:'Hoften',l:['Caput femoris'],n:''},{nr:2,t:'Knæet',l:['Patella'],n:''}]})}"); pg.evaluate("()=>{const s=JSON.parse(localStorage.oevebord2);s.planD=null;localStorage.oevebord2=JSON.stringify(s)}"); hjem()
+            mf += [] if pg.evaluate(ty).startswith('slides') else ['filen blev ikke et trin: ' + pg.evaluate(ty)]
+            pg.evaluate("()=>{const s=JSON.parse(localStorage.oevebord2);s.mine=[{id:'e:u4',q:'Q',a:'A',x:'',e:'Uge 4'}];localStorage.oevebord2=JSON.stringify(s)}"); hjem(); mf += [] if pg.locator('.mpl li.ok').count() == 1 and pg.evaluate(ty).startswith('slides,kort') else ['slides blev ikke klaret: ' + pg.evaluate(ty)]
+            saet("{udd:'fys',plan:{fag:'x'},planD:7}"); hjem(); mf += [] if pg.locator('.mpi').count() == 1 else ['ødelagt plan']
+            ok(f'[{lang}] Min plan: alle studier, egne slides og eksamen', not mf and not er, f'{mf} {er[:3]}'); c.close()
         # Forsiderne: fire kapitler og tre genveje med hver sit billede, og kun de eksamensredskaber, der hører til studiet
         ff = []
         for u in ('fys', 'syg', 'sosu', 'erg', 'idr', 'med', 'rad', 'bio', 'andre'):
