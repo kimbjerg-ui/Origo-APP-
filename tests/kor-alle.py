@@ -78,10 +78,10 @@ try:
             ok(f'[{lang}] Eksamenscases er hele', not prv, str(prv))
             cov = pg.evaluate("[...document.querySelectorAll('img.th')].map(i=>i.getAttribute('src'))")
             ok(f'[{lang}] Kapitelbilleder findes', all(os.path.exists(x) for x in cov), str(cov))
-            ok(f'[{lang}] Hvert studie har mindst 5 patienter med hovedrollen', pg.evaluate("Object.keys(OB.KERNE).every(u=>OB.DAGENS[0].filter(c=>c.hold[0][0]===u).length>=5)"))
-            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg','labsvar','billedtjek','hjemmet','anderledes'].includes(h)||['oev/anat','lommekort'].includes(h)||OB.KERNE[u]?.includes(h)]))")
+            ok(f'[{lang}] Hvert studie har mindst 5 patienter med hovedrollen', pg.evaluate("Object.keys(OB.KERNE).every(u=>OB.DAGENS[0].filter(c=>c.hold[0][0]===(OB.LAAN[u]||u)).length>=5)"))
+            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg','labsvar','billedtjek','hjemmet','anderledes','dyst'].includes(h)||['oev/anat','lommekort'].includes(h)||OB.KERNE[u]?.includes(h)]))")
             fe = [x for x in fs if x[3] != 3 or x[4] != 4 or not x[5] or not os.path.exists(f'img/fl-{x[2]}.svg')]
-            ok(f'[{lang}] Studiernes forsidefelter findes', len(fs) == 24 and not fe, str(fe))
+            ok(f'[{lang}] Studiernes forsidefelter findes', len(fs) == 27 and not fe, str(fe))
             prg = pg.evaluate("OB.PROGRAM.flatMap(L=>L.map(x=>x.oev.length===6&&x.oev.filter(o=>o.p===2).length>=3&&[x.maal,x.dosis,x.just].every(a=>a.length===3&&a.filter(b=>b.p===2).length===1&&a.every(b=>b.t&&b.h))&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
             ok(f'[{lang}] Byg et program er helt', not prg, str(prg))
             und = pg.evaluate("OB.UNDERSOEG.flatMap((L,i)=>L.map(x=>[x.spm,x.test].every(A=>A.length===6&&A.filter(a=>a.p===2).length>=3&&A.every(a=>a.t&&a.s&&a.h))&&[x.fare.a,x.konk].every(A=>A.length===3&&A.filter(a=>a.p===2).length===1&&A.every(a=>a.t&&a.h))&&x.grund&&x.husk&&(!x.proeve||OB.PROEVE[i].some(p=>p.id===x.proeve))&&OB.ANSIGT.undersoeg[x.id]&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
@@ -252,8 +252,8 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             vf += [] if len(H) == 10 else [f'{s} {len(H)} kort']; c.close()
         ok('Velkomstsidens kort åbner den rigtige øvelse med det samme', not vf, str(vf))
         c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'andre'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
-        x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle fjorten øvelser på engelsk', pg.locator('.ovp a').count() == 14 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
-        EGNE = {'fys': {'undersoeg', 'program'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
+        x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle femten øvelser på engelsk', pg.locator('.ovp a').count() == 15 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
+        EGNE = {'fys': {'undersoeg', 'program'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'idr': {'program'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
         for u, vil in EGNE.items():
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#oev'); pg.wait_for_selector('.ovp')
             har = pg.evaluate("Object.fromEntries([...document.querySelectorAll('.ovm')].filter(m=>m.querySelector('.ovp')).map(m=>[m.querySelector('h2').innerText,[...m.querySelectorAll('.ovp a')].map(a=>a.hash.slice(1))]))")
@@ -264,7 +264,7 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         c.set_offline(True); pg.evaluate("location.hash='lommekort/slag'"); pg.wait_for_timeout(700); n1 = pg.locator('.mglt').count(); c.set_offline(False); pg.wait_for_timeout(900)
         ok('Uden net bliver et manglende billede til en rolig besked og kommer igen med nettet', n1 >= 1 and pg.locator('.mglt').count() == 0 and pg.evaluate("[...document.querySelectorAll('#app img')].every(i=>!i.dataset.mgl)"), str(n1)); c.close()
         # 3b. Det, der hører til et andet studie, må ikke kunne findes: hverken i menuer, lister eller søgning
-        fr = []; ALLE = {x for v in EGNE.values() for x in v}
+        fr = []; ALLE = {x for v in EGNE.values() for x in v}; LAAN = {'idr': 'fys'} # idræt låner fysioterapiens cases, se OB.LAAN
         for u, vil in EGNE.items():
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#hjem'); pg.wait_for_timeout(900)
             D = pg.evaluate("()=>({kun:OB.KUN,kerne:OB.KERNE,lommekort:Object.fromEntries(OB.LOMME[0].map(x=>[x.id,x.fag])),proeve:Object.fromEntries(OB.PROEVE[0].map(x=>[x.id,x.fag])),notat:Object.fromEntries(OB.NOTAT[0].map(x=>[x.id,x.fag]))})"); hs = {}
@@ -274,7 +274,7 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
                 for h in pg.evaluate("[...document.querySelectorAll('#app a[href^=\"#\"]')].map(a=>a.getAttribute('href').slice(1))"): hs.setdefault(h, r)
             for h, r in hs.items():
                 d = h.split('/'); f = D[d[0]].get(d[1]) if d[0] in ('lommekort', 'proeve', 'notat') and len(d) > 1 else None; kap = re.sub(r'-\d+$', '', d[0])
-                if (d[0] in ALLE and d[0] not in vil) or (f and f != 'alle' and u not in ([f] if isinstance(f, str) else f)) or u not in D['kun'].get(kap, [u]) or (d[0] == 'foelg' and len(d) > 1 and d[1] != u): fr.append(f'{u}: {h} på {r}')
+                if (d[0] in ALLE and d[0] not in vil) or (f and f != 'alle' and not {u, LAAN.get(u, u)} & set([f] if isinstance(f, str) else f)) or u not in D['kun'].get(kap, [u]) or (d[0] == 'foelg' and len(d) > 1 and d[1] != LAAN.get(u, u)): fr.append(f'{u}: {h} på {r}')
             for q in ('hjem', 'røntgen', 'prøve', 'dosis'):
                 pg.evaluate("location.hash='hjem'"); pg.wait_for_timeout(60); pg.keyboard.press('/'); pg.wait_for_selector('#sQ'); pg.fill('#sQ', q); pg.wait_for_timeout(120)
                 g3 = pg.evaluate("[...document.querySelectorAll('#sRes h3')].map(e=>e.innerText.replace(/\\s*\\d+$/,'').trim())"); fr += [f'{u}: søgning {q} viser {g}' for g, m in (('Ergoterapi', 'erg'), ('Radiografi', 'rad'), ('Bioanalytik', 'bio'), ('SOSU', 'sosu')) if g in g3 and u != m]; pg.click('[data-x]')
@@ -284,11 +284,28 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         ok('Et studie viser ikke andre studiers kapitler, øvelser, lommekort, cases eller notater', not fr, str(fr)[:400])
         # 4. Anatomi-quizzen er synlig, hvor anatomi er kernestof
         fs = []
-        for u, vent in (('fys', 'ja'), ('erg', 'ja'), ('med', 'ja'), ('rad', 'ja'), ('andre', 'ja'), ('syg', ''), ('sosu', ''), ('bio', '')):
+        for u, vent in (('fys', 'ja'), ('erg', 'ja'), ('idr', 'ja'), ('med', 'ja'), ('rad', 'ja'), ('andre', 'ja'), ('syg', ''), ('sosu', ''), ('bio', '')):
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html'); pg.wait_for_timeout(700)
             fik = pg.evaluate("(()=>{const a=document.querySelector('.lomh a[href=\"#oev/anat\"]');return document.querySelectorAll('.lomh .fl').length!==3?'ikke tre':a?'ja':''})()"); fs += [] if fik == vent else [f'{u}: {fik}']; c.close()
         ok('Anatomi-quizzen står på forsiden for de rigtige studier', not fs, str(fs))
+        # 5. Ugens dyst: øvedysten uden profil, på begge sprog
+        for lang in ('da', 'en'):
+            c = b.new_context(viewport={'width': 360, 'height': 780}, service_workers='block'); pg = c.new_page(); er = []; pg.on('pageerror', lambda e: er.append(str(e)))
+            pg.goto(U + 'sw.js'); pg.evaluate("l=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog',l);localStorage.setItem('oevebord2',JSON.stringify({udd:'idr'}))}", lang); pg.goto(U + 'app.html#dyst'); pg.wait_for_selector('.dyst .btn')
+            bred = [pg.evaluate('document.documentElement.scrollWidth')]; pg.click('a[href="#dyst/proev"]'); pg.wait_for_selector('.dys'); foer = pg.locator('.dyst').inner_text(); bred.append(pg.evaluate('document.documentElement.scrollWidth'))
+            pg.click('.dyst .btn.big'); rigtige = 0
+            for _ in range(3):
+                pg.wait_for_selector('.dyq'); bred.append(pg.evaluate('document.documentElement.scrollWidth')); pg.locator('.topt .mode').first.click(); pg.wait_for_selector('#dyN'); rigtige += pg.locator('.topt .mode.bad').count() == 0; pg.click('#dyN')
+            pg.wait_for_selector('.dys'); t = pg.locator('.dyst').inner_text(); mig = pg.locator('.dyn .mig b').first.inner_text()
+            ok(f'[{lang}] Ugens dyst: øvedysten kan spilles, og point tælles', mig == str(rigtige) and '3/3' in t and not er, f'{mig} {rigtige} {er}')
+            ok(f'[{lang}] Ugens dyst: højst fem naboer og ingen vandret rulning', pg.locator('.dyg .card').first.locator('li').count() <= 5 and max(bred) <= 360, str(bred))
+            if lang == 'en': ok('[en] Ugens dyst er på engelsk', not re.search('[æøåÆØÅ]', foer + t), str(re.findall('.*[æøåÆØÅ].*', foer + t)[:3]))
+            c.close()
         b.close()
 finally:
     srv.send_signal(signal.SIGTERM)
+# .assetsignore følger samme regler som .gitignore: et navn uden / foran rammer i alle mapper. 25. dec. 2026 røg loginbiblioteket i vendor/supabase ud på den måde.
+_brugt = sorted(f for f in subprocess.run(['git', 'ls-files'], capture_output=True, text=True).stdout.split('\n') if f.startswith(('vendor/', 'img/', '3d/', 'data/', 'lang/')) or ('/' not in f and f.endswith(('.js', '.html', '.webmanifest'))))
+_vaek = subprocess.run(['git', '-c', 'core.excludesFile=' + os.path.abspath('.assetsignore'), 'check-ignore', '--no-index', '--stdin'], input='\n'.join(_brugt), capture_output=True, text=True).stdout.split()
+ok('Alle filer, appen bruger, kommer med i udgivelsen', len(_brugt) > 50 and 'vendor/supabase/supabase.js' in _brugt and not _vaek, str(_vaek[:5]))
 print('\n' + ('ALT OK' if not fejl else f'{len(fejl)} FEJL: ' + ', '.join(fejl))); sys.exit(1 if fejl else 0)

@@ -1,8 +1,8 @@
 // Origo · Byg notatet: læg hver sætning på den rigtige plads, find det, der mangler, og se det færdige notat. Data: data/notat.js.
 const PL = [['S', 'Subjektivt', 'Det fortæller personen eller de pårørende.'], ['O', 'Objektivt', 'Det er noget, du ser, mærker eller måler.'], ['V', 'Vurdering', 'Det er det, du tror, det betyder.'], ['M', 'Mål', 'Det er det, I gerne vil nå.'], ['P', 'Plan', 'Det er det, der skal ske.'], ['U', 'Udført', 'Det er det, du gjorde, og hvordan personen reagerede.'], ['E', 'Evaluering', 'Det viser, om det virkede.'], ['X', 'Hører ikke til', 'Det hører ikke til i et notat.']];
 // Kun notater fra ens eget studie. Uden valgt studie vises alle.
-export const notatMine = (L, S) => { const m = L.filter(x => x.fag === S.udd); return m.length ? m : L; };
-export const notatNaeste = (L, S) => { const A = notatMine(L, S); return A.find(x => S.notat[x.id] === undefined) || A[0]; };
+export const notatMine = (L, S, udd = S.udd) => { const m = L.filter(x => x.fag === udd); return m.length ? m : L; };
+export const notatNaeste = (L, S, udd = S.udd) => { const A = notatMine(L, S, udd); return A.find(x => S.notat[x.id] === undefined) || A[0]; };
 export function notat(c, id) {
   const { app, L, S, esc, shuf } = c, x = L.find(y => y.id === id);
   if (!x) return liste();
@@ -31,7 +31,7 @@ export function notat(c, id) {
   }
   function slut() {
     const af = R.length + 1, p = Math.round(ok / af * 100), foer = S.notat[x.id]; S.notat[x.id] = Math.max(foer ?? 0, p); c.touch(foer === undefined ? 20 : 5); c.save(); c.track('lektion_faerdig', 'notat');
-    const ny = notatNaeste(L, S), y = ny.id === x.id ? notatMine(L, S).find(z => z !== x) : ny;
+    const ny = notatNaeste(L, S, c.udd), y = ny.id === x.id ? notatMine(L, S, c.udd).find(z => z !== x) : ny;
     app.innerHTML = `<div class="sam not samslut"><div class="kick">${esc(x.navn)}</div><h1>${ok} af ${af} på plads</h1><p class="lead">Sådan ser det færdige notat ud.</p>${papir()}
       <h2>Fem ting, før du trykker gem</h2><ol class="kvliste"><li><b>Rigtig person?</b> Tjek navn og CPR-nummer.</li><li><b>Tid og navn.</b> Hvornår skete det, og hvem skriver?</li><li><b>Faresignaler.</b> Skriv, hvad du spurgte om og tjekkede, også når alt var normalt.</li><li><b>Samtykke.</b> Hvad fik personen at vide, og hvad sagde personen ja eller nej til?</li><li><b>Må personen læse det?</b> Skriv, så du kan stå ved det.</li></ol>
       <p class="mut small">${esc(x.navn)} er opdigtet. Skriv aldrig om rigtige patienter i Origo. Brug den skabelon, dit sted bruger.</p>
@@ -40,8 +40,8 @@ export function notat(c, id) {
   }
   saetning();
   function liste() {
-    const A = notatMine(L, S), k = A.filter(y => S.notat[y.id] !== undefined).length;
+    const A = notatMine(L, S, c.udd), k = A.filter(y => S.notat[y.id] !== undefined).length;
     app.innerHTML = `<div class="kick">For alle studier</div><h1>Byg et notat</h1><p class="lead" style="margin-bottom:20px">Læg sætningerne på den rigtige plads, og find det, der mangler. Det tager ca. 3 minutter.</p>${k && A.length > 1 ? `<p class="mut">${k} af ${A.length} notater bygget</p>` : ''}
-      <div class="lomg">${A.map(y => `<a class="lom lomr${S.notat[y.id] !== undefined ? ' ok' : ''}${y.fag === S.udd ? ' mit' : ''}" href="#notat/${y.id}"><img class="ans" src="img/a-${y.a}.svg" alt="" width="56" height="56" loading="lazy"><b>${esc(A.every(z => z.fag === y.fag) ? y.navn : c.fag(y.fag))}</b><span>${esc(y.hvem)}</span></a>`).join('')}</div><p style="margin-top:22px">${c.laes('journalfoering-4')}</p>`; window.scrollTo(0, 0);
+      <div class="lomg">${A.map(y => `<a class="lom lomr${S.notat[y.id] !== undefined ? ' ok' : ''}${y.fag === c.udd ? ' mit' : ''}" href="#notat/${y.id}"><img class="ans" src="img/a-${y.a}.svg" alt="" width="56" height="56" loading="lazy"><b>${esc(A.every(z => z.fag === y.fag) ? y.navn : c.fag(y.fag))}</b><span>${esc(y.hvem)}</span></a>`).join('')}</div><p style="margin-top:22px">${c.laes('journalfoering-4')}</p>`; window.scrollTo(0, 0);
   }
 }
