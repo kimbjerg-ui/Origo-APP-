@@ -35,3 +35,5 @@ Formål: en underviser eller praktiserende fagperson skal godkende indholdet, f�
 2. Saml rettelser i én tabel: kapitel, spørgsmål/afsnit, fejl, rettelse, kilde.
 3. Ret, og bump versionsnumre. Gem godkendelsen (mail eller PDF) i en mappe, du selv ejer.
 4. Først derefter: markedsfør som "gennemgået af", og kun med navn og tilladelse fra reviewer.
+
+- **Handicap, ICF og deltagelse (CX, data/icf.js)** – egne tekster og cases om medicinsk/social/relationel handicapforståelse, FN-konventionen, ableisme, WHO's ICF og tilpasning. Begrebsramme inspireret af lærebogen *Tilpasset idræt og bevægelse*; intet kopieret. Bør gennemses af ergo-/fysioterapeut-underviser. Ikke fagligt gennemgået.
