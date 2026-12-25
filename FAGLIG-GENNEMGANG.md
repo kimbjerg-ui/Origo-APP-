@@ -39,3 +39,5 @@ Formål: en underviser eller praktiserende fagperson skal godkende indholdet, f�
 - **Handicap, ICF og deltagelse (CX, data/icf.js)** – egne tekster og cases om medicinsk/social/relationel handicapforståelse, FN-konventionen, ableisme, WHO's ICF og tilpasning. Begrebsramme inspireret af lærebogen *Tilpasset idræt og bevægelse*; intet kopieret. Bør gennemses af ergo-/fysioterapeut-underviser. Ikke fagligt gennemgået.
 
 - **Psykologi og kommunikation, lektion VII–VIII (data/psykologi.js)** – patientinddragelse, at blive patient, nonverbal/verbal kommunikation og gensvar. Egne tekster; emner inspireret af en dansk lærebog. Ikke fagligt gennemgået.
+
+- **Vævsheling, smerte og skader (CXI, data/vaevheling.js)** – inflammation og helingsfaser, helingstid pr. væv (typiske intervaller), smerteforståelse (IASP, biopsykosocial), restitution og akut skade. Egne tekster; emner inspireret af en dansk lærebog om sportsskader. Tidsintervallerne bør kontrolleres af en fysioterapeut-underviser. Ikke fagligt gennemgået.
