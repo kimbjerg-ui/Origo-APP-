@@ -45,3 +45,5 @@ Formål: en underviser eller praktiserende fagperson skal godkende indholdet, f�
 - **Skadesundersøgelse og klinisk ræsonnering (CXII, data/skadesundersoegelse.js)** – akut skade (C-ABCDE, 112), hypotetisk-deduktiv ræsonnering og undersøgelsens dele. Egne tekster; emner inspireret af en dansk lærebog om sportsskader. Bør gennemses af fysioterapeut-underviser. Ikke fagligt gennemgået.
 
 - **Armens rum og passager (CXIII, data/armrum.js)** – lagdeling, aksillen, firkantede/trekantede rum, spatium subdeltoideum, håndens loger og tabatièren. Egne tekster; emner inspireret af en dansk dissektionsvejledning. Bør gennemses af anatomi-underviser. Ikke fagligt gennemgået.
+
+- **Benets, ryggens og hovedets rum (CXIV, data/kroprum.js)** – trigonum femorale, adduktorkanal, fossa poplitea, glutealregionen, underbenets loger, tarsaltunnel, interkostalrum, pleurarecesser og ansigtets farlige trekant. Egne tekster; emner inspireret af en dansk dissektionsvejledning. Bør gennemses af anatomi-underviser. Ikke fagligt gennemgået.
