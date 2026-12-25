@@ -29,6 +29,8 @@ OB.REN = {
     nervesystem: true, // egne tekster og tre egne tegninger, intet kopieret
     radpraksis: true, // egne tekster, ingen doser eller tegninger; bør gennemses af radiograf
     ergopraksis: true, // egne tekster, ingen doser eller tegninger; bør gennemses af ergoterapeut
+    sygecases: true, // egne tekster, ingen doser; bør gennemses af sygeplejerske
+    sosupraksis: true, // egne tekster, ingen doser; bør gennemses af SOSU-lærer eller sygeplejerske
     sygeplejeproces: true, // egne tekster, ingen doser eller tegninger; bør gennemses af sygeplejerske
     sygdomsforloeb: true, // egne tekster, ingen doser eller tegninger; bør gennemses af sygeplejerske
     opsporing: true, // egne tekster, ingen tegninger; pointgrænser kontrolleret mod NEWS2 (Royal College of Physicians); bør gennemses af sygeplejerske
