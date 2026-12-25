@@ -13,7 +13,7 @@ import { samtale, samtaleNaeste } from './samtale.js?v=3';
 import { proeve, proeveNaeste } from './proeve.js?v=4';
 import { egenEksamen } from './egeneksamen.js?v=1';
 import { program, progNaeste } from './program.js?v=2';
-import { medregn, medSikre } from './medregn.js?v=4';
+import { medregn, medSikre } from './medregn.js?v=5';
 import { undersoeg } from './undersoeg.js?v=1';
 import { skader } from './skader.js?v=1';
 import { labsvar } from './labsvar.js?v=1';
@@ -930,7 +930,7 @@ function gennemsyn(fag) {
   // Først det, hvor en fejl kan gøre mest skade, så resten af faget, til sidst det fælles.
   const V = A.filter(x => fag === 'medregn' ? x.m : !fag || !x.f || x.f.includes(fag)).map((x, i) => [x, (HAST.has(x.n) ? 0 : x.f ? 2 : 4) + (fag && x.f && x.f[0] !== fag ? 1 : 0), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0]);
   if (fag === 'medregn') { const o = x => x.id.startsWith('medforloeb') ? 0 : 1 + +x.id.slice(-1); V.sort((a, b) => o(a) - o(b)); } // forløbene først, så ét eksempel pr. type
-  A.length = 0; A.push(...V); const FOERST = fag === 'medregn' ? 20 : 12;
+  A.length = 0; A.push(...V); const FOERST = fag === 'medregn' ? 25 : 12;
   app.innerHTML = `<div class="prose gen"><div class="kick">For fagpersoner</div><h1>Fagligt gennemsyn</h1><p class="lead">Tak, fordi du hjælper. Læs så mange, du har tid til. Tryk "Ok" eller "Ret det her", og skriv, hvad der er galt. Du kan holde pause, for dine svar bliver på din enhed, til du sender dem.</p>
     <p><b>Hvad er dit fag?</b></p><div class="chips">${FN.map(f => `<a class="chip" href="#gennemsyn/${f}"${f === fag ? ' aria-current="true" aria-pressed="true"' : ''}>${esc(PRVCTX().fag(f))}</a>`).join('')}<a class="chip" href="#gennemsyn/medregn"${fag === 'medregn' ? ' aria-current="true" aria-pressed="true"' : ''}>Medicinregning</a></div>
     <p class="mut">De vigtigste står først. De første ${Math.min(FOERST, A.length)} tager cirka ${FOERST > 12 ? '25 minutter' : 'et kvarter'}, og det er allerede en stor hjælp.</p>
