@@ -178,7 +178,12 @@ async function spil(id, runde, nr) {
 
 // Forsidens linje, kun når man er med i en dyst og ikke har svaret i dag.
 export const invit = en => laesKode() ? `<a class="exban inv" data-no-t href="#dyst/kode/${laesKode()}"><span><span class="eyebrow">${en ? 'Contest of the week' : 'Ugens dyst'}</span><b>${en ? 'You are invited to a contest' : 'Du er inviteret til en dyst'}</b><span class="mut">${en ? 'Choose your team and join.' : 'Vælg dit hold, og gå med.'}</span></span><span class="btn line">${en ? 'See the invitation' : 'Se invitationen'}</span></a>` : '';
+// Den smalle bjælke øverst på forsiden og på siden Øvelser. Den er der altid, så alle studier ser dysten: lav en, svar i dag, eller se stillingen.
 export function dystKort(S, dag, esc, en) {
-  const d = (S.dyst || []).find(x => x.til >= dag && (S.dystDag || {})[x.id] !== dag); if (!d) return '';
-  return `<a class="exban" data-no-t href="#dyst/${esc(d.id)}"><span><span class="eyebrow">${en ? 'Contest of the week' : 'Ugens dyst'}</span><b>${esc(d.titel)}</b><span class="mut">${en ? 'Three questions for your team today.' : 'Tre spørgsmål til dit hold i dag.'}</span></span><span class="btn line">${en ? 'Answer' : 'Svar'}</span></a>`;
+  const i = invit(en); if (i) return i;
+  const L = (S.dyst || []).filter(x => x.til >= dag), venter = L.find(x => (S.dystDag || {})[x.id] !== dag), d = venter || L[0];
+  const [h, p, k] = venter ? [esc(d.titel), en ? 'Three questions for your team today.' : 'Tre spørgsmål til dit hold i dag.', en ? 'Answer' : 'Svar']
+    : d ? [esc(d.titel), en ? 'You have answered today.' : 'Du har svaret i dag.', en ? 'Standings' : 'Se stillingen']
+    : [en ? 'Challenge another team' : 'Udfordr et andet hold', en ? 'Three questions a day. Who wins the week?' : 'Tre spørgsmål om dagen. Hvem vinder ugen?', en ? 'Compete' : 'Dyst'];
+  return `<a class="dybj${venter ? ' nu' : ''}" data-no-t href="#dyst${d ? '/' + esc(d.id) : ''}"><img src="img/fl-dyst.svg" alt="" width="400" height="250"><span class="dybt"><span class="eyebrow">${en ? 'Contest of the week' : 'Ugens dyst'}</span><b>${h}</b><span class="mut">${p}</span></span><span class="btn line" aria-hidden="true">${k}</span><span class="dybp" aria-hidden="true">›</span></a>`;
 }

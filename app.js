@@ -3,7 +3,7 @@ import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=97';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt, tjekKode } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
-import { dyst, dystKort, invit } from './dyst.js?v=2';
+import { dyst, dystKort } from './dyst.js?v=3';
 import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=74';
 import { synopsis } from './synopsis.js?v=70';
@@ -890,7 +890,7 @@ const UNDCTX = () => ({ ...SAMCTX(), L: UND(), en: LANG === 'en' });
 const oevFelter = () => { const al = (L, o) => { const n = L.filter(x => o[x.id] !== undefined).length; return n ? `${n} af ${L.length} prøvet` : ''; }, pk = x => { const p = x.split('|'); return p[LANG === 'en' ? 1 : 0] || p[0]; };
   const fast = anatFast(), O = { samtale: [SAMT, 'samt'], program: [PRG, 'prog'], proeve: [PRV, 'proeve'], notat: [NOT, 'notat'], undersoeg: [UND, 'under'], labsvar: [LAB, 'lab'], billedtjek: [BT, 'bt'], hjemmet: [HJM, 'hjem'], anderledes: [AND, 'andet'] };
   const naaet = h => h === 'oev/anat' ? fast ? `${fast} strukturer sidder fast` : '' : O[h] ? al(O[h][0](), S[O[h][1]]) : h === 'medregn' ? (S.medr.s || S.medr.t ? `${medSikre(S, MEDR())} af ${MEDR().length} sidder fast` : '') : KAP[h] && lessonDone(h) ? `${lessonDone(h)} af ${LES(h).length} lektioner` : '';
-  const findes = h => h === 'dyst' ? true : h === 'oev/anat' ? KAPS.some(k => k.r3d && kapSyn3(k)) : O[h] ? O[h][0]().length : h === 'medregn' ? MEDR().length : h.startsWith('lommekort') ? LOMME().length : KAP[h] && kapSyn(KAP[h]);
+  const findes = h => h === 'skader' ? SKA().length : h === 'oev/anat' ? KAPS.some(k => k.r3d && kapSyn3(k)) : O[h] ? O[h][0]().length : h === 'medregn' ? MEDR().length : h.startsWith('lommekort') ? LOMME().length : KAP[h] && kapSyn(KAP[h]);
   const eget = (OB.FORSIDE || {})[S.udd], F = (eget || OB.FORSIDE?.andre || []).filter(([h]) => findes(h));
   return F.length ? `<section class="lomh" aria-labelledby="oevh"><h2 id="oevh">${eget && S.udd !== 'andre' ? 'Vigtigst på dit studie' : 'Øv dig'}</h2><div class="flg tre">${F.map(([h, b, t, u]) => `<a class="fl" href="#${h}"><img src="img/fl-${b}.svg" alt="" width="400" height="250"><b>${esc(pk(t))}</b><span>${esc(naaet(h) || pk(u))}</span></a>`).join('')}</div><a class="btn line" href="#oev">Se alle øvelser</a></section>` : ''; };
 // Alle øvelser med patienter og opgaver: [adresse, billede, navn, tekst, studier den er lavet til (tom = alle), kapitler den hører til, antal].
@@ -899,7 +899,7 @@ const OEV = () => [['anderledes', 'img/fl-opdag.svg', 'Noget er anderledes', 'Se
 const oevKort = ([h, b, t, k, f], fag) => `<a class="fl" href="#${h}"><img src="${b}" alt="" width="400" height="250" loading="lazy"><b>${t}</b><span>${fag ? `<i class="flf">${f.map(x => FAGN[x][LANG === 'en' ? 1 : 0]).join(', ')}</i>` : ''}${k}</span></a>`;
 // Siden Øvelser: først det, der er lavet til ens eget studie, så det fælles. Andre studiers øvelser vises kun, hvis man ikke har valgt et af studierne.
 const oevPatienter = () => {
-  const u = S.udd, L = OEV(), mit = L.filter(x => x[4].includes(u)), alle = L.filter(x => !x[4].length), andre = L.filter(x => x[4].length && !x[4].includes(u)), kendt = !!FAGN[u];
+  const u = S.udd, L = OEV(), mit = L.filter(x => x[4].includes(u)), alle = L.filter(x => !x[4].length && x[0] !== 'dyst'), andre = L.filter(x => x[4].length && !x[4].includes(u)), kendt = !!FAGN[u];
   const del = (h, A, fag) => A.length ? `<div class="ovm"><h2>${h}</h2><div class="flg ovp${A.length === 1 ? ' en' : ''}">${A.map(x => oevKort(x, fag)).join('')}</div></div>` : '';
   return del(LANG === 'en' ? 'Made for your programme' : 'Lavet til dit studie', mit) + del(LANG === 'en' ? 'For all programmes' : 'Til alle studier', alle) + (kendt ? '' : del(LANG === 'en' ? 'Made for one programme' : 'Lavet til et bestemt studie', andre, true));
 };
@@ -1055,7 +1055,7 @@ function home() {
   <div class="hero">
     <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>${V ? V.h1 : `Hvad vil du lære i <i style="font-weight:500">${tid}</i>?`}</h1></div>
   </div>
-  ${invit(LANG === 'en')}
+  ${dystKort(S, dayStr(), esc, LANG === 'en')}
   <div class="topg"><div>${dagKort(uge, V)}</div>${kropKort()}</div>
   ${dage() >= 4 && started && !S.tuge && !S.savn ? testKort() : ''}
   ${S.udd ? '' : studieKort()}
@@ -1072,7 +1072,6 @@ function home() {
       <a class="btn line" href="#oev" id="goRep">Start</a>
     </div>` : Object.keys(S.done).length || dagKlar() || filNy() || S.mine.length ? planKort(kap, li, top === 'gentag' ? 0 : due, days, top) : ''}
   </div>
-  ${dystKort(S, dayStr(), esc, LANG === 'en')}
   ${oevFelter()}
   <section aria-labelledby="kh" class="dk"><h2 id="kh">Dine kapitler</h2><div class="kgrid">${kapVis().map(kapCard).join('')}</div>${kapListe().length > 4 ? `<a class="btn line" href="#laer" style="margin:14px 0 18px">Se alle kapitler (${kapListe().length})</a>` : ''}
   </section>
@@ -1442,7 +1441,7 @@ function practice() {
   if (pmode === 'eks' && scopes.length && !scopes.some(([id]) => id === S.scopeEks)) S.scopeEks = scopes[0][0];
   const cur = pmode === 'kort' ? S.scope : pmode === 'eks' ? S.scopeEks : S.scope3d;
   const er3 = pmode === '3d' || pmode === 'anat', vaelg = `<div class="scopew" style="margin:${er3 ? '14px 0 0' : '-8px 0 20px'}"${scopes.length ? '' : ' hidden'}><label class="mut small" for="scopeSel">Kapitel</label><select id="scopeSel" class="scopesel" aria-label="Vælg kapitel">${scopes.map(([id, t]) => `<option value="${id}"${id === cur ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
-  app.innerHTML = `<div class="prac"><div class="kick">Øvelser</div><h1>${pmode === 'anat' ? 'Anatomi-quiz' : pmode === '3d' ? 'Find i 3D' : 'Øv dig'}</h1>${er3 ? vaelg : ''}
+  app.innerHTML = `<div class="prac"><div class="kick">Øvelser</div><h1>${pmode === 'anat' ? 'Anatomi-quiz' : pmode === '3d' ? 'Find i 3D' : 'Øv dig'}</h1>${er3 ? vaelg : dystKort(S, dayStr(), esc, LANG === 'en')}
     <div class="ovk"><div id="pBody"></div>
     <div class="ovm"><h2>Kort og quiz</h2><div class="modes" role="group" aria-label="Vælg øvelse"><button class="mode" data-m="kort" aria-pressed="${pmode === 'kort'}">Dagens repetition</button><button class="mode" data-m="anat" aria-pressed="${pmode === 'anat'}">Anatomi-quiz</button><button class="mode" data-m="3d" aria-pressed="${pmode === '3d'}">Find i 3D</button><button class="mode" data-m="eks" aria-pressed="${pmode === 'eks'}">Eksamenstilstand</button><button class="mode" data-m="egne" aria-pressed="${pmode === 'egne'}">Egne kort</button></div>
     ${er3 ? '' : vaelg}
