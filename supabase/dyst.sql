@@ -1,4 +1,4 @@
--- Origo · Ugens dyst: to hold svarer på de samme tre spørgsmål hver dag. Kør filen én gang i Supabase (SQL Editor).
+-- Origo · Ugens dyst: to hold svarer på de samme tre spørgsmål hver dag. Kørt i Supabase 25. december 2026 (migration ugens_dyst). Kør den ikke igen.
 -- Den opretter kun nye tabeller og funktioner, der begynder med dyst. Intet, der findes i forvejen, ændres.
 -- Facit ligger kun på serveren, og point regnes ud her, så ingen kan skrive sine egne point.
 -- Alt går gennem funktionerne nederst. En spiller kan kun læse sine egne rækker direkte.
