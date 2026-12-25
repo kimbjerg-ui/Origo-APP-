@@ -12,7 +12,7 @@
        ['R: Råd|R: Recommendation', 'Sig, hvad du har brug for, og hvor hurtigt. Gentag aftalen, før I lægger på.|Say what you need and how soon. Repeat the agreement before you hang up.']],
       'Mål først, og hav tallene foran dig, når du ringer. Er det livstruende, så ring 112.|Measure first and have the numbers in front of you when you call. If it is life-threatening, call 112.', 'vitale-3'],
 
-    ['abcde', ['syg', 'med', 'sosu', 'fys', 'erg', 'rad', 'bio'], 'Akut syg: ABCDE|Acutely ill: ABCDE', 'Når en person pludselig bliver dårlig, men trækker vejret|When a person suddenly becomes ill but is breathing', '',
+    ['abcde', ['syg', 'med', 'sosu', 'fys', 'erg', 'rad', 'bio', 'idr'], 'Akut syg: ABCDE|Acutely ill: ABCDE', 'Når en person pludselig bliver dårlig, men trækker vejret|When a person suddenly becomes ill but is breathing', '',
       [['A: Luftveje|A: Airway', 'Kan personen tale? Er der noget, der spærrer, eller lyder det snorkende?|Can the person speak? Is anything blocking, or does it sound like snoring?'],
        ['B: Vejrtrækning|B: Breathing', 'Hvor hurtigt og hvor besværet? Se på brystkassen og læbernes farve.|How fast and how laboured? Look at the chest and the colour of the lips.'],
        ['C: Kredsløb|C: Circulation', 'Puls og blodtryk. Er huden bleg, kold eller klam? Bløder personen?|Pulse and blood pressure. Is the skin pale, cold or clammy? Is there bleeding?'],
@@ -66,7 +66,7 @@
        ['Når du får gensvar|When you receive it', 'Lyt færdig, sig tak, og vælg én ting at prøve.|Listen to the end, say thank you and choose one thing to try.']],
       'Er en patient i fare, så venter du ikke på et godt tidspunkt. Sig det med det samme.|If a patient is in danger, do not wait for a good moment. Say it at once.', 'psykologi-1'],
 
-    ['laerfra', ['fys', 'erg', 'syg', 'sosu'], 'Lær en øvelse fra dig|Teach an exercise', 'Når en anden skal kunne det uden dig|When someone else must be able to do it without you', 'un-faser',
+    ['laerfra', ['fys', 'erg', 'syg', 'sosu', 'idr'], 'Lær en øvelse fra dig|Teach an exercise', 'Når en anden skal kunne det uden dig|When someone else must be able to do it without you', 'un-faser',
       [['Målet|The goal', '"Hvad vil du gerne kunne igen?"|"What would you like to be able to do again?"'],
        ['Vis|Show', 'Hele bevægelsen, med få ord.|The whole movement, with few words.'],
        ['Lad prøve|Let them try', 'Spørg: "Hvordan føltes den?" Ret én ting ad gangen.|Ask: "How did that feel?" Correct one thing at a time.'],
@@ -97,7 +97,7 @@
        ['Årsag|Cause', 'Delir: led efter infektion, væskemangel, smerter, medicin og forstoppelse.|Delirium: look for infection, lack of fluid, pain, medicine and constipation.']],
       'En person med demens kan også få delir. Spørg dem, der kender personen: Er det nyt?|A person with dementia can also get delirium. Ask those who know the person: is this new?', 'patientcases-4'],
 
-    ['gang', ['fys'], 'Se på gang|Watch someone walk', 'Første møde med en, der går dårligt|First meeting with someone who walks poorly', 'd-te-gang',
+    ['gang', ['fys', 'idr'], 'Se på gang|Watch someone walk', 'Første møde med en, der går dårligt|First meeting with someone who walks poorly', 'd-te-gang',
       [['Hele billedet|The whole picture', 'Sikker, rolig og ens på begge sider?|Safe, calm and equal on both sides?'],
        ['Fødder|Feet', 'Lander hælen først? Slæber tæerne?|Does the heel land first? Do the toes drag?'],
        ['Knæ og hofter|Knees and hips', 'Stift knæ? Falder bækkenet til den ene side?|Stiff knee? Does the pelvis drop on one side?'],

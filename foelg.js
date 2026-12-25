@@ -8,8 +8,8 @@ const forloeb = p => { const u = [TIDLIG]; p.forEach((x, i) => { let t = u[u.len
 const trin = t => t >= 86 ? 3 : t >= 50 ? 2 : t >= 27 ? 1 : 0;
 const MAAL = [['Vejrtrækning', ['Meget hurtig', 'Hurtig', 'Lidt hurtig', 'Rolig']], ['Bevidsthed', ['Svær at vække', 'Forvirret', 'Ikke sig selv', 'Klar i hovedet']], ['Varme', ['Brændende varm', 'Varm', 'Lidt varm', 'Normal']]];
 export function foelg(c, id) {
-  const mit = !!c.L[0].fag[c.S.udd]; if (!id && mit) id = c.S.udd; // har man valgt studie, er man sit eget fag
-  const { app, S, esc, shuf } = c, P = c.L[0], F = P.fag[id], FAG = [...new Set([S.udd, ...Object.keys(P.fag)])].filter(f => P.fag[f]), gemt = S.foelg[P.id] || {};
+  const mit = !!c.L[0].fag[c.udd]; if (!id && mit) id = c.udd; // har man valgt studie, er man sit eget fag
+  const { app, S, esc, shuf } = c, P = c.L[0], F = P.fag[id], FAG = [...new Set([c.udd, ...Object.keys(P.fag)])].filter(f => P.fag[f]), gemt = S.foelg[P.id] || {};
   const godt = forloeb([2, 2, 2, 2]);
   if (!F) return vaelgFag();
   c.track('lektion_start', 'foelg');
@@ -86,6 +86,6 @@ export function foelg(c, id) {
   function vaelgFag() {
     const k = FAG.filter(f => gemt[f] !== undefined).length;
     app.innerHTML = `<div class="sam foe"><div class="fob">${scene(2, 0, false, P.navn)}<span class="fot">Kl. ${KL[0]}</span></div><h1>${esc(P.titel)}</h1><p class="lead">${esc(P.intro)}</p><p>${esc(P.kort)} Det tager ca. 5 minutter.</p>
-      <h2 class="lagh">Hvem er du?</h2>${k ? `<p class="mut">${k} af ${FAG.length} fag prøvet</p>` : ''}<div class="lomg">${FAG.map(f => `<a class="lom${gemt[f] !== undefined ? ' ok' : ''}${f === S.udd ? ' mit' : ''}" href="#foelg/${f}"><b>${esc(c.fag(f))}</b><span>${esc(P.fag[f].job)}</span></a>`).join('')}</div></div>`; window.scrollTo(0, 0);
+      <h2 class="lagh">Hvem er du?</h2>${k ? `<p class="mut">${k} af ${FAG.length} fag prøvet</p>` : ''}<div class="lomg">${FAG.map(f => `<a class="lom${gemt[f] !== undefined ? ' ok' : ''}${f === c.udd ? ' mit' : ''}" href="#foelg/${f}"><b>${esc(c.fag(f))}</b><span>${esc(P.fag[f].job)}</span></a>`).join('')}</div></div>`; window.scrollTo(0, 0);
   }
 }
