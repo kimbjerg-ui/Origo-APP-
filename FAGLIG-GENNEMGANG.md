@@ -9,6 +9,10 @@ Formål: en underviser eller praktiserende fagperson skal godkende indholdet, f�
 - **Medicinregner**: er en undervisningsværktøj og et skøn. Kræver gennemgang af alle formler og enheder, før advarslen kan fjernes.
 - **Patientcases og lab-svar**: referenceintervaller og fortolkning.
 
+## SOSU
+- **Delegation, medicin og at sige fra** (kapitel CVIII): reglerne varierer mellem kommuner og mellem offentlige og private arbejdspladser. Bed en SOSU-lærer eller sygeplejerske vurdere, om principperne holder, og om afsnittet om, hvem der må hvad, er forsigtigt nok formuleret.
+- **Omsorg ved livets afslutning**, **SOSU i praksis** og **Sygeplejecases**: tjek terminologi og at ingen opgaver er uden for SOSU's kompetence.
+
 ## Fysioterapi
 - Anatomi og 3D (latinske og danske navne), bevægelser og plan/akse.
 - Skadeforløb, tests og testpraksis (sensitivitet/specificitet kun hvis angivet), øvelser og belastningsprincipper.

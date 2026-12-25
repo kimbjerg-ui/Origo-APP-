@@ -3,7 +3,7 @@
 // - Filer med versionsnummer (?v=): fra telefonen med det samme. Et nyt indhold SKAL derfor have et nyt nummer. tests/kor-alle.py melder fejl, hvis det mangler.
 // - Resten: netværket først, og den gemte kopi som reserve.
 // Kun filer fra Origo selv gemmes, aldrig login eller fremgang (Supabase) og aldrig andre sider.
-const CACHE = 'origo-ren-v239';
+const CACHE = 'origo-ren-v240';
 // Det, appen skal bruge for at starte. Data og moduler læses desuden ud af app.html, så numrene altid passer.
 const START = ['./', 'index.html', 'vendor/fonts/fraunces-latin-400-italic.woff2', 'vendor/fonts/fraunces-latin-500-italic.woff2', 'vendor/fonts/fraunces-latin-500-normal.woff2', 'vendor/fonts/fraunces-latin-600-normal.woff2', 'vendor/fonts/ibm-plex-sans-latin-400-normal.woff2', 'vendor/fonts/ibm-plex-sans-latin-500-normal.woff2', 'vendor/fonts/ibm-plex-sans-latin-600-normal.woff2', 'manifest.webmanifest', 'ikoner/ikon.svg'];
 // Hentes stille i baggrunden, når appen har været åben lidt (beskeden 'resten' fra app.html). Så virker alt uden net.
