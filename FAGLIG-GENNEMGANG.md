@@ -37,3 +37,5 @@ Formål: en underviser eller praktiserende fagperson skal godkende indholdet, f�
 4. Først derefter: markedsfør som "gennemgået af", og kun med navn og tilladelse fra reviewer.
 
 - **Handicap, ICF og deltagelse (CX, data/icf.js)** – egne tekster og cases om medicinsk/social/relationel handicapforståelse, FN-konventionen, ableisme, WHO's ICF og tilpasning. Begrebsramme inspireret af lærebogen *Tilpasset idræt og bevægelse*; intet kopieret. Bør gennemses af ergo-/fysioterapeut-underviser. Ikke fagligt gennemgået.
+
+- **Psykologi og kommunikation, lektion VII–VIII (data/psykologi.js)** – patientinddragelse, at blive patient, nonverbal/verbal kommunikation og gensvar. Egne tekster; emner inspireret af en dansk lærebog. Ikke fagligt gennemgået.
