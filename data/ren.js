@@ -30,6 +30,8 @@ OB.REN = {
     radpraksis: true, // egne tekster, ingen doser eller tegninger; bør gennemses af radiograf
     ergopraksis: true, // egne tekster, ingen doser eller tegninger; bør gennemses af ergoterapeut
     sygecases: true, // egne tekster, ingen doser; bør gennemses af sygeplejerske
+    sosudelegation: true, // egne tekster, ingen doser; bør gennemses af SOSU-lærer eller sygeplejerske
+    livetsafslutning: true, // egne tekster, ingen doser; bør gennemses af SOSU-lærer eller sygeplejerske
     sosupraksis: true, // egne tekster, ingen doser; bør gennemses af SOSU-lærer eller sygeplejerske
     sygeplejeproces: true, // egne tekster, ingen doser eller tegninger; bør gennemses af sygeplejerske
     sygdomsforloeb: true, // egne tekster, ingen doser eller tegninger; bør gennemses af sygeplejerske
