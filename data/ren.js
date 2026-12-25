@@ -35,6 +35,7 @@ OB.REN = {
     kroprum: true, // egne tekster; bør gennemses af anatomi-underviser
     thoraxbilleder: true, // egne tekster; bør gennemses af underviser
     anamnese: true, // egne tekster; bør gennemses af underviser
+    hovedhals: true, // egne tekster og fire egne tegninger (gen/hovedhals.py); bør gennemses af anatomi-underviser
     cellelivdod: true, // egne tekster; bør gennemses af underviser
     armrum: true, // egne tekster; bør gennemses af anatomi-underviser
     idraetspraksis: true, // egne tekster; bør gennemses af underviser i idræt

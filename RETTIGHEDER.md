@@ -532,3 +532,9 @@ Kapitlet "Væv og greb" (`data/vaevgreb.js`), den bevægelige tegning (`anim/lag
 ## Artlist-billeder
 
 De fem fotos i kapitlet Hjælpemidler i hverdagen er genereret med Artlist. Artlists hjælpecenter skriver, at genereret indhold må bruges kommercielt, også efter at abonnementet udløber, så længe licensvilkårene følges og forbudte brugsformer undgås. Tjekket 24. dec. 2026 mod help.artlist.io. Gem gerne en kopi af vilkårene, mens abonnementet er aktivt.
+
+### CXIX Hoved og hals i dybden (25. dec. 2026)
+
+- Tekster, spørgsmål og de fire tegninger `d-kraniebund`, `d-halsfascier`, `d-karotis` og `d-oejenmuskler` er lavet til Origo. Tegningerne kommer fra `gen/hovedhals.py`.
+- Emnevalget er holdt op mod kompendiet "Bevægeapparatet og hoved og halsens anatomi" (Studybox iBog). Det er en udgivet bog med ophavsret. Ingen tekst, tabeller, huskeregler eller figurer er taget derfra, og filen må ikke lægges i repoet eller i appen.
+- Øvrige plancher i kapitlet er dem, der allerede bruges i Origo (Gray, Spalteholz, Cunningham, Sobotta, Servier).

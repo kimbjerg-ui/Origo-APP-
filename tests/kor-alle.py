@@ -39,6 +39,8 @@ kerne = {u: len(re.findall(r"'", l)) // 2 for u, l in re.findall(r'^  (\w+): \[(
 for _s in ('index.html', 'en/index.html'):
     _st = json.loads(re.search(r'const ST = (\{.*\});', open(f'{ROD}/{_s}', encoding='utf-8').read()).group(1))
     ok(f'{_s}: kapitler pr. studie svarer til OB.KERNE', {u: len(x['k']) for u, x in _st.items()} == kerne, str(kerne))
+    _x = open(f'{ROD}/{_s}', encoding='utf-8').read(); _ul = re.search(r'<h3 id="stH">(\d+) .*?<ul id="stL"[^>]*>(.*?)</ul>', _x, re.S)
+    ok(f'{_s}: tallet og listen fra start passer til fysioterapi', int(_ul.group(1)) == kerne['fys'] == _ul.group(2).count('<li>'), _ul.group(1))
 ensvg = set(re.findall(r"'([a-z0-9-]+)'", re.search(r'const ENSVG = new Set\(\[([^\]]*)\]\)', open(f'{ROD}/app.js', encoding='utf-8').read()).group(1)))
 filer = {f[:-7] for f in os.listdir(f'{ROD}/img') if f.endswith('-en.svg')}
 ok('Alle engelske tegninger er koblet på i app.js (ENSVG)', filer <= ensvg, str(sorted(filer - ensvg)))
@@ -55,6 +57,7 @@ try:
             pg.goto(U + 'app.html'); pg.wait_for_timeout(1800)
             ok(f'[{lang}] Siden indlæses uden fejl', not errs, str(errs[:2]))
             fire.clear()
+            ud = pg.evaluate("(()=>{const i=OB.FAGOMR.flatMap(f=>f.kaps);return OB.KAPITLER.filter(k=>!k.skjult&&!i.includes(k.id)).map(k=>k.id)})()"); ok(f'[{lang}] Alle synlige kapitler hører til et fag', not ud, str(ud))
             ok(f'[{lang}] Ren udgave', pg.evaluate('OVB_CONFIG.variant') == 'ren')
             ok(f'[{lang}] Ingen OpenStax-figurer', pg.evaluate("Object.values(OB.PLANCHER).filter(p=>p.os).length") == 0)
             skjult = pg.evaluate("OB.KAPITLER.filter(k=>['grundlag','grundlag-en'].includes(k.id)&&!k.skjult).length")
