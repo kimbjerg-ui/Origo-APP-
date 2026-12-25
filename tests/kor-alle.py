@@ -253,7 +253,7 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         ok('Velkomstsidens kort åbner den rigtige øvelse med det samme', not vf, str(vf))
         c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'andre'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
         x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle seksten øvelser på engelsk', pg.locator('.ovp a').count() == 15 and pg.locator('a.dybj').count() == 1 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
-        EGNE = {'fys': {'undersoeg', 'program'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'idr': {'program', 'uge'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
+        EGNE = {'fys': {'undersoeg', 'program', 'uge'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'idr': {'program', 'uge'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
         for u, vil in EGNE.items():
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#oev'); pg.wait_for_selector('.ovp')
             har = pg.evaluate("Object.fromEntries([...document.querySelectorAll('.ovm')].filter(m=>m.querySelector('.ovp')).map(m=>[m.querySelector('h2').innerText,[...m.querySelectorAll('.ovp a')].map(a=>a.hash.slice(1))]))")
@@ -316,7 +316,7 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         for lang in ('da', 'en'):
             c = b.new_context(viewport={'width': 360, 'height': 780}, service_workers='block'); pg = c.new_page(); er = []; pg.on('pageerror', lambda e: er.append(str(e)))
             pg.goto(U + 'sw.js'); pg.evaluate("l=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog',l);localStorage.setItem('oevebord2',JSON.stringify({udd:'idr'}))}", lang); pg.goto(U + 'app.html#uge'); pg.wait_for_selector('.ugp .lom')
-            F = pg.evaluate("async()=>{const m=await import('./ugeplan.js?v=2'),P=OB.UGEPAS[0];return OB.UGEPLAN[0].map(x=>[x.id,m.forslag(x,P)]).map(([i,W])=>{const x=OB.UGEPLAN[0].find(y=>y.id===i),r=W&&m.tjekUge(x,W,P);return [i,W,!!r&&r.ok===r.R.length&&Object.entries(x.fast).every(([d,k])=>W[d]===k)]})}")
+            F = pg.evaluate("async()=>{const m=await import('./ugeplan.js?v=3'),P=OB.UGEPAS[0];return OB.UGEPLAN[0].map(x=>[x.id,m.forslag(x,P)]).map(([i,W])=>{const x=OB.UGEPLAN[0].find(y=>y.id===i),r=W&&m.tjekUge(x,W,P);return [i,W,!!r&&r.ok===r.R.length&&Object.entries(x.fast).every(([d,k])=>W[d]===k)]})}")
             txt = pg.inner_text('#app'); bred = []
             for i, W, holder in F:
                 pg.goto(U + f'app.html?{i}#uge/{i}'); pg.wait_for_selector('#ugN'); txt += pg.inner_text('#app'); pg.click('#ugN')

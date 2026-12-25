@@ -13,8 +13,8 @@ import { samtale, samtaleNaeste } from './samtale.js?v=3';
 import { proeve, proeveNaeste } from './proeve.js?v=4';
 import { egenEksamen } from './egeneksamen.js?v=1';
 import { program, progNaeste } from './program.js?v=2';
-import { ugeplan } from './ugeplan.js?v=2';
-import { egenUge } from './egenuge.js?v=1';
+import { ugeplan } from './ugeplan.js?v=3';
+import { egenUge } from './egenuge.js?v=2';
 import { medregn, medSikre } from './medregn.js?v=5';
 import { undersoeg } from './undersoeg.js?v=1';
 import { skader } from './skader.js?v=1';
@@ -863,7 +863,8 @@ const PRG = () => OB.PROGRAM ? OB.PROGRAM[LANG === 'en' ? 1 : 0] : [];
 const PRGCTX = () => ({ ...SAMCTX(), L: PRG() });
 // ---------- planlæg ugen (idræt) ----------
 const UGE = () => OB.UGEPLAN ? OB.UGEPLAN[LANG === 'en' ? 1 : 0] : [];
-const UGECTX = () => ({ ...SAMCTX(), L: UGE(), P: OB.UGEPAS[LANG === 'en' ? 1 : 0], en: LANG === 'en' });
+const UGECTX = () => ({ ...SAMCTX(), belast: mitLek('idraetspraksis-2') ? 'idraetspraksis-2' : 'traeningslaere-1', // kun idræt har kapitlet om belastning
+  L: UGE(), P: OB.UGEPAS[LANG === 'en' ? 1 : 0], en: LANG === 'en' });
 // ---------- byg et notat ----------
 const NOT = () => OB.NOTAT ? OB.NOTAT[LANG === 'en' ? 1 : 0] : [];
 const NOTCTX = () => ({ ...PRVCTX(), L: NOT() });
@@ -905,7 +906,7 @@ const oevFelter = () => { const al = (L, o) => { const n = L.filter(x => o[x.id]
   const eget = (OB.FORSIDE || {})[S.udd], F = (eget || OB.FORSIDE?.andre || []).filter(([h]) => findes(h));
   return F.length ? `<section class="lomh" aria-labelledby="oevh"><h2 id="oevh">${eget && S.udd !== 'andre' ? 'Vigtigst på dit studie' : 'Øv dig'}</h2><div class="flg tre">${F.map(([h, b, t, u]) => `<a class="fl" href="#${h}"><img src="img/fl-${b}.svg" alt="" width="400" height="250"><b>${esc(pk(t))}</b><span>${esc(naaet(h) || pk(u))}</span></a>`).join('')}</div><a class="btn line" href="#oev">Se alle øvelser</a></section>` : ''; };
 // Alle øvelser med patienter og opgaver: [adresse, billede, navn, tekst, studier den er lavet til (tom = alle), kapitler den hører til, antal].
-const OEV = () => [['anderledes', 'img/fl-opdag.svg', 'Noget er anderledes', 'Se det, før det bliver alvorligt', ['sosu'], ['vitale', 'sygeplejepraksis2'], AND()], ['hjemmet', 'img/fl-hjemmet.svg', 'Gør hjemmet klar', 'Find det, der spænder ben', ['erg'], ['aktivitetsanalyse', 'ergonomi', 'ergohaand'], HJM()], ['billedtjek', 'img/fl-billedtjek.svg', 'Er billedet godt nok?', 'Godkend det, eller tag det om', ['rad'], ['straaling', 'billeddiag'], BT()], ['labsvar', 'img/fl-labsvar.svg', 'Find fejlen i prøvesvaret', 'Prøven, apparatet eller patienten?', ['bio'], ['labteknik', 'haemostase'], LAB()], ['medregn', 'img/fl-medregn.svg', 'Medicinregning', 'Regn en patient fra ordination til dosis', ['syg', 'sosu', 'med'], ['farmakologi', 'sygeplejepraksis'], MEDR()], ['undersoeg', 'img/fl-undersoeg.svg', 'Undersøg en patient', 'Hvad spørger og tester du?', ['fys'], ['testpraksis'], UND()], ['uge', 'img/fl-uge.svg', 'Planlæg ugen', 'Din egen, eller vær træner for en anden', ['idr'], ['idraetspraksis', 'traeningslaere'], UGE()], ['program', 'img/fl-program.svg', 'Byg et program', 'Hvilke øvelser vælger du?', ['fys', 'erg', 'idr'], ['traeningslaere', 'oevelser'], PRG()],
+const OEV = () => [['anderledes', 'img/fl-opdag.svg', 'Noget er anderledes', 'Se det, før det bliver alvorligt', ['sosu'], ['vitale', 'sygeplejepraksis2'], AND()], ['hjemmet', 'img/fl-hjemmet.svg', 'Gør hjemmet klar', 'Find det, der spænder ben', ['erg'], ['aktivitetsanalyse', 'ergonomi', 'ergohaand'], HJM()], ['billedtjek', 'img/fl-billedtjek.svg', 'Er billedet godt nok?', 'Godkend det, eller tag det om', ['rad'], ['straaling', 'billeddiag'], BT()], ['labsvar', 'img/fl-labsvar.svg', 'Find fejlen i prøvesvaret', 'Prøven, apparatet eller patienten?', ['bio'], ['labteknik', 'haemostase'], LAB()], ['medregn', 'img/fl-medregn.svg', 'Medicinregning', 'Regn en patient fra ordination til dosis', ['syg', 'sosu', 'med'], ['farmakologi', 'sygeplejepraksis'], MEDR()], ['undersoeg', 'img/fl-undersoeg.svg', 'Undersøg en patient', 'Hvad spørger og tester du?', ['fys'], ['testpraksis'], UND()], ['uge', 'img/fl-uge.svg', 'Planlæg ugen', 'Din egen, eller vær træner for en anden', ['fys', 'idr'], ['idraetspraksis', 'traeningslaere'], UGE()], ['program', 'img/fl-program.svg', 'Byg et program', 'Hvilke øvelser vælger du?', ['fys', 'erg', 'idr'], ['traeningslaere', 'oevelser'], PRG()],
   ['dyst', 'img/fl-dyst.svg', 'Ugens dyst', 'Dit hold mod et andet, tre spørgsmål om dagen', [], [], [1]], ['samtale', 'img/fl-samtale.svg', 'Øv en samtale', 'Hvad ville du sige?', [], ['psykologi'], SAMT()], ['proeve', 'img/fl-eksamen.svg', 'Øv dig til eksamen', 'Svar højt på tid', [], [], PRV()], ['notat', 'img/fl-svar.svg', 'Byg et notat', 'Hvad hører til hvor?', [], ['journalfoering'], NOT()], ['foelg', 'img/foelg-agnete.svg', esc(FLG()[0]?.titel || ''), esc(FLG()[0]?.kort || ''), [], [], FLG()], ['skader', 'img/fl-skader.svg', 'Hyppige skader', 'Hvad er skadet, og hvorfor?', [], ['patologi', 'led', 'regioner'], SKA()], ['lommekort', 'img/fl-lommekort.svg', 'Lommekort', 'Hurtig hjælp i praktikken', [], [], LOMME()], ['kroppen', 'img/kroppen.webp', 'Kroppen i 3D', 'Skræl musklerne af, lag for lag', [], ['muskler', 'skelet', 'led'], OB.KROP ? [1] : []]].filter(x => x[6].length);
 const oevKort = ([h, b, t, k, f], fag) => `<a class="fl" href="#${h}"><img src="${b}" alt="" width="400" height="250" loading="lazy"><b>${t}</b><span>${fag ? `<i class="flf">${f.map(x => FAGN[x][LANG === 'en' ? 1 : 0]).join(', ')}</i>` : ''}${k}</span></a>`;
 // Siden Øvelser: først det, der er lavet til ens eget studie, så det fælles. Andre studiers øvelser vises kun, hvis man ikke har valgt et af studierne.
@@ -1950,7 +1951,7 @@ let SIDX = null;
 function fastIdx() {
   if (SIDX && SIDX.udd === S.udd) return SIDX;
   const a = [];
-  if (S.udd === 'idr') for (const k of UGE()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk), go: '#uge/' + k.id });
+  if (mitFag(['fys', 'idr'])) for (const k of UGE()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk), go: '#uge/' + k.id });
   if (mitFag(['fys', 'erg', 'idr'])) for (const k of PRG()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk + ' ' + k.oev.map(o => o.t).join(' ')), go: '#program/' + k.id });
   for (const x of NOT().filter(x => mitFag(x.fag))) a.push({ g: 'Træning', t: `${LANG === 'en' ? 'Build a note' : 'Byg et notat'}: ${x.navn}`, sub: PRVCTX().fag(x.fag), b: plain(x.hvem), go: '#notat/' + x.id });
   for (const P of FLG()) a.push({ g: 'Træning', t: P.titel, sub: P.navn, b: plain(P.intro + ' ' + P.husk.join(' ')), go: '#foelg' });
