@@ -1,9 +1,9 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=71';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=97';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=98';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt, tjekKode } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
-import { dyst, dystKort } from './dyst.js?v=3';
+import { dyst, dystKort } from './dyst.js?v=4';
 import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=74';
 import { synopsis } from './synopsis.js?v=70';
@@ -13,6 +13,7 @@ import { samtale, samtaleNaeste } from './samtale.js?v=3';
 import { proeve, proeveNaeste } from './proeve.js?v=4';
 import { egenEksamen } from './egeneksamen.js?v=1';
 import { program, progNaeste } from './program.js?v=2';
+import { ugeplan } from './ugeplan.js?v=1';
 import { medregn, medSikre } from './medregn.js?v=5';
 import { undersoeg } from './undersoeg.js?v=1';
 import { skader } from './skader.js?v=1';
@@ -40,7 +41,7 @@ const dayStr = (d = new Date()) => new Date(d - d.getTimezoneOffset() * 6e4).toI
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return dayStr(d); };
 const app = $('#app');
 // Egne tegninger har en engelsk udgave (-en.svg), som bruges, når sproget er engelsk.
-const ENSVG = new Set(['hj-valg', 'hj-bad', 'hj-gang', 'hj-smaa', 'sb-bindinger', 'sb-tjek', 'sb-bloedning', 'sb-skinne', 'sb-tryksteder', 'sb-feber', 'vg-lag', 'vg-haand', 'vg-tonus', 'vg-greb', 'vg-ben', 'jf-notat', 'ca-blikke', 'ca-smil', 'd-albue', 'd-arv', 'd-atomer', 'd-atp', 'd-baroreflex', 'd-beskyttelse', 'd-bestemmere', 'd-bevidstloes', 'd-blodceller', 'd-blodets-vej', 'd-blodsukker', 'd-blodtype', 'd-bugvaeg', 'd-celle', 'd-celleskade', 'd-ct', 'd-dna', 'd-dosis', 'd-energi', 'd-energi-naering', 'd-etik', 'd-evidens', 'd-farmakokinetik', 'd-feedback', 'd-fem-oejeblikke', 'd-foerstehjaelp', 'd-forandring', 'd-forbraending', 'd-fordojelse', 'd-forebyg', 'd-forebyggelse', 'd-forflytning-valg', 'd-forsoeg', 'd-forsvar', 'd-gastransport', 'd-genkend', 'd-genklinik', 'd-glukose', 'd-graatoner', 'd-haemostase', 'd-heling', 'd-hjerte', 'd-hlr', 'd-hofte', 'd-hovedhals', 'd-immun', 'd-inflammation', 'd-kar-lemmer', 'd-kirtler', 'd-knae', 'd-knae-ledbaand', 'd-knogle', 'd-koag', 'd-kommunikation', 'd-kostraad', 'd-kram', 'd-kredslob', 'd-kritisk', 'd-kvalitet', 'd-lab', 'd-led', 'd-ledning', 'd-loft-arm', 'd-loftestang', 'd-lunger', 'd-madtraening', 'd-membrantransport', 'd-metode', 'd-mikrober', 'd-moment', 'd-mr', 'd-muskler-bag', 'd-muskler-for', 'd-myotomer', 'd-nefron', 'd-nervecelle', 'd-nerver-arm', 'd-nerver-ben', 'd-nervesystem', 'd-nuklear', 'd-nyrekem', 'd-optagelse', 'd-organer', 'd-organisk', 'd-ov-balance', 'd-ov-birddog', 'd-ov-bridge', 'd-ov-calf', 'd-ov-cykel', 'd-ov-deadbug', 'd-ov-gang', 'd-ov-hamstring', 'd-ov-lunge', 'd-ov-plank', 'd-ov-press', 'd-ov-pushup', 'd-ov-row', 'd-ov-squat', 'd-ov-stol', 'd-ov-trappe', 'd-ph', 'd-planer', 'd-plexus-brachialis', 'd-proevensvej', 'd-puls-tryk', 'd-refleksbue', 'd-resistens', 'd-retninger', 'd-rygsoejle', 'd-rygsoejle2', 'd-samtale', 'd-samtykke', 'd-sarkomer', 'd-sbar', 'd-skelet', 'd-skulder', 'd-smittekaede', 'd-smittevej', 'd-snit', 'd-spaending', 'd-spinalnerve', 'd-spirometri', 'd-statisk', 'd-straaleterapi', 'd-straaletyper', 'd-straaling', 'd-stress', 'd-thorax', 'd-tre-tegn', 'd-tyngdepunkt', 'd-uheld', 'd-undernaering', 'd-vaeskerum', 'ergo-analyse', 'ergo-belastning', 'ergo-graduering', 'ergo-greb', 'ergo-haand', 'ergo-nerver', 'ergo-neutral', 'ergo-siddende', 'ergo-venn', 'ht-instruktion', 'ht-pas', 'ht-tilpas', 'jf-fakta', 'jf-formaal', 'jf-tavshed', 'ps-isbjerg', 'ps-kompetence', 'ps-mestring', 'ps-moed', 'st-aktiv', 'st-glemmekurve', 'st-plan', 'straale-forloeb', 'straale-fraktion', 'straale-volumener', 'sy-injektionssteder', 'sy-lejring', 'sy-pulspunkter', 'sy-smerte', 'sy-tryksaar', 'sy-vener', 'te-balance', 'te-foer', 'te-gang', 'te-gcs', 'te-haand', 'te-rss', 'te-tobs', 'te-tug', 'tl-kurve', 'tl-smerte', 'tl-styrke', 'tl-tale', 'tl-ugen', 'un-faser', 'un-hold', 'un-plan', 'un-tiltro', 'un-zone']);
+const ENSVG = new Set(['hj-valg', 'hj-bad', 'hj-gang', 'hj-smaa', 'sb-bindinger', 'sb-tjek', 'sb-bloedning', 'sb-skinne', 'sb-tryksteder', 'sb-feber', 'vg-lag', 'vg-haand', 'vg-tonus', 'vg-greb', 'vg-ben', 'jf-notat', 'ca-blikke', 'ca-smil', 'd-albue', 'd-arv', 'd-atomer', 'd-atp', 'd-baroreflex', 'd-beskyttelse', 'd-bestemmere', 'd-bevidstloes', 'd-blodceller', 'd-blodets-vej', 'd-blodsukker', 'd-blodtype', 'd-bugvaeg', 'd-celle', 'd-celleskade', 'd-ct', 'd-dna', 'd-dosis', 'd-energi', 'd-energi-naering', 'd-etik', 'd-evidens', 'd-farmakokinetik', 'd-feedback', 'd-fem-oejeblikke', 'd-foerstehjaelp', 'd-forandring', 'd-forbraending', 'd-fordojelse', 'd-forebyg', 'd-forebyggelse', 'd-forflytning-valg', 'd-forsoeg', 'd-forsvar', 'd-gastransport', 'd-genkend', 'd-genklinik', 'd-glukose', 'd-graatoner', 'd-haemostase', 'd-heling', 'd-hjerte', 'd-hlr', 'd-hofte', 'd-hovedhals', 'd-immun', 'd-inflammation', 'd-kar-lemmer', 'd-kirtler', 'd-knae', 'd-knae-ledbaand', 'd-knogle', 'd-koag', 'd-kommunikation', 'd-kostraad', 'd-kram', 'd-kredslob', 'd-kritisk', 'd-kvalitet', 'd-lab', 'd-led', 'd-ledning', 'd-loft-arm', 'd-loftestang', 'd-lunger', 'd-madtraening', 'd-membrantransport', 'd-metode', 'd-mikrober', 'd-moment', 'd-mr', 'd-muskler-bag', 'd-muskler-for', 'd-myotomer', 'd-nefron', 'd-nervecelle', 'd-nerver-arm', 'd-nerver-ben', 'd-nervesystem', 'd-nuklear', 'd-nyrekem', 'd-optagelse', 'd-organer', 'd-organisk', 'd-ov-balance', 'd-ov-birddog', 'd-ov-bridge', 'd-ov-calf', 'd-ov-cykel', 'd-ov-deadbug', 'd-ov-gang', 'd-ov-hamstring', 'd-ov-lunge', 'd-ov-plank', 'd-ov-press', 'd-ov-pushup', 'd-ov-row', 'd-ov-squat', 'd-ov-stol', 'd-ov-trappe', 'd-ph', 'd-planer', 'd-plexus-brachialis', 'd-proevensvej', 'd-puls-tryk', 'd-refleksbue', 'd-resistens', 'd-retninger', 'd-rygsoejle', 'd-rygsoejle2', 'd-samtale', 'd-samtykke', 'd-sarkomer', 'd-sbar', 'd-skelet', 'd-skulder', 'd-smittekaede', 'd-smittevej', 'd-snit', 'd-spaending', 'd-spinalnerve', 'd-spirometri', 'd-statisk', 'd-straaleterapi', 'd-straaletyper', 'd-straaling', 'd-stress', 'd-thorax', 'd-tre-tegn', 'd-tyngdepunkt', 'd-uheld', 'd-undernaering', 'd-vaeskerum', 'ergo-analyse', 'ergo-belastning', 'ergo-graduering', 'ergo-greb', 'ergo-haand', 'ergo-nerver', 'ergo-neutral', 'ergo-siddende', 'ergo-venn', 'ht-instruktion', 'ht-pas', 'ht-tilpas', 'jf-fakta', 'jf-formaal', 'jf-tavshed', 'ps-isbjerg', 'ps-kompetence', 'ps-mestring', 'ps-moed', 'st-aktiv', 'st-glemmekurve', 'st-plan', 'straale-forloeb', 'straale-fraktion', 'straale-volumener', 'sy-injektionssteder', 'sy-lejring', 'sy-pulspunkter', 'sy-smerte', 'sy-tryksaar', 'sy-vener', 'te-balance', 'te-foer', 'te-gang', 'te-gcs', 'te-haand', 'te-rss', 'te-tobs', 'te-tug', 'ip-test', 'ip-belastning', 'ip-saeson', 'ip-energi', 'ip-hoved', 'tl-kurve', 'tl-smerte', 'tl-styrke', 'tl-tale', 'tl-ugen', 'un-faser', 'un-hold', 'un-plan', 'un-tiltro', 'un-zone']);
 // Anatomiske tegninger har en telefonudgave med tal og store navne (gen/mobil.py)
 const MOBIL = new Set('albue bugvaeg hjerte hofte hovedhals kar-lemmer knae knogle led lunger muskler-bag muskler-for nerver-arm nerver-ben organer rygsoejle rygsoejle2 skelet skulder spinalnerve thorax'.split(' ').map(x => 'd-' + x));
 const src = id => { const s = OB.PLANCHER[id]?.src || `img/${id}.webp`, m = /^img\/([a-z0-9-]+)\.svg$/.exec(s), en = LANG === 'en' && m && ENSVG.has(m[1]) ? '-en' : ''; return m && innerWidth < 700 && MOBIL.has(m[1]) ? `img/${m[1]}${en}-m.svg` : en ? `img/${m[1]}-en.svg` : s; };
@@ -77,7 +78,7 @@ const kapSyn3 = k => kapSyn(k) || (!!k && !!k.kun3d && kapSyn({ ...k, skjult: fa
 // Har man valgt et studie, vises stof fra andre studier ingen steder (menuer, søgning, øvelser, Spørg). Et direkte link virker stadig. Uden valgt uddannelse, eller med 'andre', vises alt.
 const fagAf = id => (OB.FAGOMR || []).find(f => f.kaps.includes(id));
 const lagAf = k => { if (k && k.hold) return 'K'; const t = OB.LAG && OB.LAG[S.udd]; if (!S.udd || !t || !k) return 'K'; if (andetStudie(k)) return '-'; const f = fagAf(k.id), l = f ? (t[f.id] || 'T') : 'T', kerne = kerneFor(); return kerne ? (kerne.includes(k.id) ? 'K' : l === '-' ? '-' : 'T') : l; };
-// Idræt har ikke sine egne patienter og eksamenscases endnu og låner fysioterapiens (OB.LAAN).
+// Idræt har egne personer, eksamenscases og øvelse, men låner fysioterapiens notat og døgnforløb (OB.LAAN).
 const laanFag = () => (OB.LAAN || {})[S.udd] || S.udd;
 const andetStudie = k => !!FAGN[S.udd] && !!(OB.KUN || {})[k.id] && !OB.KUN[k.id].includes(S.udd);
 const mitKap = k => kapSyn(k) && lagAf(k) !== '-';
@@ -159,6 +160,7 @@ if (!S.samt || typeof S.samt !== 'object') S.samt = {};
 if (!S.proeve || typeof S.proeve !== 'object') S.proeve = {};
 if (!S.egenE || typeof S.egenE !== 'object') S.egenE = {};
 if (!S.prog || typeof S.prog !== 'object') S.prog = {};
+if (!S.ugeplan || typeof S.ugeplan !== 'object') S.ugeplan = {};
 if (!S.foelg || typeof S.foelg !== 'object') S.foelg = {};
 if (!S.medr || typeof S.medr !== 'object') S.medr = {};
 if (!S.under || typeof S.under !== 'object') S.under = {};
@@ -690,7 +692,7 @@ document.addEventListener('keydown', e => {
 // ---------- visninger ----------
 // Kapitler med eget forsidebillede i img/cover. De andre viser første planche.
 const COVER = new Set('akut albue bevaegelser billeddiag biokemi biomekanik blodimmun cellebiologi ernaering etikjura evidens farmakologi fod folkesundhed fordoejelse forflytning fysiologi genetik haemostase hofte hygiejne kemi klinfys knogler kredslob labteknik mikrobiologi nervesystem nuklear nyrehormon oevelser patologi psykologi ryg skulder snitanatomi straaling vitale'.split(' '));
-const COVERF = { radpraksis: 'dosis', ergopraksis: 'samtale', sygeplejeproces: 'lommekort', sygecases: 'svar', sosupraksis: 'koekken', sosudelegation: 'medregn', livetsafslutning: 'samtale', icf: 'hjemmet', vaevheling: 'skader', skadesundersoegelse: 'test', armrum: 'anatomi', sygdomsforloeb: 'undersoeg', opsporing: 'anderledes', hjaelpemidler: 'forflyt', vaevgreb: 'greb', klinundersoegelse: 'undersoeg', testpraksis: 'test', sygeplejepraksis: 'seng', aktivitetsanalyse: 'koekken', ergohaand: 'haand', ergonomi: 'skrivebord', patientcases: 'ring', undervisning: 'samtale', traeningslaere: 'program', holdtraening: 'eksamen', journalfoering: 'svar', sygeplejepraksis2: 'blod' };
+const COVERF = { radpraksis: 'dosis', ergopraksis: 'samtale', sygeplejeproces: 'lommekort', sygecases: 'svar', sosupraksis: 'koekken', sosudelegation: 'medregn', livetsafslutning: 'samtale', icf: 'hjemmet', vaevheling: 'skader', skadesundersoegelse: 'test', armrum: 'anatomi', sygdomsforloeb: 'undersoeg', opsporing: 'anderledes', hjaelpemidler: 'forflyt', vaevgreb: 'greb', klinundersoegelse: 'undersoeg', testpraksis: 'test', sygeplejepraksis: 'seng', aktivitetsanalyse: 'koekken', ergohaand: 'haand', ergonomi: 'skrivebord', patientcases: 'ring', undervisning: 'samtale', traeningslaere: 'program', idraetspraksis: 'stopur', holdtraening: 'eksamen', journalfoering: 'svar', sygeplejepraksis2: 'blod' };
 // "Mere i Origo" på forsiden: mundtlig anatomi kun til fag med anatomi som kernestof, synopsis kun til fag med holdtræning. Uden valgt studie vises begge.
 const KERNEFAG = () => S.udd && S.udd !== 'andre' && OB.KERNE?.[S.udd];
 const ANATFAG = () => !KERNEFAG() || ['fys', 'erg', 'idr', 'med', 'rad'].includes(S.udd);
@@ -856,6 +858,9 @@ const PRVCTX = () => ({ ...SAMCTX(), udd: laanFag(), L: PRV(), fag: f => (FAGN[f
 // ---------- byg et program ----------
 const PRG = () => OB.PROGRAM ? OB.PROGRAM[LANG === 'en' ? 1 : 0] : [];
 const PRGCTX = () => ({ ...SAMCTX(), L: PRG() });
+// ---------- planlæg ugen (idræt) ----------
+const UGE = () => OB.UGEPLAN ? OB.UGEPLAN[LANG === 'en' ? 1 : 0] : [];
+const UGECTX = () => ({ ...SAMCTX(), L: UGE(), P: OB.UGEPAS[LANG === 'en' ? 1 : 0], en: LANG === 'en' });
 // ---------- byg et notat ----------
 const NOT = () => OB.NOTAT ? OB.NOTAT[LANG === 'en' ? 1 : 0] : [];
 const NOTCTX = () => ({ ...PRVCTX(), L: NOT() });
@@ -891,13 +896,13 @@ const SKACTX = () => ({ ...SAMCTX(), L: SKA(), OMR: OB.SKADEOMR[LANG === 'en' ? 
 const UNDCTX = () => ({ ...SAMCTX(), L: UND(), en: LANG === 'en' });
 // ---------- forsidens tre genveje (følger studiet, se OB.FORSIDE). Alt andet ligger under Øvelser. ----------
 const oevFelter = () => { const al = (L, o) => { const n = L.filter(x => o[x.id] !== undefined).length; return n ? `${n} af ${L.length} prøvet` : ''; }, pk = x => { const p = x.split('|'); return p[LANG === 'en' ? 1 : 0] || p[0]; };
-  const fast = anatFast(), O = { samtale: [SAMT, 'samt'], program: [PRG, 'prog'], proeve: [PRV, 'proeve'], notat: [NOT, 'notat'], undersoeg: [UND, 'under'], labsvar: [LAB, 'lab'], billedtjek: [BT, 'bt'], hjemmet: [HJM, 'hjem'], anderledes: [AND, 'andet'] };
+  const fast = anatFast(), O = { uge: [UGE, 'ugeplan'], samtale: [SAMT, 'samt'], program: [PRG, 'prog'], proeve: [PRV, 'proeve'], notat: [NOT, 'notat'], undersoeg: [UND, 'under'], labsvar: [LAB, 'lab'], billedtjek: [BT, 'bt'], hjemmet: [HJM, 'hjem'], anderledes: [AND, 'andet'] };
   const naaet = h => h === 'oev/anat' ? fast ? `${fast} strukturer sidder fast` : '' : O[h] ? al(O[h][0](), S[O[h][1]]) : h === 'medregn' ? (S.medr.s || S.medr.t ? `${medSikre(S, MEDR())} af ${MEDR().length} sidder fast` : '') : KAP[h] && lessonDone(h) ? `${lessonDone(h)} af ${LES(h).length} lektioner` : '';
   const findes = h => h === 'skader' ? SKA().length : h === 'oev/anat' ? KAPS.some(k => k.r3d && kapSyn3(k)) : O[h] ? O[h][0]().length : h === 'medregn' ? MEDR().length : h.startsWith('lommekort') ? LOMME().length : KAP[h] && kapSyn(KAP[h]);
   const eget = (OB.FORSIDE || {})[S.udd], F = (eget || OB.FORSIDE?.andre || []).filter(([h]) => findes(h));
   return F.length ? `<section class="lomh" aria-labelledby="oevh"><h2 id="oevh">${eget && S.udd !== 'andre' ? 'Vigtigst på dit studie' : 'Øv dig'}</h2><div class="flg tre">${F.map(([h, b, t, u]) => `<a class="fl" href="#${h}"><img src="img/fl-${b}.svg" alt="" width="400" height="250"><b>${esc(pk(t))}</b><span>${esc(naaet(h) || pk(u))}</span></a>`).join('')}</div><a class="btn line" href="#oev">Se alle øvelser</a></section>` : ''; };
 // Alle øvelser med patienter og opgaver: [adresse, billede, navn, tekst, studier den er lavet til (tom = alle), kapitler den hører til, antal].
-const OEV = () => [['anderledes', 'img/fl-opdag.svg', 'Noget er anderledes', 'Se det, før det bliver alvorligt', ['sosu'], ['vitale', 'sygeplejepraksis2'], AND()], ['hjemmet', 'img/fl-hjemmet.svg', 'Gør hjemmet klar', 'Find det, der spænder ben', ['erg'], ['aktivitetsanalyse', 'ergonomi', 'ergohaand'], HJM()], ['billedtjek', 'img/fl-billedtjek.svg', 'Er billedet godt nok?', 'Godkend det, eller tag det om', ['rad'], ['straaling', 'billeddiag'], BT()], ['labsvar', 'img/fl-labsvar.svg', 'Find fejlen i prøvesvaret', 'Prøven, apparatet eller patienten?', ['bio'], ['labteknik', 'haemostase'], LAB()], ['medregn', 'img/fl-medregn.svg', 'Medicinregning', 'Regn en patient fra ordination til dosis', ['syg', 'sosu', 'med'], ['farmakologi', 'sygeplejepraksis'], MEDR()], ['undersoeg', 'img/fl-undersoeg.svg', 'Undersøg en patient', 'Hvad spørger og tester du?', ['fys'], ['testpraksis'], UND()], ['program', 'img/fl-program.svg', 'Byg et program', 'Hvilke øvelser vælger du?', ['fys', 'erg', 'idr'], ['traeningslaere', 'oevelser'], PRG()],
+const OEV = () => [['anderledes', 'img/fl-opdag.svg', 'Noget er anderledes', 'Se det, før det bliver alvorligt', ['sosu'], ['vitale', 'sygeplejepraksis2'], AND()], ['hjemmet', 'img/fl-hjemmet.svg', 'Gør hjemmet klar', 'Find det, der spænder ben', ['erg'], ['aktivitetsanalyse', 'ergonomi', 'ergohaand'], HJM()], ['billedtjek', 'img/fl-billedtjek.svg', 'Er billedet godt nok?', 'Godkend det, eller tag det om', ['rad'], ['straaling', 'billeddiag'], BT()], ['labsvar', 'img/fl-labsvar.svg', 'Find fejlen i prøvesvaret', 'Prøven, apparatet eller patienten?', ['bio'], ['labteknik', 'haemostase'], LAB()], ['medregn', 'img/fl-medregn.svg', 'Medicinregning', 'Regn en patient fra ordination til dosis', ['syg', 'sosu', 'med'], ['farmakologi', 'sygeplejepraksis'], MEDR()], ['undersoeg', 'img/fl-undersoeg.svg', 'Undersøg en patient', 'Hvad spørger og tester du?', ['fys'], ['testpraksis'], UND()], ['uge', 'img/fl-uge.svg', 'Planlæg ugen', 'Hvor meget træning, og hvornår?', ['idr'], ['idraetspraksis', 'traeningslaere'], UGE()], ['program', 'img/fl-program.svg', 'Byg et program', 'Hvilke øvelser vælger du?', ['fys', 'erg', 'idr'], ['traeningslaere', 'oevelser'], PRG()],
   ['dyst', 'img/fl-dyst.svg', 'Ugens dyst', 'Dit hold mod et andet, tre spørgsmål om dagen', [], [], [1]], ['samtale', 'img/fl-samtale.svg', 'Øv en samtale', 'Hvad ville du sige?', [], ['psykologi'], SAMT()], ['proeve', 'img/fl-eksamen.svg', 'Øv dig til eksamen', 'Svar højt på tid', [], [], PRV()], ['notat', 'img/fl-svar.svg', 'Byg et notat', 'Hvad hører til hvor?', [], ['journalfoering'], NOT()], ['foelg', 'img/foelg-agnete.svg', esc(FLG()[0]?.titel || ''), esc(FLG()[0]?.kort || ''), [], [], FLG()], ['skader', 'img/fl-skader.svg', 'Hyppige skader', 'Hvad er skadet, og hvorfor?', [], ['patologi', 'led', 'regioner'], SKA()], ['lommekort', 'img/fl-lommekort.svg', 'Lommekort', 'Hurtig hjælp i praktikken', [], [], LOMME()], ['kroppen', 'img/kroppen.webp', 'Kroppen i 3D', 'Skræl musklerne af, lag for lag', [], ['muskler', 'skelet', 'led'], OB.KROP ? [1] : []]].filter(x => x[6].length);
 const oevKort = ([h, b, t, k, f], fag) => `<a class="fl" href="#${h}"><img src="${b}" alt="" width="400" height="250" loading="lazy"><b>${t}</b><span>${fag ? `<i class="flf">${f.map(x => FAGN[x][LANG === 'en' ? 1 : 0]).join(', ')}</i>` : ''}${k}</span></a>`;
 // Siden Øvelser: først det, der er lavet til ens eget studie, så det fælles. Andre studiers øvelser vises kun, hvis man ikke har valgt et af studierne.
@@ -915,6 +920,7 @@ function gennemsyn(fag) {
   const A = [...DAG().map(c => ({ id: 'patient-' + c.id, n: c.id, f: c.hold.map(h => h[0]), t: c.titel, h: `<p>${esc(c.sker)}</p>${c.q.map(q => `<p><b>${esc(q.q)}</b></p><ul>${q.a.map((a, j) => `<li${j === q.r ? ' class="ja"' : ''}>${j === q.r ? '✓ ' : ''}${esc(a)}</li>`).join('')}</ul><p>${esc(q.x)}</p>`).join('')}<p><b>Husk:</b> ${esc(c.husk)}</p><ul>${c.hold.map(h => `<li><b>${esc(h[1])}:</b> ${esc(h[2])}</li>`).join('')}</ul>` })),
     ...FLG().flatMap(P => Object.entries(P.fag).map(([f, x]) => ({ id: `foelg-${P.id}-${f}`, n: 'foelg', f: [f], t: `${P.titel} · ${PRVCTX().fag(f)}`, h: `<p>${esc(P.intro)}</p><p><b>${esc(x.hvor)}</b></p><ul>${x.ting.map(t => `<li${t[2] ? ' class="ja"' : ''}>${t[2] ? '✓' : '✗'} ${esc(t[0])}<br><span class="mut">${esc(t[1])}</span></li>`).join('')}</ul>${[[P.kl11[2] + ' ' + (x.s11 || ''), x.valg11], [(x.kl15 || P.kl15)[2] + ' ' + x.s15, x.valg15]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o[1] === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o[1]]} ${esc(o[0])}<br><span class="mut">${esc(o[2])} ${esc(o[3])}</span></li>`).join('')}</ul>`).join('')}<p><b>${esc(P.vagt)}</b></p><ul>${P.vagtvalg.map(t => `<li>${t[1] ? '✓' : '✗'} ${esc(t[0])}</li>`).join('')}</ul><p>${P.husk.map(esc).join(' ')}</p>` }))),
     ...NOT().map(k => ({ id: 'notat-' + k.id, f: [k.fag], t: `Notat: ${k.navn} · ${PRVCTX().fag(k.fag)}`, h: `<p>${esc(k.hvem)}</p><ul>${k.s.map(y => `<li><b>${y[0]}</b> ${esc(y[1])}${y[2] ? `<br><span class="mut">${esc(y[2])}</span>` : ''}</li>`).join('')}</ul><p><b>✓ ${esc(k.m[0])}</b><br>${esc(k.mx)}</p>` })),
+    ...UGE().map(k => ({ id: 'uge-' + k.id, f: ['idr'], t: 'Planlæg ugen: ' + k.navn + ' · ' + k.titel, h: `<p>${esc(k.sag)} <i>${esc(k.siger)}</i></p><p>Belastning sidste uge: ${k.foer}. Mål i øvelsen: ${k.krav.maal[0]} til ${k.krav.maal[1]}.</p><p><b>Husk:</b> ${esc(k.husk)}</p>` })),
     ...PRG().map(k => ({ id: 'program-' + k.id, f: ['fys'], t: 'Program: ' + k.navn + ' · ' + k.titel, h: `<p>${esc(k.sag)} <i>${esc(k.siger)}</i></p><p><b>Tjek først:</b> ${esc(k.tjek)}</p>${[['Mål', k.maal], ['Øvelser', k.oev], ['Mængde', k.dosis], ['Ugen efter: ' + k.uge, k.just]].map(([h, A]) => `<p><b>${esc(h)}</b></p><ul>${A.map(o => `<li${o.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o.p]} ${esc(o.t)}<br><span class="mut">${esc(o.h)}</span></li>`).join('')}</ul>`).join('')}<p>${esc(k.husk)}</p>` })),
     ...AND().map(k => ({ id: 'anderledes-' + k.id, f: ['sosu'], t: 'Noget er anderledes: ' + k.navn + ' · ' + k.titel, h: `<div class="anp">${[0, 1].map(i => `<svg viewBox="0 0 720 680" style="width:100%;border-radius:12px" aria-hidden="true">${OB.ANDSCENE[k.id].b}${Object.values(OB.ANDSCENE[k.id].t).map(x => x[i]).join('')}</svg>`).join('')}</div><p>${esc(k.plejer)}</p><p><i>${esc(k.siger)}</i></p><ul>${k.ting.map(t => `<li${t.vigtig ? ' class="ja"' : ''}>${t.vigtig ? '✓' : '·'} <b>${esc(t.n)}</b> ${esc(t.h)}</li>`).join('')}</ul><p><b>Hvor meget haster det?</b></p><ul>${['Ring efter hjælp nu', 'Giv besked i dag', 'Skriv det ned, og følg med'].map((t, i) => `<li${i === k.haster ? ' class="ja"' : ''}>${i === k.haster ? '✓' : '✗'} ${t}<br>${esc(k.hv[i])}</li>`).join('')}</ul><p><b>Besked</b></p><ul>${k.besked.map(o => `<li${o.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o.p]} ${esc(o.t)}<br>${esc(o.h)}</li>`).join('')}</ul><p>${esc(k.slut)}</p><p><b>Husk:</b> ${esc(k.husk)}</p>` })),
     ...HJM().map(k => ({ id: 'hjemmet-' + k.id, f: ['erg'], t: 'Hjemmebesøg: ' + k.navn + ' · ' + k.titel, h: `<svg viewBox="0 0 720 680" style="width:100%;max-width:340px;border-radius:12px" aria-hidden="true">${OB.HJEMSCENE[k.scene].b}${Object.values(OB.HJEMSCENE[k.scene].t).map(x => x[0]).join('')}</svg><p>${esc(k.sag)}</p><p><i>${esc(k.maal)}</i></p>${k.ting.map(t => `<p><b>${esc(t.n)}</b>${t.vigtig ? '' : ' (kan blive)'}<br>${esc(t.h)}</p>${t.valg.length ? `<ul>${t.valg.map(o => `<li${o.p === 2 ? ' class="ja"' : ''}>${['✗', '~', '✓'][o.p]} ${esc(o.t)}<br>${esc(o.h)}</li>`).join('')}</ul>` : ''}`).join('')}<p><b>Husk:</b> ${esc(k.husk)}</p>` })),
@@ -967,7 +973,7 @@ const dagAntal = () => Object.keys(S.sager).length;
 function dagSag(ekstra) {
   const L = DAG(), i = Math.floor(Date.parse(dayStr() + 'T12:00:00Z') / 864e5) % L.length;
   if (!ekstra && S.dagens.d === dayStr()) { const x = L.find(c => c.id === S.dagens.id); if (x) return x; }
-  const u = laanFag(), G = u && u !== 'andre' ? [L.filter(c => c.hold[0][0] === u), L.filter(c => c.hold[0][0] !== u && c.hold.some(h => h[0] === u))] : [L], M = G.flat();
+  const u = S.udd, G = u && u !== 'andre' ? [L.filter(c => c.hold[0][0] === u), u === 'idr' ? L.filter(c => c.hold[0][0] === 'fys') : L.filter(c => c.hold[0][0] !== u && c.hold.some(h => h[0] === u))] : [L], M = G.flat(); // idræt fortsætter med fysioterapiens, når egne er brugt
   for (const g of G) for (let n = 0; n < g.length; n++) { const c = g[(i + n) % g.length]; if (!S.sager[c.id]) return c; }
   return M[(i + (ekstra ? 1 + Math.floor(Math.random() * (M.length - 1)) : 0)) % M.length];
 }
@@ -978,10 +984,10 @@ function forsideValg() {
   const c = dagSag(), klar = dagKlar(), idag = dayStr(), dg = d => Math.round((new Date(idag + 'T12:00:00') - new Date(d + 'T12:00:00')) / 864e5);
   const foer = S.days.filter(d => d < idag).sort().pop(), vaek = foer && !S.days.includes(idag) ? dg(foer) : 0, ny = !S.days.length && !dagAntal();
   const eks = S.eksamen ? -dg(S.eksamen) : null, n = dagRep().length, fag = S.udd && S.udd !== 'andre';
-  const P = { type: 'patient', ey: ny ? 'Din første patient' : 'Dagens patient', bil: ansigt('dagens', c.id, 'stor'), h: c.titel, p: c.sker, knap: 'Mød patienten', href: '#dagens', note: n ? `Bagefter: ${n} spørgsmål, du er ved at glemme. I alt ca. ${2 + Math.ceil(n / 2)} minutter.` : 'Ca. 2 minutter.' };
+  const P = { type: 'patient', ey: S.udd === 'idr' ? ny ? 'Din første case' : 'Dagens case' : ny ? 'Din første patient' : 'Dagens patient', bil: ansigt('dagens', c.id, 'stor'), h: c.titel, p: c.sker, knap: S.udd === 'idr' ? 'Åbn casen' : 'Mød patienten', href: '#dagens', note: n ? `Bagefter: ${n} spørgsmål, du er ved at glemme. I alt ca. ${2 + Math.ceil(n / 2)} minutter.` : 'Ca. 2 minutter.' };
   // Eksamen: en case fra dit fag, du ikke har prøvet, eller den, det gik dårligst med.
   let E = null; if (fag && eks !== null && eks >= 1 && eks <= 14) {
-    const m = PRV().filter(x => x.fag === laanFag()), x = m.find(y => S.proeve[y.id] === undefined) || [...m].sort((q, w) => S.proeve[q.id] - S.proeve[w.id])[0];
+    const m = PRV().filter(x => x.fag === S.udd), x = m.find(y => S.proeve[y.id] === undefined) || [...m].sort((q, w) => S.proeve[q.id] - S.proeve[w.id])[0];
     if (x) E = { type: 'eksamen', ey: `${eks} ${eks === 1 ? 'dag' : 'dage'} til eksamen`, bil: ansigt('proeve', x.id, 'stor'), h: x.titel, p: x.sag, knap: 'Øv en eksamenscase', href: `#proeve/${x.id}`, note: 'Ca. 8 minutter. Du svarer højt på tid.' };
   }
   // Holdet (holdkode): den mundtlige anatomi er det vigtigste frem til eksamen. Punkterne tælles ud fra S.ek.krav, se eksamenkrav.js.
@@ -1013,7 +1019,7 @@ function dagens(ekstra, ven) {
   const c = ven || dagSag(ekstra), rep = ekstra ? [] : dagRep(), foer = dagKlar() && !ekstra, [lk, ln] = mitLek(c.lek) || ['', 0], les = lk ? LES(lk)[ln] : null;
   const eget = c.hold.find(h => h[0] === S.udd), hold = eget ? [eget, ...c.hold.filter(h => h !== eget)] : c.hold;
   const quiz = c.q.map((q, n) => ({ ...q, kick: n ? 'Og hvad så?' : 'Hvad tror du?', fid: `d:${c.id}:${n}`, kap: lk })).concat(rep.map(k => ({ q: k.q, html: true, a: [k.a, ...shuf(k.d).slice(0, 3)], r: 0, x: k.x, kick: 'Det her er du ved at glemme', kid: k.id, fid: k.id, kap: (k.kaps || [])[0] })));
-  const kort = [{ k: 'info', fag: ekstra ? 'Én patient til' : 'Dagens patient', h: c.titel, p: esc(c.sker), ans: ansigt('dagens', c.id, 'stor') }, { k: 'quiz', n: 0 }, { k: 'quiz', n: 1 },
+  const kort = [{ k: 'info', fag: S.udd === 'idr' ? 'Dagens case' : ekstra ? 'Én patient til' : 'Dagens patient', h: c.titel, p: esc(c.sker), ans: ansigt('dagens', c.id, 'stor') }, { k: 'quiz', n: 0 }, { k: 'quiz', n: 1 },
     { k: 'info', h: 'Husk det her', p: esc(c.husk), liste: hold.map(h => `<b class="hf hf-${h[0]}">${esc(h[1])}${h === eget ? ' · dit fag' : ''}</b><br>${esc(h[2])}`) }, ...rep.map((_, n) => ({ k: 'quiz', n: n + 2 }))];
   TRACK('lektion_start', ven ? 'ven' : 'dagens'); let gemt = false;
   kortvis({ app, id: 'dagens', luk: 'hjem', src, esc, swipe, shuf, toast, titel: p => OB.PLANCHER[p]?.t || '', l: { kort, quiz }, meld: (nr, h) => feedback({ nr, h: h === c.titel ? h : `${c.titel}, ${h}` }),
@@ -1197,7 +1203,7 @@ function feedback(fejl) {
 function velkomst(tving) {
   let set = false; try { set = localStorage.getItem('origo-velkommen') === '1'; } catch (e) { }
   if (tving) { studieDialog(false); return; }
-  if (set || S.udd || /^#(gennemsyn|kroppen|medregn|undersoeg|labsvar|billedtjek|hjemmet|anderledes|foelg|lommekort|samtale|proeve|program|skader|dyst\/kode|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
+  if (set || S.udd || /^#(gennemsyn|kroppen|medregn|undersoeg|labsvar|billedtjek|hjemmet|anderledes|foelg|lommekort|samtale|proeve|program|uge|skader|dyst\/kode|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
   studieDialog(true);
 }
 
@@ -1941,7 +1947,8 @@ let SIDX = null;
 function fastIdx() {
   if (SIDX && SIDX.udd === S.udd) return SIDX;
   const a = [];
-  if (mitFag(['fys', 'erg'])) for (const k of PRG()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk + ' ' + k.oev.map(o => o.t).join(' ')), go: '#program/' + k.id });
+  if (S.udd === 'idr') for (const k of UGE()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk), go: '#uge/' + k.id });
+  if (mitFag(['fys', 'erg', 'idr'])) for (const k of PRG()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk + ' ' + k.oev.map(o => o.t).join(' ')), go: '#program/' + k.id });
   for (const x of NOT().filter(x => mitFag(x.fag))) a.push({ g: 'Træning', t: `${LANG === 'en' ? 'Build a note' : 'Byg et notat'}: ${x.navn}`, sub: PRVCTX().fag(x.fag), b: plain(x.hvem), go: '#notat/' + x.id });
   for (const P of FLG()) a.push({ g: 'Træning', t: P.titel, sub: P.navn, b: plain(P.intro + ' ' + P.husk.join(' ')), go: '#foelg' });
   if (mitFag('sosu')) for (const k of AND()) a.push({ g: 'SOSU', t: k.titel, sub: k.navn, b: plain(k.plejer + ' ' + k.husk + ' ' + k.ting.map(t => t.h).join(' ')), go: '#anderledes/' + k.id });
@@ -2079,7 +2086,7 @@ function route() {
   flushNote?.(); lb.hidden = true; $('#acc')?.remove();
   const h = location.hash.slice(1) || 'hjem';
   const kv = h.endsWith('/kort'), les = parseLesson(kv ? h.slice(0, -5) : h), kap = kapSyn(KAP[h]) ? KAP[h] : null;
-  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') || h.startsWith('egeneksamen') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h.startsWith('dyst') || h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h.startsWith('samtale') || h.startsWith('foelg') || h.startsWith('notat') || h.startsWith('proeve') || h.startsWith('program') || h.startsWith('kroppen') || h.startsWith('medregn') || h.startsWith('undersoeg') || h.startsWith('labsvar') || h.startsWith('billedtjek') || h.startsWith('hjemmet') || h.startsWith('anderledes') || h === 'gennemsyn' ? 'hjem' : h;
+  const sec = les || kap || h === 'fag' ? 'laer' : h.startsWith('eks') || h === 'synopsis' || h.startsWith('mundtlig') ? 'eksamen' : h.startsWith('filer') || h.startsWith('egeneksamen') ? 'noter' : h.startsWith('opslag') ? 'opslag' : h.startsWith('tutor') ? 'tutor' : h.startsWith('grupper') ? 'noter' : h.startsWith('dyst') || h === 'overblik' || h.startsWith('dagens') || h.startsWith('lommekort') || h.startsWith('samtale') || h.startsWith('foelg') || h.startsWith('notat') || h.startsWith('proeve') || h.startsWith('program') || h === 'uge' || h.startsWith('uge/') || h.startsWith('kroppen') || h.startsWith('medregn') || h.startsWith('undersoeg') || h.startsWith('labsvar') || h.startsWith('billedtjek') || h.startsWith('hjemmet') || h.startsWith('anderledes') || h === 'gennemsyn' ? 'hjem' : h;
   $$('nav.main a').forEach(a => { if (a.dataset.r === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (les) (kv ? lessonKort : lesson)(les[0], les[1]);
   else if (kap) { TRACK('kapitel_aabnet', h); chapter(h); }
@@ -2088,6 +2095,7 @@ function route() {
   else if (DAG() && (h === 'dagens' || h.startsWith('dagens/'))) { const ven = DAG().find(c => c.id === h.slice(7)); dagens(h === 'dagens/ekstra', ven); }
   else if (h === 'lommekort' || h.startsWith('lommekort/')) lommekort(h.slice(10));
   else if (h === 'program' || h.startsWith('program/')) program(PRGCTX(), h.slice(8));
+  else if (UGE().length && (h === 'uge' || h.startsWith('uge/'))) ugeplan(UGECTX(), h.slice(4));
   else if (h === 'kroppen' || h.startsWith('kroppen/')) krop(KRPCTX(), h.slice(8));
   else if (h === 'medregn' || h.startsWith('medregn/')) medregn(MEDCTX(), h.slice(8));
   else if (h === 'anderledes' || h.startsWith('anderledes/')) anderledes(ANDCTX(), h.slice(11));
@@ -2096,7 +2104,7 @@ function route() {
   else if (h === 'labsvar' || h.startsWith('labsvar/')) labsvar(LABCTX(), h.slice(8));
   else if (SKA().length && (h === 'skader' || h.startsWith('skader/'))) skader(SKACTX(), h.slice(7));
   else if (h === 'undersoeg' || h.startsWith('undersoeg/')) undersoeg(UNDCTX(), h.slice(10));
-  else if (h === 'proeve' || h.startsWith('proeve/')) proeve(PRVCTX(), h.slice(7));
+  else if (h === 'proeve' || h.startsWith('proeve/')) proeve({ ...PRVCTX(), udd: S.udd }, h.slice(7));
   else if (h === 'egeneksamen' || h.startsWith('egeneksamen/')) egenEksamen({ ...SAMCTX(), filTekst }, h.slice(12));
   else if (h === 'samtale' || h.startsWith('samtale/')) samtale(SAMCTX(), h.slice(8));
   else if (/^gennemsyn(\/\w+)?$/.test(h) && DAG()) gennemsyn(h === 'gennemsyn/medregn' || PRV().some(x => x.fag === h.split('/')[1]) ? h.split('/')[1] : '');

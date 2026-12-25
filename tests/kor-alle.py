@@ -78,8 +78,8 @@ try:
             ok(f'[{lang}] Eksamenscases er hele', not prv, str(prv))
             cov = pg.evaluate("[...document.querySelectorAll('img.th')].map(i=>i.getAttribute('src'))")
             ok(f'[{lang}] Kapitelbilleder findes', all(os.path.exists(x) for x in cov), str(cov))
-            ok(f'[{lang}] Hvert studie har mindst 5 patienter med hovedrollen', pg.evaluate("Object.keys(OB.KERNE).every(u=>OB.DAGENS[0].filter(c=>c.hold[0][0]===(OB.LAAN[u]||u)).length>=5)"))
-            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg','labsvar','billedtjek','hjemmet','anderledes','skader'].includes(h)||['oev/anat','lommekort'].includes(h)||OB.KERNE[u]?.includes(h)]))")
+            ok(f'[{lang}] Hvert studie har mindst 5 patienter med hovedrollen', pg.evaluate("Object.keys(OB.KERNE).every(u=>OB.DAGENS[0].filter(c=>c.hold[0][0]===u).length>=5)"))
+            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg','labsvar','billedtjek','hjemmet','anderledes','skader','uge'].includes(h)||['oev/anat','lommekort'].includes(h)||OB.KERNE[u]?.includes(h)]))")
             fe = [x for x in fs if x[3] != 3 or x[4] != 4 or not x[5] or not os.path.exists(f'img/fl-{x[2]}.svg')]
             ok(f'[{lang}] Studiernes forsidefelter findes', len(fs) == 27 and not fe, str(fe))
             prg = pg.evaluate("OB.PROGRAM.flatMap(L=>L.map(x=>x.oev.length===6&&x.oev.filter(o=>o.p===2).length>=3&&[x.maal,x.dosis,x.just].every(a=>a.length===3&&a.filter(b=>b.p===2).length===1&&a.every(b=>b.t&&b.h))&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
@@ -119,8 +119,8 @@ try:
             ok(f'[{lang}] Medicinregning: facit godtages, og fejlsvar afvises', not med, str(med[:4]))
             sam = pg.evaluate("OB.SAMTALER.flatMap(L=>L.map(s=>{const m=/^(.+)-(\\d+)$/.exec(s.lek);return s.titel&&s.hvem&&s.hvor&&s.raad.length===3&&s.bag&&s.teori&&s.sikker&&s.ture.length===3&&s.ture.every(t=>t.siger&&t.svar.length===3&&t.svar.some(a=>a.p===2)&&t.svar.every(a=>a.t&&a.r&&a.h))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:s.id})).filter(Boolean)")
             ok(f'[{lang}] Samtaler er hele', not sam, str(sam))
-            dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===84?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
-            ok(f'[{lang}] Dagens patient: 84 hele cases med gyldige lektioner', not dag, str(dag))
+            dag = pg.evaluate("OB.DAGENS.flatMap((L,i)=>[L.length===92?0:'antal '+L.length,...L.map(c=>{const m=/^(.+)-(\\d+)$/.exec(c.lek);return c.titel&&c.sker&&c.husk&&c.hold.length>=3&&c.hold.every(h=>h[1]&&h[2])&&c.q.length===2&&c.q.every(q=>q.q&&q.x&&q.r===0&&new Set(q.a).size===4&&q.a.every(Boolean))&&OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]?0:c.id+' '+i})]).filter(Boolean)")
+            ok(f'[{lang}] Dagens patient: 92 hele cases med gyldige lektioner', not dag, str(dag))
             nt = pg.evaluate("OB.NOTAT.flatMap(L=>L.map(x=>x.s.map(y=>y[0]).join('')==='SSOVMPUEX'&&x.s.every(y=>y[1])&&x.s[8][2]&&x.m.length===3&&x.mx&&x.navn&&x.hvem&&x.a?0:x.id)).filter(Boolean)")
             ok(f'[{lang}] Byg et notat er helt', not nt and pg.evaluate("OB.NOTAT[0].length") == 21, str(nt))
             flg = pg.evaluate("OB.FOELG.flatMap(L=>L.flatMap(P=>[P.kl11.length===3&&P.kl15.length===3&&P.slut.length===4&&P.vagtvalg.filter(x=>x[1]).length===3?0:P.id,...Object.entries(P.fag).map(([f,x])=>x.job&&x.hvor&&x.s15&&x.ting.length===5&&x.ting.filter(t=>t[2]).length===2&&['valg11','valg15'].every(k=>x[k].map(v=>v[1]).join()==='2,1,0'&&x[k].every(v=>v.length===4&&v.every(y=>y!==undefined&&y!=='')))?0:f)])).filter(Boolean)")
@@ -153,7 +153,7 @@ try:
                 if fik != ventet: fs.append(f'{navn}: {fik}')
             pg.evaluate("g=>{if(g)localStorage.oevebord2=g;else localStorage.removeItem('oevebord2')}", gemt); pg.reload(); pg.wait_for_timeout(400)
             ok(f'[{lang}] Forsiden viser det rigtige i seks situationer', not fs, str(fs))
-            an = pg.evaluate("""async()=>{const f=[],A=OB.ANSIGT||{};for(const c of OB.DAGENS[0])if(!(A.dagens||{})[c.id]&&!['skaevt','stuen','kontrol'].includes(c.id))f.push('dagens '+c.id);for(const [t,l] of [['samtale',OB.SAMTALER],['program',OB.PROGRAM],['proeve',OB.PROEVE]])for(const x of l[0])if(!(A[t]||{})[x.id]&&x.id!=='b-vej'&&x.id!=='b-urin')f.push(t+' '+x.id);for(const u of new Set([...Object.values(A).flatMap(o=>Object.values(o)).map(n=>'img/a-'+n+'.svg'),...Object.values(OB.LOMMEB||{}).map(n=>'img/fl-'+n+'.svg')])){const r=await fetch(u);if(!r.ok)f.push(u)}return f}""")
+            an = pg.evaluate("""async()=>{const f=[],A=OB.ANSIGT||{};for(const c of OB.DAGENS[0])if(!(A.dagens||{})[c.id]&&!['skaevt','stuen','kontrol'].includes(c.id))f.push('dagens '+c.id);for(const [t,l] of [['samtale',OB.SAMTALER],['program',OB.PROGRAM],['proeve',OB.PROEVE],['uge',OB.UGEPLAN]])for(const x of l[0])if(!(A[t]||{})[x.id]&&x.id!=='b-vej'&&x.id!=='b-urin')f.push(t+' '+x.id);for(const u of new Set([...Object.values(A).flatMap(o=>Object.values(o)).map(n=>'img/a-'+n+'.svg'),...Object.values(OB.LOMMEB||{}).map(n=>'img/fl-'+n+'.svg')])){const r=await fetch(u);if(!r.ok)f.push(u)}return f}""")
             ok(f'[{lang}] Alle opdigtede personer har et ansigt, og billederne findes', not an, str(an[:6]))
             en = pg.evaluate("Object.entries(OB.LEKTIONER).filter(([id,l])=>Array.isArray(l)&&OB.LEKTIONER_EN&&OB.LEKTIONER_EN[id]&&OB.LEKTIONER_EN[id].length!==l.length).map(x=>x[0])")
             ok(f'[{lang}] Engelske lektioner har samme antal som danske', not en, str(en))
@@ -252,8 +252,8 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             vf += [] if len(H) == 10 else [f'{s} {len(H)} kort']; c.close()
         ok('Velkomstsidens kort åbner den rigtige øvelse med det samme', not vf, str(vf))
         c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'andre'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
-        x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle femten øvelser på engelsk', pg.locator('.ovp a').count() == 14 and pg.locator('a.dybj').count() == 1 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
-        EGNE = {'fys': {'undersoeg', 'program'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'idr': {'program'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
+        x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle seksten øvelser på engelsk', pg.locator('.ovp a').count() == 15 and pg.locator('a.dybj').count() == 1 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
+        EGNE = {'fys': {'undersoeg', 'program'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'idr': {'program', 'uge'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
         for u, vil in EGNE.items():
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#oev'); pg.wait_for_selector('.ovp')
             har = pg.evaluate("Object.fromEntries([...document.querySelectorAll('.ovm')].filter(m=>m.querySelector('.ovp')).map(m=>[m.querySelector('h2').innerText,[...m.querySelectorAll('.ovp a')].map(a=>a.hash.slice(1))]))")
@@ -312,6 +312,22 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
                     if y > 420 or k.get_attribute('href') != vent or pg.evaluate('document.documentElement.scrollWidth') > 360: fd.append(f'{u}/{lang}/{h}: {y}')
                 c.close()
         ok('Ugens dyst står øverst på forsiden og under Øvelser for alle studier', not fd, str(fd))
+        # Planlæg ugen: alle uger kan løses, forslaget holder, og øvelsen kan spilles på begge sprog
+        for lang in ('da', 'en'):
+            c = b.new_context(viewport={'width': 360, 'height': 780}, service_workers='block'); pg = c.new_page(); er = []; pg.on('pageerror', lambda e: er.append(str(e)))
+            pg.goto(U + 'sw.js'); pg.evaluate("l=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog',l);localStorage.setItem('oevebord2',JSON.stringify({udd:'idr'}))}", lang); pg.goto(U + 'app.html#uge'); pg.wait_for_selector('.ugp .lom')
+            F = pg.evaluate("async()=>{const m=await import('./ugeplan.js?v=1'),P=OB.UGEPAS[0];return OB.UGEPLAN[0].map(x=>[x.id,m.forslag(x,P)]).map(([i,W])=>{const x=OB.UGEPLAN[0].find(y=>y.id===i),r=W&&m.tjekUge(x,W,P);return [i,W,!!r&&r.ok===r.R.length&&Object.entries(x.fast).every(([d,k])=>W[d]===k)]})}")
+            txt = pg.inner_text('#app'); bred = []
+            for i, W, holder in F:
+                pg.goto(U + f'app.html?{i}#uge/{i}'); pg.wait_for_selector('#ugN'); txt += pg.inner_text('#app'); pg.click('#ugN')
+                for d in range(7):
+                    if pg.locator(f'[data-d="{d}"]').is_disabled(): continue
+                    pg.click(f'[data-d="{d}"]'); pg.click(f'[data-p="{W[d]}"]')
+                bred.append(pg.evaluate('document.documentElement.scrollWidth')); pg.click('#ugN'); pg.wait_for_selector('.ugr'); txt += pg.inner_text('#app'); holder = holder and pg.locator('.ugr .nej').count() == 0
+                if not holder: er.append(i)
+            ok(f'[{lang}] Planlæg ugen: seks uger kan løses og giver fuldt point', len(F) == 6 and not er and max(bred) <= 360 and pg.evaluate("Object.values(JSON.parse(localStorage.oevebord2).ugeplan).join()") == ','.join(['100'] * 6), f'{er} {bred}')
+            if lang == 'en': ok('[en] Planlæg ugen er på engelsk', not re.search('[æøåÆØÅ]', txt), str(re.findall('.*[æøåÆØÅ].*', txt)[:3]))
+            c.close()
         # Forsiderne: fire kapitler og tre genveje med hver sit billede, og kun de eksamensredskaber, der hører til studiet
         ff = []
         for u in ('fys', 'syg', 'sosu', 'erg', 'idr', 'med', 'rad', 'bio', 'andre'):

@@ -6,7 +6,7 @@ const EMNER = [
   ['alt', 'Krop og bevægelse, blandet|Body and movement, mixed', ['muskler', 'led', 'regioner', 'nerverkar', 'skelet', 'spinalnerver', 'fysiologi', 'kredslob', 'nervesystem', 'biomekanik', 'traeningslaere', 'oevelser']],
   ['anat', 'Anatomi|Anatomy', ['muskler', 'led', 'regioner', 'nerverkar', 'skelet', 'spinalnerver', 'stamme', 'baevsener']],
   ['fys', 'Fysiologi|Physiology', ['fysiologi', 'kredslob', 'nervesystem', 'klinfys', 'cellebiologi', 'nyrehormon', 'fordoejelse']],
-  ['traen', 'Træning og biomekanik|Training and biomechanics', ['biomekanik', 'traeningslaere', 'oevelser', 'holdtraening']],
+  ['traen', 'Træning og biomekanik|Training and biomechanics', ['biomekanik', 'traeningslaere', 'oevelser', 'holdtraening', 'idraetspraksis']],
   ['syg', 'Sygdom og akut hjælp|Disease and emergency care', ['patologi', 'mikrobiologi', 'farmakologi', 'akut', 'hygiejne']]
 ];
 const FEJL = { ai_login: ['Log ind først.', 'Log in first.'], dyst_ukendt: ['Koden findes ikke. Tjek den, og prøv igen.', 'The code does not exist. Check it and try again.'], dyst_slut: ['Den dyst er slut.', 'That contest is over.'], dyst_fuld: ['Holdet er fuldt. Prøv det andet hold.', 'The team is full. Try the other team.'], dyst_for_mange: ['Du kan højst have fem dyster i gang.', 'You can have at most five contests running.'], dyst_lukket: ['Den dag er lukket. Se dagens spørgsmål.', 'That day is closed. See today\'s questions.'], dyst_ikke_med: ['Du er ikke med i den dyst.', 'You are not in that contest.'], ikke_ejer: ['Det kan kun den, der har lavet dysten.', 'Only the person who made the contest can do that.'] };

@@ -45,3 +45,6 @@ Formål: en underviser eller praktiserende fagperson skal godkende indholdet, f�
 - **Skadesundersøgelse og klinisk ræsonnering (CXII, data/skadesundersoegelse.js)** – akut skade (C-ABCDE, 112), hypotetisk-deduktiv ræsonnering og undersøgelsens dele. Egne tekster; emner inspireret af en dansk lærebog om sportsskader. Bør gennemses af fysioterapeut-underviser. Ikke fagligt gennemgået.
 
 - **Armens rum og passager (CXIII, data/armrum.js)** – lagdeling, aksillen, firkantede/trekantede rum, spatium subdeltoideum, håndens loger og tabatièren. Egne tekster; emner inspireret af en dansk dissektionsvejledning. Bør gennemses af anatomi-underviser. Ikke fagligt gennemgået.
+
+- **Test, plan og sikker idræt (CXIV, data/idraetspraksis.js)** – test, belastning (anstrengelse × minutter), sæsonplan, energi/væske/REDs, hjernerystelse, hjerte og knæ. Kilder står øverst i filen. Bør gennemses af en underviser i idræt og en læge (REDs, hjernerystelse, hedeslag). Ikke fagligt gennemgået.
+- **Idræt: otte personer (data/dagens.js, id i-…), seks eksamenscases (data/proeve.js) og øvelsen Planlæg ugen (data/ugeplan.js)** – målene for ugens belastning er valgt til øvelsen og er ikke anbefalinger. Bør gennemses af en underviser i idræt. Ikke fagligt gennemgået.
