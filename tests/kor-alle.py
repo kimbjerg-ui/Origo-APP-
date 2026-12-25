@@ -256,7 +256,7 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         ok('Velkomstsidens kort åbner den rigtige øvelse med det samme', not vf, str(vf))
         c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'andre'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
         x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle seksten øvelser på engelsk', pg.locator('.ovp a').count() == 15 and pg.locator('a.dybj').count() == 1 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
-        EGNE = {'fys': {'undersoeg', 'program'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'idr': {'program', 'uge'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
+        EGNE = {'fys': {'undersoeg', 'program', 'uge'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'idr': {'program', 'uge'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
         for u, vil in EGNE.items():
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#oev'); pg.wait_for_selector('.ovp')
             har = pg.evaluate("Object.fromEntries([...document.querySelectorAll('.ovm')].filter(m=>m.querySelector('.ovp')).map(m=>[m.querySelector('h2').innerText,[...m.querySelectorAll('.ovp a')].map(a=>a.hash.slice(1))]))")
@@ -319,7 +319,7 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         for lang in ('da', 'en'):
             c = b.new_context(viewport={'width': 360, 'height': 780}, service_workers='block'); pg = c.new_page(); er = []; pg.on('pageerror', lambda e: er.append(str(e)))
             pg.goto(U + 'sw.js'); pg.evaluate("l=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog',l);localStorage.setItem('oevebord2',JSON.stringify({udd:'idr'}))}", lang); pg.goto(U + 'app.html#uge'); pg.wait_for_selector('.ugp .lom')
-            F = pg.evaluate("async()=>{const m=await import('./ugeplan.js?v=1'),P=OB.UGEPAS[0];return OB.UGEPLAN[0].map(x=>[x.id,m.forslag(x,P)]).map(([i,W])=>{const x=OB.UGEPLAN[0].find(y=>y.id===i),r=W&&m.tjekUge(x,W,P);return [i,W,!!r&&r.ok===r.R.length&&Object.entries(x.fast).every(([d,k])=>W[d]===k)]})}")
+            F = pg.evaluate("async()=>{const m=await import('./ugeplan.js?v=3'),P=OB.UGEPAS[0];return OB.UGEPLAN[0].map(x=>[x.id,m.forslag(x,P)]).map(([i,W])=>{const x=OB.UGEPLAN[0].find(y=>y.id===i),r=W&&m.tjekUge(x,W,P);return [i,W,!!r&&r.ok===r.R.length&&Object.entries(x.fast).every(([d,k])=>W[d]===k)]})}")
             txt = pg.inner_text('#app'); bred = []
             for i, W, holder in F:
                 pg.goto(U + f'app.html?{i}#uge/{i}'); pg.wait_for_selector('#ugN'); txt += pg.inner_text('#app'); pg.click('#ugN')
@@ -328,7 +328,11 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
                     pg.click(f'[data-d="{d}"]'); pg.click(f'[data-p="{W[d]}"]')
                 bred.append(pg.evaluate('document.documentElement.scrollWidth')); pg.click('#ugN'); pg.wait_for_selector('.ugr'); txt += pg.inner_text('#app'); holder = holder and pg.locator('.ugr .nej').count() == 0
                 if not holder: er.append(i)
-            ok(f'[{lang}] Planlæg ugen: seks uger kan løses og giver fuldt point', len(F) == 6 and not er and max(bred) <= 360 and pg.evaluate("Object.values(JSON.parse(localStorage.oevebord2).ugeplan).join()") == ','.join(['100'] * 6), f'{er} {bred}')
+            ok(f'[{lang}] Planlæg ugen: otte uger kan løses og giver fuldt point', len(F) == 8 and not er and max(bred) <= 360 and pg.evaluate("Object.values(JSON.parse(localStorage.oevebord2).ugeplan).join()") == ','.join(['100'] * 8), f'{er} {bred}')
+            # Min egen uge: gem et pas og en hviledag, slet igen, og hold fast efter genindlæsning
+            pg.goto(U + 'app.html?eg#uge/min'); pg.wait_for_selector('#egG'); aaben = pg.locator('.egh[open]').count(); laast = pg.locator('#egG').is_disabled(); pg.click('[data-k="loeb"]'); pg.fill('#egM', '700'); pg.click('[data-r="4"]'); laast = laast and pg.locator('#egG').is_disabled(); pg.fill('#egM', '45'); knap = pg.inner_text('#egG'); txt += pg.inner_text('#app'); pg.click('#egG'); pg.wait_for_selector('.egl li')
+            pg.click('[data-u="-7"]'); pg.click('#egH'); pg.wait_for_selector('.egl li'); txt += pg.inner_text('#app'); br = pg.evaluate('document.documentElement.scrollWidth'); pg.reload(); pg.wait_for_selector('.egl li'); gemt = pg.evaluate("Object.values(JSON.parse(localStorage.oevebord2).traening).map(a=>a[0].join()).sort().join('|')"); lukket = pg.locator('.egh[open]').count() == 0; pg.click('.egl [data-x]')
+            ok(f'[{lang}] Min egen uge: vejleder, regner, gemmer og sletter', aaben == 1 and laast and '= 180' in knap and gemt == 'hvile,0,0|loeb,45,4' and lukket and pg.locator('.egl').count() == 0 and br <= 360 and not er, f'{aaben} {laast} {knap} {gemt} {lukket} {br} {er}')
             if lang == 'en': ok('[en] Planlæg ugen er på engelsk', not re.search('[æøåÆØÅ]', txt), str(re.findall('.*[æøåÆØÅ].*', txt)[:3]))
             c.close()
         # Forsiderne: fire kapitler og tre genveje med hver sit billede, og kun de eksamensredskaber, der hører til studiet

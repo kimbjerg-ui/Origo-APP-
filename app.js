@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=71';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=99';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=100';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt, tjekKode } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -13,7 +13,8 @@ import { samtale, samtaleNaeste } from './samtale.js?v=3';
 import { proeve, proeveNaeste } from './proeve.js?v=4';
 import { egenEksamen } from './egeneksamen.js?v=1';
 import { program, progNaeste } from './program.js?v=2';
-import { ugeplan } from './ugeplan.js?v=1';
+import { ugeplan } from './ugeplan.js?v=3';
+import { egenUge } from './egenuge.js?v=2';
 import { medregn, medSikre } from './medregn.js?v=5';
 import { undersoeg } from './undersoeg.js?v=1';
 import { skader } from './skader.js?v=1';
@@ -161,6 +162,7 @@ if (!S.proeve || typeof S.proeve !== 'object') S.proeve = {};
 if (!S.egenE || typeof S.egenE !== 'object') S.egenE = {};
 if (!S.prog || typeof S.prog !== 'object') S.prog = {};
 if (!S.ugeplan || typeof S.ugeplan !== 'object') S.ugeplan = {};
+if (!S.traening || typeof S.traening !== 'object' || Array.isArray(S.traening)) S.traening = {};
 if (!S.foelg || typeof S.foelg !== 'object') S.foelg = {};
 if (!S.medr || typeof S.medr !== 'object') S.medr = {};
 if (!S.under || typeof S.under !== 'object') S.under = {};
@@ -408,6 +410,7 @@ function privatliv() {
   <tr><td>Egne filer</td><td>Teksten fra dine filer (ikke billeder)</td><td>At du kan læse, søge og lave kort ud fra dem på alle enheder</td><td>Aftale</td><td>Supabase (EU)</td><td>Til du sletter filen eller profilen. Tekst, du ikke har ændret i 12 måneder, slettes automatisk.</td></tr>
   <tr><td>AI-kort</td><td>Tekst fra den fil, du vælger (aldrig billeder)</td><td>At lave kortforslag, når du beder om det</td><td>Aftale</td><td>Anthropic (USA)</td><td>Teksten sendes via en funktion hos Supabase til Anthropic. Anthropic opbevarer efter deres egne vilkår og bruger den ikke til at træne modeller.</td></tr>
   <tr><td>Studiegrupper</td><td>Kaldenavn, de tal du vælger at dele, og det du selv deler (kort, noter, filtekst, quiz-point)</td><td>At læse sammen med dem, du selv inviterer</td><td>Aftale. Det, du deler, deler du af eget initiativ, og du kan altid vælge det fra eller forlade gruppen.</td><td>Supabase (EU) og de andre i gruppen</td><td>Din fremgang fjernes, når du forlader gruppen eller sletter profilen. Delt materiale bliver i gruppen, til ejeren sletter det.</td></tr>
+  <tr><td>Min egen uge</td><td>Den træning, du selv skriver: slags, minutter og hvor hårdt det føltes</td><td>At vise din egen belastning uge for uge</td><td>Aftale. Det er frivilligt, og du kan slette det hele på siden.</td><td>Din browser og, hvis du er logget ind, Supabase (EU). Ingen andre brugere kan se det.</td><td>Et halvt år, til du sletter det, eller til du sletter din profil</td></tr>
   <tr><td>Ugens dyst</td><td>Kaldenavn, hold, dine svar og point</td><td>At vise holdenes stilling og din egen fremgang</td><td>Aftale. Det er frivilligt, og du kan forlade dysten når som helst.</td><td>Supabase (EU). Alle i dysten ser holdenes stilling. Spillerne lige over og under dig ser dit kaldenavn, dit hold og dine point.</td><td>Til du forlader dysten, den slettes, eller du sletter din profil</td></tr>
   <tr><td>Tilmelding til betaen</td><td>E-mail og uddannelse, og navn og skole, hvis du skriver dem</td><td>At skrive til dig om betaen</td><td>Samtykke (du kan trække det tilbage ved at skrive til os)</td><td>Supabase (EU)</td><td>Slettes, når betaen er afsluttet, eller når du beder om det</td></tr>
   <tr><td>Feedback fra betabrugere</td><td>Dine svar, hvilken side du var på, din type enhed og din e-mail, hvis du selv skriver den</td><td>At forbedre appen</td><td>Legitim interesse. Din e-mail er frivillig.</td><td>Supabase (EU)</td><td>Slettes, når betaen er afsluttet</td></tr>
@@ -860,7 +863,8 @@ const PRG = () => OB.PROGRAM ? OB.PROGRAM[LANG === 'en' ? 1 : 0] : [];
 const PRGCTX = () => ({ ...SAMCTX(), L: PRG() });
 // ---------- planlæg ugen (idræt) ----------
 const UGE = () => OB.UGEPLAN ? OB.UGEPLAN[LANG === 'en' ? 1 : 0] : [];
-const UGECTX = () => ({ ...SAMCTX(), L: UGE(), P: OB.UGEPAS[LANG === 'en' ? 1 : 0], en: LANG === 'en' });
+const UGECTX = () => ({ ...SAMCTX(), belast: mitLek('idraetspraksis-2') ? 'idraetspraksis-2' : 'traeningslaere-1', // kun idræt har kapitlet om belastning
+  L: UGE(), P: OB.UGEPAS[LANG === 'en' ? 1 : 0], en: LANG === 'en' });
 // ---------- byg et notat ----------
 const NOT = () => OB.NOTAT ? OB.NOTAT[LANG === 'en' ? 1 : 0] : [];
 const NOTCTX = () => ({ ...PRVCTX(), L: NOT() });
@@ -902,7 +906,7 @@ const oevFelter = () => { const al = (L, o) => { const n = L.filter(x => o[x.id]
   const eget = (OB.FORSIDE || {})[S.udd], F = (eget || OB.FORSIDE?.andre || []).filter(([h]) => findes(h));
   return F.length ? `<section class="lomh" aria-labelledby="oevh"><h2 id="oevh">${eget && S.udd !== 'andre' ? 'Vigtigst på dit studie' : 'Øv dig'}</h2><div class="flg tre">${F.map(([h, b, t, u]) => `<a class="fl" href="#${h}"><img src="img/fl-${b}.svg" alt="" width="400" height="250"><b>${esc(pk(t))}</b><span>${esc(naaet(h) || pk(u))}</span></a>`).join('')}</div><a class="btn line" href="#oev">Se alle øvelser</a></section>` : ''; };
 // Alle øvelser med patienter og opgaver: [adresse, billede, navn, tekst, studier den er lavet til (tom = alle), kapitler den hører til, antal].
-const OEV = () => [['anderledes', 'img/fl-opdag.svg', 'Noget er anderledes', 'Se det, før det bliver alvorligt', ['sosu'], ['vitale', 'sygeplejepraksis2'], AND()], ['hjemmet', 'img/fl-hjemmet.svg', 'Gør hjemmet klar', 'Find det, der spænder ben', ['erg'], ['aktivitetsanalyse', 'ergonomi', 'ergohaand'], HJM()], ['billedtjek', 'img/fl-billedtjek.svg', 'Er billedet godt nok?', 'Godkend det, eller tag det om', ['rad'], ['straaling', 'billeddiag'], BT()], ['labsvar', 'img/fl-labsvar.svg', 'Find fejlen i prøvesvaret', 'Prøven, apparatet eller patienten?', ['bio'], ['labteknik', 'haemostase'], LAB()], ['medregn', 'img/fl-medregn.svg', 'Medicinregning', 'Regn en patient fra ordination til dosis', ['syg', 'sosu', 'med'], ['farmakologi', 'sygeplejepraksis'], MEDR()], ['undersoeg', 'img/fl-undersoeg.svg', 'Undersøg en patient', 'Hvad spørger og tester du?', ['fys'], ['testpraksis'], UND()], ['uge', 'img/fl-uge.svg', 'Planlæg ugen', 'Hvor meget træning, og hvornår?', ['idr'], ['idraetspraksis', 'traeningslaere'], UGE()], ['program', 'img/fl-program.svg', 'Byg et program', 'Hvilke øvelser vælger du?', ['fys', 'erg', 'idr'], ['traeningslaere', 'oevelser'], PRG()],
+const OEV = () => [['anderledes', 'img/fl-opdag.svg', 'Noget er anderledes', 'Se det, før det bliver alvorligt', ['sosu'], ['vitale', 'sygeplejepraksis2'], AND()], ['hjemmet', 'img/fl-hjemmet.svg', 'Gør hjemmet klar', 'Find det, der spænder ben', ['erg'], ['aktivitetsanalyse', 'ergonomi', 'ergohaand'], HJM()], ['billedtjek', 'img/fl-billedtjek.svg', 'Er billedet godt nok?', 'Godkend det, eller tag det om', ['rad'], ['straaling', 'billeddiag'], BT()], ['labsvar', 'img/fl-labsvar.svg', 'Find fejlen i prøvesvaret', 'Prøven, apparatet eller patienten?', ['bio'], ['labteknik', 'haemostase'], LAB()], ['medregn', 'img/fl-medregn.svg', 'Medicinregning', 'Regn en patient fra ordination til dosis', ['syg', 'sosu', 'med'], ['farmakologi', 'sygeplejepraksis'], MEDR()], ['undersoeg', 'img/fl-undersoeg.svg', 'Undersøg en patient', 'Hvad spørger og tester du?', ['fys'], ['testpraksis'], UND()], ['uge', 'img/fl-uge.svg', 'Planlæg ugen', 'Din egen, eller vær træner for en anden', ['fys', 'idr'], ['idraetspraksis', 'traeningslaere'], UGE()], ['program', 'img/fl-program.svg', 'Byg et program', 'Hvilke øvelser vælger du?', ['fys', 'erg', 'idr'], ['traeningslaere', 'oevelser'], PRG()],
   ['dyst', 'img/fl-dyst.svg', 'Ugens dyst', 'Dit hold mod et andet, tre spørgsmål om dagen', [], [], [1]], ['samtale', 'img/fl-samtale.svg', 'Øv en samtale', 'Hvad ville du sige?', [], ['psykologi'], SAMT()], ['proeve', 'img/fl-eksamen.svg', 'Øv dig til eksamen', 'Svar højt på tid', [], [], PRV()], ['notat', 'img/fl-svar.svg', 'Byg et notat', 'Hvad hører til hvor?', [], ['journalfoering'], NOT()], ['foelg', 'img/foelg-agnete.svg', esc(FLG()[0]?.titel || ''), esc(FLG()[0]?.kort || ''), [], [], FLG()], ['skader', 'img/fl-skader.svg', 'Hyppige skader', 'Hvad er skadet, og hvorfor?', [], ['patologi', 'led', 'regioner'], SKA()], ['lommekort', 'img/fl-lommekort.svg', 'Lommekort', 'Hurtig hjælp i praktikken', [], [], LOMME()], ['kroppen', 'img/kroppen.webp', 'Kroppen i 3D', 'Skræl musklerne af, lag for lag', [], ['muskler', 'skelet', 'led'], OB.KROP ? [1] : []]].filter(x => x[6].length);
 const oevKort = ([h, b, t, k, f], fag) => `<a class="fl" href="#${h}"><img src="${b}" alt="" width="400" height="250" loading="lazy"><b>${t}</b><span>${fag ? `<i class="flf">${f.map(x => FAGN[x][LANG === 'en' ? 1 : 0]).join(', ')}</i>` : ''}${k}</span></a>`;
 // Siden Øvelser: først det, der er lavet til ens eget studie, så det fælles. Andre studiers øvelser vises kun, hvis man ikke har valgt et af studierne.
@@ -1947,7 +1951,7 @@ let SIDX = null;
 function fastIdx() {
   if (SIDX && SIDX.udd === S.udd) return SIDX;
   const a = [];
-  if (S.udd === 'idr') for (const k of UGE()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk), go: '#uge/' + k.id });
+  if (mitFag(['fys', 'idr'])) for (const k of UGE()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk), go: '#uge/' + k.id });
   if (mitFag(['fys', 'erg', 'idr'])) for (const k of PRG()) a.push({ g: 'Træning', t: k.titel, sub: k.navn, b: plain(k.sag + ' ' + k.husk + ' ' + k.oev.map(o => o.t).join(' ')), go: '#program/' + k.id });
   for (const x of NOT().filter(x => mitFag(x.fag))) a.push({ g: 'Træning', t: `${LANG === 'en' ? 'Build a note' : 'Byg et notat'}: ${x.navn}`, sub: PRVCTX().fag(x.fag), b: plain(x.hvem), go: '#notat/' + x.id });
   for (const P of FLG()) a.push({ g: 'Træning', t: P.titel, sub: P.navn, b: plain(P.intro + ' ' + P.husk.join(' ')), go: '#foelg' });
@@ -2095,7 +2099,7 @@ function route() {
   else if (DAG() && (h === 'dagens' || h.startsWith('dagens/'))) { const ven = DAG().find(c => c.id === h.slice(7)); dagens(h === 'dagens/ekstra', ven); }
   else if (h === 'lommekort' || h.startsWith('lommekort/')) lommekort(h.slice(10));
   else if (h === 'program' || h.startsWith('program/')) program(PRGCTX(), h.slice(8));
-  else if (UGE().length && (h === 'uge' || h.startsWith('uge/'))) ugeplan(UGECTX(), h.slice(4));
+  else if (UGE().length && (h === 'uge' || h.startsWith('uge/'))) h === 'uge/min' ? egenUge({ ...UGECTX(), dayStr, addDays, toast }) : ugeplan(UGECTX(), h.slice(4));
   else if (h === 'kroppen' || h.startsWith('kroppen/')) krop(KRPCTX(), h.slice(8));
   else if (h === 'medregn' || h.startsWith('medregn/')) medregn(MEDCTX(), h.slice(8));
   else if (h === 'anderledes' || h.startsWith('anderledes/')) anderledes(ANDCTX(), h.slice(11));

@@ -6,7 +6,7 @@
       hede:kg3 synke:mg4 mave:mg2 bump:mg3 kateter:mg1 pung:kg1 kaffe:mg4 energi:km2 mus:mu1 bad:kg2 haenger:mu2 larm:b1 venflon:km4 forbinding:mm3 vaek:mg1 ryster:km3 sprit:mg4 nej:kg3
       tinding:kg4 gul:mm3 nakke:mu1 toerst:ku3 galop:km1 svimmel:km2 stille:mu3 baadben:mu2 kvarter:kg2 roer:mm1 solskoldet:km3 side:mg1 nat:mg3 tarm:kg4 fodsaar:mm3 pakning:mg4 mund:kg3 doer:kg1 vaeske:mg2 loeft:mg1 skinne:km4 bil:mg4 glider:mg3 stroemper:b2 fyldt:kg2 droparm:mm2 rejse:mm4
       i-loeber:mu3 i-hoved:ku1 i-energi:ku3 i-hjerte:mu2 i-plateau:mm4 i-talent:b1 i-test:mm3 i-varme:km1`),
-    uge: m('emma:ku2 peter:mm2 nora:ku4 ali:mm1 karen:kg2 oliver:mu1'),
+    uge: m('emma:ku2 peter:mm2 nora:ku4 ali:mm1 karen:kg2 oliver:mu1 brian:mm3 bobby:mu3'),
     samtale: m('bange:ku4 vred:mm3 nikker:mg2 nejtak:kg3 hjem:kg1 doede:mm1 vaner:km3 tolk:km4 nysgerrig:kg4 oevelser:kg2 holdet:mg1 truer:mm4 uenige:ku1 gensvar:mu3'),
     anderledes: m('gerda:kg4 boerge:mg4 inger:kg2 svend:mg1 karen:kg3 ole:mg2'),
     hjem: m('edith:kg1 viggo:mg1 nadia:km1 kurt:mg3 sofie:ku2'),
