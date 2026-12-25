@@ -304,4 +304,8 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
         b.close()
 finally:
     srv.send_signal(signal.SIGTERM)
+# .assetsignore følger samme regler som .gitignore: et navn uden / foran rammer i alle mapper. 25. dec. 2026 røg loginbiblioteket i vendor/supabase ud på den måde.
+_brugt = sorted(f for f in subprocess.run(['git', 'ls-files'], capture_output=True, text=True).stdout.split('\n') if f.startswith(('vendor/', 'img/', '3d/', 'data/', 'lang/')) or ('/' not in f and f.endswith(('.js', '.html', '.webmanifest'))))
+_vaek = subprocess.run(['git', '-c', 'core.excludesFile=' + os.path.abspath('.assetsignore'), 'check-ignore', '--no-index', '--stdin'], input='\n'.join(_brugt), capture_output=True, text=True).stdout.split()
+ok('Alle filer, appen bruger, kommer med i udgivelsen', len(_brugt) > 50 and 'vendor/supabase/supabase.js' in _brugt and not _vaek, str(_vaek[:5]))
 print('\n' + ('ALT OK' if not fejl else f'{len(fejl)} FEJL: ' + ', '.join(fejl))); sys.exit(1 if fejl else 0)
