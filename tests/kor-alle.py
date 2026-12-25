@@ -301,6 +301,11 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             ok(f'[{lang}] Ugens dyst: højst fem naboer og ingen vandret rulning', pg.locator('.dyg .card').first.locator('li').count() <= 5 and max(bred) <= 360, str(bred))
             if lang == 'en': ok('[en] Ugens dyst er på engelsk', not re.search('[æøåÆØÅ]', foer + t), str(re.findall('.*[æøåÆØÅ].*', foer + t)[:3]))
             c.close()
+        # Invitation til en dyst: intet spørgsmål om studie oven på, og koden overlever en genindlæsning uden adressen
+        c = b.new_context(viewport={'width': 360, 'height': 780}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'app.html#dyst/kode/abc234'); pg.wait_for_selector('.dyst .btn'); pg.wait_for_timeout(900)
+        fri = pg.locator('#acc').count(); pg.goto(U + 'app.html?frisk=1#kreditering'); pg.evaluate("localStorage.setItem('origo-velkommen','1')"); pg.goto(U + 'app.html?frisk=2#hjem'); pg.wait_for_timeout(900)
+        kort = pg.locator('a.exban[href="#dyst/kode/ABC234"]').count() == 1 and pg.locator('a.inv').bounding_box()['y'] < 500; pg.evaluate("localStorage.setItem('origo-dystkode', JSON.stringify({k:'ABC234',t:Date.now()-4*864e5}))"); pg.goto(U + 'app.html?frisk=3#hjem'); pg.wait_for_timeout(900)
+        ok('Dyst: invitationen vises frit, huskes og udløber', fri == 0 and kort and pg.locator('a.exban[href^="#dyst/kode"]').count() == 0, f'{fri} {kort}'); c.close()
         b.close()
 finally:
     srv.send_signal(signal.SIGTERM)

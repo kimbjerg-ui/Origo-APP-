@@ -3,7 +3,7 @@ import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=97';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt, tjekKode } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
-import { dyst, dystKort } from './dyst.js?v=1';
+import { dyst, dystKort, invit } from './dyst.js?v=2';
 import { byggIndeks, soeg, sikkerhed } from './ai.js?v=74';
 import { filer, filMeta, filIndlaes, filSky, filSync, filLogUd, filTekst, filTilfoej } from './filer.js?v=74';
 import { synopsis } from './synopsis.js?v=70';
@@ -310,12 +310,12 @@ function konto(mode) {
     if (e.target === d || e.target.closest('[data-x]')) return close();
     const sw = e.target.closest('[data-sw]'); if (sw) { e.preventDefault(); return konto(sw.dataset.sw); }
     if (e.target.closest('[data-hent]')) { const m = $('.accm', d); m.textContent = 'Samler dine data …'; m.textContent = await hentMine() ? 'Filen er hentet til din enhed.' : 'Noget kunne ikke hentes. Prøv igen, når du har net.'; return; }
-    if (e.target.closest('[data-out]')) { await CLOUD.sb.auth.signOut(); await filLogUd(); try { localStorage.removeItem(KEY); localStorage.removeItem(SYNK); localStorage.removeItem('origo-hold'); } catch (x) {} location.hash = '#hjem'; location.reload(); }
+    if (e.target.closest('[data-out]')) { await CLOUD.sb.auth.signOut(); await filLogUd(); try { localStorage.removeItem(KEY); localStorage.removeItem(SYNK); localStorage.removeItem('origo-hold'); localStorage.removeItem('origo-dystkode'); } catch (x) {} location.hash = '#hjem'; location.reload(); }
     if (e.target.closest('[data-del]')) {
       const m = $('.accm', d); m.textContent = 'Sletter …';
       const { error } = await CLOUD.sb.rpc('slet_mig');
       if (error) { m.textContent = ERR(error.message); return; }
-      await CLOUD.sb.auth.signOut(); await filLogUd(); try { localStorage.removeItem(KEY); localStorage.removeItem(SYNK); localStorage.removeItem('origo-hold'); } catch (x) {} location.hash = '#hjem'; location.reload();
+      await CLOUD.sb.auth.signOut(); await filLogUd(); try { localStorage.removeItem(KEY); localStorage.removeItem(SYNK); localStorage.removeItem('origo-hold'); localStorage.removeItem('origo-dystkode'); } catch (x) {} location.hash = '#hjem'; location.reload();
     }
   });
   const f = $('form', d);
@@ -1055,6 +1055,7 @@ function home() {
   <div class="hero">
     <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>${V ? V.h1 : `Hvad vil du lære i <i style="font-weight:500">${tid}</i>?`}</h1></div>
   </div>
+  ${invit(LANG === 'en')}
   <div class="topg"><div>${dagKort(uge, V)}</div>${kropKort()}</div>
   ${dage() >= 4 && started && !S.tuge && !S.savn ? testKort() : ''}
   ${S.udd ? '' : studieKort()}
@@ -1194,7 +1195,7 @@ function feedback(fejl) {
 function velkomst(tving) {
   let set = false; try { set = localStorage.getItem('origo-velkommen') === '1'; } catch (e) { }
   if (tving) { studieDialog(false); return; }
-  if (set || S.udd || /^#(gennemsyn|kroppen|medregn|undersoeg|labsvar|billedtjek|hjemmet|anderledes|foelg|lommekort|samtale|proeve|program|skader|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
+  if (set || S.udd || /^#(gennemsyn|kroppen|medregn|undersoeg|labsvar|billedtjek|hjemmet|anderledes|foelg|lommekort|samtale|proeve|program|skader|dyst\/kode|dagens\/(?!ekstra))/.test(location.hash)) return; // et link fra en ven går direkte til patienten
   studieDialog(true);
 }
 

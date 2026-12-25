@@ -11,7 +11,11 @@ const EMNER = [
 ];
 const FEJL = { ai_login: ['Log ind først.', 'Log in first.'], dyst_ukendt: ['Koden findes ikke. Tjek den, og prøv igen.', 'The code does not exist. Check it and try again.'], dyst_slut: ['Den dyst er slut.', 'That contest is over.'], dyst_fuld: ['Holdet er fuldt. Prøv det andet hold.', 'The team is full. Try the other team.'], dyst_for_mange: ['Du kan højst have fem dyster i gang.', 'You can have at most five contests running.'], dyst_lukket: ['Den dag er lukket. Se dagens spørgsmål.', 'That day is closed. See today\'s questions.'], dyst_ikke_med: ['Du er ikke med i den dyst.', 'You are not in that contest.'], ikke_ejer: ['Det kan kun den, der har lavet dysten.', 'Only the person who made the contest can do that.'] };
 const nummer = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
-let X, T, gang = 0, kode0 = '', prv = null;
+// Koden fra et invitationslink huskes i browseren i tre dage, så den overlever login, bekræftelsesmail og genindlæsning.
+const KODEKEY = 'origo-dystkode';
+const laesKode = () => { try { const o = JSON.parse(localStorage.getItem(KODEKEY)); return o && /^[A-Z0-9]{6}$/.test(o.k) && Date.now() - o.t < 3 * 864e5 ? o.k : ''; } catch (e) { return ''; } };
+const saetKode = k => { kode0 = k; try { k ? localStorage.setItem(KODEKEY, JSON.stringify({ k, t: Date.now() })) : localStorage.removeItem(KODEKEY); } catch (e) {} };
+let X, T, gang = 0, kode0 = laesKode(), prv = null;
 
 // Spørgsmålene: kun fire svarmuligheder uden billede. Dem, man ikke har mødt i en dyst før, kommer først. Derefter dem, det er længst siden man så.
 function pulje(emne) {
@@ -59,7 +63,7 @@ const hent = () => ramme(`<p class="mut" role="status">${T('Henter …', 'Loadin
 export async function dyst(ctx, path) {
   X = ctx; T = (da, en) => X.en ? en : da; const nr = ++gang, [a, b] = path.split('/');
   if (a === 'proev') { b ? await spil('proev', +b, nr) : await vis('proev', nr); return; }
-  if (a === 'kode' && /^[a-z0-9]{6}$/i.test(b || '')) kode0 = b.toUpperCase();
+  if (a === 'kode' && /^[a-z0-9]{6}$/i.test(b || '')) saetKode(b.toUpperCase());
   if (!X.sb() || !X.user()) return udenProfil();
   try {
     if (a === 'ny') ny(); else if (a === 'kode') await deltag(kode0, nr);
@@ -74,7 +78,7 @@ const privat = () => `<p class="mut small">${T('Alle i dysten ser holdenes still
 function udenProfil() {
   ramme(`${top()}<p class="lead">${T('Dit hold mod et andet hold, hele ugen.', 'Your team against another team, all week.')}</p>${saadan()}
     <div class="grow"><a class="btn acc" href="#dyst/proev">${T('Prøv en øvedyst', 'Try a practice contest')}</a><button class="btn" id="dyLog">${T('Log ind for at være med', 'Log in to take part')}</button></div>
-    <p class="mut small">${T('Du skal have en profil for at dyste, så holdet ved, hvem der er hvem.', 'You need a profile to take part, so the team knows who is who.')}${kode0 ? ' ' + T(`Når du er logget ind, kan du bruge koden ${kode0}.`, `Once you are logged in, you can use the code ${kode0}.`) : ''}</p>`);
+    <p class="mut small">${T('Du skal have en profil for at dyste, så holdet ved, hvem der er hvem.', 'You need a profile to take part, so the team knows who is who.')}${kode0 ? ' ' + T(`Når du er logget ind, ligger invitationen klar. Koden er ${kode0}.`, `Once you are logged in, your invitation is waiting. The code is ${kode0}.`) : ''}</p>`);
   X.app.querySelector('#dyLog').onclick = () => X.sb() ? X.login() : X.toast(T('Profiler er ikke slået til.', 'Profiles are not switched on.'));
 }
 
@@ -84,6 +88,7 @@ async function liste(nr) {
   const kort = d => `<a class="card gtile" href="#dyst/${d.id}"><b>${X.esc(d.titel)}</b><span class="mut">${X.esc(d.a)} ${T('mod', 'v')} ${X.esc(d.b)}</span><span class="small">${d.slut ? T('Slut. Se resultatet.', 'Finished. See the result.') : d.idag >= PR_DAG ? T('Du har svaret i dag.', 'You have answered today.') : T('Dagens spørgsmål venter.', 'Today\'s questions are waiting.')}</span></a>`;
   ramme(`${top()}<p class="lead">${T('Dit hold mod et andet hold, hele ugen.', 'Your team against another team, all week.')}</p>
     <div class="grow"><a class="btn acc" href="#dyst/ny">${T('Lav en dyst', 'Make a contest')}</a><a class="btn" href="#dyst/kode">${T('Deltag med kode', 'Join with a code')}</a><a class="btn ghost" href="#dyst/proev">${T('Øvedyst', 'Practice contest')}</a></div>
+    ${invit(X.en)}
     ${L.length ? `<div class="ggrid">${L.map(kort).join('')}</div>` : saadan()}`);
 }
 
@@ -116,16 +121,18 @@ function ny() {
 }
 
 async function deltag(k, nr) {
-  let d = null; if (k) { hent(); try { d = await kald('', 'dyst_find', { p_kode: k }); } catch (e) { if (mangler(e)) throw e; if (nr === gang) X.toast(fejl(e)); } if (nr !== gang) return; }
-  if (d?.med) { kode0 = ''; location.replace('#dyst/' + d.id); return; }
+  let d = null; if (k) { hent(); try { d = await kald('', 'dyst_find', { p_kode: k }); } catch (e) { if (mangler(e)) throw e; if (/dyst_ukendt/.test(e.message)) saetKode(''); if (nr === gang) X.toast(fejl(e)); } if (nr !== gang) return; }
+  if (d?.med) { saetKode(''); location.replace('#dyst/' + d.id); return; }
   if (!d || d.slut) {
+    if (d) saetKode('');
     ramme(`${tilbage('dyst', T('Dine dyster', 'Your contests'))}<h1>${T('Deltag med kode', 'Join with a code')}</h1>${d?.slut ? `<p class="lead">${T('Den dyst er slut.', 'That contest is over.')}</p>` : ''}<form class="mform card">${felt('kode', T('Dystens kode (6 tegn)', 'Contest code (6 characters)'), 6, d ? '' : k)}<div class="accr"><button class="btn acc">${T('Find dysten', 'Find the contest')}</button></div></form>`);
     X.app.querySelector('form').onsubmit = e => { e.preventDefault(); kode0 = e.target.kode.value.trim().toUpperCase(); deltag(kode0, gang).catch(er => X.toast(fejl(er))); }; return;
   }
   ramme(`${tilbage('dyst', T('Dine dyster', 'Your contests'))}<h1>${X.esc(d.titel)}</h1><form class="mform card">
     <fieldset class="dyv"><legend>${T('Vælg dit hold', 'Choose your team')}</legend>${['a', 'b'].map(h => `<label><input type="radio" name="hold" value="${h}" required> <span><b>${X.esc(d[h])}</b> <span class="mut">${d['antal_' + h]} ${T('med', 'joined')}</span></span></label>`).join('')}</fieldset>
-    ${felt('kald', T('Dit kaldenavn', 'Your nickname'), 30, nyKald())}${privat()}<div class="accr"><button class="btn acc">${T('Gå med', 'Join')}</button></div><p class="accm" role="status"></p></form>`);
-  skema(async v => { const id = await kald('', 'dyst_deltag', { p_kode: k, p_kald: v.kald, p_hold: v.hold }); X.S.kaldenavn = v.kald; kode0 = ''; X.save(); location.hash = '#dyst/' + id; });
+    ${felt('kald', T('Dit kaldenavn', 'Your nickname'), 30, nyKald())}${privat()}<div class="accr"><button class="btn acc">${T('Gå med', 'Join')}</button><button type="button" class="btn ghost" id="dyNej">${T('Nej tak', 'No thanks')}</button></div><p class="accm" role="status"></p></form>`);
+  skema(async v => { const id = await kald('', 'dyst_deltag', { p_kode: k, p_kald: v.kald, p_hold: v.hold }); X.S.kaldenavn = v.kald; saetKode(''); X.save(); location.hash = '#dyst/' + id; });
+  X.app.querySelector('#dyNej').onclick = () => { saetKode(''); location.hash = '#dyst'; };
 }
 
 async function vis(id, nr) {
@@ -170,6 +177,7 @@ async function spil(id, runde, nr) {
 }
 
 // Forsidens linje, kun når man er med i en dyst og ikke har svaret i dag.
+export const invit = en => laesKode() ? `<a class="exban inv" data-no-t href="#dyst/kode/${laesKode()}"><span><span class="eyebrow">${en ? 'Contest of the week' : 'Ugens dyst'}</span><b>${en ? 'You are invited to a contest' : 'Du er inviteret til en dyst'}</b><span class="mut">${en ? 'Choose your team and join.' : 'Vælg dit hold, og gå med.'}</span></span><span class="btn line">${en ? 'See the invitation' : 'Se invitationen'}</span></a>` : '';
 export function dystKort(S, dag, esc, en) {
   const d = (S.dyst || []).find(x => x.til >= dag && (S.dystDag || {})[x.id] !== dag); if (!d) return '';
   return `<a class="exban" data-no-t href="#dyst/${esc(d.id)}"><span><span class="eyebrow">${en ? 'Contest of the week' : 'Ugens dyst'}</span><b>${esc(d.titel)}</b><span class="mut">${en ? 'Three questions for your team today.' : 'Tre spørgsmål til dit hold i dag.'}</span></span><span class="btn line">${en ? 'Answer' : 'Svar'}</span></a>`;
