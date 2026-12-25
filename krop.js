@@ -1,6 +1,6 @@
 // Origo · Kroppen: hele kroppen i 3D. Træk i skyderen, og musklerne løfter sig af lag for lag ned til skelettet.
 // Model: 3d/krop3.glb (BodyParts3D, Open3DModel, Z-Anatomy, CC BY-SA 4.0). Får modellen nyt indhold, skal filen have et nyt navn, så ingen telefon viser en gemt kopi. Den er, bygget med gen/krop.mjs. Kun højre side ligger i filen; venstre spejles.
-import * as KB from './bevaeg.js?v=11';
+import * as KB from './bevaeg.js?v=12';
 const { roller, VISER, OMVENDT, DYBDE, PRO, ANTAL, PLAN, LED, VIS, ENKELT, udfoer, vaegt } = KB;
 let LIB = null; const MODEL = {};
 const hentLib = () => LIB ||= Promise.all([import('three'), import('three/addons/controls/OrbitControls.js'), import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js'), import('three/addons/environments/RoomEnvironment.js')]).then(([T, o, g, m, r]) => ({ T, Orbit: o.OrbitControls, GLTF: g.GLTFLoader, MO: m.MeshoptDecoder, Room: r.RoomEnvironment }));
@@ -223,7 +223,7 @@ export async function kropScene(el, opts = {}) {
 export const FLYT = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>';
 export const flytKnap = (b, v) => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); v()?.greb(on); };
 export async function krop(c, arg) {
-  const omr = /^(fod|knae|skulder|albue|haand)(?:\/(.*))?$/.exec(arg || ''); if (omr) return (await import('./dyb3d.js?v=4')).dybde(c, omr[1], omr[2] || '');
+  const omr = /^(fod|knae|skulder|albue|haand)(?:\/(.*))?$/.exec(arg || ''); if (omr) return (await import('./dyb3d.js?v=5')).dybde(c, omr[1], omr[2] || '');
   const { app, S, esc, shuf, en, navn, dansk, funktion, fakta, lektion, quizFor, kobl, hjaelp, titel, touch, save, track } = c, K = OB.KROP, P = s => { const p = s.split('|'); return p[en ? 1 : 0] || p[0]; }, D = (d, e) => en ? e : d;
   const LAG = [D('Yderst', 'Outer'), D('Under', 'Beneath'), D('Dybest', 'Deepest'), D('Knogler', 'Bones')];
   app.innerHTML = `<div class="kro"><div class="krs"><div class="krc" id="krS"><div class="krl"><i></i>${D('Henter kroppen …', 'Loading the body …')}</div></div>

@@ -1,6 +1,6 @@
 // Origo · Områder i dybden: foden, knæet, skulderen, albuen og hånden i 3D med led, ledbånd, sener, slimsække, nerver og kar.
 // Her ligger siden. Navne, tekster og bevægelser ligger i dyb-<område>.js. Modellerne er bygget med `node gen/krop.mjs <område>` (CC BY-SA 4.0). Scenen er den samme som i krop.js.
-import { kropScene, rolig, FLYT, flytKnap } from './krop.js?v=5';
+import { kropScene, rolig, FLYT, flytKnap } from './krop.js?v=25';
 import { L } from './dyb-fael.js?v=1';
 const HENT = { fod: () => import('./dyb-fod.js?v=1'), knae: () => import('./dyb-knae.js?v=1'), skulder: () => import('./dyb-skulder.js?v=1'), albue: () => import('./dyb-albue.js?v=1'), haand: () => import('./dyb-haand.js?v=1') };
 export const OMRAADER = Object.keys(HENT);
