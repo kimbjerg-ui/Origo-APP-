@@ -312,6 +312,15 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
                     if y > 420 or k.get_attribute('href') != vent or pg.evaluate('document.documentElement.scrollWidth') > 360: fd.append(f'{u}/{lang}/{h}: {y}')
                 c.close()
         ok('Ugens dyst står øverst på forsiden og under Øvelser for alle studier', not fd, str(fd))
+        # Forsiderne: fire kapitler og tre genveje med hver sit billede, og kun de eksamensredskaber, der hører til studiet
+        ff = []
+        for u in ('fys', 'syg', 'sosu', 'erg', 'idr', 'med', 'rad', 'bio', 'andre'):
+            c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#hjem'); pg.wait_for_timeout(800)
+            bil = pg.evaluate("[...document.querySelectorAll('.lomh .fl img,.dk .kap .th')].map(i=>i.getAttribute('src'))"); red = pg.evaluate("['mundtlig','synopsis'].map(h=>+!!document.querySelector(`main a[href='#${h}']`)).join('')")
+            if len(bil) != 7 or len(set(bil)) != 7: ff.append(f'{u}: {bil}')
+            if red != {'fys': '11', 'idr': '11', 'andre': '11', 'erg': '10', 'med': '10', 'rad': '10'}.get(u, '00'): ff.append(f'{u} {red}')
+            c.close()
+        ok('Hvert studies forside har egne billeder og kun egne eksamensredskaber', not ff, str(ff)[:600])
         # Invitation til en dyst: intet spørgsmål om studie oven på, og koden overlever en genindlæsning uden adressen
         c = b.new_context(viewport={'width': 360, 'height': 780}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'app.html#dyst/kode/abc234'); pg.wait_for_selector('.dyst .btn'); pg.wait_for_timeout(900)
         fri = pg.locator('#acc').count(); pg.goto(U + 'app.html?frisk=1#kreditering'); pg.evaluate("localStorage.setItem('origo-velkommen','1')"); pg.goto(U + 'app.html?frisk=2#hjem'); pg.wait_for_timeout(900)
