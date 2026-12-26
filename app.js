@@ -1073,7 +1073,7 @@ function home() {
   const igen = 6 - ugedag, PL = PLAN(), harPl = PL.harPlan(), V = DAG() ? forsideValg() : null, top = V && V.L[0] ? V.L[0].type : '';
   app.innerHTML = `
   <div class="hero">
-    <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1>${V ? V.h1 : `Hvad vil du lære i <i style="font-weight:500">${tid}</i>?`}</h1></div>
+    <div>${S.udd ? `<button type="button" class="kick studieb" id="skiftStudie" aria-label="Skift uddannelse">${esc(uddNavn())} <span aria-hidden="true">✎</span></button>` : '<div class="kick">For sundhedsfaglige</div>'}<h1${harPl ? ' data-no-t' : ''}>${harPl ? PL.hilsen() : V ? V.h1 : `Hvad vil du lære i <i style="font-weight:500">${tid}</i>?`}</h1></div>
   </div>
   ${harPl ? '' : dystKort(S, dayStr(), esc, LANG === 'en')}
   <div class="topg"><div>${harPl ? PL.kort(S.days.length ? uge : '', flamme(streak())) : dagKort(uge, V) + PL.invitation()}</div>${kropKort()}</div>
@@ -2139,7 +2139,7 @@ function route() {
   else if (h === 'mundtlig' || h.startsWith('mundtlig/')) mundtlig({ app, S, save, toast, OB }, h.slice(9));
   else if (h === 'overblik') overblik();
   else if (h === 'plan') PLAN().opsaet();
-  else if (h === 'plan/kort') { const l = PLAN().dagensKort(); if (!l.length) location.hash = '#hjem'; else { app.innerHTML = `<div class="prac"><div class="kick">${LANG === 'en' ? 'My plan' : 'Min plan'}</div><h1>${LANG === 'en' ? "Today's cards" : 'Dagens kort'}</h1><div id="pBody"></div></div>`; TRACK('oev_start', 'plan'); cardRound(l); } }
+  else if (h === 'plan/kort') { const l = PLAN().dagensKort(); if (!l.length) location.hash = '#hjem'; else { app.innerHTML = `<div class="prac"><div class="kick">${LANG === 'en' ? 'My plan' : 'Min plan'}</div><h1>${LANG === 'en' ? "Today's cards" : 'Dagens kort'}</h1><div style="margin-top:18px" id="pBody"></div></div>`; TRACK('oev_start', 'plan'); cardRound(l); } }
   else if (h === 'dyst' || h.startsWith('dyst/')) dyst(DYSTCTX(), h.slice(5));
   else if (h === 'grupper' || h.startsWith('grupper/')) grupper(GCTX(), h.slice(8));
   else if (h === 'tutor' || h.startsWith('tutor/')) TRACK('tutor_aabnet'), eksLoad().then(() => location.hash.slice(1) === h && tutor({ start: (p => ({ kap: p[1] || '', q: decodeURIComponent(p[2] || ''), go: p[3] === 'go', extra: decodeURIComponent(p[4] || ''), boost: decodeURIComponent(p[5] || '') }))(h.split('/')), filer: filMeta, eksFor: eksForLekt, app, S, OB, save, $, visKap: mitKap, noteHref: k => k ? kHref(k) : '#noter', udd: S.udd, lektionKort: (kap, n) => { const l = KAP[kap] && LES(kap)[n - 1]; if (!l) return -1; let c = 0; (l.quiz || []).forEach(z => { if (z.t || z.fig || !Array.isArray(z.a) || z.r === undefined || S.mine.some(m => m.q === z.q)) return; S.mine.push({ id: newId(), t: 'quiz', q: z.q, a: z.a[z.r], d: z.a.filter((_, j) => j !== z.r).slice(0, 3), x: z.x || '', e: KAP[kap].titel }); c++; }); if (c) save(); return c; },

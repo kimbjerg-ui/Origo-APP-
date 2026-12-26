@@ -151,5 +151,6 @@ export function plan(c) {
     }
     tegn();
   }
-  return { kort, invitation, opsaet, harPlan, iPlan: id => harPlan() && fag().includes(id.replace(/-\d+$/, '')), dagensKort: () => { const x = harPlan() && D().trin.find(y => y.t === 'kort'); return x ? mangler(x.ids).map(c.kort) : []; } };
+  const hilsen = () => S.eksamen === idag ? t('Held og lykke i dag', 'Good luck today') : D().trin.map(vis).filter(Boolean).every(x => x.ok) ? t('Godt klaret i dag', 'Well done today') : t('Klar til at øve?', 'Ready to practise?');
+  return { hilsen, kort, invitation, opsaet, harPlan, iPlan: id => harPlan() && fag().includes(id.replace(/-\d+$/, '')), dagensKort: () => { const x = harPlan() && D().trin.find(y => y.t === 'kort'); return x ? mangler(x.ids).map(c.kort) : []; } };
 }
