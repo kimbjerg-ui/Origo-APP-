@@ -15,7 +15,7 @@ import { egenEksamen } from './egeneksamen.js?v=1';
 import { program, progNaeste } from './program.js?v=2';
 import { ugeplan } from './ugeplan.js?v=3';
 import { egenUge } from './egenuge.js?v=2';
-import { plan as minPlan } from './plan.js?v=1';
+import { plan as minPlan } from './plan.js?v=2';
 import { medregn, medSikre } from './medregn.js?v=5';
 import { undersoeg } from './undersoeg.js?v=1';
 import { skader } from './skader.js?v=1';
@@ -145,7 +145,7 @@ const lessonDone = kap => LES(kap).filter((_, i) => S.done[`${kap}-${i + 1}`]).l
 
 // ---------- fremgang ----------
 const KEY = 'oevebord2';
-const DEF = { sem: null, done: {}, quiz: {}, xp: 0, days: [], cards: {}, stats: {}, mine: [], noter: [], fnavn: {}, eksamen: '', fejl: {}, udd: '', uddAndet: '', maal: '', sidst: '', midt: {}, dagens: {}, sager: {}, samt: {}, proeve: {}, prog: {}, foelg: {}, notat: {}, medr: {}, under: {}, skade: {}, lab: {}, bt: {}, anat: {}, plan: null, planD: null, scope: 'alt', scope3d: 'skulder' };
+const DEF = { sem: null, done: {}, quiz: {}, xp: 0, days: [], cards: {}, stats: {}, mine: [], noter: [], fnavn: {}, eksamen: '', fejl: {}, udd: '', uddAndet: '', maal: '', sidst: '', midt: {}, dagens: {}, sager: {}, samt: {}, proeve: {}, prog: {}, foelg: {}, notat: {}, medr: {}, under: {}, skade: {}, lab: {}, bt: {}, anat: {}, plan: null, planD: null, oevet: {}, scope: 'alt', scope3d: 'skulder' };
 let S = { ...DEF };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 if (S.scope3d !== 'alle' && (!KAP[S.scope3d] || !KAP[S.scope3d].r3d)) S.scope3d = KAPS.find(k => k.r3d)?.id || 'alle';
@@ -175,6 +175,7 @@ if (!S.andet || typeof S.andet !== 'object') S.andet = {};
 if (!S.anat || typeof S.anat !== 'object') S.anat = {};
 if (!S.plan || typeof S.plan !== 'object' || !Array.isArray(S.plan.fag) || !Array.isArray(S.plan.uden) || ![10, 20, 30].includes(S.plan.min) || !/^\d{4}-\d\d-\d\d$/.test(S.plan.fra || '')) S.plan = null;
 if (!S.planD || typeof S.planD !== 'object') S.planD = null;
+if (!S.oevet || typeof S.oevet !== 'object' || Array.isArray(S.oevet)) S.oevet = {};
 if (!S.notat || typeof S.notat !== 'object') S.notat = {};
 if (!S.sager || typeof S.sager !== 'object') S.sager = {};
 if (!S.fnavn || typeof S.fnavn !== 'object') S.fnavn = {};
@@ -186,7 +187,10 @@ const DELKEY = 'origo-deling';
 const deling = () => { try { return localStorage.getItem(DELKEY) || ''; } catch (e) { return ''; } };
 const setDeling = on => { try { if (on) localStorage.setItem(DELKEY, (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).slice(0, 36)); else localStorage.removeItem(DELKEY); } catch (e) {} };
 const TSEN = {};
+// Hvornår en samtale, eksamenscase eller et lommekort sidst er øvet: S.oevet['proeve/id'] = dato. Kun på enheden og ens egen profil.
+const oevetNu = () => { const m = /^#((?:proeve|samtale|lommekort)\/[\w-]+)$/.exec(location.hash); if (m) { S.oevet[m[1]] = dayStr(); save(); } };
 function TRACK(h, k = '') {
+  if (h === 'lektion_faerdig') oevetNu();
   const cfg = window.OVB_CONFIG || {};
   if (!cfg.supabaseUrl || navigator.doNotTrack === '1' || (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !localStorage.getItem('origo-track-test'))) return;
   const nu = Date.now(), key = h + '|' + k; if (TSEN[key] && nu - TSEN[key] < 2500) return; TSEN[key] = nu;
@@ -839,7 +843,7 @@ function lommekort(id) {
       <div class="lomg">${m.map(lommeRaekke).join('')}</div>${r.length && !FAGN[S.udd] ? `<h2 class="lagh" style="margin-top:28px">Fra andre fag</h2><div class="lomg">${r.map(lommeRaekke).join('')}</div>` : ''}`;
     return;
   }
-  TRACK('lektion_start', 'lommekort'); const [lk, ln] = mitLek(k.lek) || [];
+  oevetNu(); TRACK('lektion_start', 'lommekort'); const [lk, ln] = mitLek(k.lek) || [];
   app.innerHTML = `<article class="lomk"><a class="lomb" href="#lommekort">← Alle lommekort</a><h1>${esc(k.titel)}</h1><p class="lead">${esc(k.naar)}</p>
     <div class="lomt" role="group" aria-label="Tjekliste">${k.trin.map(t => `<button type="button" aria-pressed="false"><i aria-hidden="true"></i><span><b>${esc(t[0])}</b><span>${esc(t[1])}</span></span></button>`).join('')}</div>
     <div class="lomn"><b>Husk</b><p>${esc(k.husk)}</p></div>
@@ -988,6 +992,7 @@ const dagRep = () => { const t = dayStr(); return dueList('alt').filter(c => S.c
 // ---------- min plan (plan.js) ----------
 const PLAN = () => { const kort = Object.fromEntries(myCards().concat(fejlKort()).map(k => [k.id, k])); return minPlan({ app, S, esc, en: LANG === 'en', dayStr, addDays, LES, KAP, mitKap, save, track: TRACK, filMeta, uddNavn, uddChips, vaelgStudie, dagSag: () => DAG() ? dagSag() : null, dagKlar, svag,
   kaps: () => kapListe().filter(k => k.klar && KAP[k.id]), fagAf: id => (fagAf(id) || {}).id || '', pool: () => shuf(CARDS.concat(Object.values(kort))), kort: id => CARD[id] || kort[id],
+  lomme: lommeMine, samt: SAMT, erApp, toast,
   mundtlig: () => HOLD && ['fys', 'andre'].includes(S.udd), proeve: id => { const m = PRV().filter(x => x.fag === S.udd); return id ? m.find(x => x.id === id) : m.find(y => S.proeve[y.id] === undefined) || [...m].sort((q, w) => S.proeve[q.id] - S.proeve[w.id])[0]; } }); };
 // Forsidens store kort viser kun én ting ad gangen: det, der betyder mest for dig lige nu. Resten bliver til højst to små genveje.
 // Rækkefølge: snart eksamen, væk i flere dage, midt i en lektion, dagens patient. Er patienten mødt: gentag, øv en samtale, mød én til.
@@ -2139,6 +2144,7 @@ function route() {
   else if (h === 'mundtlig' || h.startsWith('mundtlig/')) mundtlig({ app, S, save, toast, OB }, h.slice(9));
   else if (h === 'overblik') overblik();
   else if (h === 'plan') PLAN().opsaet();
+  else if (h === 'plan/husk') PLAN().husk();
   else if (h === 'plan/kort') { const l = PLAN().dagensKort(); if (!l.length) location.hash = '#hjem'; else { app.innerHTML = `<div class="prac"><div class="kick">${LANG === 'en' ? 'My plan' : 'Min plan'}</div><h1>${LANG === 'en' ? "Today's cards" : 'Dagens kort'}</h1><div style="margin-top:18px" id="pBody"></div></div>`; TRACK('oev_start', 'plan'); cardRound(l); } }
   else if (h === 'dyst' || h.startsWith('dyst/')) dyst(DYSTCTX(), h.slice(5));
   else if (h === 'grupper' || h.startsWith('grupper/')) grupper(GCTX(), h.slice(8));

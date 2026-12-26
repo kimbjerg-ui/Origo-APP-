@@ -362,6 +362,18 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             saet("{udd:'fys'," + P0 % (20, '[]') + "}"); hjem(); pg.evaluate("async()=>{const m=await import('./filer.js?v=74');await m.filTilfoej({navn:'Uge 4',fil:'u4.pptx',typ:'pptx',slides:[{nr:1,t:'Hoften',l:['Caput femoris'],n:''},{nr:2,t:'Knæet',l:['Patella'],n:''}]})}"); pg.evaluate("()=>{const s=JSON.parse(localStorage.oevebord2);s.planD=null;localStorage.oevebord2=JSON.stringify(s)}"); hjem()
             mf += [] if pg.evaluate(ty).startswith('slides') else ['filen blev ikke et trin: ' + pg.evaluate(ty)]
             pg.evaluate("()=>{const s=JSON.parse(localStorage.oevebord2);s.mine=[{id:'e:u4',q:'Q',a:'A',x:'',e:'Uge 4'}];localStorage.oevebord2=JSON.stringify(s)}"); hjem(); mf += [] if pg.locator('.mpl li.ok').count() == 1 and pg.evaluate(ty).startswith('slides,kort') else ['slides blev ikke klaret: ' + pg.evaluate(ty)]
+            # Praktik: skiftevis lommekort og samtale for alle studier, og de krydses af. En gentaget eksamenscase tæller også
+            PK = "{udd:'%s',plan:{sem:0,praktik:true,min:20,fag:['psykologi'],uden:[],fra:d(%d)}}"
+            for u in kerne:
+                for dg, vent in ((0, 'lomme'), (-1, 'samt')): saet(PK % (u, dg)); hjem(); fik = pg.evaluate(ty).split(',')[-1]; mf += [] if fik == vent and pg.locator('.mpl li').count() >= 1 else [f'praktik {u}: {fik}']
+            saet(PK % ('syg', 0)); hjem(); pg.click('.mpl a[href^="#lommekort/"]'); pg.wait_for_selector('.lomk'); pg.evaluate("location.hash='hjem'"); pg.wait_for_selector('.mplan'); mf += [] if pg.locator('.mpl li.ok a[href^="#lommekort/"]').count() == 1 else ['lommekort ikke krydset af']
+            saet("{udd:'fys',eksamen:d(3)," + P0 % (20, '[]') + "}"); hjem(); hr = pg.locator('.mpl a[href^="#proeve/"]').get_attribute('href'); pg.evaluate("h=>{const s=JSON.parse(localStorage.oevebord2);const t=s.planD.d;s.proeve={[h.slice(8)]:100};s.oevet={[h.slice(1)]:t};localStorage.oevebord2=JSON.stringify(s)}", hr); hjem(); mf += [] if pg.locator('.mpl li.ok').count() == 1 else ['gentaget case tæller ikke']
+            # Påmindelsen: gyldig kalenderfil med tidspunkt og slutdato, og et Google-link
+            pg.goto(U + 'app.html?h=1#plan/husk'); pg.wait_for_selector('#mpI'); pg.click('[data-kl="21:00"]')
+            with pg.expect_download() as dl: pg.click('#mpI')
+            ic = open(dl.value.path(), encoding='utf-8', newline='').read(); sl = pg.evaluate("()=>{" + MPD + "return d(3).replaceAll('-','')}"); go = pg.locator('#mpGo').get_attribute('href')
+            mf += [] if ic.startswith('BEGIN:VCALENDAR\r\n') and ic.endswith('END:VCALENDAR\r\n') and 'T210000\r\n' in ic and f'UNTIL={sl}T235959' in ic and 'TRIGGER:PT0M' in ic and go.startswith('https://calendar.google.com/') and 'T210000' in go and pg.evaluate('document.documentElement.scrollWidth') <= 360 else [f'påmindelse {ic[:300]} {go}']
+            r = pg.evaluate("async()=>{const m=await import('./plan.js?v=2');return m.paamind({kl:'23:50',idag:'2026-12-31',eks:'',min:20,url:'x',en:false,addDays:(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}}).ics}"); mf += [] if 'DTEND:20270101T001000' in r else ['over midnat']
             saet("{udd:'fys',plan:{fag:'x'},planD:7}"); hjem(); mf += [] if pg.locator('.mpi').count() == 1 else ['ødelagt plan']
             ok(f'[{lang}] Min plan: alle studier, egne slides og eksamen', not mf and not er, f'{mf} {er[:3]}'); c.close()
         # Forsiderne: fire kapitler og tre genveje med hver sit billede, og kun de eksamensredskaber, der hører til studiet

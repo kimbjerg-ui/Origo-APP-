@@ -1,6 +1,6 @@
 // Origo · Min plan (#plan): studie, semester, eksamensdato og tid. Ud fra det lægger appen én kort plan hver dag, med kortene fra ens egne slides.
 // S.plan = { sem, praktik, min, fag: [kapitler], uden: [filnavne, der ikke skal med], fra: dato }. Eksamensdatoen ligger i S.eksamen som før.
-// S.planD = dagens plan. Den lægges én gang pr. dag og ændrer sig ikke, mens man øver: { d, trin: [{ t: 'kort', ids } | { t: 'lek', id } | { t: 'slides', id } | { t: 'case' } | { t: 'proeve', id } | { t: 'mundt', sig }] }
+// S.planD = dagens plan. Den lægges én gang pr. dag og ændrer sig ikke, mens man øver: { d, trin: [{ t: 'kort', ids } | { t: 'lek', id } | { t: 'slides', id } | { t: 'case' } | { t: 'lomme', id } | { t: 'samt', id } | { t: 'proeve', id } | { t: 'mundt', sig }] }
 // Semestrene er et forslag til rækkefølge, ikke en studieordning. Derfor kan man altid rette emnerne selv.
 export const SEMESTRE = { fys: 7, syg: 7, erg: 7, rad: 7, bio: 7, med: 12, idr: 10 };
 export const TID = { 10: { kort: 15, lek: .5 }, 20: { kort: 15, lek: 1 }, 30: { kort: 20, lek: 2 } };
@@ -31,6 +31,16 @@ export function vaelgKort({ pool, S, idag, fag, uden, laest, n, svag }) {
   const bland = L => flet(L.filter(eget), L.filter(c => !eget(c)));
   return bland(due).concat(bland(ny.filter(c => eget(c) || c.kaps.some(k => laest.includes(k)))).slice(0, 10)).slice(0, n);
 }
+// Påmindelsen er en aftale i ens egen kalender. Origo sender intet og gemmer intet, og den fjernes ved at slette aftalen.
+// Uden eksamensdato stopper den af sig selv efter et halvt år.
+export function paamind({ kl, idag, eks, min, url, en, addDays }) {
+  const D = x => x.replace(/-/g, ''), [h, m] = kl.split(':').map(Number), sl = h * 60 + m + min, start = `${D(idag)}T${kl.replace(':', '')}00`;
+  const slut = `${D(sl >= 1440 ? addDays(idag, 1) : idag)}T${String(Math.floor(sl / 60) % 24).padStart(2, '0')}${String(sl % 60).padStart(2, '0')}00`, til = D(eks || addDays(idag, 182));
+  const titel = en ? 'Practise in Origo' : 'Øv i Origo', tekst = en ? `Your plan for today is ready. About ${min} minutes.` : `Dagens plan er klar. Ca. ${min} minutter.`, regel = `RRULE:FREQ=DAILY;UNTIL=${til}T235959`;
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Origo//Min plan//DA', 'BEGIN:VEVENT', `UID:origo-min-plan-${D(idag)}@origo`, `DTSTAMP:${D(idag)}T000000Z`, `DTSTART:${start}`, `DTEND:${slut}`, regel, `SUMMARY:${titel}`, `DESCRIPTION:${tekst.replace(/,/g, '\\,')}`, `URL:${url}`, 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${titel}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  const google = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: titel, details: `${tekst} ${url}`, dates: `${start}/${slut}`, recur: regel + 'Z' });
+  return { ics, google };
+}
 export function plan(c) {
   const { S, esc, en, dayStr, LES, KAP } = c, t = (a, b) => en ? b : a, P = () => S.plan, idag = dayStr();
   const kaps = () => c.kaps().map(k => k.id), fag = () => P().fag.filter(id => KAP[id] && c.mitKap(KAP[id])), lekId = (k, i) => `${k}-${i + 1}`;
@@ -42,6 +52,13 @@ export function plan(c) {
 
   const nyFil = () => filer().find(f => !P().uden.includes(navn(f)) && !(S.filKort || {})[f.id] && !S.mine.some(m => m.e === navn(f)));
   const kortIds = (n, laest) => vaelgKort({ pool: c.pool(), S, idag, fag: fag(), uden: P().uden, laest, n, svag: c.svag }).map(x => x.id);
+  // I praktik: skiftevis et lommekort og en samtale. Det, man ikke har øvet, eller som ligger længst tilbage, kommer først.
+  const aeldst = (L, type) => [...L].sort((a, b) => (S.oevet[`${type}/${a.id}`] || '').localeCompare(S.oevet[`${type}/${b.id}`] || ''))[0];
+  function praktikTrin(dag) {
+    const l = aeldst(c.lomme(), 'lommekort'), A = c.samt(), s = A.find(x => S.samt[x.id] === undefined && !S.oevet[`samtale/${x.id}`]) || aeldst(A, 'samtale');
+    return s && (dag % 2 || !l) ? { t: 'samt', id: s.id } : l ? { t: 'lomme', id: l.id } : null;
+  }
+  const iDag = k => S.oevet[k] === idag;
   function lag() {
     const p = P(), T = TID[p.min], g = prog(), slut = !!g.slut, dag = dg(p.fra, idag), trin = [], U = ulaest();
     const lekDag = p.min !== 10 || dag % 2 === 0;
@@ -52,9 +69,11 @@ export function plan(c) {
     const lek = slut || !(lekDag || !ids.length) ? [] : U.slice(0, Math.max(1, Math.floor(T.lek)));
     if (ids.length && (p.min !== 10 || !lek.length || !lekDag)) trin.push({ t: 'kort', ids });
     lek.forEach(x => trin.push({ t: 'lek', id: x.id }));
-    if (p.min !== 10 || !lek.length) {
+    const pk = p.praktik && !slut && praktikTrin(dag);
+    if (pk) trin.push(pk);
+    else if (p.min !== 10 || !lek.length) {
       const pr = slut && c.proeve();
-      trin.push(c.mundtlig() ? { t: 'mundt', sig: mSig() } : pr ? { t: 'proeve', id: pr.id, foer: S.proeve[pr.id] === undefined ? null : S.proeve[pr.id] } : { t: 'case' });
+      trin.push(c.mundtlig() ? { t: 'mundt', sig: mSig() } : pr ? { t: 'proeve', id: pr.id } : { t: 'case' });
     }
     S.planD = { d: idag, trin }; c.save();
   }
@@ -76,7 +95,9 @@ export function plan(c) {
     if (x.t === 'lek') { const m = /^(.+)-(\d+)$/.exec(x.id), l = m && KAP[m[1]] && LES(m[1])[m[2] - 1]; return l ? { ikon: '▤', titel: l.titel, tekst: KAP[m[1]].titel, min: l.min || 9, href: `#${x.id}/kort`, ok: !!S.done[x.id] } : null; }
     if (x.t === 'slides') { const f = filer().find(y => y.id === x.id); return f ? { ikon: '⧉', titel: t('Lav kort af dine slides', 'Make cards from your slides'), tekst: f.navn, min: 3, href: `#filer/${f.id}`, ok: !!(S.filKort || {})[f.id] || S.mine.some(m => m.e === navn(f)) } : null; }
     if (x.t === 'mundt') return { ikon: '◉', titel: t('Øv den mundtlige eksamen', 'Practise the oral exam'), tekst: t('Sig det højt, og se, hvad du mangler', 'Say it out loud and see what you miss'), min: 5, href: '#eks/igen', ok: x.sig !== mSig() };
-    if (x.t === 'proeve') { const q = c.proeve(x.id); return q ? { ikon: '◉', titel: t('Øv en eksamenscase', 'Practise an exam case'), tekst: q.titel, min: 8, href: `#proeve/${x.id}`, ok: S.proeve[x.id] !== undefined && S.proeve[x.id] !== x.foer } : null; }
+    if (x.t === 'proeve') { const q = c.proeve(x.id); return q ? { ikon: '◉', titel: t('Øv en eksamenscase', 'Practise an exam case'), tekst: q.titel, min: 8, href: `#proeve/${x.id}`, ok: iDag(`proeve/${x.id}`) } : null; }
+    if (x.t === 'lomme') { const k = c.lomme().find(y => y.id === x.id); return k ? { ikon: '☑', titel: t('Læs et lommekort', 'Read a pocket card'), tekst: k.titel, min: 2, href: `#lommekort/${k.id}`, ok: iDag(`lommekort/${k.id}`) } : null; }
+    if (x.t === 'samt') { const k = c.samt().find(y => y.id === x.id); return k ? { ikon: '❝', titel: t('Øv en samtale', 'Practise a conversation'), tekst: k.titel, min: 5, href: `#samtale/${k.id}`, ok: iDag(`samtale/${k.id}`) } : null; }
     const s = c.dagSag(); return s ? { ikon: '♡', titel: S.udd === 'idr' ? t('Dagens case', 'Case of the day') : t('Dagens patient', 'Patient of the day'), tekst: s.titel, min: 2, href: '#dagens', ok: c.dagKlar() } : null;
   }
   const semTekst = () => P().praktik ? t('I praktik', 'On placement') : P().sem ? t(`${P().sem}. semester`, `Semester ${P().sem}`) : '';
@@ -100,7 +121,7 @@ export function plan(c) {
       <ol class="plsk mpl">${V.map(x => `<li class="${x.ok ? 'ok' : x === nu ? 'nu' : ''}"><a href="${x.href}"><span class="pli" aria-hidden="true">${x.ok ? '✓' : x.ikon}</span><span class="plt"><b>${esc(x.titel)}</b><span>${esc(x.tekst)}</span></span><span class="plm">${x.ok ? t('Klaret', 'Done') : x.min + ' min'}</span></a></li>`).join('')}</ol>
       ${nu ? `<a class="btn acc dagb" href="${nu.href}">${klar ? t('Fortsæt', 'Continue') : t('Start', 'Start')}</a>` : `<a class="btn line dagb" href="#oev">${t('Jeg vil øve mere', 'I want to practise more')}</a>`}
       ${over ? `<p class="mpt">${t('Din eksamen er overstået. Skal vi lægge en ny plan?', 'Your exam is over. Shall we make a new plan?')}</p>` : tp ? `<p class="mpt">${tp}</p>` : ''}
-      <a class="mpr" href="#plan">${over ? t('Lav en ny plan', 'Make a new plan') : t('Ret planen', 'Edit the plan')}</a>
+      <a class="mpr" href="#plan/husk">${t('Få en påmindelse', 'Get a reminder')}</a><a class="mpr" href="#plan">${over ? t('Lav en ny plan', 'Make a new plan') : t('Ret planen', 'Edit the plan')}</a>
       ${uge ? `<div class="wkd">${uge}</div>` : ''}</section>`;
   }
   const invitation = () => !S.udd || harPlan() ? '' : `<a class="exban mpi" href="#plan" data-no-t><span><span class="eyebrow">${t('Min plan', 'My plan')}</span><b>${t('Få en plan for hver dag', 'Get a plan for every day')}</b><span class="mut">${t('Vælg semester og eksamensdato. Så siger Origo, hvad du skal øve i dag.', 'Choose your semester and exam date. Origo then tells you what to practise today.')}</span></span><span class="btn acc">${t('Lav min plan', 'Make my plan')}</span></a>`;
@@ -122,7 +143,7 @@ export function plan(c) {
     function tegn(fokus) {
       const vises = st.alle ? K : K.filter((k, i) => st.fag.has(k.id) || i < 8), flere = K.length - vises.length;
       c.app.innerHTML = `<div class="mpo" data-no-t><div class="kick">${t('Min plan', 'My plan')} · ${esc(c.uddNavn())}</div><h1>${p0 ? t('Ret din plan', 'Edit your plan') : t('Lad os lægge din plan', "Let's make your plan")}</h1><p class="lead">${t('Fire spørgsmål. Du kan altid ændre det igen.', 'Four questions. You can always change it later.')}</p>
-        <section><h2>1. ${t('Hvor er du i studiet?', 'Where are you in your studies?')}</h2><div class="sembar" role="group">${max ? Array.from({ length: max }, (_, i) => chip('se', i + 1, st.sem === i + 1, t(`${i + 1}. semester`, `Semester ${i + 1}`))).join('') : ''}${chip('pr', 1, st.praktik, t('Jeg er i praktik nu', "I'm on placement now"))}</div></section>
+        <section><h2>1. ${t('Hvor er du i studiet?', 'Where are you in your studies?')}</h2><div class="sembar" role="group">${max ? Array.from({ length: max }, (_, i) => chip('se', i + 1, st.sem === i + 1, t(`${i + 1}. semester`, `Semester ${i + 1}`))).join('') : ''}${chip('pr', 1, st.praktik, t('Jeg er i praktik nu', "I'm on placement now"))}</div>${st.praktik ? `<p class="mut">${t('Så får du et lommekort eller en samtale hver dag.', 'You will get a pocket card or a conversation every day.')}</p>` : ''}</section>
         <section><h2><label for="mpE">2. ${t('Hvornår er din næste eksamen?', 'When is your next exam?')}</label></h2><div class="mpe"><input id="mpE" type="date" min="${idag}" value="${esc(st.eks)}">${st.eks ? `<button type="button" class="btn ghost" id="mpX">${t('Fjern datoen', 'Remove the date')}</button>` : `<span class="mut">${t('Spring over, hvis du ikke kender datoen.', 'Skip this if you do not know the date.')}</span>`}</div></section>
         <section><h2>3. ${t('Hvor meget tid har du om dagen?', 'How much time do you have a day?')}</h2><div class="sembar" role="group">${[10, 20, 30].map(m => chip('mi', m, st.min === m, t(`Ca. ${m} min`, `About ${m} min`))).join('')}</div></section>
         <section><h2>4. ${t('Hvad skal du kunne?', 'What do you need to know?')}</h2>
@@ -151,6 +172,25 @@ export function plan(c) {
     }
     tegn();
   }
+  // Påmindelse (#plan/husk): vælg et tidspunkt, og læg en daglig aftale i kalenderen.
+  function husk() {
+    if (!harPlan()) { location.hash = '#plan'; return; }
+    let kl = '19:00';
+    c.app.innerHTML = `<div class="mpo" data-no-t><a class="mpr" href="#hjem">← ${t('Tilbage', 'Back')}</a><h1>${t('Få en påmindelse', 'Get a reminder')}</h1><p class="lead">${t('Vælg et tidspunkt, så lægger du en daglig aftale i din egen kalender.', 'Choose a time and add a daily event to your own calendar.')}</p>
+      <section><h2>${t('Hvornår passer det dig?', 'When does it suit you?')}</h2><div class="sembar" role="group">${['07:30', '12:00', '16:00', '19:00', '21:00'].map(x => `<button type="button" class="chip semc${x === kl ? ' on' : ''}" data-kl="${x}" aria-pressed="${x === kl}">${x}</button>`).join('')}</div><div class="mpe"><label for="mpK">${t('Eller vælg selv', 'Or choose your own')}</label><input id="mpK" type="time" value="${kl}"></div></section>
+      <div class="mpb"><button type="button" class="btn acc" id="mpI">${t('iPhone, Mac eller Outlook', 'iPhone, Mac or Outlook')}</button><a class="btn line" id="mpGo" target="_blank" rel="noopener noreferrer">${t('Google Kalender', 'Google Calendar')}</a></div>
+      <ul class="mpu"><li>${t('Én om dagen, og kun hvis du selv lægger den ind.', 'One a day, and only if you add it yourself.')}</li><li>${eks() ? t(`Den stopper af sig selv efter din eksamen den ${dato(eks())}.`, `It stops by itself after your exam on ${dato(eks())}.`) : t('Den stopper af sig selv efter et halvt år.', 'It stops by itself after half a year.')}</li><li>${t('Vil du ikke have den mere? Slet aftalen i din kalender.', 'Do not want it any more? Delete the event in your calendar.')}</li><li>${t('Origo får ikke noget at vide om din kalender. Derfor kommer den også på dage, hvor du allerede har øvet.', 'Origo learns nothing about your calendar. That is why it also comes on days you have already practised.')}</li></ul></div>`;
+    const Q = s => c.app.querySelector(s), data = () => paamind({ kl, idag, eks: eks(), min: P().min, url: location.origin + location.pathname + '#hjem', en, addDays: c.addDays });
+    const vaelg = x => { if (!/^\d\d:\d\d$/.test(x)) return; kl = x; Q('#mpK').value = x; c.app.querySelectorAll('[data-kl]').forEach(b => { const on = b.dataset.kl === x; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); Q('#mpGo').href = data().google; };
+    c.app.querySelectorAll('[data-kl]').forEach(b => b.onclick = () => vaelg(b.dataset.kl)); Q('#mpK').onchange = e => vaelg(e.target.value); vaelg(kl);
+    Q('#mpI').onclick = async () => {
+      const f = new File([data().ics], 'origo-paamindelse.ics', { type: 'text/calendar' });
+      // Som app på hjemmeskærmen kan iPhone ikke altid hente filer. Der bruges delemenuen i stedet.
+      if (c.erApp() && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+      const u = URL.createObjectURL(f), a = document.createElement('a'); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+      c.toast(t('Åbn filen, og tryk Tilføj.', 'Open the file and tap Add.'));
+    };
+  }
   const hilsen = () => S.eksamen === idag ? t('Held og lykke i dag', 'Good luck today') : D().trin.map(vis).filter(Boolean).every(x => x.ok) ? t('Godt klaret i dag', 'Well done today') : t('Klar til at øve?', 'Ready to practise?');
-  return { hilsen, kort, invitation, opsaet, harPlan, iPlan: id => harPlan() && fag().includes(id.replace(/-\d+$/, '')), dagensKort: () => { const x = harPlan() && D().trin.find(y => y.t === 'kort'); return x ? mangler(x.ids).map(c.kort) : []; } };
+  return { husk, hilsen, kort, invitation, opsaet, harPlan, iPlan: id => harPlan() && fag().includes(id.replace(/-\d+$/, '')), dagensKort: () => { const x = harPlan() && D().trin.find(y => y.t === 'kort'); return x ? mangler(x.ids).map(c.kort) : []; } };
 }
