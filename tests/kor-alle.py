@@ -373,7 +373,7 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             with pg.expect_download() as dl: pg.click('#mpI')
             ic = open(dl.value.path(), encoding='utf-8', newline='').read(); sl = pg.evaluate("()=>{" + MPD + "return d(3).replaceAll('-','')}"); go = pg.locator('#mpGo').get_attribute('href')
             mf += [] if ic.startswith('BEGIN:VCALENDAR\r\n') and ic.endswith('END:VCALENDAR\r\n') and 'T210000\r\n' in ic and f'UNTIL={sl}T235959' in ic and 'TRIGGER:PT0M' in ic and go.startswith('https://calendar.google.com/') and 'T210000' in go and pg.evaluate('document.documentElement.scrollWidth') <= 360 else [f'påmindelse {ic[:300]} {go}']
-            r = pg.evaluate("async()=>{const m=await import('./plan.js?v=2');return m.paamind({kl:'23:50',idag:'2026-12-31',eks:'',min:20,url:'x',en:false,addDays:(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}}).ics}"); mf += [] if 'DTEND:20270101T001000' in r else ['over midnat']
+            r = pg.evaluate("async()=>{const m=await import('./plan.js?v=3');return m.paamind({kl:'23:50',idag:'2026-12-31',eks:'',min:20,url:'x',en:false,addDays:(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}}).ics}"); mf += [] if 'DTEND:20270101T001000' in r else ['over midnat']
             saet("{udd:'fys',plan:{fag:'x'},planD:7}"); hjem(); mf += [] if pg.locator('.mpi').count() == 1 else ['ødelagt plan']
             ok(f'[{lang}] Min plan: alle studier, egne slides og eksamen', not mf and not er, f'{mf} {er[:3]}'); c.close()
         # Forsiderne: fire kapitler og tre genveje med hver sit billede, og kun de eksamensredskaber, der hører til studiet

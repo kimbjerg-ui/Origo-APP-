@@ -2158,7 +2158,7 @@ export const MERE = {
   "Region med rygsøjlen og brystkassen handler om columna vertebralis (især thorakaldelen), ribbenene, brystbenet og de led, der gør, at brystkassen kan bevæge sig ved vejrtrækning. Thorakalcolumna er den mindst bevægelige del af rygsøjlen, fordi ribbenene afstiver den.": "The spine and thorax region is about the vertebral column (especially the thoracic part), the ribs, the sternum and the joints that let the chest move in breathing. The thoracic spine is the least mobile part of the spine because the ribs stiffen it.",
   "Region med lænderyg og bugvæg handler om lændehvirvlerne, de dybe rygmuskler, bugvæggens fire lag og fascierne, der binder det hele sammen (kernen). Lænderyggen er stærkt belastet og har meget bevægelighed, mens bugmusklerne både bøjer og drejer kroppen og stabiliserer.": "The lumbar spine and abdominal wall region is about the lumbar vertebrae, the deep back muscles, the four muscles of the abdominal wall and the fascia that binds it all together (the core). The lumbar spine is heavily loaded and very mobile, while the abdominal muscles bend and rotate the body and stabilise.",
   "Din første patient": "Your first patient",
-  "Velkommen til Origo": "Welcome to Origo",
+  "Velkommen til Origo Study": "Welcome to Origo Study",
   "Godt at se dig igen": "Good to see you again",
   "Held og lykke i dag": "Good luck today",
   "Bare 2 minutter i dag. Det, du har lært, er her stadig.": "Just 2 minutes today. What you have learned is still here.",

@@ -2,30 +2,30 @@
 <html lang="da">
 <head>
 <meta name="robots" content="noindex">
-<meta name="description" content="Origo er en studieapp til sundhedsuddannelserne: lektioner, 3D-modeller, repetition og opslag, tilpasset dit studie.">
+<meta name="description" content="Origo Study er en studieapp til sundhedsuddannelserne: lektioner, 3D-modeller, repetition og opslag, tilpasset dit studie.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Origo">
+<meta property="og:site_name" content="Origo Study">
 <meta property="og:title" content="Mød en patient, og gæt, hvad der er galt">
 <meta property="og:description" content="To minutter om dagen. Gratis læringsapp til sundhedsstuderende.">
 <meta property="og:url" content="https://origo-app.kimbjerg.workers.dev/app.html">
-<meta property="og:image" content="https://origo-app.kimbjerg.workers.dev/img/del-da.jpg?v=1">
+<meta property="og:image" content="https://origo-app.kimbjerg.workers.dev/img/del-da.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Origo – Studieapp til sundhedsuddannelserne</title>
+<title>Origo Study – Studieapp til sundhedsuddannelserne</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#13110E">
 <link rel="icon" href="ikoner/ikon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikoner/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Origo">
+<meta name="apple-mobile-web-app-title" content="Origo Study">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- Alle moduler hentes samtidig i stedet for ét led ad gangen. Numrene skal være de samme som i app.js (testes). -->
-<link rel="modulepreload" href="app.js?v=296">
+<link rel="modulepreload" href="app.js?v=297">
 <link rel="modulepreload" href="navne.js?v=71">
-<link rel="modulepreload" href="i18n.js?v=102">
+<link rel="modulepreload" href="i18n.js?v=103">
 <link rel="modulepreload" href="viewer3d.js">
 <link rel="modulepreload" href="eksamen.js">
 <link rel="modulepreload" href="eksamenkrav.js?v=3">
@@ -41,7 +41,7 @@
 <link rel="modulepreload" href="proeve.js?v=4">
 <link rel="modulepreload" href="program.js?v=2">
 <link rel="modulepreload" href="ugeplan.js?v=3">
-<link rel="modulepreload" href="plan.js?v=2">
+<link rel="modulepreload" href="plan.js?v=3">
 <link rel="modulepreload" href="egenuge.js?v=2">
 <link rel="modulepreload" href="medregn.js?v=5">
 <link rel="modulepreload" href="undersoeg.js?v=1">
@@ -740,6 +740,7 @@ main.wrap{padding-bottom:96px;min-height:100vh;min-height:100svh}footer{padding-
 .dagf{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--acc-ink)}.dagf svg{width:18px;height:18px;fill:currentColor}
 .dag .wkd{border-top:1px solid var(--line);padding-top:14px;margin-top:2px;max-width:420px}
 @media(min-width:900px){.dag:has(.wkd){padding:28px 30px}}
+@media(max-width:600px){.topin{column-gap:7px}.topin>.logo{font-size:20px;white-space:nowrap}.topin>.betam{margin-left:0;font-size:9.5px;letter-spacing:.05em;padding:4px 6px}.topin>.sogb{padding:0 10px}.topin>.chips{gap:5px}.topin>.chips .cloud{padding-inline:10px}}@media(max-width:379px){.topin{column-gap:5px}.topin>.logo{font-size:18px}.topin>.betam{padding:4px 5px;font-size:8.5px}.topin>.sogb{padding:0 8px}.topin .chip.fbk{padding:0 8px}}@media(min-width:601px) and (max-width:1240px){.topin .chip.sk,.topin .chip.xp{display:none}}.logo{white-space:nowrap}
 .mplan .dagt{align-items:flex-start}.mplan .dagf{flex:none;white-space:nowrap}.mplan .plsk{grid-template-columns:1fr}.mplan .bar{max-width:none}.mpl li.nu a{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--s1))}.mplan .plt span{white-space:normal}.dag p.mpt{color:var(--ink2);font-size:15px;line-height:1.5}
 .mpr{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);font-size:15px;text-underline-offset:3px;align-self:flex-start}.mpi{margin-bottom:22px}
 .mpo{max-width:720px}.mpo section{margin:0 0 30px}.mpo h2{font:600 22px/1.2 var(--serif);margin:0 0 12px}.mpo h3{font-size:16px;margin:18px 0 6px}.mpo .lead{margin-bottom:26px}.mpo .chip.semc{min-height:44px;padding-inline:14px}
@@ -815,7 +816,7 @@ main.wrap{padding-bottom:96px;min-height:100vh;min-height:100svh}footer{padding-
 </head>
 <body>
 <header class="top"><div class="wrap topin">
-  <a class="logo" href="#hjem">Origo<b>.</b></a><span class="betam" title="Origo er i beta. Tak fordi du tester!">Beta</span>
+  <a class="logo" href="#hjem">Origo Study<b>.</b></a><span class="betam" title="Origo Study er i beta. Tak fordi du tester!">Beta</span>
   <button type="button" class="sogb" id="sogBtn" aria-label="Søg i Origo" title="Søg (tast /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Søg</span><kbd>/</kbd></button>
   <nav class="main" aria-label="Hovedmenu">
     <a href="#hjem" data-r="hjem" aria-label="Hjem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Hjem</span></a><a href="#laer" data-r="laer" aria-label="Lær"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg><span>Lær</span></a><a href="#oev" data-r="oev" aria-label="Øvelser"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg><span>Øvelser</span></a><a href="#opslag" data-r="opslag" aria-label="Opslag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span>Opslag</span></a><a href="#tutor" data-r="tutor" aria-label="Spørg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span>Spørg</span></a><a href="#noter" data-r="noter" aria-label="Mit stof"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span>Mit stof</span></a><a href="#eksamen" data-r="eksamen" aria-label="Eksamen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg><span>Eksamen</span></a>
@@ -823,7 +824,7 @@ main.wrap{padding-bottom:96px;min-height:100vh;min-height:100svh}footer{padding-
   <div class="chips" id="chips"></div>
 </div></header>
 <main class="wrap" id="app" tabindex="-1"></main>
-<footer><div class="wrap">Undervisningsmateriale. Ikke rådgivning om behandling af patienter og ikke grundlag for kliniske beslutninger. Tjek faglige oplysninger mod pensum og dine undervisere. <br><span class="kr-gray">Plancher: Henry Gray, <span class="la">Anatomy of the Human Body</span> (1918), offentligt domæne. </span><span class="kr-os">Figurer: <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a> (Betts m.fl., Rice University), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.da">CC BY-NC-SA 4.0</a>; adgang gratis på openstax.org. </span><span class="kr-sv">Illustrationer: <a href="https://smart.servier.com">Servier Medical Art</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, bearbejdet af Origo. </span><span class="kr-hi">Ikoner: <a href="https://healthicons.org">Health Icons</a>, CC0. </span>3D-modeller: <a href="https://anatomytool.org/open3dmodel">Open3DModel</a> (AnatomyTOOL: LUMC Leiden, UMC Utrecht, Maastricht University, KU Leuven m.fl.), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>, uden teksturer og forenklet til web af Origo; de ændrede modeller deles under samme licens. Sternocleidomastoideus, longus colli og de suboccipitale muskler: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Kervyn, Zielinski), CC BY-SA 4.0, bygget på BodyParts3D, © The Database Center for Life Science, <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">licensed under CC Attribution 4.0 International</a>, renset af <a href="https://github.com/lucgrn3/anatomy-models">Anatomy 3D</a>. Open3DModel er selv bygget på BodyParts3D og Z-Anatomy. Din fremgang gemmes i din browser og, hvis du logger ind, på din profil. <a href="#privatliv">Privatliv</a>. <a href="#kreditering">Billedkreditering</a> · <a href="#installer">Installér Origo</a>.</div></footer>
+<footer><div class="wrap">Undervisningsmateriale. Ikke rådgivning om behandling af patienter og ikke grundlag for kliniske beslutninger. Tjek faglige oplysninger mod pensum og dine undervisere. <br><span class="kr-gray">Plancher: Henry Gray, <span class="la">Anatomy of the Human Body</span> (1918), offentligt domæne. </span><span class="kr-os">Figurer: <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a> (Betts m.fl., Rice University), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.da">CC BY-NC-SA 4.0</a>; adgang gratis på openstax.org. </span><span class="kr-sv">Illustrationer: <a href="https://smart.servier.com">Servier Medical Art</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, bearbejdet af Origo. </span><span class="kr-hi">Ikoner: <a href="https://healthicons.org">Health Icons</a>, CC0. </span>3D-modeller: <a href="https://anatomytool.org/open3dmodel">Open3DModel</a> (AnatomyTOOL: LUMC Leiden, UMC Utrecht, Maastricht University, KU Leuven m.fl.), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.da">CC BY-SA 4.0</a>, uden teksturer og forenklet til web af Origo; de ændrede modeller deles under samme licens. Sternocleidomastoideus, longus colli og de suboccipitale muskler: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy</a> (Kervyn, Zielinski), CC BY-SA 4.0, bygget på BodyParts3D, © The Database Center for Life Science, <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html">licensed under CC Attribution 4.0 International</a>, renset af <a href="https://github.com/lucgrn3/anatomy-models">Anatomy 3D</a>. Open3DModel er selv bygget på BodyParts3D og Z-Anatomy. Din fremgang gemmes i din browser og, hvis du logger ind, på din profil. <a href="#privatliv">Privatliv</a>. <a href="#kreditering">Billedkreditering</a> · <a href="#installer">Installér Origo Study</a>.</div></footer>
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Planche i fuld størrelse">
   <div class="lbt"><b id="lbT"></b><span class="lbnav"><span id="lbN"></span><button class="btn" id="lbP" aria-label="Forrige">‹</button><button class="btn" id="lbF" aria-label="Næste">›</button><button class="btn" id="lbL" hidden>Skjul navne</button><button class="btn" id="lbX">Luk</button></span></div>
   <div class="lbs" id="lbS"><div class="lbz" id="lbZ"><img id="lbI" alt="" draggable="false"></div><div class="lbh" id="lbH">Knib for at zoome</div><div class="lbzm"><button id="lbZm" aria-label="Zoom ud">−</button><button id="lbZ0" aria-label="Vis hele billedet">Hele</button><button id="lbZp" aria-label="Zoom ind">+</button></div></div>
@@ -955,7 +956,7 @@ main.wrap{padding-bottom:96px;min-height:100vh;min-height:100svh}footer{padding-
 <script src="data/figurer.js?v=294"></script>
 <script src="data/faggrupper.js?v=294"></script>
 <script src="data/ren.js?v=294"></script>
-<script type="module" src="app.js?v=296"></script>
+<script type="module" src="app.js?v=297"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); if (!(navigator.connection || {}).saveData) setTimeout(() => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('resten')), 12000); });</script>
 </body>
 </html>

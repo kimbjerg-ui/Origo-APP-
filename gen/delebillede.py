@@ -17,7 +17,7 @@ try:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1200, 'height': 630})
         for l, (a, c, s, q, f) in T.items():
             pg.goto('http://localhost:8864/licenser/')
-            pg.set_content(f'<base href="http://localhost:8864/"><link rel="stylesheet" href="vendor/fonts/fonts.css"><style>{CSS}</style><div class="l"><div class="o">Origo<b>.</b></div><h1>{a}<em>{c}</em></h1><div class="f">{f}</div></div><div class="k"><img src="img/a-mm3.svg"><p>{s}</p><h2>{q}</h2></div>')
+            pg.set_content(f'<base href="http://localhost:8864/"><link rel="stylesheet" href="vendor/fonts/fonts.css"><style>{CSS}</style><div class="l"><div class="o">Origo Study<b>.</b></div><h1>{a}<em>{c}</em></h1><div class="f">{f}</div></div><div class="k"><img src="img/a-mm3.svg"><p>{s}</p><h2>{q}</h2></div>')
             pg.wait_for_timeout(300); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(500)
             pg.screenshot(path=f'img/del-{l}.jpg', type='jpeg', quality=88); print(l, os.path.getsize(f'img/del-{l}.jpg') // 1024, 'KB')
 finally: srv.kill()

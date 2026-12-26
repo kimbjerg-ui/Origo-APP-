@@ -36,7 +36,7 @@ export function vaelgKort({ pool, S, idag, fag, uden, laest, n, svag }) {
 export function paamind({ kl, idag, eks, min, url, en, addDays }) {
   const D = x => x.replace(/-/g, ''), [h, m] = kl.split(':').map(Number), sl = h * 60 + m + min, start = `${D(idag)}T${kl.replace(':', '')}00`;
   const slut = `${D(sl >= 1440 ? addDays(idag, 1) : idag)}T${String(Math.floor(sl / 60) % 24).padStart(2, '0')}${String(sl % 60).padStart(2, '0')}00`, til = D(eks || addDays(idag, 182));
-  const titel = en ? 'Practise in Origo' : 'Øv i Origo', tekst = en ? `Your plan for today is ready. About ${min} minutes.` : `Dagens plan er klar. Ca. ${min} minutter.`, regel = `RRULE:FREQ=DAILY;UNTIL=${til}T235959`;
+  const titel = en ? 'Practise in Origo Study' : 'Øv i Origo Study', tekst = en ? `Your plan for today is ready. About ${min} minutes.` : `Dagens plan er klar. Ca. ${min} minutter.`, regel = `RRULE:FREQ=DAILY;UNTIL=${til}T235959`;
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Origo//Min plan//DA', 'BEGIN:VEVENT', `UID:origo-min-plan-${D(idag)}@origo`, `DTSTAMP:${D(idag)}T000000Z`, `DTSTART:${start}`, `DTEND:${slut}`, regel, `SUMMARY:${titel}`, `DESCRIPTION:${tekst.replace(/,/g, '\\,')}`, `URL:${url}`, 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${titel}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
   const google = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: titel, details: `${tekst} ${url}`, dates: `${start}/${slut}`, recur: regel + 'Z' });
   return { ics, google };

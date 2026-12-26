@@ -1,5 +1,5 @@
 import { N, VALG, NAVNSPROG, saetNavne, alleNavne } from './navne.js?v=71';
-import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=102';
+import { startSprog, LANG, SPROG, saetSprog } from './i18n.js?v=103';
 import { mount } from './viewer3d.js';
 import { eksamen, eksForLekt, tjekKode } from './eksamen.js';
 import { grupper, gruppeSync } from './grupper.js?v=72';
@@ -15,7 +15,7 @@ import { egenEksamen } from './egeneksamen.js?v=1';
 import { program, progNaeste } from './program.js?v=2';
 import { ugeplan } from './ugeplan.js?v=3';
 import { egenUge } from './egenuge.js?v=2';
-import { plan as minPlan } from './plan.js?v=2';
+import { plan as minPlan } from './plan.js?v=3';
 import { medregn, medSikre } from './medregn.js?v=5';
 import { undersoeg } from './undersoeg.js?v=1';
 import { skader } from './skader.js?v=1';
@@ -380,7 +380,7 @@ function installer() {
   const pc = [trin(ikPlus, 'Klik på installér-ikonet i adresselinjen', 'Det ligger yderst til højre i Chrome og Edge. I Safari på Mac vælger du Del og Føj til Dock.'), trin(ikHjem, 'Bekræft', 'Origo åbner nu i sit eget vindue, ligesom en almindelig app.')];
   const liste = { ios, android: and, pc }[p], navn = { ios: 'iPhone og iPad', android: 'Android', pc: 'computer' }[p];
   const fane = (k, t) => `<button type="button" class="chip semc${p === k ? ' on' : ''}" data-pf="${k}" aria-pressed="${p === k}">${t}</button>`;
-  app.innerHTML = `<article class="doc"><a href="#" class="back">‹ Tilbage</a><div class="kick">Få Origo som app</div><h1>Installér Origo</h1>
+  app.innerHTML = `<article class="doc"><a href="#" class="back">‹ Tilbage</a><div class="kick">Få Origo Study som app</div><h1>Installér Origo Study</h1>
     <p class="lead">${erApp() ? 'Du bruger allerede Origo som app. Fedt.' : 'Så ligger Origo på din hjemmeskærm, åbner i fuld skærm og virker også uden net. Det tager under et minut og koster ingenting.'}</p>
     ${INST && !erApp() ? '<p><button class="btn acc" id="instNu">Installér nu</button></p>' : ''}
     <div class="sembar" role="group" aria-label="Enhed">${fane('ios', 'iPhone og iPad')}${fane('android', 'Android')}${fane('pc', 'Computer')}</div>
@@ -389,14 +389,14 @@ function installer() {
     <h2>Hvad får du?</h2><ul><li>Et ikon på hjemmeskærmen</li><li>Fuld skærm uden adresselinje</li><li>Adgang uden net til det, du har åbnet</li><li>Opdateringer automatisk</li></ul>
     <h2>Gem dine fremskridt</h2><p>Dine svar og din fremgang gemmes på den enhed og i den browser, du bruger. Log ind, så følger de med, hvis du skifter telefon eller rydder browserdata. Den installerede app og browseren deler ikke altid data, så log ind, før du flytter.</p>
     <h2>Sådan fjerner du den igen</h2><ul id="instF"></ul>
-    <p class="mut small">Du finder altid denne vejledning under Installér Origo nederst på forsiden.</p></article>`;
+    <p class="mut small">Du finder altid denne vejledning under Installér Origo Study nederst på forsiden.</p></article>`;
   const fjern = { ios: ['Hold fingeren på Origo-ikonet på hjemmeskærmen.', 'Vælg Fjern app og derefter Slet app.'], android: ['Hold fingeren på Origo-ikonet.', 'Vælg Afinstaller eller Fjern.'], pc: ['Åbn Origo som app.', 'Åbn menuen med de tre prikker i vinduets øverste kant og vælg Afinstaller Origo.'] };
   const visFjern = k => { $('#instF').innerHTML = fjern[k].map(t => `<li>${t}</li>`).join(''); }; visFjern(p);
   const sæt = k => { const L = { ios, android: and, pc }[k]; $('#instL').innerHTML = L.join(''); visFjern(k); $$('[data-pf]').forEach(b => { const on = b.dataset.pf === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
   $$('[data-pf]').forEach(b => b.onclick = () => sæt(b.dataset.pf));
   $('#instNu') && ($('#instNu').onclick = async () => { try { INST.prompt(); await INST.userChoice; } catch (e) { } INST = null; installer(); });
 }
-const installKort = () => erApp() || S.instLuk ? '' : `<section class="card studiek" aria-labelledby="ik"><h2 id="ik">Få Origo som app</h2><p class="mut">Læg Origo på din hjemmeskærm, så åbner den i fuld skærm og virker også uden net.</p><div class="row"><a class="btn acc" href="#installer">Sådan gør du</a><button type="button" class="btn ghost" id="instLuk">Ikke nu</button></div></section>`;
+const installKort = () => erApp() || S.instLuk ? '' : `<section class="card studiek" aria-labelledby="ik"><h2 id="ik">Få Origo Study som app</h2><p class="mut">Læg Origo på din hjemmeskærm, så åbner den i fuld skærm og virker også uden net.</p><div class="row"><a class="btn acc" href="#installer">Sådan gør du</a><button type="button" class="btn ghost" id="instLuk">Ikke nu</button></div></section>`;
 function kreditering() {
   const L = OB.CREDITS.filter(c => c.brugt), kat = [...new Set(L.map(c => c.kat))];
   const lnk = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
@@ -754,7 +754,7 @@ function overblik() {
 // Rundtur ved første besøg: tre korte trin.
 function tur(i = 0) {
   const T = [
-    ['Velkommen til Origo', 'Lær anatomi og fysiologi med korte lektioner, huskekort og quizzer. Appen husker, hvad du kan, og minder dig om det, du er ved at glemme.'],
+    ['Velkommen til Origo Study', 'Lær anatomi og fysiologi med korte lektioner, huskekort og quizzer. Appen husker, hvad du kan, og minder dig om det, du er ved at glemme.'],
     ['Se kroppen', 'Tryk på et af ikonerne på forsiden, fx hjertet. Tryk så på de grønne prikker for at se, hvad delene hedder. Med Skjul navne kan du teste dig selv.'],
     ['Slå op og se i 3D', 'Under Opslag finder du muskler, nerver og knogler. Mange kan drejes og zoomes i 3D, og alle billeder har kreditering.']
   ];
@@ -770,7 +770,7 @@ const sprogWire = root => root.querySelectorAll('[data-sprog]').forEach(b => b.o
 const studieKort = () => `<section class="card studiek" aria-labelledby="sk"><h2 id="sk">Hvad læser du?</h2><p class="mut">Så ser du det, der hører til dit studie. Du kan altid skifte.</p>${uddChips()}</section>`;
 function vaelgStudie(k) { if (S.udd !== k) { if (!S.dagens.ok) S.dagens.d = ''; S.plan = null; S.planD = null; } S.udd = k; SIDX = null; EIDX = null; save(); route(); }
 function studieDialog(velkomst) {
-  const { d, close } = dialog(`<div class="eyebrow">${velkomst ? 'Velkommen til Origo' : 'Din uddannelse'}</div><h2>Hvad læser du?</h2>
+  const { d, close } = dialog(`<div class="eyebrow">${velkomst ? 'Velkommen til Origo Study' : 'Din uddannelse'}</div><h2>Hvad læser du?</h2>
     ${velkomst ? sprogChips() : ''}<p class="mut">${velkomst ? 'Vælg dit studie, så får du din første patient. Det tager to minutter.' : 'Så ser du det, der hører til dit studie. Du kan altid skifte.'}</p>${uddChips()}
     <div class="accr"><button class="btn" data-spring>${velkomst ? 'Spring over' : 'Luk'}</button></div>`, 'velk');
   const set = () => { try { localStorage.setItem('origo-velkommen', '1'); } catch (e) { } };
@@ -1018,7 +1018,7 @@ function forsideValg() {
   const ss = SAMT().find(x => S.samt[x.id] === undefined), T = ss ? { type: 'samtale', ey: 'Øv en samtale', bil: ansigt('samtale', ss.id, 'stor'), h: ss.titel, p: `${ss.hvem}. ${ss.hvor}`, knap: 'Start samtalen', href: `#samtale/${ss.id}`, note: 'Hvad ville du sige?' } : null;
   const X = dagAntal() < DAG().length ? { ...P, type: 'ekstra', ey: 'Én patient til', h: 'Mød en patient mere', p: `Du har mødt ${dagAntal()} af ${DAG().length} patienter.`, kort: `Du har mødt ${dagAntal()} af ${DAG().length} patienter.`, bil: '', href: '#dagens/ekstra', note: 'Ca. 2 minutter.' } : null;
   const L = (klar ? [A || E, M, R, T, X] : vaek >= 3 ? [A || E, { ...P, note: 'Bare 2 minutter i dag. Det, du har lært, er her stadig.' }, M] : [A || E, M, P]).filter(Boolean);
-  const h1 = eks === 0 ? 'Held og lykke i dag' : ny ? 'Velkommen til Origo' : klar ? 'Godt klaret i dag' : vaek >= 3 ? 'Godt at se dig igen' : ['eksamen', 'anatomi'].includes(L[0]?.type) ? 'Klar til at øve?' : 'Klar til 5 minutter?';
+  const h1 = eks === 0 ? 'Held og lykke i dag' : ny ? 'Velkommen til Origo Study' : klar ? 'Godt klaret i dag' : vaek >= 3 ? 'Godt at se dig igen' : ['eksamen', 'anatomi'].includes(L[0]?.type) ? 'Klar til at øve?' : 'Klar til 5 minutter?';
   return { h1, klar, L };
 }
 const flamme = st => st > 1 ? `<span class="dagf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 10.5 5.5 12 3z"/></svg>${st} dage i træk</span>` : '';
@@ -1057,7 +1057,7 @@ function dagens(ekstra, ven) {
       box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { S.delSpurgt = 1; save(); if (b.dataset.del === '1') { setDeling(true); TRACK('app_start', 'ja'); } $('#dagQ').remove(); toast(b.dataset.del === '1' ? 'Tak for hjælpen!' : 'Helt i orden.'); });
       const del = box.querySelector('#dagD'); if (del) del.onclick = async () => {
         const url = `${location.origin}${location.pathname}#dagens/${c.id}`, text = LANG === 'en' ? `"${c.titel}". What do you think it is? It takes two minutes.` : `"${c.titel}". Hvad tror du, det er? Det tager to minutter.`;
-        try { if (navigator.share) await navigator.share({ title: 'Origo', text, url }); else { await navigator.clipboard.writeText(`${text} ${url}`); toast('Linket er kopieret.'); } } catch (x) { if (x.name !== 'AbortError') toast('Det kunne ikke deles her.'); }
+        try { if (navigator.share) await navigator.share({ title: 'Origo Study', text, url }); else { await navigator.clipboard.writeText(`${text} ${url}`); toast('Linket er kopieret.'); } } catch (x) { if (x.name !== 'AbortError') toast('Det kunne ikke deles her.'); }
       };
       const e = box.querySelector('#dagE'); if (e) e.onclick = x => { if (location.hash === '#dagens/ekstra') { x.preventDefault(); route(); } };
     } });

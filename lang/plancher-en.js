@@ -701,7 +701,7 @@ export const PLANCHER = {
 "Undersøgelse: hjerte og kar": "Examination: heart and vessels",
 "Undersøgelse: teknik og instrumenter": "Examination: technique and instruments",
 "Tag en rundtur på 30 sekunder": "Take a 30-second tour",
-"Velkommen til Origo": "Welcome to Origo",
+"Velkommen til Origo Study": "Welcome to Origo Study",
 "Se kroppen": "Explore the body",
 "Slå op og se i 3D": "Look things up and view in 3D",
 "Lær anatomi og fysiologi med korte lektioner, huskekort og quizzer. Appen husker, hvad du kan, og minder dig om det, du er ved at glemme.": "Learn anatomy and physiology with short lessons, flashcards and quizzes. The app keeps track of what you know and reminds you of what you are about to forget.",
