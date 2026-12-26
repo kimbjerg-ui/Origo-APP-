@@ -2159,6 +2159,7 @@ export const MERE = {
   "Region med lænderyg og bugvæg handler om lændehvirvlerne, de dybe rygmuskler, bugvæggens fire lag og fascierne, der binder det hele sammen (kernen). Lænderyggen er stærkt belastet og har meget bevægelighed, mens bugmusklerne både bøjer og drejer kroppen og stabiliserer.": "The lumbar spine and abdominal wall region is about the lumbar vertebrae, the deep back muscles, the four muscles of the abdominal wall and the fascia that binds it all together (the core). The lumbar spine is heavily loaded and very mobile, while the abdominal muscles bend and rotate the body and stabilise.",
   "Din første patient": "Your first patient",
   "Velkommen til Origo Study": "Welcome to Origo Study",
+  "Find den på en makker": "Find it on a partner", "Mærk efter, og kryds af": "Feel it and tick it off",
   "Godt at se dig igen": "Good to see you again",
   "Held og lykke i dag": "Good luck today",
   "Bare 2 minutter i dag. Det, du har lært, er her stadig.": "Just 2 minutes today. What you have learned is still here.",

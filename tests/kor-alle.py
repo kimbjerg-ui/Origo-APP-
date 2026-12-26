@@ -84,7 +84,7 @@ try:
             cov = pg.evaluate("[...document.querySelectorAll('img.th')].map(i=>i.getAttribute('src'))")
             ok(f'[{lang}] Kapitelbilleder findes', all(os.path.exists(x) for x in cov), str(cov))
             ok(f'[{lang}] Hvert studie har mindst 5 patienter med hovedrollen', pg.evaluate("Object.keys(OB.KERNE).every(u=>OB.DAGENS[0].filter(c=>c.hold[0][0]===u).length>=5)"))
-            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['samtale','program','proeve','medregn','undersoeg','labsvar','billedtjek','hjemmet','anderledes','skader','uge'].includes(h)||['oev/anat','lommekort'].includes(h)||OB.KERNE[u]?.includes(h)]))")
+            fs = pg.evaluate("Object.entries(OB.FORSIDE).flatMap(([u,L])=>L.map(([h,b,t,s])=>[u,h,b,L.length,t.split('|').length+s.split('|').length,h.startsWith('lommekort/')?OB.LOMME[0].some(x=>x.id===h.slice(10)):['makker','samtale','program','proeve','medregn','undersoeg','labsvar','billedtjek','hjemmet','anderledes','skader','uge'].includes(h)||['oev/anat','lommekort'].includes(h)||OB.KERNE[u]?.includes(h)]))")
             fe = [x for x in fs if x[3] != 3 or x[4] != 4 or not x[5] or not os.path.exists(f'img/fl-{x[2]}.svg')]
             ok(f'[{lang}] Studiernes forsidefelter findes', len(fs) == 27 and not fe, str(fe))
             prg = pg.evaluate("OB.PROGRAM.flatMap(L=>L.map(x=>x.oev.length===6&&x.oev.filter(o=>o.p===2).length>=3&&[x.maal,x.dosis,x.just].every(a=>a.length===3&&a.filter(b=>b.p===2).length===1&&a.every(b=>b.t&&b.h))&&x.les.every(l=>{const m=/^(.+)-(\\d+)$/.exec(l);return OB.LEKTIONER[m[1]]&&OB.LEKTIONER[m[1]][m[2]-1]})?0:x.id)).filter(Boolean)")
@@ -257,8 +257,8 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             vf += [] if len(H) == 10 else [f'{s} {len(H)} kort']; c.close()
         ok('Velkomstsidens kort åbner den rigtige øvelse med det samme', not vf, str(vf))
         c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("()=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','en');localStorage.setItem('oevebord2',JSON.stringify({udd:'andre'}))}"); pg.goto(U + 'app.html#oev'); pg.wait_for_timeout(900)
-        x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle seksten øvelser på engelsk', pg.locator('.ovp a').count() == 15 and pg.locator('a.dybj').count() == 1 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
-        EGNE = {'fys': {'undersoeg', 'program', 'uge'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'program', 'hjemmet'}, 'idr': {'program', 'uge'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
+        x = ' '.join(pg.locator('.ovp').all_inner_texts()); ok('Øvelser viser alle sytten øvelser på engelsk', pg.locator('.ovp a').count() == 16 and pg.locator('a.dybj').count() == 1 and not re.search('[æøåÆØÅ]', x), x[:200]); c.close()
+        EGNE = {'fys': {'makker', 'undersoeg', 'program', 'uge'}, 'syg': {'medregn'}, 'sosu': {'medregn', 'anderledes'}, 'erg': {'makker', 'program', 'hjemmet'}, 'idr': {'makker', 'program', 'uge'}, 'med': {'medregn'}, 'rad': {'billedtjek'}, 'bio': {'labsvar'}}; pf = []
         for u, vil in EGNE.items():
             c = b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block'); pg = c.new_page(); pg.goto(U + 'sw.js'); pg.evaluate("u=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog','da');localStorage.setItem('oevebord2',JSON.stringify({udd:u}))}", u); pg.goto(U + 'app.html#oev'); pg.wait_for_selector('.ovp')
             har = pg.evaluate("Object.fromEntries([...document.querySelectorAll('.ovm')].filter(m=>m.querySelector('.ovp')).map(m=>[m.querySelector('h2').innerText,[...m.querySelectorAll('.ovp a')].map(a=>a.hash.slice(1))]))")
@@ -337,6 +337,20 @@ return{auth:{onAuthStateChange:f=>{cb.push(f)},getSession:async()=>({data:{sessi
             ok(f'[{lang}] Min egen uge: vejleder, regner, gemmer og sletter', aaben == 1 and laast and '= 180' in knap and gemt == 'hvile,0,0|loeb,45,4' and lukket and pg.locator('.egl').count() == 0 and br <= 360 and not er, f'{aaben} {laast} {knap} {gemt} {lukket} {br} {er}')
             if lang == 'en': ok('[en] Planlæg ugen er på engelsk', not re.search('[æøåÆØÅ]', txt), str(re.findall('.*[æøåÆØÅ].*', txt)[:3]))
             c.close()
+        # Find den på en makker: hele data, prikken på alle muskler, og en runde med rollebytte
+        for lang in ('da', 'en'):
+            c = b.new_context(viewport={'width': 360, 'height': 780}, service_workers='block', reduced_motion='reduce'); pg = c.new_page(); er = []; mf = []; pg.on('pageerror', lambda e: er.append(str(e))); pg.goto(U + 'sw.js')
+            pg.evaluate("l=>{localStorage.setItem('origo-velkommen','1');localStorage.setItem('origo-sprog',l);localStorage.setItem('oevebord2',JSON.stringify({udd:'fys',tur:1}))}", lang); pg.goto(U + 'app.html#makker'); pg.wait_for_selector('.mak-l a')
+            mf += pg.evaluate("OB.MAKKER.filter(x=>!OB.MUSKLER[x.m]||!OB.MAKKEROMR[x.o]||x.r.length!==3||!['st','hvor','goer','foel','pas'].every(f=>x[f]&&x[f].split('|').length===2&&x[f].split('|').every(Boolean))).map(x=>x.id)"); mf += [] if pg.locator('.mak-l a').count() == 20 else ['antal']
+            if lang == 'en': mf += [] if not re.search('[æøåÆØÅ]', pg.inner_text('.mak')) else ['dansk på listen']
+            pg.goto(U + 'app.html#makker/runde'); pg.click('#maS'); pg.wait_for_selector('.mak-3 canvas', timeout=60000)
+            for n in range(5):
+                mf += [] if pg.locator('.krprik').count() == 0 else ['prikken røber svaret']; pg.click('#maV'); pg.wait_for_selector('.krprik', state='attached', timeout=20000); br = pg.evaluate('document.documentElement.scrollWidth'); mf += [] if br <= 360 else [f'bredde {br}']
+                if lang == 'en': mf += [] if not re.search('[æøåÆØÅ]', pg.inner_text('.mak-d') + pg.inner_text('.mak .lomn')) else ['dansk i øvelsen']
+                pg.click('[data-f="%d"]' % (n > 0))
+            pg.wait_for_selector('.kvtal'); mf += [] if pg.inner_text('.kvtal') == '4/5' and pg.evaluate("Object.keys(JSON.parse(localStorage.oevebord2).makker).length") == 4 else ['fluebenene passer ikke']
+            pg.click('#maR'); pg.click('#maS'); pg.wait_for_selector('#maV'); pg.goto(U + 'app.html#makker'); pg.wait_for_selector('.mak-l a.ok'); mf += [] if pg.locator('.mak-l a.ok').count() == 4 else ['listen']
+            ok(f'[{lang}] Find den på en makker: data, 3D, runde og rollebytte', not mf and not er, f'{mf} {er[:3]}'); c.close()
         # Min plan: regler, opsætning for alle studier, egne slides i dagens kort og dage tæt på og efter eksamen
         MPD = "const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return [x.getFullYear(),x.getMonth()+1,x.getDate()].map(q=>String(q).padStart(2,'0')).join('-')};"
         for lang in ('da', 'en'):

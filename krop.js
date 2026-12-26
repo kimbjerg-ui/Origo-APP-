@@ -95,7 +95,7 @@ export async function kropScene(el, opts = {}) {
       const del = v && st.del >= 0 ? d.dele[st.del] : null;
       d.mat.forEach(m => { const vv = v && !del; m.userData.u.uDel.value = del ? (del.mat === m ? del.i : 99) : -1; m.userData.u.uBrugt.value = brugt || (v && st.bev) ? 1 : 0; m.color.setHex(vv ? F.valgt : u ? F.forkert : brugt ? F.brugt : m.userData.f); m.emissive.setHex(vv ? 0x1c2800 : brugt ? 0x4a1400 : 0); const t = a < .995; if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; } m.opacity = a; m.depthWrite = a > .6; });
       const l = v ? 0 : p * (rolig() ? 0 : .16);
-      d.m.forEach(m => { m.visible = d.synlig; m.matrix.copy(m.userData.base); if (l) m.matrix.premultiply(tmp.makeTranslation(d.ud.x * l * m.userData.s, 0, d.ud.z * l)); m.matrixWorldNeedsUpdate = true; });
+      d.m.forEach(m => { m.visible = d.synlig && !(st.en && m.userData.s < 0); m.matrix.copy(m.userData.base); if (l) m.matrix.premultiply(tmp.makeTranslation(d.ud.x * l * m.userData.s, 0, d.ud.z * l)); m.matrixWorldNeedsUpdate = true; });
     }
     st.dirty = true;
   }
@@ -120,8 +120,21 @@ export async function kropScene(el, opts = {}) {
   const greb = on => { O.mouseButtons.LEFT = on ? T.MOUSE.PAN : T.MOUSE.ROTATE; O.touches.ONE = on ? T.TOUCH.PAN : T.TOUCH.ROTATE; canvas.style.cursor = on ? 'move' : ''; };
   // Man kan ikke flytte sig væk fra modellen, så den forsvinder
   const inden = () => { const m = hx ? new T.Vector3(...hx.m) : MIDT, x = hx ? [hx.b, hx.h * .75, hx.b] : [.75, 1.05, .6], d = new T.Vector3(); ['x', 'y', 'z'].forEach((a, i) => { const g = Math.max(m[a] - x[i], Math.min(m[a] + x[i], O.target[a])); d[a] = g - O.target[a]; }); if (!tw && d.lengthSq() > 1e-10) { O.target.add(d); C.position.add(d); return true; } return false; };
+  // En prik med tekst på en muskel: s er højden (0 nederst, 1 øverst), ret er den side, man ser fra. Punktet er det sted på overfladen, der vender mest ud mod den side.
+  let pk = null; const pv = new T.Vector3();
+  // side: 0 yderst, 1 inderst mod midten, hvis prikken ikke skal sidde midt på. Ses benet eller armen indefra, skjules den venstre side, så den ikke står i vejen.
+  function prik(k, s, ret, tekst, side0) {
+    pk?.el.remove(); pk = null; const d = k && D[k]; st.en = !!d && ret[0] > .5; mal(); if (!d) return; const n = new T.Vector3(...ret).normalize(), y = d.box.min.y + (d.box.max.y - d.box.min.y) * s, h = Math.max(.008, (d.box.max.y - d.box.min.y) * .035), A = [], q = new T.Vector3();
+    for (const m of d.m) { if (m.userData.s < 0) continue; const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i++) { q.fromBufferAttribute(a, i).applyMatrix4(m.userData.base); if (Math.abs(q.y - y) < h && q.x < .01) A.push(q.clone()); } }
+    if (!A.length) return; const c = A.reduce((a, b) => a.add(b), new T.Vector3()).multiplyScalar(1 / A.length), side = new T.Vector3(0, 1, 0).cross(n).normalize(); let bedst = A[0], bp = -9;
+    if (side0 !== undefined) { const X = A.map(p => p.x), lo = Math.min(...X), hi = Math.max(...X), x0 = lo + (hi - lo) * side0; c.x = x0; }
+    for (const p of A) { const u = p.clone().sub(c), w = u.dot(n) - Math.abs(u.dot(side)) * 1.4; if (w > bp) { bp = w; bedst = p; } }
+    const e = document.createElement('div'); e.className = 'krprik'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<i></i><b></b>'; e.lastChild.textContent = tekst || ''; el.append(e); pk = { p: bedst, n, el: e };
+    const b = d.box.getSize(new T.Vector3()), afst = Math.max(.5, Math.min(1.25, b.length() * 2.1)) / Math.min(1, C.aspect * 1.05); O.autoRotate = false; flyt(bedst.clone().lerp(d.box.getCenter(new T.Vector3()), .3), afst, n);
+  }
+  const prikSted = () => { if (!pk) return; pv.copy(pk.p).project(C); const w = el.clientWidth, x = (pv.x + 1) / 2 * w; pk.el.style.transform = `translate(${x}px,${(1 - pv.y) / 2 * el.clientHeight}px)`; pk.el.classList.toggle('v', x > w - 130); pk.el.classList.toggle('bag', C.position.clone().sub(pk.p).dot(pk.n) < 0); };
   const api = {
-    greb,
+    greb, prik,
     dele: D, stop, passe,
     dybde(v) { st.dybde = v; mal(); }, get d() { return st.dybde; },
     vaelg(k, zoom = true, del = -1) { st.valgt = D[k] ? k : null; st.del = del; st.forkert = null; if (!st.valgt) st.alene = 0; mal(); if (st.valgt && zoom) fokus(k, del); }, zoom,
@@ -214,7 +227,7 @@ export async function kropScene(el, opts = {}) {
     const rykker = O.update() | inden(), d = nu - sidst; if (rykker || tw || (st.bev && !st.pause)) roer = nu;
     const vil = nu - roer > 160 ? PH : pr; // fuld skarphed, så snart billedet står stille
     if (vil !== nuPr) { nuPr = vil; R.setPixelRatio(vil); R.setSize(el.clientWidth, el.clientHeight, false); st.dirty = true; }
-    if (rykker || st.dirty) { st.dirty = false; R.render(S, C); skilte(); if (nuPr === pr) { langsom = d > 30 && d < 400 ? langsom + 1 : Math.max(0, langsom - 1); hurtig = d < 20 ? hurtig + 1 : 0; if (langsom > 18 && pr > 1) { pr = Math.max(1, pr - .5); loft = pr; langsom = 0; } else if (hurtig > 150 && pr < loft) { pr = Math.min(loft, pr + .5); hurtig = 0; } } }
+    if (rykker || st.dirty) { st.dirty = false; R.render(S, C); skilte(); prikSted(); if (nuPr === pr) { langsom = d > 30 && d < 400 ? langsom + 1 : Math.max(0, langsom - 1); hurtig = d < 20 ? hurtig + 1 : 0; if (langsom > 18 && pr > 1) { pr = Math.max(1, pr - .5); loft = pr; langsom = 0; } else if (hurtig > 150 && pr < loft) { pr = Math.min(loft, pr + .5); hurtig = 0; } } }
     sidst = nu;
   })(performance.now());
   return api;
@@ -223,7 +236,7 @@ export async function kropScene(el, opts = {}) {
 export const FLYT = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>';
 export const flytKnap = (b, v) => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); v()?.greb(on); };
 export async function krop(c, arg) {
-  const omr = /^(fod|knae|skulder|albue|haand)(?:\/(.*))?$/.exec(arg || ''); if (omr) return (await import('./dyb3d.js?v=5')).dybde(c, omr[1], omr[2] || '');
+  const omr = /^(fod|knae|skulder|albue|haand)(?:\/(.*))?$/.exec(arg || ''); if (omr) return (await import('./dyb3d.js?v=6')).dybde(c, omr[1], omr[2] || '');
   const { app, S, esc, shuf, en, navn, dansk, funktion, fakta, lektion, quizFor, kobl, hjaelp, titel, touch, save, track } = c, K = OB.KROP, P = s => { const p = s.split('|'); return p[en ? 1 : 0] || p[0]; }, D = (d, e) => en ? e : d;
   const LAG = [D('Yderst', 'Outer'), D('Under', 'Beneath'), D('Dybest', 'Deepest'), D('Knogler', 'Bones')];
   app.innerHTML = `<div class="kro"><div class="krs"><div class="krc" id="krS"><div class="krl"><i></i>${D('Henter kroppen …', 'Loading the body …')}</div></div>
